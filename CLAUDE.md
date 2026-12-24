@@ -6,7 +6,8 @@ Este arquivo referencia diretamente `AGENTS.md` (fonte única de verdade). Siga 
 
 ## Resumo Rápido de Execução
 
-- **Arquitetura**: Next.js `16.2.4` App Router na raiz (`app/`, `components/`, `data/`, `lib/`, `public/`, `tests/` — sem `src/`), React `19.2.4`, TypeScript strict, Tailwind CSS `v4`, shadcn/ui (`radix-nova`), Zod `4.3.6`.
+- **Arquitetura**: Next.js `16.2.4` App Router na raiz (`app/`, `components/`, `data/`, `lib/`, `db/`, `public/`, `tests/` — sem `src/`), React `19.2.4`, TypeScript strict, Tailwind CSS `v4`, shadcn/ui (`radix-nova` em `devDependencies`), Zod `4.3.6`.
+- **Automação de afiliados**: adaptadores em `lib/affiliates/providers/` (`mercadolivre`, `shopee`, `amazon`, `magalu`), `link-manager.ts`, `csv-importer.ts`, `lib/rankings/draft-builder.ts`, `vercel.json` (`/api/cron/check-catalog` protegido por `CRON_SECRET`) e revalidação via `/api/admin/revalidate`.
 - **APIs Next.js 16**: consulte `node_modules/next/dist/docs/` antes de editar convenções do framework; `params`/`searchParams` são `Promise`; use `proxy.ts` (não `middleware.ts`).
 - **Dados e persistência**: catálogo e conteúdo editorial validados por Zod em `data/`. Não use disco efêmero da Vercel para escrita em produção.
 - **Monetização**: afiliados multilojas (`Mercado Livre`, `Shopee`, `Amazon`, `Magalu`) + **Google AdSense** (sem campanhas pagas do Google Ads).

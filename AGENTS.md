@@ -34,8 +34,8 @@ Priorize sempre nesta ordem:
 - **Framework**: Next.js `16.2.4` (App Router, Turbopack, Server Components, SSG/ISR, Route Handlers, `proxy.ts`)
 - **UI**: React `19.2.4`, TypeScript `5`, Tailwind CSS `v4`, shadcn/ui (`radix-nova`, `radix-ui`), Lucide React `1.11.0`
 - **Validação e Formulários**: Zod `4.3.6`, React Hook Form `7.73.1`
-- **Qualidade**: ESLint `9` (`eslint-config-next@16.2.4`), TypeScript strict, Node built-in test runner (`node --test`)
-- **Persistência no MVP**: Módulos TypeScript versionados no Git em `data/`, validados em tempo de execução/testes por schemas Zod (`lib/validators/`). **Não** use filesystem local da Vercel para gravar dados em produção (armazenamento serverless é efêmero/somente leitura).
+- **Qualidade**: ESLint `9` (`eslint-config-next@16.2.4`), TypeScript strict, Node built-in test runner (`node --test`, 29 testes em 7 suítes)
+- **Persistência no MVP**: Módulos TypeScript versionados no Git em `data/`, validados em tempo de execução/testes por schemas Zod (`lib/validators/`). **Não** use filesystem local da Vercel para gravar dados em produção (armazenamento serverless é efêmero/somente leitura). Blueprint PostgreSQL futuro em `db/schema.sql`.
 
 > Nota de compatibilidade Zod v4: use `z.record(z.string(), z.string())` (sempre 2 argumentos).
 
@@ -44,6 +44,7 @@ Priorize sempre nesta ordem:
 Não existe pasta `src/` neste repositório. A estrutura fica na raiz:
 
 ```text
+.agents/skills/             # 5 Skills especializadas de design, UX, responsividade e conversão
 app/                        # App Router (rotas públicas, institucionais, SEO, APIs e /admin)
   [categoria]/              # Hub de categoria (/casa-e-cozinha, /celulares, etc.)
     [slug]/                 # Páginas de rankings (/casa-e-cozinha/melhores-air-fryers, etc.)
@@ -82,21 +83,42 @@ data/                       # Fonte de verdade do MVP (validada por Zod)
   categorias.ts comparativos.ts guias.ts lojas.ts paginas.ts produtos.ts rankings.ts
 lib/
   ads/config.ts             # Configuração estrita e validação do AdSense
-  affiliates.ts             # Allowlist de domínios, URLs oficiais e resolução de links
+  affiliates/
+    providers/              # Adaptadores oficiais: mercadolivre, shopee, amazon, magalu, registry
+    link-manager.ts         # Auditoria e cobertura de links afiliados
+    csv-importer.ts         # Importação/validação CSV (, ou ;) sem auto-publicação
+  affiliates.ts             # Facade compatível com allowlist, URLs oficiais e resolução de links
   analytics/                # Configuração GA4 e helpers seguros de eventos
   auth/
     admin.ts                # Wrapper server-side (cookies) para /admin
     session.ts              # Criptografia/sessão HMAC-SHA256 fail-closed (testável no Node)
   catalogo.ts               # Consultas, busca sem acentos e checagem de integridade
   normalizers/produto.ts    # Normalização de payloads do Mercado Livre
+  rankings/
+    draft-builder.ts        # Construtor semiautomático de rascunhos + checklist SEO
   seo/site.ts jsonld.ts     # Canonical URLs e builders JSON-LD XSS-safe
   services/mercadolivre.ts  # Integração opcional ML com timeout e fallback seguro
+  storage/types.ts          # Contrato futuro para Supabase/Neon PostgreSQL
   utils.ts                  # Helper `cn()`
   validators/               # Schemas Zod (`produto.ts`, `catalogo.ts`)
-public/                     # Assets estáticos
-tests/                      # Testes automatizados com `node --test`
+db/schema.sql               # Blueprint PostgreSQL opcional (P2)
+public/                     # Assets estáticos (limpo de SVGs padrão não usados)
+tests/                      # 7 suítes automatizadas (29 testes) com `node --test`
 proxy.ts                    # Proxy Next.js 16 (X-Robots-Tag noindex em /admin e /api)
+vercel.json                 # Vercel Cron diário (/api/cron/check-catalog)
 ```
+
+### Skills Especializadas (`.agents/skills/`)
+
+As 5 Skills abaixo são descobertas automaticamente pelo Antigravity via *progressive disclosure* e complementam este guia sem duplicar regras:
+
+| Skill | Arquivo | Quando utilizar |
+| :--- | :--- | :--- |
+| `frontend-design` | `.agents/skills/frontend-design/SKILL.md` | Criar ou refatorar páginas, layouts editoriais, cards de produtos, rankings Top 10, comparativos e componentes React/Tailwind v4. |
+| `ui-ux-audit` | `.agents/skills/ui-ux-audit/SKILL.md` | Auditar páginas reais no navegador (ou fallback estático documentado), navegação, acessibilidade, hierarquia e clareza de botões. |
+| `responsive-design` | `.agents/skills/responsive-design/SKILL.md` | Validar e corrigir layouts mobile-first, menus, tabelas comparativas, alvos de toque, `scroll-mt-*` e slots AdSense em `320px`, `390px`, `768px` e `1440px`. |
+| `conversion-design` | `.agents/skills/conversion-design/SKILL.md` | Otimizar jornada de escolha, cards de produto, CTAs multilojas, transparência comercial e separação rígida entre anúncios AdSense e botões de afiliados. |
+| `design-system` | `.agents/skills/design-system/SKILL.md` | Definir, padronizar ou auditar tokens CSS, paleta, contraste WCAG AA, tipografia, raios, componentes reutilizáveis e estados interativos. |
 
 ## 5. Convenções de Código e Componentes
 

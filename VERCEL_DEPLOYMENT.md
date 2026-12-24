@@ -30,6 +30,10 @@ Configure em **Project Settings → Environment Variables** *antes* de disparar 
 | `NEXT_PUBLIC_CONTACT_EMAIL` | **Sim (antes do AdSense)** | Público | E-mail real exibido em `/contato` e `/politica-de-privacidade`. |
 | `ADMIN_PASSWORD` | Opcional (necessária para `/admin`) | Servidor | Senha forte (mín. 6 caracteres). Sem ela, `/admin` fica desativado (HTTP 503). |
 | `ADMIN_SESSION_SECRET` | Opcional (necessária para `/admin`) | Servidor | Segredo aleatório (mín. 16–32 caracteres). |
+| `CRON_SECRET` | Opcional (necessária para `vercel.json`) | Servidor | Protege `GET /api/cron/check-catalog` (diário às 06:00 UTC). |
+| `SHOPEE_APP_ID` / `SHOPEE_APP_SECRET` | Opcional | Servidor | Shopee Affiliate Open API GraphQL (`productOfferV2` e `generateShortLink`). |
+| `AMAZON_ASSOCIATE_TAG` | Opcional | Servidor | Tag oficial Associados Amazon Brasil para links `?tag=` por ASIN. |
+| `AMAZON_ACCESS_KEY` / `AMAZON_SECRET_KEY` | Futuro | Servidor | Creators API (exige 10 vendas qualificadas/30 dias). |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Opcional | Público | Valor do atributo `content` do Google Search Console. |
 | `NEXT_PUBLIC_GA4_MEASUREMENT_ID` | Opcional | Público | Formato `G-XXXXXXXXXX`. Opera com Consent Mode v2 (`denied` por padrão). |
 | `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG` | Opcional | Público | Tag Associados Amazon Brasil (somente letras, números, `-` e `_`). |

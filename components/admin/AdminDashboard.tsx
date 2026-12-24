@@ -3,9 +3,24 @@
 import Link from "next/link"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { useForm } from "react-hook-form"
-import { CheckCircle2, LogOut, ShieldCheck } from "lucide-react"
+import {
+  CheckCircle2,
+  Download,
+  LogOut,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+  Upload,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { AD_SLOT_LABELS, type AdSlotKey } from "@/lib/ads/config"
+import type {
+  AuditoriaLinksResultado,
+  RegistroLinkAfiliado,
+} from "@/lib/affiliates/link-manager"
+import type { ProviderConfigStatus } from "@/lib/affiliates/providers/types"
+import type { CsvImportResult } from "@/lib/affiliates/csv-importer"
+import type { DraftRankingResult } from "@/lib/rankings/draft-builder"
 import type {
   Categoria,
   Comparativo,
@@ -16,27 +31,16 @@ import type {
   Ranking,
   StatusConteudo,
 } from "@/lib/validators/catalogo"
-import { AD_SLOT_LABELS, type AdSlotKey } from "@/lib/ads/config"
 
 type AdminTab =
+  | "visao"
+  | "links"
+  | "csv"
+  | "construtor"
   | "rankings"
   | "produtos"
-  | "lojas"
-  | "categorias"
-  | "conteudos"
   | "adsense"
   | "seo"
-  | "novo"
-
-type FormNovoLink = {
-  id: string
-  nome: string
-  marca: string
-  modelo: string
-  categoriaSlug: string
-  lojaId: LojaId
-  urlAfiliado: string
-}
 
 type AdminDashboardProps = {
   stats: {
@@ -55,6 +59,10 @@ type AdminDashboardProps = {
     ofertasAfiliadasConfiguradas: number
     ofertasPendentes: number
   }
+  providersStatus: ProviderConfigStatus[]
+  auditoriaLinks: AuditoriaLinksResultado
+  registrosLinks: RegistroLinkAfiliado[]
+  csvTemplate: string
   rankings: Ranking[]
   produtos: ProdutoCatalogo[]
   lojas: Loja[]
@@ -71,6 +79,7 @@ type AdminDashboardProps = {
     searchConsoleConfigured: boolean
     amazonTagConfigured: boolean
     mlTokenConfigured: boolean
+    cronSecretConfigured: boolean
   }
 }
 
@@ -81,8 +90,26 @@ const STATUS_BADGE: Record<StatusConteudo, string> = {
   arquivado: "bg-slate-200 text-slate-700",
 }
 
+const PROVIDER_STATUS_BADGE: Record<ProviderConfigStatus["status"], string> = {
+  ativo_api: "bg-emerald-100 text-emerald-900",
+  ativo_tag_manual: "bg-sky-100 text-sky-900",
+  manual_only: "bg-slate-200 text-slate-800",
+  pending_credentials: "bg-amber-100 text-amber-900",
+}
+
+const PROVIDER_STATUS_LABEL: Record<ProviderConfigStatus["status"], string> = {
+  ativo_api: "API ativa",
+  ativo_tag_manual: "Tag oficial ativa",
+  manual_only: "Portal manual oficial",
+  pending_credentials: "Pendente de credenciais",
+}
+
 export function AdminDashboard({
   stats,
+  providersStatus,
+  auditoriaLinks,
+  registrosLinks,
+  csvTemplate,
   rankings,
   produtos,
   lojas,
@@ -92,83 +119,200 @@ export function AdminDashboard({
   envStatus,
 }: AdminDashboardProps) {
   const router = useRouter()
-  const [tab, setTab] = useState<AdminTab>("rankings")
+  const [tab, setTab] = useState<AdminTab>("visao")
   const [filtroStatus, setFiltroStatus] = useState<StatusConteudo | "todos">(
     "todos"
   )
-  const [validacaoResultado, setValidacaoResultado] = useState<{
-    valido: boolean
-    motivo?: string
-    snippet?: string
-  } | null>(null)
+  const [filtroLojaLink, setFiltroLojaLink] = useState<LojaId | "todas">(
+    "todas"
+  )
+  const [filtroBuscaLink, setFiltroBuscaLink] = useState("")
 
-  const {
-    register,
-    handleSubmit,
-    formState: { isSubmitting },
-  } = useForm<FormNovoLink>({
-    defaultValues: {
-      categoriaSlug: categorias[0]?.slug ?? "casa-e-cozinha",
-      lojaId: "mercadolivre",
-    },
-  })
+  // Gerador/Validador de link
+  const [genLoja, setGenLoja] = useState<LojaId>("mercadolivre")
+  const [genUrl, setGenUrl] = useState("")
+  const [genMsg, setGenMsg] = useState<{
+    status: string
+    message: string
+    affiliateUrl?: string
+    portalUrl?: string
+  } | null>(null)
+  const [genLoading, setGenLoading] = useState(false)
+
+  // Revalidação on-demand
+  const [revalidateMsg, setRevalidateMsg] = useState<string | null>(null)
+  const [revalidating, setRevalidating] = useState(false)
+
+  // Importação CSV
+  const [csvText, setCsvText] = useState(csvTemplate)
+  const [csvResult, setCsvResult] = useState<CsvImportResult | null>(null)
+  const [csvError, setCsvError] = useState<string | null>(null)
+  const [csvLoading, setCsvLoading] = useState(false)
+
+  // Construtor de Ranking
+  const [draftTitulo, setDraftTitulo] = useState("")
+  const [draftSlug, setDraftSlug] = useState("")
+  const [draftCategoria, setDraftCategoria] = useState(
+    categorias[0]?.slug ?? "casa-e-cozinha"
+  )
+  const [draftKeyword, setDraftKeyword] = useState("")
+  const [draftProdutos, setDraftProdutos] = useState<string[]>([])
+  const [draftCriterios, setDraftCriterios] = useState(
+    "Capacidade e adequação ao perfil de uso\nEspecificações técnicas oficiais do fabricante\nFacilidade de manutenção e disponibilidade no Brasil"
+  )
+  const [draftResult, setDraftResult] = useState<DraftRankingResult | null>(null)
+  const [draftLoading, setDraftLoading] = useState(false)
 
   const handleLogout = async () => {
     await fetch("/api/admin/logout", { method: "POST" })
     router.refresh()
   }
 
-  const onValidateNewLink = async (data: FormNovoLink) => {
-    setValidacaoResultado(null)
-    const res = await fetch("/api/admin/validate-url", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        lojaId: data.lojaId,
-        url: data.urlAfiliado,
-      }),
-    })
-    const result = (await res.json()) as {
-      valido?: boolean
-      motivo?: string
-      error?: string
-    }
-
-    if (!res.ok) {
-      setValidacaoResultado({
-        valido: false,
-        motivo: result.error ?? "Erro ao validar URL.",
+  const handleRevalidate = async () => {
+    setRevalidating(true)
+    setRevalidateMsg(null)
+    try {
+      const res = await fetch("/api/admin/revalidate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paths: ["/", "/rankings", "/categorias", "/guias", "/comparativos", "/sitemap.xml"],
+        }),
       })
-      return
+      const data = (await res.json()) as {
+        ok?: boolean
+        revalidated?: string[]
+        error?: string
+      }
+      if (!res.ok) {
+        setRevalidateMsg(data.error ?? "Erro ao revalidar cache.")
+      } else {
+        setRevalidateMsg(
+          `Revalidadas ${data.revalidated?.length ?? 0} rotas com sucesso.`
+        )
+      }
+    } catch {
+      setRevalidateMsg("Falha de rede ao revalidar.")
+    } finally {
+      setRevalidating(false)
     }
-
-    if (!result.valido) {
-      setValidacaoResultado({
-        valido: false,
-        motivo: result.motivo ?? "URL não permitida para a loja selecionada.",
-      })
-      return
-    }
-
-    const snippetObj = {
-      id: data.id.trim().toLowerCase(),
-      nome: data.nome.trim(),
-      marca: data.marca.trim(),
-      modelo: data.modelo.trim(),
-      categoriaSlug: data.categoriaSlug,
-      oferta: {
-        lojaId: data.lojaId,
-        termoBusca: data.nome.trim(),
-        urlAfiliado: data.urlAfiliado.trim(),
-        statusLink: "afiliado_configurado",
-      },
-    }
-
-    setValidacaoResultado({
-      valido: true,
-      snippet: JSON.stringify(snippetObj, null, 2),
-    })
   }
+
+  const handleGenerateLink = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setGenLoading(true)
+    setGenMsg(null)
+    try {
+      const res = await fetch("/api/admin/providers/generate-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lojaId: genLoja, originUrl: genUrl }),
+      })
+      const data = (await res.json()) as {
+        status?: string
+        message?: string
+        affiliateUrl?: string
+        portalUrl?: string
+        error?: string
+      }
+      setGenMsg({
+        status: data.status ?? (res.ok ? "ok" : "error"),
+        message: data.message ?? data.error ?? "Sem resposta.",
+        affiliateUrl: data.affiliateUrl,
+        portalUrl: data.portalUrl,
+      })
+    } catch {
+      setGenMsg({ status: "error", message: "Erro ao consultar provedor." })
+    } finally {
+      setGenLoading(false)
+    }
+  }
+
+  const handleImportCsv = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setCsvLoading(true)
+    setCsvError(null)
+    setCsvResult(null)
+    try {
+      const res = await fetch("/api/admin/import-csv", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ csv: csvText }),
+      })
+      const data = (await res.json()) as CsvImportResult & { error?: string }
+      if (!res.ok) {
+        setCsvError(data.error ?? "Erro ao validar CSV.")
+      } else {
+        setCsvResult(data)
+      }
+    } catch {
+      setCsvError("Falha de comunicação ao validar CSV.")
+    } finally {
+      setCsvLoading(false)
+    }
+  }
+
+  const handleDownloadTemplate = () => {
+    const blob = new Blob([csvTemplate], { type: "text/csv;charset=utf-8;" })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement("a")
+    link.href = url
+    link.download = "modelo-afiliados-ml.csv"
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
+  const handleBuildDraft = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setDraftLoading(true)
+    setDraftResult(null)
+    try {
+      const criterios = draftCriterios
+        .split(/\r?\n/)
+        .map((c) => c.trim())
+        .filter(Boolean)
+      const res = await fetch("/api/admin/ranking-draft", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          titulo: draftTitulo,
+          slug: draftSlug,
+          categoriaSlug: draftCategoria,
+          palavraChavePrincipal: draftKeyword,
+          produtoIds: draftProdutos,
+          criteriosSelecao: criterios,
+        }),
+      })
+      const data = (await res.json()) as DraftRankingResult
+      setDraftResult(data)
+    } catch {
+      setDraftResult({
+        valido: false,
+        erros: ["Falha de rede ao gerar rascunho."],
+        seoScore: 0,
+        seoChecklist: [],
+      })
+    } finally {
+      setDraftLoading(false)
+    }
+  }
+
+  const toggleProdutoDraft = (id: string) => {
+    setDraftProdutos((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    )
+  }
+
+  const linksFiltrados = registrosLinks.filter((r) => {
+    if (filtroLojaLink !== "todas" && r.lojaId !== filtroLojaLink) return false
+    if (filtroBuscaLink.trim()) {
+      const q = filtroBuscaLink.toLowerCase()
+      return `${r.produtoNome} ${r.produtoId} ${r.termoBusca}`
+        .toLowerCase()
+        .includes(q)
+    }
+    return true
+  })
 
   const rankingsFiltrados =
     filtroStatus === "todos"
@@ -176,14 +320,14 @@ export function AdminDashboard({
       : rankings.filter((r) => r.status === filtroStatus)
 
   const TABS: Array<{ id: AdminTab; label: string }> = [
+    { id: "visao", label: "Visão Geral & Provedores" },
+    { id: "links", label: "Gerenciador de Links" },
+    { id: "csv", label: "Importação CSV" },
+    { id: "construtor", label: "Construtor de Ranking" },
     { id: "rankings", label: "Rankings" },
     { id: "produtos", label: "Produtos" },
-    { id: "lojas", label: "Lojas" },
-    { id: "categorias", label: "Categorias" },
-    { id: "conteudos", label: "Guias/Comparativos" },
-    { id: "adsense", label: "Espaços AdSense" },
-    { id: "seo", label: "Auditoria SEO" },
-    { id: "novo", label: "Validador de Link" },
+    { id: "adsense", label: "AdSense" },
+    { id: "seo", label: "SEO & Env" },
   ]
 
   return (
@@ -194,21 +338,51 @@ export function AdminDashboard({
             <ShieldCheck className="size-4" aria-hidden="true" />
             Área autenticada · noindex
           </div>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-950">
             Painel Administrativo
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Na Vercel (filesystem serverless imutável), alterações permanentes
-            de catálogo são versionadas via Git em <code>data/</code>. Use este
-            painel para auditar status, links, SEO e AdSense.
+          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+            Na Vercel (filesystem serverless efêmero), o catálogo oficial é
+            versionado via Git em <code>data/</code>. Use as ferramentas abaixo
+            para auditar provedores, validar/gerar links, importar CSVs e criar
+            rascunhos de rankings com checklist SEO.
           </p>
         </div>
 
-        <Button type="button" variant="outline" size="sm" onClick={handleLogout}>
-          <LogOut className="size-4" aria-hidden="true" />
-          Sair
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleRevalidate}
+            disabled={revalidating}
+          >
+            <RefreshCw
+              className={`size-4 ${revalidating ? "animate-spin" : ""}`}
+              aria-hidden="true"
+            />
+            Revalidar páginas
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleLogout}
+          >
+            <LogOut className="size-4" aria-hidden="true" />
+            Sair
+          </Button>
+        </div>
       </div>
+
+      {revalidateMsg && (
+        <div
+          role="status"
+          className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-2.5 text-xs font-semibold text-teal-900"
+        >
+          {revalidateMsg}
+        </div>
+      )}
 
       {/* KPIs */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -216,7 +390,7 @@ export function AdminDashboard({
           <div className="text-xs font-semibold text-slate-500">
             Rankings publicados
           </div>
-          <div className="mt-1 text-2xl font-extrabold text-slate-900">
+          <div className="tabular-nums mt-1 text-2xl font-extrabold text-slate-900">
             {stats.rankingsPublicados}
             <span className="ml-1.5 text-xs font-medium text-amber-700">
               +{stats.rankingsRascunho} rascunho
@@ -227,29 +401,29 @@ export function AdminDashboard({
           <div className="text-xs font-semibold text-slate-500">
             Produtos catalogados
           </div>
-          <div className="mt-1 text-2xl font-extrabold text-slate-900">
+          <div className="tabular-nums mt-1 text-2xl font-extrabold text-slate-900">
             {stats.produtosTotal}
           </div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-xs font-semibold text-slate-500">
-            Links afiliados ativos
+            Cobertura de afiliados
           </div>
-          <div className="mt-1 text-2xl font-extrabold text-slate-900">
-            {stats.ofertasAfiliadasConfiguradas}
+          <div className="tabular-nums mt-1 text-2xl font-extrabold text-slate-900">
+            {auditoriaLinks.percentualGeral}%
             <span className="ml-1.5 text-xs font-medium text-slate-500">
-              / {stats.ofertasTotal}
+              ({auditoriaLinks.totalConfigurados}/{auditoriaLinks.totalOfertas})
             </span>
           </div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-xs font-semibold text-slate-500">
-            AdSense configurado
+            Google AdSense
           </div>
           <div className="mt-1 text-2xl font-extrabold text-slate-900">
             {envStatus.adsenseEnabled && envStatus.adsensePublisherValid
               ? "Ativo"
-              : "Pendente"}
+              : "Inativo"}
           </div>
         </div>
       </div>
@@ -257,17 +431,17 @@ export function AdminDashboard({
       {/* Tabs */}
       <nav
         aria-label="Seções do painel administrativo"
-        className="flex flex-wrap gap-2 border-b border-slate-200 pb-3"
+        className="no-scrollbar flex items-center gap-2 overflow-x-auto border-b border-slate-200 pb-3"
       >
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
               tab === t.id
                 ? "bg-teal-700 text-white"
-                : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
             }`}
           >
             {t.label}
@@ -275,7 +449,460 @@ export function AdminDashboard({
         ))}
       </nav>
 
-      {/* Conteúdo das tabs */}
+      {/* VISÃO GERAL & PROVEDORES */}
+      {tab === "visao" && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {providersStatus.map((p) => (
+              <div
+                key={p.lojaId}
+                className="rounded-2xl border border-slate-200 bg-white p-5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-base font-bold text-slate-900">
+                    {p.nome}
+                  </h2>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${PROVIDER_STATUS_BADGE[p.status]}`}
+                  >
+                    {PROVIDER_STATUS_LABEL[p.status]}
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                  {p.documentationNote}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                  <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                    API afiliados: {p.capabilities.officialAffiliateApi ? "Sim" : "Não"}
+                  </span>
+                  <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                    CSV: {p.capabilities.supportsCsvImport ? "Sim" : "Não"}
+                  </span>
+                  <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                    Gerar link: {p.capabilities.canGenerateAffiliateLink ? "Auto/Tag" : "Portal oficial"}
+                  </span>
+                </div>
+                {p.envVarsMissing.length > 0 && (
+                  <p className="mt-2 font-mono text-[11px] text-amber-800">
+                    Pendentes: {p.envVarsMissing.join(", ")}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 className="text-base font-bold text-slate-900">
+              Cobertura de links por loja
+            </h2>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {auditoriaLinks.porLoja.map((l) => (
+                <div
+                  key={l.lojaId}
+                  className="rounded-xl border border-slate-100 bg-slate-50 p-3.5"
+                >
+                  <div className="text-xs font-bold text-slate-800">
+                    {l.lojaNome}
+                  </div>
+                  <div className="tabular-nums mt-1 text-xl font-extrabold text-slate-950">
+                    {l.percentualCobertura}%
+                  </div>
+                  <div className="text-xs text-slate-600">
+                    {l.configurados} configurados · {l.pendentes} pendentes
+                    {l.invalidos > 0 ? ` · ${l.invalidos} inválidos` : ""}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* GERENCIADOR DE LINKS */}
+      {tab === "links" && (
+        <div className="space-y-6">
+          <form
+            onSubmit={handleGenerateLink}
+            className="rounded-2xl border border-slate-200 bg-white p-5"
+          >
+            <h2 className="text-base font-bold text-slate-900">
+              Testar / Gerar Link via Adaptador Oficial
+            </h2>
+            <p className="mt-1 text-xs text-slate-600">
+              Shopee usa Open API GraphQL (se credenciais existirem), Amazon
+              aplica tag oficial por ASIN (se configurada) e Mercado Livre
+              indica o portal oficial.
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[180px_1fr_auto]">
+              <select
+                value={genLoja}
+                onChange={(e) => setGenLoja(e.target.value as LojaId)}
+                className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+              >
+                {lojas.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.nome}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="url"
+                required
+                value={genUrl}
+                onChange={(e) => setGenUrl(e.target.value)}
+                placeholder="https://www.amazon.com.br/dp/B000000000 ou URL da loja"
+                className="h-9 rounded-lg border border-slate-300 px-3 text-sm"
+              />
+              <Button type="submit" disabled={genLoading}>
+                {genLoading ? "Processando..." : "Processar"}
+              </Button>
+            </div>
+
+            {genMsg && (
+              <div
+                className={`mt-4 rounded-xl border p-3.5 text-xs ${
+                  genMsg.status === "ok"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-950"
+                    : "border-amber-200 bg-amber-50 text-amber-950"
+                }`}
+              >
+                <p className="font-semibold">{genMsg.message}</p>
+                {genMsg.affiliateUrl && (
+                  <p className="mt-1 break-all font-mono">
+                    {genMsg.affiliateUrl}
+                  </p>
+                )}
+                {genMsg.portalUrl && (
+                  <a
+                    href={genMsg.portalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 inline-block font-semibold underline"
+                  >
+                    Abrir portal oficial →
+                  </a>
+                )}
+              </div>
+            )}
+          </form>
+
+          <div className="flex flex-wrap gap-3">
+            <select
+              value={filtroLojaLink}
+              onChange={(e) =>
+                setFiltroLojaLink(e.target.value as LojaId | "todas")
+              }
+              className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-xs"
+            >
+              <option value="todas">Todas as lojas</option>
+              {lojas.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.nome}
+                </option>
+              ))}
+            </select>
+            <input
+              type="search"
+              value={filtroBuscaLink}
+              onChange={(e) => setFiltroBuscaLink(e.target.value)}
+              placeholder="Filtrar por produto ou marca..."
+              className="h-9 w-full max-w-xs rounded-lg border border-slate-300 px-3 text-xs"
+            />
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table className="w-full min-w-[700px] text-left text-xs">
+              <thead className="border-b border-slate-200 bg-slate-50 uppercase text-slate-600">
+                <tr>
+                  <th className="px-4 py-3">Produto</th>
+                  <th className="px-4 py-3">Loja</th>
+                  <th className="px-4 py-3">Tipo atual</th>
+                  <th className="px-4 py-3">URL ativa</th>
+                  <th className="px-4 py-3">Verificado</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {linksFiltrados.slice(0, 60).map((reg) => (
+                  <tr key={`${reg.produtoId}-${reg.lojaId}`}>
+                    <td className="px-4 py-2.5 font-semibold text-slate-900">
+                      {reg.rankingUrl ? (
+                        <Link
+                          href={reg.rankingUrl}
+                          className="text-teal-800 hover:underline"
+                        >
+                          {reg.produtoNome}
+                        </Link>
+                      ) : (
+                        reg.produtoNome
+                      )}
+                    </td>
+                    <td className="px-4 py-2.5 text-slate-700">
+                      {reg.lojaNome}
+                    </td>
+                    <td className="px-4 py-2.5">
+                      <span
+                        className={`rounded-full px-2 py-0.5 font-semibold ${
+                          reg.tipoLinkResolvido === "afiliado_direto"
+                            ? "bg-emerald-100 text-emerald-900"
+                            : "bg-amber-100 text-amber-900"
+                        }`}
+                      >
+                        {reg.tipoLinkResolvido}
+                      </span>
+                    </td>
+                    <td className="max-w-[260px] truncate px-4 py-2.5 font-mono text-[11px] text-slate-500">
+                      {reg.urlResolvida}
+                    </td>
+                    <td className="px-4 py-2.5 tabular-nums text-slate-600">
+                      {reg.verificadoEm}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* IMPORTAÇÃO CSV */}
+      {tab === "csv" && (
+        <div className="space-y-4">
+          <form
+            onSubmit={handleImportCsv}
+            className="rounded-2xl border border-slate-200 bg-white p-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">
+                  Importador e Validador CSV de Afiliados
+                </h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  Aceita separador <code>;</code> ou <code>,</code>, detecta
+                  duplicações e valida cada URL na allowlist oficial. Nenhum
+                  item é publicado automaticamente.
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleDownloadTemplate}
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Baixar modelo CSV
+              </Button>
+            </div>
+
+            <textarea
+              rows={7}
+              value={csvText}
+              onChange={(e) => setCsvText(e.target.value)}
+              className="mt-4 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs focus:border-teal-600 focus:outline-none"
+            />
+
+            <Button type="submit" disabled={csvLoading} className="mt-3">
+              <Upload className="size-4" aria-hidden="true" />
+              {csvLoading ? "Validando..." : "Validar CSV e gerar JSON"}
+            </Button>
+
+            {csvError && (
+              <p className="mt-3 text-sm font-medium text-red-700">
+                {csvError}
+              </p>
+            )}
+          </form>
+
+          {csvResult && (
+            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+              <div className="flex flex-wrap gap-3 text-xs font-semibold">
+                <span>Delimitador: {csvResult.delimitadorDetectado}</span>
+                <span className="text-emerald-800">
+                  Válidas: {csvResult.validas}
+                </span>
+                <span className="text-red-700">
+                  Inválidas: {csvResult.invalidas}
+                </span>
+                <span className="text-amber-800">
+                  Duplicadas: {csvResult.duplicadas}
+                </span>
+              </div>
+
+              <div className="space-y-2 text-xs">
+                {csvResult.itens.map((item) => (
+                  <div
+                    key={`${item.linha}-${item.produtoId}`}
+                    className={`rounded-lg border p-3 ${
+                      item.valido
+                        ? "border-emerald-200 bg-emerald-50/50"
+                        : "border-red-200 bg-red-50/50"
+                    }`}
+                  >
+                    <strong>
+                      Linha {item.linha} ({item.produtoId} · {item.lojaId}) —{" "}
+                      {item.acao}
+                    </strong>
+                    {item.erros.map((err) => (
+                      <div key={err} className="text-red-700">
+                        • {err}
+                      </div>
+                    ))}
+                    {item.avisos.map((av) => (
+                      <div key={av} className="text-amber-800">
+                        ! {av}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+
+              {csvResult.validas > 0 && (
+                <pre className="max-h-72 overflow-auto rounded-xl bg-slate-900 p-4 text-xs text-slate-100">
+                  {csvResult.snippetJson}
+                </pre>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* CONSTRUTOR DE RANKING */}
+      {tab === "construtor" && (
+        <div className="space-y-4">
+          <form
+            onSubmit={handleBuildDraft}
+            className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6"
+          >
+            <div>
+              <h2 className="inline-flex items-center gap-1.5 text-base font-bold text-slate-900">
+                <Sparkles className="size-4 text-teal-700" aria-hidden="true" />
+                Construtor Semiautomático de Ranking (Rascunho + SEO)
+              </h2>
+              <p className="mt-1 text-xs text-slate-600">
+                Gera uma estrutura Zod válida em <code>status: rascunho</code>{" "}
+                com nota metodológica honesta — zero preços, testes ou
+                avaliações inventadas.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <input
+                required
+                value={draftTitulo}
+                onChange={(e) => setDraftTitulo(e.target.value)}
+                placeholder="Título (ex.: Top 5 Melhores Air Fryers para Casal)"
+                className="h-9 rounded-lg border border-slate-300 px-3 text-sm"
+              />
+              <input
+                required
+                value={draftSlug}
+                onChange={(e) => setDraftSlug(e.target.value)}
+                placeholder="Slug (ex.: melhores-air-fryers-casal)"
+                className="h-9 rounded-lg border border-slate-300 px-3 text-sm font-mono"
+              />
+              <select
+                value={draftCategoria}
+                onChange={(e) => setDraftCategoria(e.target.value)}
+                className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+              >
+                {categorias.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.nome}
+                  </option>
+                ))}
+              </select>
+              <input
+                required
+                value={draftKeyword}
+                onChange={(e) => setDraftKeyword(e.target.value)}
+                placeholder="Palavra-chave principal (ex.: air fryer casal)"
+                className="h-9 rounded-lg border border-slate-300 px-3 text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">
+                Critérios de seleção (um por linha, mín. 3)
+              </label>
+              <textarea
+                rows={3}
+                value={draftCriterios}
+                onChange={(e) => setDraftCriterios(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-xs"
+              />
+            </div>
+
+            <div>
+              <div className="text-xs font-semibold text-slate-700">
+                Selecione produtos do catálogo ({draftProdutos.length}{" "}
+                selecionados):
+              </div>
+              <div className="mt-2 grid max-h-48 grid-cols-1 gap-1.5 overflow-y-auto rounded-xl border border-slate-200 p-3 sm:grid-cols-2 lg:grid-cols-3">
+                {produtos.map((p) => (
+                  <label
+                    key={p.id}
+                    className="flex cursor-pointer items-center gap-2 text-xs text-slate-700"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={draftProdutos.includes(p.id)}
+                      onChange={() => toggleProdutoDraft(p.id)}
+                      className="accent-teal-700"
+                    />
+                    <span className="truncate">{p.nome}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <Button type="submit" disabled={draftLoading || draftProdutos.length === 0}>
+              {draftLoading ? "Gerando..." : "Gerar rascunho e checar SEO"}
+            </Button>
+          </form>
+
+          {draftResult && (
+            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+              {!draftResult.valido ? (
+                <div className="text-sm text-red-700">
+                  {draftResult.erros.map((e) => (
+                    <p key={e}>• {e}</p>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-900">
+                      <CheckCircle2 className="size-4" aria-hidden="true" />
+                      Rascunho válido para revisão editorial
+                    </span>
+                    <span className="tabular-nums rounded-full bg-teal-100 px-3 py-1 text-xs font-bold text-teal-900">
+                      Checklist SEO: {draftResult.seoScore}%
+                    </span>
+                  </div>
+                  <ul className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+                    {draftResult.seoChecklist.map((c) => (
+                      <li
+                        key={c.item}
+                        className={`rounded-lg border px-3 py-2 ${
+                          c.ok
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                            : "border-amber-200 bg-amber-50 text-amber-900"
+                        }`}
+                      >
+                        <strong>{c.ok ? "✓" : "!"} {c.item}</strong> — {c.detalhe}
+                      </li>
+                    ))}
+                  </ul>
+                  <pre className="max-h-72 overflow-auto rounded-xl bg-slate-900 p-4 text-xs text-slate-100">
+                    {draftResult.snippetJson}
+                  </pre>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* RANKINGS */}
       {tab === "rankings" && (
         <div className="space-y-4">
           <div className="flex flex-wrap gap-2 text-xs">
@@ -323,7 +950,9 @@ export function AdminDashboard({
                         r.titulo
                       )}
                     </td>
-                    <td className="px-4 py-3 text-slate-600">{r.categoriaSlug}</td>
+                    <td className="px-4 py-3 text-slate-600">
+                      {r.categoriaSlug}
+                    </td>
                     <td className="px-4 py-3">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_BADGE[r.status]}`}
@@ -331,16 +960,58 @@ export function AdminDashboard({
                         {r.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-slate-600">{r.itens.length}</td>
-                    <td className="px-4 py-3 text-slate-600">{r.atualizadoEm}</td>
+                    <td className="px-4 py-3 tabular-nums text-slate-600">
+                      {r.itens.length}
+                    </td>
+                    <td className="px-4 py-3 tabular-nums text-slate-600">
+                      {r.atualizadoEm}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
+              <h3 className="font-bold text-slate-900">
+                Guias ({guias.length})
+              </h3>
+              <ul className="mt-2 space-y-1 text-xs">
+                {guias.map((g) => (
+                  <li key={g.slug}>
+                    <Link
+                      href={`/guias/${g.slug}`}
+                      className="text-teal-800 hover:underline"
+                    >
+                      {g.titulo}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
+              <h3 className="font-bold text-slate-900">
+                Comparativos ({comparativos.length})
+              </h3>
+              <ul className="mt-2 space-y-1 text-xs">
+                {comparativos.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/comparativos/${c.slug}`}
+                      className="text-teal-800 hover:underline"
+                    >
+                      {c.titulo}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       )}
 
+      {/* PRODUTOS */}
       {tab === "produtos" && (
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full min-w-[640px] text-left text-sm">
@@ -349,7 +1020,7 @@ export function AdminDashboard({
                 <th className="px-4 py-3">Produto</th>
                 <th className="px-4 py-3">Marca</th>
                 <th className="px-4 py-3">Categoria</th>
-                <th className="px-4 py-3">Ofertas</th>
+                <th className="px-4 py-3">Links afiliados</th>
                 <th className="px-4 py-3">Fonte</th>
               </tr>
             </thead>
@@ -366,9 +1037,11 @@ export function AdminDashboard({
                       {p.nome}
                     </td>
                     <td className="px-4 py-3 text-slate-600">{p.marca}</td>
-                    <td className="px-4 py-3 text-slate-600">{p.categoriaSlug}</td>
-                    <td className="px-4 py-3 text-xs text-slate-700">
-                      {configurados}/{p.ofertas.length} links afiliados
+                    <td className="px-4 py-3 text-slate-600">
+                      {p.categoriaSlug}
+                    </td>
+                    <td className="px-4 py-3 text-xs tabular-nums text-slate-700">
+                      {configurados}/{p.ofertas.length} ativos
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-500">
                       {p.fonteEspecificacoes}
@@ -381,123 +1054,22 @@ export function AdminDashboard({
         </div>
       )}
 
-      {tab === "lojas" && (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {lojas.map((loja) => (
-            <div
-              key={loja.id}
-              className="rounded-xl border border-slate-200 bg-white p-5"
-            >
-              <div className="flex items-center justify-between">
-                <h2 className="font-bold text-slate-900">{loja.nome}</h2>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                    loja.ativo
-                      ? "bg-emerald-100 text-emerald-900"
-                      : "bg-slate-200 text-slate-700"
-                  }`}
-                >
-                  {loja.ativo ? "Ativa" : "Stand-by"}
-                </span>
-              </div>
-              <p className="mt-2 text-xs text-slate-600">
-                Domínios permitidos na allowlist:
-              </p>
-              <ul className="mt-1 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-700">
-                {loja.dominiosPermitidos.map((host) => (
-                  <li
-                    key={host}
-                    className="rounded bg-slate-100 px-2 py-0.5"
-                  >
-                    {host}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {tab === "categorias" && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categorias.map((c) => (
-            <div
-              key={c.slug}
-              className="rounded-xl border border-slate-200 bg-white p-4"
-            >
-              <Link
-                href={`/${c.slug}`}
-                className="font-bold text-teal-800 hover:underline"
-              >
-                {c.nome}
-              </Link>
-              <p className="mt-1 text-xs text-slate-600">{c.descricaoCurta}</p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {tab === "conteudos" && (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="font-bold text-slate-900">
-              Guias de Compra ({guias.length})
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              {guias.map((g) => (
-                <li key={g.slug} className="flex items-center justify-between gap-2">
-                  <Link
-                    href={`/guias/${g.slug}`}
-                    className="text-teal-800 hover:underline"
-                  >
-                    {g.titulo}
-                  </Link>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-xs ${STATUS_BADGE[g.status]}`}
-                  >
-                    {g.status}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="font-bold text-slate-900">
-              Comparativos ({comparativos.length})
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              {comparativos.map((c) => (
-                <li key={c.slug} className="flex items-center justify-between gap-2">
-                  <Link
-                    href={`/comparativos/${c.slug}`}
-                    className="text-teal-800 hover:underline"
-                  >
-                    {c.titulo}
-                  </Link>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-xs ${STATUS_BADGE[c.status]}`}
-                  >
-                    {c.status}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      )}
-
+      {/* ADSENSE */}
       {tab === "adsense" && (
         <div className="space-y-4">
           <div className="rounded-xl border border-slate-200 bg-white p-5 text-sm">
             <p>
-              <strong>Flag de ativação:</strong>{" "}
-              {envStatus.adsenseEnabled ? "true" : "false"} ·{" "}
-              <strong>Publisher ID válido:</strong>{" "}
-              {envStatus.adsensePublisherValid ? "Sim" : "Não configurado"}
+              <strong>Estratégia recomendada:</strong> híbrida (blocos manuais
+              responsivos com <code>min-h</code> fixo + Âncora/Vinheta após
+              aprovação; desative anúncios automáticos dentro do conteúdo).
             </p>
             <p className="mt-1 text-xs text-slate-600">
-              Endpoint <code>/ads.txt</code> reflete automaticamente{" "}
-              <code>NEXT_PUBLIC_ADSENSE_PUBLISHER_ID</code>.
+              Flag <code>NEXT_PUBLIC_ADSENSE_ENABLED</code>:{" "}
+              <strong>{envStatus.adsenseEnabled ? "true" : "false"}</strong> ·
+              Publisher ID válido:{" "}
+              <strong>
+                {envStatus.adsensePublisherValid ? "Sim" : "Não"}
+              </strong>
             </p>
           </div>
           <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
@@ -533,24 +1105,43 @@ export function AdminDashboard({
         </div>
       )}
 
+      {/* SEO & ENV */}
       {tab === "seo" && (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {[
             { label: "NEXT_PUBLIC_SITE_URL", ok: envStatus.siteUrlConfigured },
-            { label: "NEXT_PUBLIC_CONTACT_EMAIL", ok: envStatus.contactEmailConfigured },
-            { label: "NEXT_PUBLIC_GA4_MEASUREMENT_ID", ok: envStatus.ga4Configured },
+            {
+              label: "NEXT_PUBLIC_CONTACT_EMAIL",
+              ok: envStatus.contactEmailConfigured,
+            },
+            {
+              label: "NEXT_PUBLIC_GA4_MEASUREMENT_ID",
+              ok: envStatus.ga4Configured,
+            },
             {
               label: "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION",
               ok: envStatus.searchConsoleConfigured,
             },
-            { label: "NEXT_PUBLIC_AMAZON_AFFILIATE_TAG", ok: envStatus.amazonTagConfigured },
-            { label: "MERCADOLIVRE_ACCESS_TOKEN (opcional)", ok: envStatus.mlTokenConfigured },
+            {
+              label: "NEXT_PUBLIC_AMAZON_AFFILIATE_TAG",
+              ok: envStatus.amazonTagConfigured,
+            },
+            {
+              label: "MERCADOLIVRE_ACCESS_TOKEN (opcional)",
+              ok: envStatus.mlTokenConfigured,
+            },
+            {
+              label: "CRON_SECRET (Vercel Cron)",
+              ok: envStatus.cronSecretConfigured,
+            },
           ].map((item) => (
             <div
               key={item.label}
               className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm"
             >
-              <span className="font-mono text-xs text-slate-800">{item.label}</span>
+              <span className="font-mono text-xs text-slate-800">
+                {item.label}
+              </span>
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                   item.ok
@@ -563,133 +1154,6 @@ export function AdminDashboard({
             </div>
           ))}
         </div>
-      )}
-
-      {tab === "novo" && (
-        <form
-          onSubmit={handleSubmit(onValidateNewLink)}
-          className="max-w-2xl space-y-4 rounded-xl border border-slate-200 bg-white p-6"
-        >
-          <h2 className="text-lg font-bold text-slate-900">
-            Validar URL de Afiliado e Gerar Trecho para <code>data/produtos.ts</code>
-          </h2>
-          <p className="text-xs text-slate-600">
-            Valida apenas sintaxe HTTPS e allowlist de domínios da loja (sem
-            SSRF). Nenhum dado é gravado no disco efêmero da Vercel.
-          </p>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700">
-                ID (slug)
-              </label>
-              <input
-                {...register("id", { required: true })}
-                placeholder="ex.: mondial-afn-40-bi"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700">
-                Nome do produto
-              </label>
-              <input
-                {...register("nome", { required: true })}
-                placeholder="Air Fryer Mondial AFN-40-BI"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700">
-                Marca
-              </label>
-              <input
-                {...register("marca", { required: true })}
-                placeholder="Mondial"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700">
-                Modelo
-              </label>
-              <input
-                {...register("modelo", { required: true })}
-                placeholder="AFN-40-BI"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700">
-                Categoria
-              </label>
-              <select
-                {...register("categoriaSlug")}
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm bg-white"
-              >
-                {categorias.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.nome}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700">
-                Loja
-              </label>
-              <select
-                {...register("lojaId")}
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm bg-white"
-              >
-                {lojas.map((l) => (
-                  <option key={l.id} value={l.id}>
-                    {l.nome}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-slate-700">
-              URL de afiliado (HTTPS)
-            </label>
-            <input
-              {...register("urlAfiliado", { required: true })}
-              placeholder="https://produto.mercadolivre.com.br/..."
-              className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
-            />
-          </div>
-
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Validando..." : "Validar e gerar payload"}
-          </Button>
-
-          {validacaoResultado && (
-            <div
-              className={`rounded-xl border p-4 text-sm ${
-                validacaoResultado.valido
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-950"
-                  : "border-red-200 bg-red-50 text-red-900"
-              }`}
-            >
-              {validacaoResultado.valido ? (
-                <>
-                  <p className="inline-flex items-center gap-1.5 font-semibold">
-                    <CheckCircle2 className="size-4" aria-hidden="true" />
-                    URL válida para a allowlist da loja!
-                  </p>
-                  <pre className="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">
-                    {validacaoResultado.snippet}
-                  </pre>
-                </>
-              ) : (
-                <p className="font-medium">{validacaoResultado.motivo}</p>
-              )}
-            </div>
-          )}
-        </form>
       )}
     </div>
   )

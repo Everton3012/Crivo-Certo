@@ -1,129 +1,129 @@
-# FINAL_PROJECT_REPORT.md — Relatório Final de Entrega (Afiliados ML)
+# FINAL_PROJECT_REPORT.md — Relatório Final (Missão Master 2.0)
 
-> **Data da entrega técnica**: 24/12/2026  
-> **Escopo**: Transformar o protótipo existente em um MVP comercial profissional, rápido, seguro, indexável e pronto para publicação na Vercel e futura monetização via afiliados e Google AdSense.
+> **Data da atualização**: 24/12/2026  
+> **Escopo**: Auditoria + Pesquisa de Concorrentes + Redesign Completo (Modelo C) + Limpeza Segura + Automação de Afiliados + Configuração `.env` + Painel Admin Avançado + AdSense Híbrido + Preparação Vercel.
 
 ---
 
-## 1. Diagnóstico do Projeto Original
+## 1. Diagnóstico Inicial
 
-- Protótipo inicial com apenas 5 commits e sem `node_modules` instalado.
-- Inexistência de pasta `src/` (embora o `README.md` e duas páginas mencionassem `src/data/paginas.ts`).
-- Home com apenas 3 links simples e páginas de ranking sem valor editorial, dependentes de chamadas não autenticadas à API do Mercado Livre.
-- Sem infraestrutura de SEO, páginas institucionais/LGPD, afiliados multilojas, AdSense, painel administrativo ou testes.
+O MVP 1.0 já tinha build limpo (`48/48` páginas), SEO técnico, LGPD e 20 testes. A auditoria 2.0 identificou:
+- 5 SVGs padrão do Create Next App sem uso em `public/`.
+- Dependência não utilizada `next-seo` em `package.json` e `shadcn` em `dependencies` em vez de `devDependencies`.
+- `.env.example` oculto pela regra `.env*` no `.gitignore`.
+- Layout inicial funcional, porém com header de 1 camada, Home sem bloco de destaques acima da dobra nem conteúdos recentes, e rankings com tabela comparativa somente no rodapé.
+- Ausência de camada modular de provedores de afiliados, gerenciador central de links, importação CSV, construtor semiautomático de rankings, Vercel Cron e blueprint SQL futuro.
+- `npm audit`: 33 advisories totais no grafo (sendo `next@16.2.4` → `16.5.3` e `zod@4.3.6` → `>=4.6.6` documentados para atualização controlada pós-revisão).
 
-## 2. Arquitetura Identificada e Consolidada
+## 2. Sites Pesquisados (`COMPETITOR_RESEARCH.md`)
 
-- **Next.js `16.2.4`** (App Router, Turbopack, Server Components por padrão, SSG via `generateStaticParams`, SSR em `/buscar` e `/rankings`, Route Handlers e `proxy.ts`).
-- **React `19.2.4`**, **TypeScript `5` (strict)**, **Tailwind CSS `v4`**, **shadcn/ui (`radix-nova`)**, **Lucide React `1.11.0`**, **Zod `4.3.6`**, **React Hook Form `7.73.1`**.
-- **Persistência compatível com Vercel**: módulos TypeScript em `data/` validados por Zod (zero uso de filesystem local para escrita em produção).
+- **Internacionais**: Wirecutter (NYTimes) e RTINGS.
+- **Brasileiros**: TechTudo, Canaltech, Escolha Segura, Zoom/Buscapé, Promobit e Tecnoblog.
+- Nenhum código, texto, imagem ou identidade visual foi copiado.
 
-## 3. Problemas Encontrados
+## 3. Modelo Escolhido (`PRODUCT_STRATEGY.md`)
 
-1. **P0 — CSS circular**: `app/globals.css` definia `--font-sans: var(--font-sans);`.
-2. **P0 — Crashes HTTP 500 por API externa**: `lib/services/mercadolivre.ts` chamava endpoints públicos bloqueados com 403 (`PolicyAgent`) sem fallback seguro nem timeout.
-3. **P0 — Soft 404**: `app/[categoria]/[slug]/page.tsx` retornava HTTP 200 para slugs inválidos.
-4. **P0 — Links de afiliados inadequados**: sem `rel="nofollow sponsored"`, sem allowlist de domínios, sem suporte multilojas.
-5. **P0 — Conteúdo fino / risco de rejeição AdSense**: texto debug (`Query: ...`), zero páginas institucionais/LGPD e zero política editorial.
-6. **P1 — SEO ausente**: sem `sitemap.ts`, `robots.ts`, `canonical`, Open Graph, `opengraph-image`, JSON-LD ou breadcrumbs.
-7. **P1 — Segurança de dependências (`npm audit --omit=dev`)**: 27 advisories no grafo de produção (`next@16.2.4` → `16.5.3`, `zod@4.3.6` → `>=4.6.6`, e `shadcn` em `dependencies` em vez de `devDependencies`). Dependências não foram alteradas automaticamente para evitar mudanças não autorizadas.
+- **Modelo C — Portal Híbrido de Rankings, Comparativos e Guias de Compra**.
+- Persistência atual: módulos TypeScript em `data/` validados por Zod e versionados no Git (custo zero, SSG rápido e 100% compatível com Vercel).
+- Blueprint futuro PostgreSQL (Supabase / Neon) criado em `db/schema.sql`.
 
-## 4. Problemas Corrigidos
+## 4. Melhorias Visuais Realizadas (`DESIGN_SYSTEM.md`)
 
-- Corrigidas variáveis de fonte e design tokens em `app/globals.css`.
-- Endurecido `lib/services/mercadolivre.ts` com `buscarProdutosMlSeguro()`, token OAuth opcional e timeout de 5s.
-- Implementado `notFound()` (HTTP 404 real) em categorias, rankings, guias e comparativos inválidos ou em rascunho.
-- Preservadas as 3 rotas legadas (`/teclados/melhor-teclado-ate-200`, `/mouses/melhor-mouse-para-fps`, `/headsets/melhor-headset-custo-beneficio`) e exports de `data/paginas.ts`, `lib/validators/produto.ts`, `lib/normalizers/produto.ts` e `lib/services/mercadolivre.ts`.
-- Adicionados cabeçalhos de segurança (`next.config.ts`), remoção de `X-Powered-By`, e `X-Robots-Tag: noindex, nofollow` em `/admin` e `/api` (`proxy.ts`).
+- Tokens refinados em `app/globals.css` (`--surface-subtle`, `--ink-strong`, `--brand-tint`, `tabular-nums`, `.visual-grid-bg`, `.no-scrollbar`, `overflow-x-clip`).
+- **Header em 2 camadas** (`SiteHeader`): marca + busca + navegação principal + barra rápida de categorias com rolagem interna no mobile.
+- **Home redesenhada** (`app/page.tsx`): hero editorial split com card **Destaques Editoriais**, rankings populares com selo `#1`, recomendações por categoria com contagem e link principal, guias & comparativos, **conteúdos recentes**, AdSense (`home_mid`, `home_feed`) e bloco institucional escuro de transparência.
+- **Template de rankings redesenhado** (`app/[categoria]/[slug]/page.tsx`): **Resumo das principais recomendações (#1, #2, #3)** acima da dobra, barra de salto entre seções, **Tabela comparativa logo após critérios** com primeira coluna fixa no mobile (`sticky left-0`), cards com Prós/Contras coloridos + Perfil Recomendado + faixa **Lojas disponíveis**, guia rápido de compra embutido, FAQ e conclusão.
+- **Admin redesenhado** (`AdminDashboard.tsx`): 8 abas (Visão Geral & Provedores, Gerenciador de Links, Importação CSV, Construtor de Ranking, Rankings, Produtos, AdSense, SEO & Env) + botão de revalidação on-demand.
 
-## 5. Funcionalidades Implementadas
+## 5. Componentes Revisados
 
-- **Home editorial** (`app/page.tsx`) com hero, busca, rankings em destaque, categorias, guias, comparativos e metodologia transparente.
-- **Catálogo validado por Zod**: 4 lojas (`Mercado Livre`, `Shopee`, `Amazon`, `Magalu` stand-by), 8 categorias ativas, 47 produtos reais (especificações oficiais), 9 rankings publicados (incluindo Top 10 Air Fryers) + 1 rascunho interno, 5 guias de compra e 3 comparativos diretos.
-- **Busca SSR** (`/buscar`) insensível a acentos (`noindex, follow`).
-- **7 páginas institucionais/legais** (sem anúncios): `/sobre`, `/contato`, `/politica-de-privacidade`, `/politica-de-cookies`, `/termos-de-uso`, `/divulgacao-de-afiliados`, `/politica-editorial`.
-- **Painel `/admin` fail-closed**: autenticação HMAC-SHA256 (`lib/auth/session.ts` + `lib/auth/admin.ts`), dashboard de status/KPIs, filtro por status editorial, auditoria de AdSense/env vars e validador de links afiliados com geração de trecho JSON.
-- **APIs internas**: `/api/health`, `/api/produtos/buscar`, `/api/admin/login`, `/api/admin/logout`, `/api/admin/validate-url`.
-- **Arquivos de instruções de agentes**: `AGENTS.md`, `GEMINI.md` e `CLAUDE.md` alinhados com a arquitetura real.
+- `components/layout/SiteHeader.tsx`
+- `components/products/ProductVisual.tsx`
+- `components/rankings/RankingCard.tsx`, `ComparisonTable.tsx`, `ProductRankingCard.tsx`
+- `components/ads/AdBanner.tsx` (novo slot `category_mid` + wrapper `#ad-container-*`)
+- `components/admin/AdminDashboard.tsx`
+- `app/page.tsx`, `app/[categoria]/page.tsx`, `app/[categoria]/[slug]/page.tsx`, `app/admin/page.tsx`, `app/globals.css`
 
-## 6. Melhorias de SEO
+## 6. Arquivos Removidos ou Reorganizados
 
-- `generateMetadata` com `title` único, `description`, `alternates.canonical`, Open Graph `pt_BR` e Twitter cards.
-- `app/sitemap.ts` (apenas `status: "publicado"`, exclui rascunho, `/admin`, `/api`, `/buscar`).
-- `app/robots.ts` e `app/opengraph-image.tsx`.
-- Breadcrumbs visíveis + JSON-LD XSS-safe (`serializeJsonLd()`): `Organization`, `WebSite`, `BreadcrumbList`, `Article`, `ItemList` (sem preços/avaliações falsas) e `FAQPage`.
-- Verificação Search Console preparada via `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`.
+- **Removidos** (0 referências confirmadas): `public/file.svg`, `public/globe.svg`, `public/next.svg`, `public/vercel.svg`, `public/window.svg`.
+- **`package.json` + `package-lock.json`**: removida dependência não usada `next-seo`; `shadcn` movido de `dependencies` para `devDependencies` (lockfile sincronizado via `npm install --package-lock-only`).
+- **`.gitignore`**: adicionada exceção `!.env.example`.
 
-## 7. Preparação para Afiliados
+## 7. Arquitetura de Afiliados (`AFFILIATE_AUTOMATION.md`)
 
-- Motor multilojas (`lib/affiliates.ts`) com validação estrita `https://` + allowlist de domínios.
-- Botões acessíveis (`AffiliateButton`) com `rel="noopener noreferrer nofollow sponsored"`, identificação clara da loja e evento GA4 `affiliate_click`.
-- Zero links falsos: ofertas ainda sem `urlAfiliado` usam busca oficial transparente nas lojas (com suporte opcional a `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG`).
+- Adaptadores em `lib/affiliates/providers/`: `types.ts`, `mercadolivre.ts`, `shopee.ts`, `amazon.ts`, `magalu.ts`, `registry.ts`.
+- Facade retrocompatível `lib/affiliates.ts`.
+- `lib/affiliates/link-manager.ts` (auditoria e cobertura de 141 ofertas).
+- `lib/affiliates/csv-importer.ts` (parser RFC-4180 `,`/`;`, dedupe, validação allowlist, nunca auto-publica).
+- `lib/rankings/draft-builder.ts` (fluxo semiautomático 9 etapas + checklist SEO, sempre em `rascunho`).
+- Blueprint PostgreSQL opcional: `db/schema.sql` e `lib/storage/types.ts`.
 
-## 8. Preparação para AdSense
+## 8. Automações Implementadas
 
-- Sem campanhas pagas do Google Ads (foco exclusivo em Google AdSense dentro do portal).
-- `AdSenseScript` e `AdSlot` travados até configuração válida de `NEXT_PUBLIC_ADSENSE_ENABLED=true` e `ca-pub-` (16 dígitos) + Slot ID numérico.
-- `/ads.txt` dinâmico sem IDs fictícios.
-- Auditoria completa registrada em `ADSENSE_READINESS.md`.
+- **Vercel Cron diário** (`vercel.json`): `GET /api/cron/check-catalog` às `06:00 UTC` (protegido por `CRON_SECRET`, fail-closed HTTP 503 sem segredo / 401 com segredo inválido).
+- **APIs Admin autenticadas**: `/api/admin/providers/generate-link`, `/api/admin/providers/search`, `/api/admin/import-csv`, `/api/admin/ranking-draft`, `/api/admin/revalidate`.
+- **Revalidação on-demand**: `revalidatePath()` restrito a allowlist de rotas públicas.
 
-## 9. Espaços Publicitários Implementados
+## 9. Variáveis de Ambiente Necessárias (`ENV_SETUP_GUIDE.md`)
 
-- `home_mid` e `home_feed` (`AdBanner`) na Home.
-- `ranking_top`, `ranking_infeed` (`AdInFeed`) e `ranking_bottom` (`AdBanner`) nos rankings.
-- `article_inarticle` (`AdInArticle`) e `sidebar` (`AdSidebar` desktop `lg+` sticky) em guias e comparativos.
-- Todos com rótulo `"Publicidade"`, altura mínima reservada (`min-h`) e **ausentes** nas páginas institucionais, `/admin`, `/buscar`, `404` e `error`.
+Documentadas em `.env.example` (agora rastreável no Git sem segredos): Site (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SITE_NAME`, `NEXT_PUBLIC_CONTACT_EMAIL`), Mercado Livre, Shopee Open API, Amazon Associados / Creators API, Magalu, Google AdSense (8 slots), GA4, Search Console, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `CRON_SECRET` e `# DATABASE_URL` (comentada para Fase P2).
 
-## 10. Melhorias de Performance e Acessibilidade
+## 10. Integrações Disponíveis (IMPLEMENTADO e TESTADO)
 
-- Server Components por padrão e **48/48** páginas/rotas pré-renderizadas no build (`○` Static / `●` SSG).
-- `images: { formats: ["image/avif", "image/webp"] }` configurado para quando imagens oficiais autorizadas forem adicionadas.
-- Link `"Ir para o conteúdo principal"`, foco visível, `aria-label` em botões/ícones externos, tabelas comparativas roláveis horizontalmente em telas pequenas.
-- Metas Core Web Vitals documentadas (LCP ≤ 2,5s, INP ≤ 200ms, CLS ≤ 0,1) — medições reais em campo/Lighthouse ficam pendentes após deploy em produção.
+- **Shopee Affiliate Open API (GraphQL)**: assinatura SHA-256 exata testada (`buildShopeeAuthHeader`), `productOfferV2` e `generateShortLink`.
+- **Amazon Brasil (tag/ASIN)**: extração de ASIN e geração limpa de `?tag=` sem cloaking (`amzn.to` preservado).
+- **Mercado Livre**: validação HTTPS + allowlist (`/sec/`, `meli.la`) + API comercial opcional (`MERCADOLIVRE_ACCESS_TOKEN`).
+- **CSV Bulk Importer** + **Ranking Draft Builder** + **Vercel Cron** + **AdSense (8 slots, travado sem env config)** + **GA4 Consent Mode v2**.
 
-## 11. Testes Realizados
+## 11. Integrações Pendentes
 
-- **`npx tsc --noEmit`**: EXIT 0 (0 erros).
-- **`npm run lint`**: EXIT 0 (0 erros, 0 warnings).
-- **`npm test`** (5 suítes em `tests/*.test.ts`): **20/20 testes aprovados** (integridade Zod do catálogo, zero categorias vazias, rascunho oculto, allowlist afiliados, AdSense/`ads.txt`, XSS JSON-LD, HMAC fail-closed).
-- **Smoke test em servidor local de produção (`next start`)**: **FAILURES COUNT: 0** — HTTP 200 em 39 rotas públicas/APIs/especiais, HTTP 404 real em 2 slugs inválidos e no ranking em rascunho, HTTP 503 fail-closed em `POST /api/admin/login`, HTTP 401 em `POST /api/admin/validate-url`, 5 cabeçalhos de segurança + ausência de `X-Powered-By`, ausência de `adsbygoogle.js` sem configuração, `X-Robots-Tag: noindex, nofollow` em `/admin` e `/api/health`, `/sitemap.xml` limpo e `/ads.txt` sem ID fictício.
+- **Mercado Livre (Geração de links afiliados)**: *NÃO EXISTE API oficial* — permanece em fluxo manual oficial (`mercadolivre.com.br/afiliados`) + importação CSV.
+- **Shopee Open API**: *PENDENTE DE CREDENCIAIS* (`SHOPEE_APP_ID`, `SHOPEE_APP_SECRET`).
+- **Amazon Creators API (busca/catálogo)**: *PENDENTE DE APROVAÇÃO/ELEGIBILIDADE* (exige 10 vendas qualificadas em 30 dias) e implementação de SDK/endpoint final após liberação das chaves.
+- **Magazine Luiza**: *PENDENTE DE DADOS / STAND-BY* (`ativo: false`).
+- **Google AdSense**: *PENDENTE DE APROVAÇÃO* externa.
 
-## 12. Resultado do Build
+## 12. Melhorias de SEO
 
-- **`npm run build` (Next.js 16.2.4 / Turbopack)**: EXIT 0 — compilação limpa em 12,9s, TypeScript em 14,7s, **48/48** páginas estáticas geradas em 4,4s, `proxy` reconhecido.
+- Mantidos e validados `metadataBase`, canonicals, `sitemap.xml` (exclui rascunhos e `/admin`), `robots.txt`, `opengraph-image.tsx`, JSON-LD XSS-safe sem preços/avaliações inventadas e HTTP 404 real.
+- Novo **Checklist SEO automático** no Construtor Semiautomático de Rankings em `/admin`.
+- Links internos fortalecidos com bloco de conteúdos recentes na Home, destaque `#1` nos cards de ranking e guia rápido embutido nos rankings.
 
-## 13. Arquivos Criados ou Alterados (Resumo)
+## 13. Preparação para AdSense (`ADSENSE_READINESS.md`)
 
-- **Agentes & Config**: `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.env.example`, `next.config.ts`, `proxy.ts`, `package.json` (`test` script), `app/globals.css`, `app/layout.tsx`.
-- **Domínio & Catálogo**: `lib/validators/catalogo.ts`, `lib/catalogo.ts`, `data/lojas.ts`, `data/categorias.ts`, `data/produtos.ts`, `data/rankings.ts`, `data/guias.ts`, `data/comparativos.ts`, `data/paginas.ts`.
-- **Afiliados, AdSense, Analytics, Privacidade, SEO & Auth**: `lib/affiliates.ts`, `lib/ads/config.ts`, `lib/analytics/config.ts`, `lib/analytics/events.ts`, `lib/auth/session.ts`, `lib/auth/admin.ts`, `lib/seo/site.ts`, `lib/seo/jsonld.ts`, `lib/services/mercadolivre.ts`.
-- **Componentes**: `components/ads/*`, `components/affiliates/*`, `components/analytics/*`, `components/admin/*`, `components/icons/*`, `components/layout/*`, `components/privacy/*`, `components/products/*`, `components/rankings/*`, `components/search/*`, `components/seo/*`.
-- **Rotas**: `app/page.tsx`, `app/rankings/page.tsx`, `app/categorias/page.tsx`, `app/[categoria]/page.tsx`, `app/[categoria]/[slug]/page.tsx`, `app/guias/**`, `app/comparativos/**`, `app/buscar/page.tsx`, 7 páginas institucionais, `app/admin/page.tsx`, `app/api/**`, `app/ads.txt/route.ts`, `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx`, `app/not-found.tsx`, `app/error.tsx`.
-- **Testes**: `tests/register-alias.mjs`, `tests/catalogo.test.ts`, `tests/affiliates.test.ts`, `tests/adsense.test.ts`, `tests/seo.test.ts`, `tests/auth.test.ts`.
-- **Documentação**: `README.md`, `PROJECT_ROADMAP.md`, `SEO_STRATEGY.md`, `MONETIZATION.md`, `ADSENSE_READINESS.md`, `VERCEL_DEPLOYMENT.md`, `FINAL_PROJECT_REPORT.md`.
+- **8 slots responsivos** (`home_mid`, `home_feed`, `category_mid`, `ranking_top`, `ranking_infeed`, `ranking_bottom`, `article_inarticle`, `sidebar`) com `#ad-container-*` e `min-h` fixo.
+- Estratégia **híbrida** documentada (manuais dentro do conteúdo + Âncora/Vinheta após aprovação; In-Page Auto Ads desativado).
+- Zero anúncios em páginas institucionais, `/admin`, `/buscar`, `404` e `error`.
+- Nenhum script `adsbygoogle.js` carregado e nenhum ID falso em `/ads.txt`.
 
-## 14. Pendências Externas
+## 14. Resultado dos Testes
 
-- Configurar domínio próprio e `NEXT_PUBLIC_SITE_URL` antes do build de produção na Vercel.
-- Definir `NEXT_PUBLIC_CONTACT_EMAIL`, `ADMIN_PASSWORD` e `ADMIN_SESSION_SECRET`.
-- Substituir links de busca oficial (`busca_oficial_pendente`) por links reais de afiliados (`urlAfiliado`) em `data/produtos.ts` (e opcionalmente `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG`).
-- Verificar site e enviar `/sitemap.xml` no Google Search Console.
-- Configurar `NEXT_PUBLIC_GA4_MEASUREMENT_ID` (opcional) e acompanhar métricas reais.
-- Solicitar análise do Google AdSense após publicação/consolidação e preencher Publisher ID e Slot IDs reais.
-- Revisar e atualizar dependências apontadas pelo `npm audit --omit=dev` (`next`, `zod` e mover `shadcn` para `devDependencies`).
+| Verificação | Status | Detalhe |
+| :--- | :--- | :--- |
+| `npx tsc --noEmit` | **TESTADO — PASS** | EXIT 0 (0 erros) |
+| `npm run lint` | **TESTADO — PASS** | EXIT 0 (0 erros, 0 warnings) |
+| `npm test` (7 suítes) | **TESTADO — PASS** | **29/29 testes aprovados** (incluindo `providers.test.ts` e `automation.test.ts`) |
+| Smoke test produção (`next start`, porta `3012`) | **TESTADO — PASS** | `FAILURES COUNT: 0` (17 rotas `200`, 2 rotas/rascunho `404`, Cron `503` fail-closed, 5 novas APIs Admin `401` fail-closed) |
+| **QA Visual no Navegador (1440/768/390/320px)** | **NÃO EXECUTADO (bloqueio externo)** | Subagente `browser` não conseguiu conectar ao Chrome (`DevToolsActivePort ENOENT`: remote debugging desabilitado em `chrome://inspect/#remote-debugging`). Servidor de teste na porta `3005` encerrado com segurança. |
 
-## 15. Instruções para Publicar na Vercel
+## 15. Resultado do Build
 
-Consulte o passo a passo completo em [`VERCEL_DEPLOYMENT.md`](./VERCEL_DEPLOYMENT.md). Resumo: envie o branch revisado ao GitHub, importe na Vercel como Next.js na raiz `./`, cadastre as variáveis de `.env.example` (especialmente `NEXT_PUBLIC_SITE_URL` **antes** do build) e execute o deploy.
+- **`npm run build` (Next.js 16.2.4 / Turbopack)**: **TESTADO — EXIT 0** — compilado em 12,7s, TypeScript em 11,7s, **53/53 páginas estáticas/SSG** geradas em 2,9s, incluindo `proxy`, `sitemap.xml`, `robots.txt`, `ads.txt`, `opengraph-image`, `/api/cron/check-catalog` e todas as rotas `/api/admin/*`.
 
-## 16. Status Real de Conclusão
+## 16. Pendências para Vercel
 
-| Frente | Status real |
-| :--- | :--- |
-| MVP técnico, rotas, catálogo e SEO | **Implementado e Testado** |
-| Testes unitários (`20/20`) e smoke test local (`0 falhas`) | **Testado** |
-| Build de produção Next.js 16 (`48/48`) | **Pronto para deploy** |
-| Variáveis de produção, domínio, e-mail real e links diretos de afiliados | **Pendente de configuração** |
-| Revisão de segurança de dependências (`next`, `zod`, `shadcn`) | **Pendente de decisão/atualização** |
-| Google Search Console, GA4 e aprovação Google AdSense | **Pendente de aprovação externa** |
-| Receita confirmada / métricas Core Web Vitals reais | **Não iniciada (aguarda tráfego em produção)** |
+1. Configurar `NEXT_PUBLIC_SITE_URL` **antes** do build de produção.
+2. Configurar `NEXT_PUBLIC_CONTACT_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` e `CRON_SECRET`.
+3. Avaliar atualização controlada de `next` (`16.2.4` → `16.5.3`) e `zod` (`4.3.6` → `^4.6.6`) apontados pelo `npm audit`.
+4. Habilitar remote debugging no Chrome (ou testar no Preview Deploy da Vercel) para concluir a checagem visual em `1440px`, `768px`, `390px` e `320px`.
+5. Nenhum deploy nem `git push` foi executado automaticamente.
+
+## 17. Próximos Passos para Monetização
+
+1. Publicar na Vercel com domínio próprio e HTTPS.
+2. Verificar no Google Search Console e enviar `/sitemap.xml`.
+3. Configurar `NEXT_PUBLIC_GA4_MEASUREMENT_ID` (opcional) para acompanhar eventos `affiliate_click`.
+4. Substituir os links de busca oficial (`0/141` configurados atualmente) por links reais de afiliados via `/admin` → **Importação CSV** ou `ShopeeProvider` / `AmazonProvider`.
+5. Solicitar aprovação do Google AdSense após publicação/consolidação; após aprovado, configurar `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`, os 8 Slot IDs e ativar `NEXT_PUBLIC_ADSENSE_ENABLED=true`.
+6. Em fase P2 (com múltiplos editores ou alto volume), migrar `data/` para Supabase/Neon usando `db/schema.sql`.

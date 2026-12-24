@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { BookOpen, Scale } from "lucide-react"
+import { AdBanner } from "@/components/ads/AdBanner"
 import { CategoryIcon } from "@/components/icons/CategoryIcon"
 import { RankingCard } from "@/components/rankings/RankingCard"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
@@ -98,6 +99,8 @@ export default async function CategoriaPage({
           </div>
         </section>
       )}
+
+      <AdBanner slotKey="category_mid" />
 
       {(guias.length > 0 || comparativos.length > 0) && (
         <section className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">

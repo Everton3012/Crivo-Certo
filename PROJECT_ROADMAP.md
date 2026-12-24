@@ -27,15 +27,19 @@ Este documento separa o que foi **implementado e testado** no MVP comercial (P0 
 - [x] 8 categorias ativas (zero categorias vazias), 5 guias de compra, 3 comparativos e busca SSR (`/buscar`).
 - [x] SEO técnico completo: `generateMetadata` com canonical e OG, `sitemap.ts` (exclui rascunhos e `/admin`), `robots.ts`, `opengraph-image.tsx`, breadcrumbs e JSON-LD XSS-safe (`Organization`, `WebSite`, `BreadcrumbList`, `Article`, `ItemList` sem preços/avaliações fictícias, `FAQPage`).
 - [x] 7 páginas institucionais e LGPD (sem anúncios) + `CookieConsentManager` + Consent Mode v2 (`denied` por padrão).
-- [x] Arquitetura Google AdSense completa (`AdSenseScript`, `AdSlot`, `AdBanner`, `AdInFeed`, `AdInArticle`, `AdSidebar`) + endpoint `/ads.txt` dinâmico sem IDs fictícios.
-- [x] Documentação operacional completa (README, SEO, Monetização, AdSense, Vercel, Relatório Final).
+- [x] Arquitetura Google AdSense completa (`AdSenseScript`, `AdSlot`, `AdBanner`, `AdInFeed`, `AdInArticle`, `AdSidebar`) com **8 slots** (incluindo `category_mid`) + estratégia híbrida documentada + endpoint `/ads.txt` dinâmico sem IDs fictícios.
+- [x] Missão Master 2.0: pesquisa de concorrentes (`COMPETITOR_RESEARCH.md`), estratégia Modelo C (`PRODUCT_STRATEGY.md`), design system (`DESIGN_SYSTEM.md`), redesign completo (header 2 camadas, home editorial com destaques e conteúdos recentes, rankings com Top 3 Spotlight + tabela comparativa acima da lista + guia integrado).
+- [x] Limpeza segura: 5 SVGs obsoletos do starter removidos de `public/`, dependência não usada `next-seo` removida, `shadcn` movido para `devDependencies`, `!.env.example` liberado no `.gitignore`.
+- [x] Arquitetura modular de afiliados (`lib/affiliates/providers/*` para ML, Shopee Open API GraphQL, Amazon ASIN/tag + Creators API e Magalu), Gerenciador de Links, Importador CSV (`;` / `,`), Construtor semiautomático de rankings com checklist SEO, Vercel Cron diário fail-closed (`vercel.json` + `/api/cron/check-catalog`), revalidação on-demand (`/api/admin/revalidate`) e blueprint SQL (`db/schema.sql`).
+- [x] Documentação operacional completa (`COMPETITOR_RESEARCH.md`, `PRODUCT_STRATEGY.md`, `DESIGN_SYSTEM.md`, `AFFILIATE_AUTOMATION.md`, `ENV_SETUP_GUIDE.md`, README, SEO, Monetização, AdSense, Vercel, Relatório Final).
 
 ### Pendências Externas para Lançamento (P1 do Proprietário)
 
 - [ ] Definir domínio próprio e publicar o repositório na Vercel.
 - [ ] Configurar variáveis de ambiente reais (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`).
 - [ ] Verificar propriedade no Google Search Console e enviar `/sitemap.xml`.
-- [ ] Cadastrar links diretos de afiliados reais em `data/produtos.ts` (Mercado Livre, Shopee, Amazon) e opcionalmente ativar `magalu`.
+- [ ] Cadastrar credenciais reais quando disponíveis (`SHOPEE_APP_ID`, `SHOPEE_APP_SECRET`, `AMAZON_ASSOCIATE_TAG`, e futuramente Creators API após 10 vendas/30 dias).
+- [ ] Executar inspeção visual manual/Chrome DevTools em `1440px`, `768px`, `390px` e `320px` (bloqueada neste ambiente por ausência de remote debugging ativo no Chrome).
 - [ ] Solicitar aprovação do Google AdSense somente após publicação e consolidação de conteúdo/tráfego, configurando `NEXT_PUBLIC_ADSENSE_ENABLED=true`, `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` e Slot IDs reais.
 
 ---

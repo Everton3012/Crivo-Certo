@@ -21,25 +21,28 @@ export function ProductVisual({ produto }: { produto: ProdutoCatalogo }) {
   }
 
   return (
-    <div className="flex aspect-[4/3] w-full flex-col justify-between rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-teal-50/60 p-4">
+    <div className="visual-grid-bg flex aspect-[4/3] w-full flex-col justify-between rounded-xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-teal-50/70 p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="rounded-md bg-white px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-700 shadow-2xs ring-1 ring-slate-200">
+        <span className="rounded-md bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-slate-800 shadow-2xs ring-1 ring-slate-200">
           {produto.marca}
         </span>
-        <span className="flex size-8 items-center justify-center rounded-lg bg-teal-700/10 text-teal-800">
+        <span className="flex size-8 items-center justify-center rounded-lg bg-teal-700 text-white shadow-2xs">
           <CategoryIcon name={categoria?.icone ?? "Package"} className="size-4" />
         </span>
       </div>
 
       <div>
-        <div className="text-sm font-bold leading-snug text-slate-900">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-teal-800">
+          Ficha técnica oficial
+        </div>
+        <div className="mt-0.5 text-base font-extrabold leading-snug text-slate-950">
           {produto.modelo}
         </div>
-        <div className="mt-2 flex flex-wrap gap-1.5">
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
           {produto.destaquesCurtos.map((destaque) => (
             <span
               key={destaque}
-              className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200/80"
+              className="tabular-nums rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-teal-900 ring-1 ring-teal-200"
             >
               {destaque}
             </span>

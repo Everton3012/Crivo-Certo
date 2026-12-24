@@ -29,11 +29,16 @@ test("valida estritamente publisher ID (ca-pub- + 16 dígitos) e slot ID", () =>
     NEXT_PUBLIC_ADSENSE_ENABLED: "true",
     NEXT_PUBLIC_ADSENSE_PUBLISHER_ID: "ca-pub-1234567890123456",
     NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID: "9876543210",
+    NEXT_PUBLIC_ADSENSE_SLOT_CATEGORY_MID: "1122334455",
   }
   const slot = getSlotConfig("home_mid", validoEnv)
   assert.deepEqual(slot, {
     publisherId: "ca-pub-1234567890123456",
     slotId: "9876543210",
+  })
+  assert.deepEqual(getSlotConfig("category_mid", validoEnv), {
+    publisherId: "ca-pub-1234567890123456",
+    slotId: "1122334455",
   })
 })
 

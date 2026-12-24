@@ -111,12 +111,17 @@ Todas as variáveis estão documentadas em `.env.example` (nenhum ID fictício �
 ## Documentação Adicional
 
 - [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md), [`CLAUDE.md`](./CLAUDE.md) — Guias para agentes e desenvolvimento.
+- [`COMPETITOR_RESEARCH.md`](./COMPETITOR_RESEARCH.md) — Pesquisa de referências (Wirecutter, RTINGS, TechTudo, Canaltech, Escolha Segura, Zoom/Buscapé, Promobit, Tecnoblog).
+- [`PRODUCT_STRATEGY.md`](./PRODUCT_STRATEGY.md) — Escolha do Modelo C e avaliação de banco de dados (`db/schema.sql`).
+- [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — Tokens visuais, tipografia, cards, responsividade e componentes base.
+- [`AFFILIATE_AUTOMATION.md`](./AFFILIATE_AUTOMATION.md) — Adaptadores de afiliados, link manager, CSV, construtor de rankings e Vercel Cron.
+- [`ENV_SETUP_GUIDE.md`](./ENV_SETUP_GUIDE.md) — Guia completo de variáveis de ambiente públicas e privadas.
 - [`PROJECT_ROADMAP.md`](./PROJECT_ROADMAP.md) — Classificação P0/P1/P2/P3.
 - [`SEO_STRATEGY.md`](./SEO_STRATEGY.md) — Estratégia de clusters, URLs e dados estruturados.
-- [`MONETIZATION.md`](./MONETIZATION.md) — Afiliados multilojas e Google AdSense.
+- [`MONETIZATION.md`](./MONETIZATION.md) — Afiliados multilojas e Google AdSense (estratégia híbrida).
 - [`ADSENSE_READINESS.md`](./ADSENSE_READINESS.md) — Auditoria técnica e etapas para aprovação do AdSense.
 - [`VERCEL_DEPLOYMENT.md`](./VERCEL_DEPLOYMENT.md) — Guia passo a passo de publicação na Vercel.
-- [`FINAL_PROJECT_REPORT.md`](./FINAL_PROJECT_REPORT.md) — Relatório completo da entrega e pendências externas.
+- [`FINAL_PROJECT_REPORT.md`](./FINAL_PROJECT_REPORT.md) — Relatório completo da entrega (Missão 2.0) e pendências externas.
 
 ---
 

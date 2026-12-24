@@ -4,6 +4,7 @@ const SLOT_ID_REGEX = /^\d{6,20}$/
 export type AdSlotKey =
   | "home_mid"
   | "home_feed"
+  | "category_mid"
   | "ranking_top"
   | "ranking_infeed"
   | "ranking_bottom"
@@ -53,6 +54,7 @@ export function getAdSenseConfig(
     slots: {
       home_mid: sanitizeSlotId(env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID),
       home_feed: sanitizeSlotId(env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_FEED),
+      category_mid: sanitizeSlotId(env.NEXT_PUBLIC_ADSENSE_SLOT_CATEGORY_MID),
       ranking_top: sanitizeSlotId(env.NEXT_PUBLIC_ADSENSE_SLOT_RANKING_TOP),
       ranking_infeed: sanitizeSlotId(
         env.NEXT_PUBLIC_ADSENSE_SLOT_RANKING_INFEED
@@ -107,6 +109,11 @@ export const AD_SLOT_LABELS: Record<
   home_feed: {
     nome: "Home — Feed Editorial",
     onde: "Entre guias/comparativos e transparência",
+    formato: "Display responsivo horizontal",
+  },
+  category_mid: {
+    nome: "Categoria — Intermediário",
+    onde: "Entre rankings da categoria e guias/comparativos",
     formato: "Display responsivo horizontal",
   },
   ranking_top: {

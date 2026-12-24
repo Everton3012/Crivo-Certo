@@ -36,12 +36,19 @@ Cada produto em `data/produtos.ts` suporta ofertas de múltiplas lojas:
 | `slotKey` | Localização | Formato | Variável de Ambiente |
 | :--- | :--- | :--- | :--- |
 | `home_mid` | Home, entre rankings e categorias | Display responsivo | `NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID` |
-| `home_feed` | Home, após guias/comparativos | Display responsivo | `NEXT_PUBLIC_ADSENSE_SLOT_HOME_FEED` |
+| `home_feed` | Home, após conteúdos recentes | Display responsivo | `NEXT_PUBLIC_ADSENSE_SLOT_HOME_FEED` |
+| `category_mid` | Categorias, entre rankings e guias/comparativos | Display responsivo | `NEXT_PUBLIC_ADSENSE_SLOT_CATEGORY_MID` |
 | `ranking_top` | Rankings, após introdução e critérios | Display responsivo | `NEXT_PUBLIC_ADSENSE_SLOT_RANKING_TOP` |
 | `ranking_infeed` | Rankings, após #3 (e #7 em listas 8+) | In-feed responsivo | `NEXT_PUBLIC_ADSENSE_SLOT_RANKING_INFEED` |
 | `ranking_bottom` | Rankings, pós-tabela comparativa | Display responsivo | `NEXT_PUBLIC_ADSENSE_SLOT_RANKING_BOTTOM` |
 | `article_inarticle` | Guias e comparativos, entre seções | Fluid in-article | `NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE_INARTICLE` |
 | `sidebar` | Guias e comparativos, desktop `lg+` sticky | Display vertical | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` |
+
+### Estratégia recomendada: Híbrida (após aprovação)
+
+- **Manter ATIVOS**: os 8 blocos manuais responsivos com altura mínima reservada (`min-h`) e ID fixo (`#ad-container-*`) para proteger CLS ≤ 0,1.
+- **Após aprovação (opcional)**: habilitar apenas **Âncora** (sticky bottom mobile) e **Vinheta** no painel AdSense.
+- **Manter DESATIVADO**: **Anúncios automáticos dentro da página (In-Page Auto Ads)** para impedir inserções aleatórias perto de botões de afiliados ou tabelas comparativas.
 
 ### Proteções de política e UX
 

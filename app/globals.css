@@ -49,8 +49,11 @@
 }
 
 :root {
-  --background: #f8fafc;
+  --background: #f6f8fa;
   --foreground: #0f172a;
+  --surface-subtle: #f1f5f9;
+  --ink-strong: #020617;
+  --brand-tint: #ecfdf5;
   --card: #ffffff;
   --card-foreground: #0f172a;
   --popover: #ffffff;
@@ -86,6 +89,9 @@
 .dark {
   --background: #0b1120;
   --foreground: #f8fafc;
+  --surface-subtle: #1e293b;
+  --ink-strong: #ffffff;
+  --brand-tint: #134e4a;
   --card: #0f172a;
   --card-foreground: #f8fafc;
   --popover: #0f172a;
@@ -125,8 +131,23 @@
     @apply font-sans scroll-smooth;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overflow-x-clip;
   }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.visual-grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(15 118 110 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 118 110 / 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .editorial-prose p {

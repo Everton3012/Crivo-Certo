@@ -4,6 +4,12 @@ import { AdminDashboard } from "@/components/admin/AdminDashboard"
 import { AdminLoginForm } from "@/components/admin/AdminLoginForm"
 import { lojas } from "@/data/lojas"
 import { getAdSenseConfig } from "@/lib/ads/config"
+import { CSV_SAMPLE_TEMPLATE } from "@/lib/affiliates/csv-importer"
+import {
+  auditarLinksAfiliados,
+  listarLinksAfiliados,
+} from "@/lib/affiliates/link-manager"
+import { getProvidersStatusReport } from "@/lib/affiliates/providers/registry"
 import {
   getGa4MeasurementId,
   getGoogleSiteVerification,
@@ -73,6 +79,10 @@ export default async function AdminPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <AdminDashboard
         stats={getEstatisticasCatalogo()}
+        providersStatus={getProvidersStatusReport()}
+        auditoriaLinks={auditarLinksAfiliados()}
+        registrosLinks={listarLinksAfiliados()}
+        csvTemplate={CSV_SAMPLE_TEMPLATE}
         rankings={getTodosRankings()}
         produtos={getTodosProdutos()}
         lojas={lojas}
@@ -89,6 +99,7 @@ export default async function AdminPage() {
           adsenseSlotsConfigured: {
             home_mid: Boolean(adConfig.slots.home_mid),
             home_feed: Boolean(adConfig.slots.home_feed),
+            category_mid: Boolean(adConfig.slots.category_mid),
             ranking_top: Boolean(adConfig.slots.ranking_top),
             ranking_infeed: Boolean(adConfig.slots.ranking_infeed),
             ranking_bottom: Boolean(adConfig.slots.ranking_bottom),
@@ -102,6 +113,10 @@ export default async function AdminPage() {
           ),
           mlTokenConfigured: Boolean(
             process.env.MERCADOLIVRE_ACCESS_TOKEN?.trim()
+          ),
+          cronSecretConfigured: Boolean(
+            process.env.CRON_SECRET?.trim() &&
+              process.env.CRON_SECRET.trim().length >= 16
           ),
         }}
       />
