@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Award, Calendar } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { getCategoriaBySlug, getProdutoById } from "@/lib/catalogo"
 import type { Ranking } from "@/lib/validators/catalogo"
 
@@ -8,57 +8,55 @@ export function RankingCard({ ranking }: { ranking: Ranking }) {
   const topItem = [...ranking.itens].sort((a, b) => a.posicao - b.posicao)[0]
   const topProduto = topItem ? getProdutoById(topItem.produtoId) : undefined
   const dataBr = ranking.atualizadoEm.split("-").reverse().join("/")
+  const formatoLabel =
+    ranking.itens.length > 5
+      ? `Top ${ranking.itens.length}`
+      : `Top ${ranking.itens.length}`
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5DFD5] bg-white p-5 transition-all hover:border-[#0F4C5C]/50 hover:shadow-md">
+    <article className="group flex h-full flex-col justify-between border-t-2 border-[#111111] bg-transparent pt-4 pb-5">
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="rounded-full bg-[#E8F2F4] px-2.5 py-0.5 font-semibold text-[#0F4C5C]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="rubric text-[#A63429]">
             {categoria?.nome ?? ranking.categoriaSlug}
           </span>
-          <span className="tabular-nums inline-flex items-center gap-1 text-[#4B5762]">
-            <Calendar className="size-3.5" aria-hidden="true" />
-            {dataBr}
+          <span className="font-mono-tech tabular-nums text-[11px] uppercase tracking-[0.06em] text-[#52504B]">
+            {formatoLabel} · {dataBr}
           </span>
         </div>
 
-        <h3 className="font-editorial mt-3 text-xl font-bold leading-snug text-[#182026] group-hover:text-[#0F4C5C]">
+        <h3 className="font-editorial mt-2.5 text-2xl font-medium leading-snug text-[#111111] group-hover:text-[#A63429]">
           <Link href={`/${ranking.categoriaSlug}/${ranking.slug}`}>
             {ranking.titulo}
           </Link>
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#4B5762]">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#52504B]">
           {ranking.subtitulo}
         </p>
 
         {topProduto && (
-          <div className="mt-3.5 flex items-start gap-2 rounded-xl bg-[#FAF8F4] px-3 py-2 text-xs text-[#2C363F] ring-1 ring-[#E5DFD5]/80">
-            <Award
-              className="mt-0.5 size-3.5 shrink-0 text-[#C85A3A]"
-              aria-hidden="true"
-            />
-            <span className="leading-snug">
-              <strong className="text-[#182026]">#1 na lista:</strong>{" "}
-              {topProduto.nome}
+          <div className="mt-4 border-l-2 border-[#A63429] bg-white px-3 py-2 text-xs text-[#222220]">
+            <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.08em] text-[#A63429]">
+              #01 na lista
             </span>
+            <div className="mt-0.5 font-medium text-[#111111]">
+              {topProduto.nome}
+            </div>
           </div>
         )}
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-[#F2EFE9] pt-3">
-        <span className="tabular-nums text-xs font-medium text-[#4B5762]">
-          {ranking.itens.length} modelos comparados
+      <div className="mt-5 flex items-center justify-between border-t border-[#D6D1C7] pt-3">
+        <span className="font-mono-tech tabular-nums text-[11px] uppercase tracking-[0.06em] text-[#52504B]">
+          {ranking.itens.length} modelos
         </span>
         <Link
           href={`/${ranking.categoriaSlug}/${ranking.slug}`}
-          className="inline-flex min-h-[36px] items-center gap-1 text-sm font-semibold text-[#0F4C5C] hover:text-[#0A3844]"
+          className="font-mono-tech inline-flex min-h-[36px] items-center gap-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#111111] group-hover:text-[#A63429]"
         >
-          Ver lista
-          <ArrowRight
-            className="size-4 transition-transform group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
+          Abrir matriz
+          <ArrowUpRight className="size-3.5" aria-hidden="true" />
         </Link>
       </div>
     </article>

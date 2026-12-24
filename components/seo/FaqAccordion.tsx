@@ -26,26 +26,31 @@ export function FaqAccordion({
   return (
     <div className={cn(className)}>
       {title && (
-        <Heading className="font-editorial text-2xl font-bold tracking-tight text-[#182026]">
-          {title}
-        </Heading>
+        <div className="border-t-2 border-[#111111] pt-4">
+          <span className="rubric text-[#A63429]">Dúvidas comuns</span>
+          <Heading className="font-editorial mt-1 text-2xl font-medium tracking-tight text-[#111111] sm:text-3xl">
+            {title}
+          </Heading>
+        </div>
       )}
-      <div className={cn(title ? "mt-4" : "", "space-y-2.5")}>
+      <div
+        className={cn(
+          title ? "mt-6" : "",
+          "divide-y divide-[#D6D1C7] border-y border-[#D6D1C7]"
+        )}
+      >
         {items.map((item) => (
-          <details
-            key={item.pergunta}
-            className="group overflow-hidden rounded-xl border border-[#E5DFD5] bg-white transition-colors open:border-[#0F4C5C]/45 open:shadow-2xs"
-          >
-            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 text-[15px] font-semibold leading-snug text-[#182026] transition-colors marker:content-none hover:bg-[#FAF8F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0F4C5C]">
+          <details key={item.pergunta} className="group">
+            <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium leading-snug text-[#111111] transition-colors marker:content-none hover:text-[#A63429] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A63429]">
               <span>{item.pergunta}</span>
               <span
-                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#F2EFE9] text-[#0F4C5C] transition-transform duration-200 group-open:rotate-45 group-open:bg-[#0F4C5C] group-open:text-white"
+                className="flex size-7 shrink-0 items-center justify-center text-[#111111] transition-transform duration-200 group-open:rotate-45 group-open:text-[#A63429]"
                 aria-hidden="true"
               >
                 <Plus className="size-4" />
               </span>
             </summary>
-            <div className="border-t border-[#F2EFE9] px-5 pt-3 pb-4 text-sm leading-7 text-[#2C363F]">
+            <div className="max-w-[65ch] pb-5 text-[15px] leading-7 text-[#3A3936]">
               {item.resposta}
             </div>
           </details>

@@ -182,3 +182,193 @@ export const ComparativoSchema = z.object({
   guiasRelacionados: z.array(z.string().min(1)),
 })
 export type Comparativo = z.infer<typeof ComparativoSchema>
+
+// =============================================================================
+// NOVOS FORMATOS EDITORIAIS (D-015 / NS-004 — ONDAS 2 E 3)
+// =============================================================================
+
+export const DestaqueCriterioSchema = z.object({
+  criterio: z.string().min(2),
+  produtoId: z.string().regex(/^[a-z0-9-]+$/),
+  justificativa: z.string().min(10),
+})
+export type DestaqueCriterio = z.infer<typeof DestaqueCriterioSchema>
+
+export const VereditoPerfilSchema = z.object({
+  perfil: z.string().min(3),
+  produtoId: z.string().regex(/^[a-z0-9-]+$/),
+  motivo: z.string().min(10),
+})
+export type VereditoPerfil = z.infer<typeof VereditoPerfilSchema>
+
+export const ComparacaoMultiplaSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  categoriaSlug: z.string().regex(/^[a-z0-9-]+$/),
+  titulo: z.string().min(5),
+  tituloSeo: z.string().min(5),
+  metaDescription: z.string().min(20).max(170),
+  resumo: z.string().min(15),
+  status: StatusConteudoSchema,
+  publicadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  atualizadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  introducao: z.array(z.string().min(15)).min(1),
+  produtoIds: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(3).max(5),
+  colunasComparativo: z.array(z.string().min(1)).min(3).max(6),
+  destaquesPorCriterio: z.array(DestaqueCriterioSchema).min(2),
+  vereditosPorPerfil: z.array(VereditoPerfilSchema).min(2),
+  faq: z.array(FaqItemSchema).min(2),
+  rankingsRelacionados: z.array(z.string().min(1)),
+  guiasRelacionados: z.array(z.string().min(1)),
+})
+export type ComparacaoMultipla = z.infer<typeof ComparacaoMultiplaSchema>
+
+export const ItemNecessidadeSchema = z.object({
+  produtoId: z.string().regex(/^[a-z0-9-]+$/),
+  papelNoCenario: z.string().min(3),
+  porQueAtende: z.string().min(15),
+  quandoNaoServe: z.string().min(10),
+})
+export type ItemNecessidade = z.infer<typeof ItemNecessidadeSchema>
+
+export const SelecaoNecessidadeSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  categoriaSlug: z.string().regex(/^[a-z0-9-]+$/),
+  cenario: z.string().min(3),
+  titulo: z.string().min(5),
+  tituloSeo: z.string().min(5),
+  metaDescription: z.string().min(20).max(170),
+  resumo: z.string().min(15),
+  status: StatusConteudoSchema,
+  publicadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  atualizadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  introducao: z.array(z.string().min(15)).min(1),
+  requisitosObrigatorios: z.array(z.string().min(5)).min(3),
+  oQueDesqualifica: z.array(z.string().min(5)).min(2),
+  itens: z.array(ItemNecessidadeSchema).min(3).max(6),
+  checklistAmbiente: z.array(z.string().min(5)).min(3),
+  faq: z.array(FaqItemSchema).min(2),
+  rankingsRelacionados: z.array(z.string().min(1)),
+  guiasRelacionados: z.array(z.string().min(1)),
+})
+export type SelecaoNecessidade = z.infer<typeof SelecaoNecessidadeSchema>
+
+export const PatamarOrcamentoSchema = z.object({
+  nivel: z.enum(["entrada", "intermediario", "premium"]),
+  rotulo: z.string().min(3),
+  resumoTecnico: z.string().min(15),
+  oQueGanhaAoSubir: z.string().min(15),
+  compromissos: z.string().min(10),
+  produtoIds: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1).max(3),
+})
+export type PatamarOrcamento = z.infer<typeof PatamarOrcamentoSchema>
+
+export const SelecaoOrcamentoSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  categoriaSlug: z.string().regex(/^[a-z0-9-]+$/),
+  titulo: z.string().min(5),
+  tituloSeo: z.string().min(5),
+  metaDescription: z.string().min(20).max(170),
+  resumo: z.string().min(15),
+  avisoVolatilidade: z.string().min(20),
+  status: StatusConteudoSchema,
+  publicadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  atualizadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  introducao: z.array(z.string().min(15)).min(1),
+  patamares: z.array(PatamarOrcamentoSchema).min(2).max(3),
+  quandoInvestirMais: z.string().min(20),
+  quandoEconomizar: z.string().min(20),
+  faq: z.array(FaqItemSchema).min(2),
+  rankingsRelacionados: z.array(z.string().min(1)),
+  guiasRelacionados: z.array(z.string().min(1)),
+})
+export type SelecaoOrcamento = z.infer<typeof SelecaoOrcamentoSchema>
+
+export const AlternativaItemSchema = z.object({
+  produtoId: z.string().regex(/^[a-z0-9-]+$/),
+  perfilAlternativa: z.string().min(3),
+  oQueIguala: z.string().min(10),
+  oQueMuda: z.string().min(10),
+  paraQuemCompensa: z.string().min(10),
+})
+export type AlternativaItem = z.infer<typeof AlternativaItemSchema>
+
+export const AlternativasProdutoSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  categoriaSlug: z.string().regex(/^[a-z0-9-]+$/),
+  produtoReferenciaId: z.string().regex(/^[a-z0-9-]+$/),
+  titulo: z.string().min(5),
+  tituloSeo: z.string().min(5),
+  metaDescription: z.string().min(20).max(170),
+  resumo: z.string().min(15),
+  status: StatusConteudoSchema,
+  publicadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  atualizadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  introducao: z.array(z.string().min(15)).min(1),
+  oQueManter: z.array(z.string().min(5)).min(2),
+  oQuePodeAbrirMao: z.array(z.string().min(5)).min(2),
+  alternativas: z.array(AlternativaItemSchema).min(3).max(5),
+  faq: z.array(FaqItemSchema).min(2),
+  rankingsRelacionados: z.array(z.string().min(1)),
+  guiasRelacionados: z.array(z.string().min(1)),
+})
+export type AlternativasProduto = z.infer<typeof AlternativasProdutoSchema>
+
+export const BlocoAnaliseTecnicaSchema = z.object({
+  topico: z.string().min(3),
+  detalhe: z.string().min(20),
+})
+export type BlocoAnaliseTecnica = z.infer<typeof BlocoAnaliseTecnicaSchema>
+
+export const AnaliseIndividualSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  categoriaSlug: z.string().regex(/^[a-z0-9-]+$/),
+  produtoId: z.string().regex(/^[a-z0-9-]+$/),
+  titulo: z.string().min(5),
+  tituloSeo: z.string().min(5),
+  metaDescription: z.string().min(20).max(170),
+  resumo: z.string().min(15),
+  notaMetodologia: z.string().min(20),
+  vereditoResumo: z.string().min(20),
+  status: StatusConteudoSchema,
+  publicadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  atualizadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  introducao: z.array(z.string().min(15)).min(1),
+  analiseTecnica: z.array(BlocoAnaliseTecnicaSchema).min(3),
+  fazSentidoPara: z.array(z.string().min(8)).min(2),
+  naoFazSentidoPara: z.array(z.string().min(8)).min(2),
+  pontosAtencaoCompra: z.array(z.string().min(8)).min(2),
+  concorrentesIds: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(2).max(4),
+  faq: z.array(FaqItemSchema).min(2),
+  rankingsRelacionados: z.array(z.string().min(1)),
+  guiasRelacionados: z.array(z.string().min(1)),
+})
+export type AnaliseIndividual = z.infer<typeof AnaliseIndividualSchema>
+
+export const GrupoSelecaoEditorialSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  titulo: z.string().min(3),
+  descricao: z.string().min(15),
+  produtoIds: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(2).max(4),
+})
+export type GrupoSelecaoEditorial = z.infer<typeof GrupoSelecaoEditorialSchema>
+
+export const SelecaoEditorialSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  titulo: z.string().min(5),
+  tituloSeo: z.string().min(5),
+  metaDescription: z.string().min(20).max(170),
+  resumo: z.string().min(15),
+  sazonalidade: z.string().min(3),
+  validadeEditorial: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  proximaRevisao: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  status: StatusConteudoSchema,
+  publicadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  atualizadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  introducao: z.array(z.string().min(15)).min(1),
+  grupos: z.array(GrupoSelecaoEditorialSchema).min(2).max(4),
+  checklistCompra: z.array(z.string().min(8)).min(3),
+  faq: z.array(FaqItemSchema).min(2),
+  rankingsRelacionados: z.array(z.string().min(1)),
+  guiasRelacionados: z.array(z.string().min(1)),
+})
+export type SelecaoEditorial = z.infer<typeof SelecaoEditorialSchema>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, BookOpen, Clock } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { getCategoriaBySlug, getGuiasPublicados } from "@/lib/catalogo"
@@ -21,55 +21,54 @@ export default function GuiasPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="max-w-3xl">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      <header className="max-w-3xl border-b-2 border-[#111111] pb-6">
+        <span className="rubric text-[#A63429]">Ensaios práticos</span>
+        <h1 className="font-editorial mt-2 text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
           Guias de Compra
         </h1>
-        <p className="mt-2 text-base text-slate-600">
-          Aprenda a interpretar fichas técnicas e escolher o modelo certo para a
-          sua rotina antes de comparar ofertas nas lojas.
+        <p className="mt-3 text-base leading-relaxed text-[#52504B]">
+          Entenda o que realmente importa nas fichas técnicas antes de comparar
+          ofertas nas lojas.
         </p>
       </header>
 
-      <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-        {guias.map((guia) => {
+      <div className="mt-8 divide-y divide-[#D6D1C7] border-b border-[#D6D1C7]">
+        {guias.map((guia, idx) => {
           const cat = getCategoriaBySlug(guia.categoriaSlug)
           return (
             <article
               key={guia.slug}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-teal-300 hover:shadow-md"
+              className="group grid grid-cols-1 gap-4 py-7 md:grid-cols-[72px_1fr_auto] md:items-start"
             >
+              <span className="font-editorial text-3xl leading-none text-[#8D877C] tabular-nums">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 font-semibold text-teal-800">
-                    <BookOpen className="size-3.5" aria-hidden="true" />
+                <div className="font-mono-tech flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.08em] text-[#52504B]">
+                  <span className="text-[#A63429]">
                     {cat?.nome ?? guia.categoriaSlug}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-slate-500">
-                    <Clock className="size-3.5" aria-hidden="true" />
-                    {guia.tempoLeituraMin} min de leitura
-                  </span>
+                  <span>·</span>
+                  <span>{guia.tempoLeituraMin} min de leitura</span>
                 </div>
-                <h2 className="mt-3 text-xl font-bold text-slate-900 group-hover:text-teal-800">
+                <h2 className="font-editorial mt-2 text-2xl font-medium leading-snug text-[#111111] group-hover:text-[#A63429] sm:text-3xl">
                   <Link href={`/guias/${guia.slug}`}>{guia.titulo}</Link>
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#52504B]">
                   {guia.resumo}
                 </p>
               </div>
-              <div className="mt-5 border-t border-slate-100 pt-3">
-                <Link
-                  href={`/guias/${guia.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800"
-                >
-                  Ler guia completo
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              </div>
+              <Link
+                href={`/guias/${guia.slug}`}
+                className="font-mono-tech inline-flex min-h-[44px] items-center gap-1.5 self-center text-xs uppercase tracking-[0.08em] text-[#111111] hover:text-[#A63429]"
+              >
+                Ler guia
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
             </article>
           )
         })}

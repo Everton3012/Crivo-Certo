@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Scale } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { getCategoriaBySlug, getComparativosPublicados } from "@/lib/catalogo"
@@ -21,47 +21,52 @@ export default function ComparativosPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="max-w-3xl">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Comparativos Diretos
+      <header className="max-w-3xl border-b-2 border-[#111111] pb-6">
+        <span className="rubric text-[#A63429]">Decisões objetivas</span>
+        <h1 className="font-editorial mt-2 text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
+          Comparativos Diretos (A vs B)
         </h1>
-        <p className="mt-2 text-base text-slate-600">
-          Colocamos tecnologias e formatos concorrentes lado a lado com vantagens
-          reais, limitações e cenários ideais de uso.
+        <p className="mt-3 text-base leading-relaxed text-[#52504B]">
+          Colocamos tecnologias e formatos concorrentes frente a frente com
+          diferenças reais, limitações e cenários ideais de escolha.
         </p>
       </header>
 
-      <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
         {comparativos.map((comp) => {
           const cat = getCategoriaBySlug(comp.categoriaSlug)
           return (
             <article
               key={comp.slug}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-teal-300 hover:shadow-md"
+              className="group flex flex-col justify-between border-t-2 border-[#111111] pt-5"
             >
               <div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-800">
-                  <Scale className="size-3.5" aria-hidden="true" />
+                <span className="rubric text-[#52504B]">
                   {cat?.nome ?? comp.categoriaSlug}
                 </span>
-                <h2 className="mt-3 text-xl font-bold text-slate-900 group-hover:text-teal-800">
+                <div className="mt-3 border-y border-[#D6D1C7] bg-white px-3 py-2.5 font-mono-tech text-xs font-medium text-[#111111]">
+                  <span>{comp.opcaoANome}</span>
+                  <span className="mx-2 text-[#A63429]">×</span>
+                  <span>{comp.opcaoBNome}</span>
+                </div>
+                <h2 className="font-editorial mt-4 text-2xl font-medium leading-snug text-[#111111] group-hover:text-[#A63429]">
                   <Link href={`/comparativos/${comp.slug}`}>{comp.titulo}</Link>
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 text-sm leading-relaxed text-[#52504B]">
                   {comp.resumo}
                 </p>
               </div>
-              <div className="mt-5 border-t border-slate-100 pt-3">
+              <div className="mt-6 border-t border-[#D6D1C7] pt-3">
                 <Link
                   href={`/comparativos/${comp.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800"
+                  className="font-mono-tech inline-flex min-h-[36px] items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#111111] group-hover:text-[#A63429]"
                 >
-                  Ver comparativo
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  Abrir comparação
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </article>

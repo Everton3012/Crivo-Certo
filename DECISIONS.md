@@ -103,8 +103,37 @@
 
 ### D-013 — Próximo redesign não está preso à paleta/tipografia da Missão 4.0
 - **Data**: 2026-12-24
-- **Status**: Revisável (aguarda exploração em `NS-002`)
+- **Status**: Substituída por D-014
 - **Contexto**: O usuário informou que o redesign anterior não atingiu a qualidade visual premium desejada.
 - **Decisão**: Permitir que a Skill `premium-product-design` proponha **3 direções visuais genuinamente distintas** sem obrigação de preservar a paleta, tipografia ou composição atuais. A escolha final será registrada em novo ADR.
 - **Consequências**: Liberdade criativa real para sair da aparência de template genérico antes de alterar código de UI.
 - **Alternativas consideradas**: Ajustar apenas espaçamentos/cores atuais descartado por não resolver a direção de arte.
+
+### D-014 — Direção Visual Aprovada (NS-002): Síntese *Caderno Técnico* + Descoberta + Comparação Objetiva
+- **Data**: 2026-12-24
+- **Status**: Aceita
+- **Contexto**: Após análise das 3 propostas em `PREMIUM_DESIGN_DIRECTIONS.md`, o usuário aprovou a **Opção 4 (Síntese Recomendada)** para romper definitivamente com a aparência genérica de IA, excesso de cards aninhados e navegação em duas faixas congestionadas.
+- **Decisão**:
+  - **Base visual (Direção A — *Caderno Técnico*)**: tipografia **`Newsreader` + `IBM Plex Sans` + `IBM Plex Mono`**, paleta **Papel Algodão `#F7F5F0`**, **Nanquim `#111111`**, **Pedra `#EDEAE2`**, **Filetes `#D6D1C7`** e **Vermelho-Lacre `#A63429`** como acento único; cantos vivos (`0–2px`), zero gradientes decorativos, zero sombras desnecessárias e abolição de cards aninhados.
+  - **Elementos da Direção B**: descoberta por necessidade no Mega-Painel *Explorar* e na Home, organização editorial de capa assimétrica e distinção visual clara entre *matéria editorial* e *prancheta/objeto recomendável*.
+  - **Elementos da Direção C**: comparações objetivas, toggle **"Mostrar somente diferenças"** em matrizes/comparativos e **escalas proporcionais factuais** derivadas exclusivamente de especificações oficiais dos fabricantes (nunca notas inventadas).
+  - **Escopo da Onda 1**: novo design system, novo header de 1 faixa (`56px`) + Mega-Painel *Explorar* + Busca Overlay, nova Home, templates distintos para Top 10 e Top 5, nova Comparação A vs B e novo Guia de Compra. Formatos das Ondas 2 e 3 permanecem para etapas posteriores.
+- **Consequências**: Substitui paleta/tipografia da Missão 4.0 (mantendo `D-007` modo claro único, rotas legadas, dados, links afiliados, AdSense e segurança intactos). Exige revalidação visual em navegador real (`320/390/768/1023/1440px`) assim que disponível.
+- **Alternativas consideradas**: Direção A pura, Direção B pura e Direção C pura avaliadas em `PREMIUM_DESIGN_DIRECTIONS.md`.
+
+### D-015 — Modelagem e Prefixos de Rota dos 6 Formatos Editoriais Complementares (NS-004 — Ondas 2 e 3)
+- **Data**: 2026-12-24
+- **Status**: Aceita
+- **Contexto**: Concluir o catálogo completo de 10 formatos editoriais previstos em `content-experiences` e `PREMIUM_DESIGN_DIRECTIONS.md` (além de Top 10, Top 5, Comparação A vs B e Guia de Compra) sem colidir com `app/[categoria]/page.tsx` e mantendo zero dados inventados.
+- **Decisão**:
+  - Estender `lib/validators/catalogo.ts` com seis schemas Zod v4 dedicados (`ComparacaoMultiplaSchema`, `SelecaoNecessidadeSchema`, `SelecaoOrcamentoSchema`, `AlternativasProdutoSchema`, `AnaliseIndividualSchema`, `SelecaoEditorialSchema`) e centralizar os registros versionados em `data/experiencias.ts`.
+  - Adotar seis prefixos de rota estáticos na raiz, verificados contra os 8 slugs de `data/categorias.ts` (zero colisão) e garantidos em tempo de teste por `validarIntegridadeCatalogo()`:
+    - `/comparar/[slug]` — Comparação Múltipla (3–5 modelos lado a lado)
+    - `/para/[slug]` — Produtos por Necessidade (cenários de uso)
+    - `/orcamento/[slug]` — Produtos por Orçamento / Patamares (*Entrada → Intermediário → Premium*, sem preços inventados)
+    - `/alternativas/[slug]` — Alternativas a Produtos Populares (referência + tabela delta)
+    - `/analises/[slug]` — Análise Individual Técnica (baseada explicitamente em especificações oficiais do fabricante, nunca teste físico)
+    - `/selecoes/[slug]` — Seleções Editoriais e Sazonais (com `validadeEditorial` e `proximaRevisao` obrigatórias)
+  - Todos os novos formatos seguem rigorosamente a direção `D-014` (*Caderno Técnico*), publicam apenas `status: "publicado"` em `app/sitemap.ts` e `SearchOverlay`, e nunca emitem `offers.price`, `review` ou `aggregateRating` em JSON-LD.
+- **Consequências**: O Crivo Certo passa a operar os 10 formatos editoriais distintos, ampliando captura de cauda longa comercial e descoberta interna mantendo a arquitetura Git/Zod/SSG.
+- **Alternativas consideradas**: Reutilizar `RankingSchema` para todos os formatos (descartado por violar diferenciação editorial e de UX em `content-experiences`).

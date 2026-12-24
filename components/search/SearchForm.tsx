@@ -13,7 +13,7 @@ type SearchFormProps = {
 
 export function SearchForm({
   defaultValue = "",
-  placeholder = "Buscar air fryer, celular, notebook...",
+  placeholder = "Pesquisar air fryer, celular, notebook ou guia...",
   size = "sm",
   className,
   autoFocus = false,
@@ -33,8 +33,8 @@ export function SearchForm({
       <div className="relative flex-1">
         <Search
           className={cn(
-            "pointer-events-none absolute top-1/2 -translate-y-1/2 text-[#4B5762]",
-            size === "lg" ? "left-3.5 size-5" : "left-3 size-4"
+            "pointer-events-none absolute top-1/2 -translate-y-1/2 text-[#52504B]",
+            size === "lg" ? "left-3.5 size-4" : "left-3 size-4"
           )}
           aria-hidden="true"
         />
@@ -46,9 +46,9 @@ export function SearchForm({
           placeholder={placeholder}
           aria-label="Termo de busca"
           className={cn(
-            "w-full rounded-xl border border-[#C9C1B4] bg-white text-[#182026] placeholder:text-[#5B6773] transition-colors focus:border-[#0F4C5C] focus:outline-none focus:ring-2 focus:ring-[#0F4C5C]/20",
+            "w-full rounded-[2px] border border-[#111111] bg-white text-[#111111] placeholder:text-[#6B6861] transition-colors focus:border-[#A63429] focus:outline-none focus:ring-2 focus:ring-[#A63429]/20",
             size === "lg"
-              ? "h-12 pr-4 pl-11 text-base shadow-2xs"
+              ? "h-12 pr-4 pl-10 text-base"
               : "h-10 pr-3 pl-9 text-sm"
           )}
         />
@@ -57,10 +57,10 @@ export function SearchForm({
         type="submit"
         size={size === "lg" ? "lg" : "default"}
         className={cn(
-          "shrink-0 rounded-xl bg-[#0F4C5C] font-semibold text-white hover:bg-[#0A3844]",
+          "shrink-0 font-mono-tech uppercase tracking-[0.08em]",
           size === "lg"
-            ? "h-12 min-h-[44px] w-full px-6 text-sm sm:w-auto"
-            : "h-10 min-h-[40px] px-4"
+            ? "h-12 min-h-[44px] w-full px-6 text-xs sm:w-auto"
+            : "h-10 min-h-[40px] px-4 text-xs"
         )}
       >
         Buscar

@@ -31,10 +31,10 @@ Priorize sempre nesta ordem:
 
 ## 3. Stack Tecnológica Real
 
-- **Framework**: Next.js `16.2.4` (App Router, Turbopack, Server Components, SSG/ISR, Route Handlers, `proxy.ts`)
+- **Framework**: Next.js `16.5.3` (App Router, Turbopack, Server Components, SSG/ISR, Route Handlers, `proxy.ts`)
 - **UI**: React `19.2.4`, TypeScript `5`, Tailwind CSS `v4`, shadcn/ui (`radix-nova`, `radix-ui`), Lucide React `1.11.0`
-- **Validação e Formulários**: Zod `4.3.6`, React Hook Form `7.73.1`
-- **Qualidade**: ESLint `9` (`eslint-config-next@16.2.4`), TypeScript strict, Node built-in test runner (`node --test`, 34 testes em 9 suítes)
+- **Validação e Formulários**: Zod `4.6.7`, React Hook Form `7.73.1`
+- **Qualidade**: ESLint `9` (`eslint-config-next@16.5.3`), TypeScript strict, Node built-in test runner (`node --test`, 43 testes em 11 suítes)
 - **Persistência no MVP**: Módulos TypeScript versionados no Git em `data/`, validados em tempo de execução/testes por schemas Zod (`lib/validators/`). **Não** use filesystem local da Vercel para gravar dados em produção (armazenamento serverless é efêmero/somente leitura). Blueprint PostgreSQL futuro em `db/schema.sql`.
 
 > Nota de compatibilidade Zod v4: use `z.record(z.string(), z.string())` (sempre 2 argumentos).
@@ -53,7 +53,13 @@ app/                        # App Router (rotas públicas, institucionais, SEO, 
   api/                      # Route Handlers (health, busca de produtos, auth/validação admin)
   buscar/                   # Busca SSR no portal (noindex, follow)
   categorias/               # Diretório de categorias ativas
-  comparativos/[slug]/      # Comparativos lado a lado
+  comparativos/[slug]/      # Comparativos lado a lado (A vs B)
+  comparar/[slug]/          # Comparações múltiplas (3–5 modelos)
+  para/[slug]/              # Produtos por necessidade (use-case)
+  orcamento/[slug]/         # Produtos por orçamento / patamares técnicos
+  alternativas/[slug]/      # Alternativas a produtos populares (delta)
+  analises/[slug]/          # Análises individuais técnicas (fichas oficiais)
+  selecoes/[slug]/          # Seleções editoriais e sazonais (com validade)
   guias/[slug]/             # Guias de compra educativos
   rankings/                 # Diretório filtrável de rankings
   sobre/ contato/           # Páginas institucionais e legais (sem anúncios)
@@ -83,7 +89,8 @@ components/
   seo/                      # JsonLd, Breadcrumbs, FaqAccordion (unificado)
   ui/                       # Componentes base shadcn/ui (ex: button.tsx)
 data/                       # Fonte de verdade do MVP (validada por Zod)
-  categorias.ts comparativos.ts guias.ts lojas.ts paginas.ts produtos.ts rankings.ts
+  categorias.ts comparativos.ts experiencias.ts guias.ts links-afiliados.ts lojas.ts paginas.ts produtos.ts rankings.ts
+  affiliate-links-template.csv # Planilha modelo de 141 ofertas para importação CSV
 lib/
   ads/config.ts             # Configuração estrita e validação do AdSense
   affiliates/

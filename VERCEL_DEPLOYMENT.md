@@ -1,6 +1,6 @@
 # VERCEL_DEPLOYMENT.md — Guia de Publicação na Vercel
 
-O projeto **Crivo Certo** (repositório `afiliado-ml`) está tecnicamente preparado para deploy na Vercel (build de produção validado localmente com Next.js `16.2.4` / Turbopack e zero escrita em filesystem local).
+O projeto **Crivo Certo** (repositório `afiliado-ml`) está tecnicamente preparado para deploy na Vercel (build de produção validado localmente com Next.js `16.5.3` / Turbopack, `74/74` páginas estáticas/SSG e zero escrita em filesystem local).
 
 > **Importante**: nenhum deploy automático nem `git push` foi executado neste ambiente. Siga os passos abaixo quando decidir publicar.
 
@@ -58,15 +58,11 @@ O filesystem da Vercel é efêmero e somente leitura em runtime. Por isso:
 
 ## 4. Revisão de Segurança de Dependências (`npm audit`)
 
-Durante a auditoria local (`npm audit --omit=dev`), foram reportados **27 advisories** no grafo de dependências de produção (incluindo `3 critical`, `14 high`, `9 moderate`, `1 low`), mantidos intactos nesta entrega para evitar upgrades não autorizados:
-
-- **`next` (`16.2.4`)**: advisories críticos/altos/moderados na faixa `<=16.4.4`; correção não-breaking disponível reportada pelo npm: `next@16.5.3`.
-- **`zod` (`4.3.6`)**: advisory `high` (`GHSA-mrhx-c7xc-m3w5`) na faixa `<4.6.6`.
-- **`shadcn` (`4.5.0`)**: está listado em `dependencies` em vez de `devDependencies`, trazendo dependências transitivas de CLI (`@modelcontextprotocol/sdk`, `hono`, `cross-spawn`, `proxy-addr`, etc.) para o audit de produção.
-
-**Recomendação pós-revisão antes do tráfego em escala**:
-1. Mover `shadcn` para `devDependencies` (ele é ferramenta CLI, não código runtime).
-2. Avaliar atualização controlada de `next` (`16.2.4` → `16.5.3`) e `zod` (`4.3.6` → `^4.6.6`) e reexecutar `npx tsc --noEmit`, `npm run lint`, `npm test` e `npm run build`.
+Em `2026-12-24` (`NS-006`), foi executada atualização controlada sem `--force`:
+- `next`: `16.2.4` → **`16.5.3`** (junto com `eslint-config-next@16.5.3`)
+- `zod`: `4.3.6` → **`4.6.7`**
+- `shadcn` mantido em `devDependencies` e correções transitivas seguras aplicadas via `npm audit fix`.
+- **Resultado verificado (`2026-12-24`)**: `npm audit --omit=dev` retornou **`found 0 vulnerabilities`** (`EXIT 0`), com todos os testes (`43/43`), `tsc`, `lint` e `build` (`74/74`) aprovados.
 
 ---
 

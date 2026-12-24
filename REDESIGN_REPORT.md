@@ -1,48 +1,38 @@
-# REDESIGN_REPORT.md — Relatório de Redesign Editorial (Missão 4.0)
+# REDESIGN_REPORT.md — Relatório da Onda 1 (NS-002 · Caderno Técnico)
 
-> Status: **IMPLEMENTADO E VALIDADO EM BUILD/CÓDIGO**  
-> Referência de marca e tokens: [`BRAND_IDENTITY.md`](file:///c:/repositorios/afiliado-ml/BRAND_IDENTITY.md) · [`DESIGN_SYSTEM.md`](file:///c:/repositorios/afiliado-ml/DESIGN_SYSTEM.md)
-
----
-
-## 1. Resumo da Transformação
-
-O redesign não se limitou a uma troca de cores: reestruturou tipografia, ritmo de bandas tonais, hierarquia de botões multilojas, diferenciação visual por categoria, ergonomia mobile/tablet e consistência de componentes reutilizáveis.
-
-| Área | Antes | Depois (Missão 4.0) |
-| :--- | :--- | :--- |
-| **Marca** | `"Afiliados ML"` hardcoded em 15+ arquivos; monograma `"AM"` em div simples | **`Crivo Certo`** configurável via `NEXT_PUBLIC_SITE_NAME` + emblema SVG `BrandLogo` (5 variantes) + `/icon`, `/apple-icon`, `/manifest.webmanifest`, `/opengraph-image` |
-| **Tipografia** | `Geist` único (estética neutra de app/SaaS) | **`Source Serif 4`** (títulos editoriais) + **`Plus Jakarta Sans`** (UI/leitura) + **`Geist Mono`** (dados técnicos) |
-| **Paleta e Superfícies** | Cinza frio `#f6f8fa` + teal genérico; caixas brancas repetitivas | **Creme quente `#FAF8F4`**, **Linho `#F2EFE9`**, **Papel `#FFFFFF`**, **Petróleo `#0F4C5C`**, **Sálvia `#2D6A4F`**, **Grafite `#182026`**, **Coral `#C85A3A`** |
-| **Temas (`.dark`)** | Bloco `.dark` morto/contraditório em `globals.css` enquanto páginas fixavam `bg-white` | **Modo Editorial Claro explícito** (`color-scheme: light`); bloco `.dark` órfão e variantes `dark:` não usadas removidos de `globals.css` e `components/ui/button.tsx` |
-| **Cabeçalho (`SiteHeader`)** | Busca sumia entre `768px–1023px`; sem rota ativa; botões `36px` | Gaveta de busca dedicada para tablet (`768–1023px`), alvos mobile **`44×44px`**, destaque de rota/categoria ativa com `aria-current="page"`, fade de rolagem horizontal |
-| **Busca (`SearchForm`)** | Lado a lado espremia input em `320px`; ícone/placeholder `text-slate-400` | Empilhamento vertical `flex-col sm:flex-row` no tamanho `lg`, `min-h-[44px]`, contraste WCAG AA+ (`#4B5762` / `#5B6773`) |
-| **Tabela Comparativa** | Coluna fixa sem limite em `320px` e sem dica visual de rolagem | Coluna fixa limitada (`w-[136px] max-w-[144px] sm:w-auto`), aviso mobile de rolagem + fade lateral direito (tanto em `ComparisonTable` quanto em `/comparativos/[slug]`) |
-| **FAQ** | 3 implementações `<details>` diferentes | Componente unificado [`FaqAccordion.tsx`](file:///c:/repositorios/afiliado-ml/components/seo/FaqAccordion.tsx) em Rankings, Guias e Comparativos |
-| **Cookies Mobile** | Banner vertical ocupando excesso de tela | Layout compacto em grade `2×2` (`Recusar` / `Aceitar todos` `44px`, `Personalizar` compacto) preservando `STORAGE_KEY` |
-| **AdSense** | Apenas `AdBanner` possuía `#ad-container-*`; `AdSidebar` `top-24` | Todos os wrappers padronizados (`#ad-container-*`), respiro `my-8` afastando anúncios dos CTAs, `AdSidebar` em `sticky top-32`, contraste corrigido no preview dev |
-| **`ProductVisual`** | 47 produtos com fundo azul/branco quase idêntico | **5 temas visuais por categoria** (`Cozinha`, `Casa`, `Tecnologia`, `Periféricos`, `Ferramentas`) + selo transparente *"Ilustração técnica · Dados do fabricante"* |
-| **Botões Multilojas** | Competição visual forte ("semáforo" amarelo + laranja + preto) | Botões equilibrados com ponto identificador da loja, contraste AAA, **`min-h-[44px]`** no mobile e Top 3 Spotlight exibindo até 2 lojas + link transparente para o total |
-| **Cards de Ranking** | Sem lembrete prático pré-compra | Título em serifa editorial, badge `#1` coral, bloco *"O que conferir antes de comprar"* contextual por categoria (sem inventar dados) |
+> **Data**: 2026-12-24 · **Decisão registrada**: [`DECISIONS.md` (`D-014`)](file:///c:/repositorios/afiliado-ml/DECISIONS.md)  
+> **Escopo executado**: Onda 1 completa (Design System, Navegação 1 faixa + Explorar + Busca Overlay, Nova Home, Top 10 vs. Top 5 distintos, Guia de Compra, Comparação A vs B). Ondas 2 e 3 (novos formatos/rotas) preservadas para próxima etapa.
 
 ---
 
-## 2. Limpeza Segura Executada
+## 1. Comparação Quantitativa — Eliminação da "Sopa de Cards"
 
-- **Removidos**:
-  - Bloco CSS `.dark { ... }` órfão e `@custom-variant dark` de `app/globals.css`.
-  - Classes `dark:*` inoperantes em `components/ui/button.tsx`.
-  - Ocorrências visíveis de `"Afiliados ML"` em 15 arquivos de interface/metadados (substituídas por `SITE_NAME`).
-  - Ocorrências de baixo contraste `text-slate-400` / `placeholder:text-slate-400` em `SearchForm.tsx`, `Breadcrumbs.tsx` e `AdSlot.tsx`.
-- **Preservados intencionalmente**:
-  - Todas as rotas legadas (`/teclados/melhor-teclado-ate-200`, `/mouses/melhor-mouse-para-fps`, `/headsets/melhor-headset-custo-beneficio`).
-  - Exports de `data/paginas.ts`, `lib/validators/produto.ts`, `lib/normalizers/produto.ts`, `lib/services/mercadolivre.ts` e `lib/affiliates.ts`.
-  - Chave de consentimento `afiliados_ml_consent_v1` e eventos DOM em `CookieConsentManager.tsx` para não invalidar escolhas já salvas.
-  - Nenhum dado real, link de afiliado ou credencial foi excluído ou alterado.
+| Arquivo | Antes (`rounded-xl/2xl/full` / grad / sombras / pills) | Depois — Onda 1 (`D-014`) |
+| :--- | :---: | :---: |
+| `app/page.tsx` | `8` rounded · `1` grad · `2` shadows · `2` pills | **`0` · `0` · `0` · `0`** |
+| `app/[categoria]/[slug]/page.tsx` | `11` rounded · `0` grad · `1` shadow · `3` pills | **`0` · `0` · `0` · `0`** |
+| `app/guias/[slug]/page.tsx` | `7` rounded · `0` grad · `0` shadow · `2` pills | **`0` · `0` · `0` · `0`** |
+| `app/comparativos/[slug]/page.tsx` | `11` rounded · `1` grad · `3` shadows · `3` pills | **`0` · `0` · `0` · `0`** |
+| `components/layout/SiteHeader.tsx` | `0` rounded · `1` grad · `3` shadows · 2 barras (`108px`) | **`0` · `0` · `0` · 1 barra (`56px`) + Mega-Painel + Overlay** |
+| `components/rankings/ProductRankingCard.tsx` | `6` rounded · `17` borders (~12 caixas aninhadas/item) | **`0` rounded · capítulo aberto em filetes** |
+| `components/products/ProductVisual.tsx` | `8` rounded · `5` gradientes · `5` pills | **`0` · `0` · `0` · Prancheta Técnica `1px`** |
+| `components/rankings/ComparisonTable.tsx` | `2` rounded · `3` shadows · estática | **`0` rounded · `0` shadows · interativa (diff + escalas)** |
+
+*(O único gradiente remanescente na tabela é o fade funcional lateral direito no mobile para indicar rolagem horizontal em `ComparisonTable.tsx`.)*
 
 ---
 
-## 3. Componentes e Arquivos Criados/Redesenhados
+## 2. Principais Mudanças Estruturais
 
-- **Novos**: `lib/brand.ts`, `components/brand/BrandLogo.tsx`, `components/seo/FaqAccordion.tsx`, `app/icon.tsx`, `app/apple-icon.tsx`, `app/manifest.ts`.
-- **Redesenhados**: `app/layout.tsx`, `app/globals.css`, `app/opengraph-image.tsx`, `app/page.tsx`, `app/[categoria]/[slug]/page.tsx`, `app/guias/[slug]/page.tsx`, `app/comparativos/[slug]/page.tsx`, `components/layout/SiteHeader.tsx`, `components/layout/SiteFooter.tsx`, `components/search/SearchForm.tsx`, `components/rankings/ComparisonTable.tsx`, `components/rankings/ProductRankingCard.tsx`, `components/rankings/RankingCard.tsx`, `components/products/ProductVisual.tsx`, `components/affiliates/AffiliateButton.tsx`, `components/affiliates/AffiliateDisclosureBanner.tsx`, `components/privacy/CookieConsentManager.tsx`, `components/ads/AdSlot.tsx`, `components/ads/AdInFeed.tsx`, `components/ads/AdInArticle.tsx`, `components/ads/AdSidebar.tsx`, `components/seo/Breadcrumbs.tsx`, `components/icons/CategoryIcon.tsx`, `data/lojas.ts`.
+1. **Identidade *Caderno Técnico* (`D-014`)**: `Newsreader` (com itálico editorial) + `IBM Plex Sans` + `IBM Plex Mono`, paleta Papel Algodão (`#F7F5F0`), Nanquim (`#111111`), Pedra (`#EDEAE2`), Filetes (`#D6D1C7`) e Vermelho-Lacre (`#A63429`). `BrandLogo`, `/icon`, `/apple-icon`, `/manifest.webmanifest` e `/opengraph-image` atualizados em sintonia.
+2. **Navegação Enxuta + Descoberta**: cabeçalho reduzido de `108px` (2 faixas) para **`56px` (1 faixa)** com **Mega-Painel *Explorar*** (3 colunas: *Por Categoria*, *Por Necessidade*, *Formatos & Acervo*), drawer mobile em 3 abas e **Busca Overlay** (`Ctrl K` + busca instantânea em 25 itens do índice + fallback para `/buscar`).
+3. **Home Assimétrica sem Hero SaaS**: expediente editorial → capa de jornal (`8/4`) com destaque de objeto `#01` separado da prosa editorial + *Índice da Edição* em filetes → faixa Pedra **"Comece pelo que você precisa resolver"** (6 cenários) → índice tabular de rankings → duelos A vs B + guias → diretório por categoria em filetes → manifesto editorial escuro `#141413`.
+4. **Top 10 vs. Top 5 com Layouts Distintos**:
+   - **Top 10 (`itens.length > 5`)**: Quadro de Veredito Top 3 em 3 colunas de filete + introdução/critérios em 2 colunas + matriz comparativa interativa + capítulos detalhados (`ProductRankingCard variant="detailed"`).
+   - **Top 5 (`itens.length <= 5`)**: Panorama Imediato de todos os 5 modelos acima da dobra + faixa de critérios em Pedra + matriz interativa + dossiês condensados (`variant="compact"`).
+5. **Comparação Objetiva (Direção C)**:
+   - Novo módulo testado [`lib/rankings/spec-scales.ts`](file:///c:/repositorios/afiliado-ml/lib/rankings/spec-scales.ts) gerando **barras proporcionais factuais** apenas para especificações oficiais com mesma unidade física e variação real (zero notas inventadas).
+   - Toggle **"Mostrar somente diferenças"** e seleção de até 4 finalistas em `ComparisonTable.tsx`.
+   - Novo [`ComparisonMatrixAB.tsx`](file:///c:/repositorios/afiliado-ml/components/comparativos/ComparisonMatrixAB.tsx) em `/comparativos/[slug]` com placar escuro frente a frente (`Opção A × Opção B`), toggle **"Mostrar somente diferenças"** e seletor mobile `A × B / Só A / Só B`.
+6. **Guia de Compra como Ensaio Editorial**: `max-w-[65ch]`, sumário lateral sticky limpo, seções com filete `1px` `#111111` e checklist numerado em Pedra.
+7. **Preservação Integral**: SEO, JSON-LD XSS-safe, `sitemap.xml`, `robots.txt`, rotas legadas, 47 produtos, links afiliados com `nofollow sponsored`, 8 slots AdSense (`null` sem env) e segurança fail-closed intactos.

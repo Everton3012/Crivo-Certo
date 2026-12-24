@@ -22,88 +22,90 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          background: `linear-gradient(135deg, ${BRAND_COLORS.graphite} 0%, ${BRAND_COLORS.petrolDark} 52%, ${BRAND_COLORS.petrol} 100%)`,
-          color: BRAND_COLORS.cream,
-          fontFamily: "sans-serif",
-          position: "relative",
+          background: BRAND_COLORS.paper,
+          color: BRAND_COLORS.ink,
+          fontFamily: "serif",
+          borderTop: `10px solid ${BRAND_COLORS.seal}`,
         }}
       >
         <div
           style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: "10px",
-            background: BRAND_COLORS.coral,
             display: "flex",
-          }}
-        />
-
-        <div
-          style={{
-            display: "flex",
+            justifyContent: "space-between",
             alignItems: "center",
-            gap: "18px",
+            borderBottom: `2px solid ${BRAND_COLORS.ink}`,
+            paddingBottom: "24px",
           }}
         >
-          <div
+          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+            <div
+              style={{
+                width: "54px",
+                height: "54px",
+                background: BRAND_COLORS.ink,
+                color: BRAND_COLORS.paper,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: "sans-serif",
+                fontWeight: 700,
+                fontSize: "24px",
+                borderBottom: `4px solid ${BRAND_COLORS.seal}`,
+              }}
+            >
+              {monogram}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+              <span style={{ fontSize: "36px", fontWeight: 700, letterSpacing: "-0.02em" }}>
+                {SITE_NAME}
+              </span>
+              <span
+                style={{
+                  fontSize: "15px",
+                  fontFamily: "sans-serif",
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: BRAND_COLORS.graphite,
+                }}
+              >
+                {SITE_TAGLINE}
+              </span>
+            </div>
+          </div>
+          <span
             style={{
-              width: "60px",
-              height: "60px",
-              borderRadius: "16px",
-              background: BRAND_COLORS.cream,
-              color: BRAND_COLORS.petrol,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: 800,
-              fontSize: "26px",
-              border: `3px solid ${BRAND_COLORS.coral}`,
+              fontFamily: "sans-serif",
+              fontSize: "14px",
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: BRAND_COLORS.seal,
+              fontWeight: 700,
             }}
           >
-            {monogram}
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-            <span
-              style={{
-                fontSize: "34px",
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              {SITE_NAME}
-            </span>
-            <span
-              style={{
-                fontSize: "18px",
-                color: "#C4DCE2",
-              }}
-            >
-              {SITE_TAGLINE}
-            </span>
-          </div>
+            EDIÇÃO BRASIL · PT-BR
+          </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "56px",
-              fontWeight: 800,
-              lineHeight: 1.08,
+              fontSize: "62px",
+              fontWeight: 600,
+              lineHeight: 1.06,
               letterSpacing: "-0.03em",
               maxWidth: "980px",
-              color: "#FFFFFF",
+              color: BRAND_COLORS.ink,
             }}
           >
             Rankings, comparativos e guias de compra independentes
           </div>
           <div
             style={{
-              fontSize: "25px",
-              color: "#D4E8EC",
+              fontSize: "24px",
+              fontFamily: "sans-serif",
+              color: BRAND_COLORS.graphite,
               maxWidth: "880px",
-              lineHeight: 1.35,
+              lineHeight: 1.4,
             }}
           >
             Curadoria baseada em especificações oficiais · Mercado Livre · Shopee · Amazon
@@ -115,14 +117,17 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            fontSize: "20px",
-            color: "#D8DEE4",
-            borderTop: "1px solid rgba(250,248,244,0.22)",
+            fontFamily: "sans-serif",
+            fontSize: "16px",
+            letterSpacing: "0.06em",
+            textTransform: "uppercase",
+            color: BRAND_COLORS.graphite,
+            borderTop: `1px solid ${BRAND_COLORS.rule}`,
             paddingTop: "20px",
           }}
         >
           <span>Escolhas transparentes · Sem preços ou avaliações inventadas</span>
-          <span style={{ color: "#F6A48B", fontWeight: 700 }}>BR · pt-BR</span>
+          <span style={{ color: BRAND_COLORS.ink, fontWeight: 700 }}>CADERNO TÉCNICO</span>
         </div>
       </div>
     ),

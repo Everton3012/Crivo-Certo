@@ -14,11 +14,11 @@ O modelo de receita é baseado exclusivamente em:
 
 ## Stack Tecnológica Real
 
-- **Framework**: Next.js `16.2.4` (App Router, Turbopack, Server Components, SSG/SSR, Route Handlers, `proxy.ts`)
+- **Framework**: Next.js `16.5.3` (App Router, Turbopack, Server Components, SSG/SSR, Route Handlers, `proxy.ts`)
 - **UI**: React `19.2.4`, TypeScript `5`, Tailwind CSS `v4`, shadcn/ui (`radix-nova`, `radix-ui`), Lucide React `1.11.0`
-- **Validação e Formulários**: Zod `4.3.6`, React Hook Form `7.73.1`
-- **Testes**: Node built-in test runner (`node --test`) com resolver ESM em `tests/register-alias.mjs`
-- **Lint**: ESLint `9` (`eslint-config-next@16.2.4`)
+- **Validação e Formulários**: Zod `4.6.7`, React Hook Form `7.73.1`
+- **Testes**: Node built-in test runner (`node --test`) com resolver ESM em `tests/register-alias.mjs` (`43` testes em `11` suítes)
+- **Lint**: ESLint `9` (`eslint-config-next@16.5.3`)
 - **Persistência no MVP**: Módulos TypeScript versionados no Git em `data/` e validados por Zod (`lib/validators/`). Sem escrita em disco efêmero da Vercel.
 
 ---
@@ -66,7 +66,9 @@ vercel.json                 # Vercel Cron diário (/api/cron/check-catalog)
 - **8 categorias ativas** (zero categorias vazias): Casa e Cozinha, Celulares, Informática, Tecnologia e Áudio, Eletrodomésticos, Teclados, Mouses e Headsets.
 - **47 produtos reais** com especificações oficiais de fabricantes (sem preços, estoques, descontos ou avaliações inventadas).
 - **9 rankings publicados** (incluindo Top 10 Air Fryers e as 3 rotas legadas preservadas) + **1 rascunho** interno para validar estados editoriais (`rascunho`, `em_revisao`, `publicado`, `arquivado`).
-- **5 guias de compra** e **3 comparativos diretos**.
+- **5 guias de compra** e **3 comparativos diretos (A vs B)**.
+- **6 novos formatos editoriais (`D-015` — 12 páginas publicadas + 6 índices)**: Comparações Múltiplas (`/comparar`), Por Necessidade (`/para`), Por Orçamento (`/orcamento`), Alternativas (`/alternativas`), Análises Individuais Técnicas (`/analises`) e Seleções Sazonais (`/selecoes`).
+- **Mapa central de afiliados**: [`data/links-afiliados.ts`](./data/links-afiliados.ts), [`data/affiliate-links-template.csv`](./data/affiliate-links-template.csv) e guia passo a passo [`AFFILIATE_LINK_MAP.md`](./AFFILIATE_LINK_MAP.md).
 - **7 páginas institucionais/legais** (Sobre, Contato, Política de Privacidade, Política de Cookies, Termos de Uso, Divulgação de Afiliados e Política Editorial).
 
 ---
@@ -133,6 +135,7 @@ Para facilitar o desenvolvimento contínuo entre sessões e agentes (Claude, Gem
 - [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — Tokens visuais, tipografia (`Source Serif 4 + Plus Jakarta Sans`), cards e estados.
 - [`REDESIGN_REPORT.md`](./REDESIGN_REPORT.md) — Resumo antes/depois do redesign editorial e limpeza segura.
 - [`VISUAL_QA_REPORT.md`](./VISUAL_QA_REPORT.md) — Auditoria responsiva (`320px–1440px`) e status honesto do navegador.
+- [`AFFILIATE_LINK_MAP.md`](./AFFILIATE_LINK_MAP.md) — Mapa completo dos 47 produtos e passo a passo para colar seus links de afiliado.
 - [`AFFILIATE_AUTOMATION.md`](./AFFILIATE_AUTOMATION.md) — Adaptadores de afiliados, link manager, CSV, construtor de rankings e Vercel Cron.
 - [`API_INTEGRATIONS.md`](./API_INTEGRATIONS.md) — Pesquisa de APIs públicas (afiliados, GSC, GA4 Data, Pexels/Unsplash) e camada `lib/integrations/`.
 - [`ENV_SETUP_GUIDE.md`](./ENV_SETUP_GUIDE.md) — Guia completo de variáveis de ambiente públicas e privadas.

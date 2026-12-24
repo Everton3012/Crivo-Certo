@@ -3,7 +3,7 @@ import { AdSlot } from "@/components/ads/AdSlot"
 export function AdSidebar() {
   return (
     <div id="ad-container-sidebar" className="hidden lg:block">
-      <div className="sticky top-32">
+      <div className="sticky top-24">
         <AdSlot
           slotKey="sidebar"
           format="auto"

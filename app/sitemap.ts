@@ -1,9 +1,15 @@
 import type { MetadataRoute } from "next"
 import {
+  getAlternativasPublicadas,
+  getAnalisesPublicadas,
   getCategoriasAtivas,
+  getComparacoesMultiplasPublicadas,
   getComparativosPublicados,
   getGuiasPublicados,
   getRankingsPublicados,
+  getSelecoesEditoriaisPublicadas,
+  getSelecoesNecessidadePublicadas,
+  getSelecoesOrcamentoPublicadas,
 } from "@/lib/catalogo"
 import { absoluteUrl, INSTITUTIONAL_PATHS } from "@/lib/seo/site"
 
@@ -12,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const rankings = getRankingsPublicados()
   const guias = getGuiasPublicados()
   const comparativos = getComparativosPublicados()
+  const comparacoesMultiplas = getComparacoesMultiplasPublicadas()
+  const necessidades = getSelecoesNecessidadePublicadas()
+  const orcamentos = getSelecoesOrcamentoPublicadas()
+  const alternativas = getAlternativasPublicadas()
+  const analises = getAnalisesPublicadas()
+  const selecoes = getSelecoesEditoriaisPublicadas()
 
   const latestDate =
     rankings
@@ -50,6 +62,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: absoluteUrl("/comparar"),
+      lastModified: latestDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/para"),
+      lastModified: latestDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/orcamento"),
+      lastModified: latestDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/alternativas"),
+      lastModified: latestDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/analises"),
+      lastModified: latestDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/selecoes"),
+      lastModified: latestDate,
+      changeFrequency: "weekly",
+      priority: 0.75,
+    },
     ...categorias.map((cat) => ({
       url: absoluteUrl(`/${cat.slug}`),
       lastModified: latestDate,
@@ -72,6 +120,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(`/comparativos/${comp.slug}`),
       lastModified: comp.atualizadoEm,
       changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
+    ...comparacoesMultiplas.map((item) => ({
+      url: absoluteUrl(`/comparar/${item.slug}`),
+      lastModified: item.atualizadoEm,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...necessidades.map((item) => ({
+      url: absoluteUrl(`/para/${item.slug}`),
+      lastModified: item.atualizadoEm,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...orcamentos.map((item) => ({
+      url: absoluteUrl(`/orcamento/${item.slug}`),
+      lastModified: item.atualizadoEm,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...alternativas.map((item) => ({
+      url: absoluteUrl(`/alternativas/${item.slug}`),
+      lastModified: item.atualizadoEm,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...analises.map((item) => ({
+      url: absoluteUrl(`/analises/${item.slug}`),
+      lastModified: item.atualizadoEm,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...selecoes.map((item) => ({
+      url: absoluteUrl(`/selecoes/${item.slug}`),
+      lastModified: item.atualizadoEm,
+      changeFrequency: "weekly" as const,
       priority: 0.75,
     })),
     ...INSTITUTIONAL_PATHS.map((path) => ({

@@ -12,7 +12,13 @@ O foco exclusivo de aquisição do **Crivo Certo** (ex-*Afiliados ML*) é tráfe
 - `/[categoria]` — Hub temático (ex.: `/casa-e-cozinha`, `/celulares`).
 - `/[categoria]/[slug]` — Rankings Top 10 / curados (ex.: `/casa-e-cozinha/melhores-air-fryers`).
 - `/guias/[slug]` — Guias educativos de escolha.
-- `/comparativos/[slug]` — Comparativos diretos lado a lado.
+- `/comparativos/[slug]` — Comparativos diretos lado a lado (A vs B).
+- `/comparar/[slug]` — Comparações múltiplas (3 a 5 modelos lado a lado).
+- `/para/[slug]` — Seleções por necessidade real (cenários de uso).
+- `/orcamento/[slug]` — Seleções por patamar técnico (*Entrada → Intermediário → Avançado*, sem preços inventados).
+- `/alternativas/[slug]` — Alternativas a modelos populares com tabela delta.
+- `/analises/[slug]` — Análises individuais técnicas baseadas em especificações oficiais.
+- `/selecoes/[slug]` — Seleções editoriais/sazonais com data de validade e revisão.
 - `/buscar` — Busca interna SSR marcada como `noindex, follow`.
 - `/admin` e `/api/*` — Marcados como `X-Robots-Tag: noindex, nofollow` via `proxy.ts` e bloqueados no `robots.txt`.
 
@@ -61,7 +67,8 @@ Implementados em `lib/seo/jsonld.ts` com serialização XSS-safe (`serializeJson
 - `Organization` e `WebSite` (com `SearchAction`) na Home.
 - `BreadcrumbList` nas páginas internas.
 - `Article` em rankings, guias e comparativos (com `datePublished` e `dateModified`).
-- `ItemList` + `Product` (nome, marca, modelo, descrição) nos rankings — **estritamente sem** `offers.price`, `review` ou `aggregateRating` inventados.
+- `ItemList` + `Product` (nome, marca, modelo, descrição) nos rankings e nos novos formatos de seleção/comparação múltipla — **estritamente sem** `offers.price`, `review` ou `aggregateRating` inventados.
+- `Product` técnico + `Article` nas análises individuais (`/analises/[slug]`) — também sem `offers.price`, `review` ou `aggregateRating`.
 - `FAQPage` nas seções de perguntas frequentes.
 
 ---

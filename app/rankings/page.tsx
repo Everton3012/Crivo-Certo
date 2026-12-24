@@ -39,17 +39,18 @@ export default async function RankingsPage({
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="max-w-3xl">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      <header className="max-w-3xl border-b-2 border-[#111111] pb-6">
+        <span className="rubric text-[#A63429]">Acervo editorial</span>
+        <h1 className="font-editorial mt-2 text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
           Rankings de Produtos
         </h1>
-        <p className="mt-2 text-base text-slate-600">
+        <p className="mt-3 text-base leading-relaxed text-[#52504B]">
           Curadorias ordenadas por perfil de uso e especificações oficiais dos
-          fabricantes para ajudar na sua decisão de compra.
+          fabricantes — sem preços ou notas fabricadas.
         </p>
       </header>
 
@@ -60,10 +61,10 @@ export default async function RankingsPage({
         <Link
           href="/rankings"
           className={cn(
-            "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+            "font-mono-tech inline-flex min-h-[40px] items-center border px-3.5 text-[11px] uppercase tracking-[0.08em] transition-colors",
             !filtroValido
-              ? "border-teal-700 bg-teal-700 text-white"
-              : "border-slate-200 bg-white text-slate-700 hover:border-teal-400"
+              ? "border-[#111111] bg-[#111111] text-[#F7F5F0]"
+              : "border-[#D6D1C7] bg-white text-[#111111] hover:border-[#111111]"
           )}
         >
           Todas ({getRankingsPublicados().length})
@@ -77,10 +78,10 @@ export default async function RankingsPage({
               key={cat.slug}
               href={`/rankings?categoria=${cat.slug}`}
               className={cn(
-                "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                "font-mono-tech inline-flex min-h-[40px] items-center border px-3.5 text-[11px] uppercase tracking-[0.08em] transition-colors",
                 ativo
-                  ? "border-teal-700 bg-teal-700 text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-teal-400"
+                  ? "border-[#111111] bg-[#111111] text-[#F7F5F0]"
+                  : "border-[#D6D1C7] bg-white text-[#111111] hover:border-[#111111]"
               )}
             >
               {cat.nome} ({count})
@@ -89,7 +90,7 @@ export default async function RankingsPage({
         })}
       </nav>
 
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {rankings.map((ranking) => (
           <RankingCard key={ranking.id} ranking={ranking} />
         ))}

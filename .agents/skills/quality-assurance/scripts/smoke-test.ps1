@@ -33,6 +33,18 @@ try {
     "/headsets/melhor-headset-custo-beneficio",
     "/guias/como-escolher-air-fryer",
     "/comparativos/air-fryer-digital-ou-analogica",
+    "/comparar",
+    "/comparar/air-fryers-cesto-mondial-electrolux-oster-philips",
+    "/para",
+    "/para/apartamento-pequeno-cozinha-e-limpeza",
+    "/orcamento",
+    "/orcamento/air-fryers-entrada-intermediaria-e-oven",
+    "/alternativas",
+    "/alternativas/alternativas-samsung-galaxy-a55-5g",
+    "/analises",
+    "/analises/mondial-afn-50-bi-ficha-tecnica",
+    "/selecoes",
+    "/selecoes/volta-as-aulas-e-faculdade",
     "/buscar?q=air+fryer",
     "/sobre",
     "/contato",
@@ -110,6 +122,12 @@ try {
 
   $routes404 = @(
     "/casa-e-cozinha/melhores-smartwatches-custo-beneficio",
+    "/comparar/slug-inexistente-404",
+    "/para/slug-inexistente-404",
+    "/orcamento/slug-inexistente-404",
+    "/alternativas/slug-inexistente-404",
+    "/analises/slug-inexistente-404",
+    "/selecoes/slug-inexistente-404",
     "/rota-invalida-404"
   )
   foreach ($p in $routes404) {

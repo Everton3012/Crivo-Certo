@@ -2,17 +2,20 @@ export const DEFAULT_BRAND_NAME = "Crivo Certo"
 export const DEFAULT_BRAND_SHORT = "Crivo Certo"
 export const DEFAULT_BRAND_MONOGRAM = "CC"
 export const DEFAULT_BRAND_TAGLINE = "Boas escolhas passam pelo crivo."
-export const DEFAULT_BRAND_SUBTITLE = "Rankings e Guias · Brasil"
+export const DEFAULT_BRAND_SUBTITLE = "Caderno de Curadoria · Brasil"
 
 export const BRAND_COLORS = {
-  petrol: "#0F4C5C",
-  petrolDark: "#0A3844",
-  sage: "#2D6A4F",
-  cream: "#FAF8F4",
-  paper: "#FFFFFF",
-  linen: "#F2EFE9",
-  graphite: "#182026",
-  coral: "#C85A3A",
+  paper: "#F7F5F0",
+  white: "#FFFFFF",
+  stone: "#EDEAE2",
+  ink: "#111111",
+  deepInk: "#141413",
+  graphite: "#52504B",
+  rule: "#D6D1C7",
+  seal: "#A63429",
+  sealDark: "#8A2920",
+  sealSoft: "#F7EBE9",
+  positive: "#1B5E43",
 } as const
 
 export function getBrandName(

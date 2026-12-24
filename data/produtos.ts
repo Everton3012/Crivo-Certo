@@ -1,3 +1,4 @@
+import { linksAfiliados } from "@/data/links-afiliados"
 import type { OfertaAfiliado, ProdutoCatalogo } from "@/lib/validators/catalogo"
 
 function ofertasPadrao(termoBusca: string): OfertaAfiliado[] {
@@ -22,7 +23,7 @@ function ofertasPadrao(termoBusca: string): OfertaAfiliado[] {
 
 const DATA_CURADORIA = "2026-12-24"
 
-export const produtos: ProdutoCatalogo[] = [
+const produtosBase: ProdutoCatalogo[] = [
   // ===========================================================================
   // AIR FRYERS (10 modelos reais comercializados no Brasil)
   // ===========================================================================
@@ -1469,3 +1470,23 @@ export const produtos: ProdutoCatalogo[] = [
     atualizadoEm: DATA_CURADORIA,
   },
 ]
+
+export const produtos: ProdutoCatalogo[] = produtosBase.map((produto) => {
+  const mapaProduto = linksAfiliados[produto.id]
+  if (!mapaProduto) return produto
+
+  return {
+    ...produto,
+    ofertas: produto.ofertas.map((oferta) => {
+      if (oferta.urlAfiliado) return oferta
+      const urlConfigurada = mapaProduto[oferta.lojaId]?.trim()
+      if (!urlConfigurada) return oferta
+
+      return {
+        ...oferta,
+        urlAfiliado: urlConfigurada,
+        statusLink: "afiliado_configurado" as const,
+      }
+    }),
+  }
+})

@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { ChevronRight } from "lucide-react"
 
 export type BreadcrumbItem = {
   name: string
@@ -8,26 +7,28 @@ export type BreadcrumbItem = {
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Caminho de navegação" className="mb-4">
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[#4B5762]">
+    <nav aria-label="Caminho de navegação" className="mb-6">
+      <ol className="font-mono-tech flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] uppercase tracking-[0.08em] text-[#52504B]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1
           return (
-            <li key={item.path} className="inline-flex items-center gap-1.5">
+            <li key={item.path} className="inline-flex items-center gap-2">
               {idx > 0 && (
-                <ChevronRight
-                  className="size-3.5 text-[#66737F]"
-                  aria-hidden="true"
-                />
+                <span aria-hidden="true" className="text-[#8D877C]">
+                  /
+                </span>
               )}
               {isLast ? (
-                <span aria-current="page" className="font-semibold text-[#182026]">
+                <span
+                  aria-current="page"
+                  className="font-medium text-[#111111]"
+                >
                   {item.name}
                 </span>
               ) : (
                 <Link
                   href={item.path}
-                  className="hover:text-[#0F4C5C] hover:underline underline-offset-2"
+                  className="transition-colors hover:text-[#A63429] hover:underline underline-offset-4"
                 >
                   {item.name}
                 </Link>

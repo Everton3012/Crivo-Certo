@@ -131,3 +131,61 @@ export function buildFaqJsonLd(faq: FaqItem[]) {
     })),
   }
 }
+
+export function buildProductsItemListJsonLd(
+  params: {
+    name: string
+    path: string
+    produtos: ProdutoCatalogo[]
+  },
+  env: Record<string, string | undefined> = process.env
+) {
+  const pageUrl = absoluteUrl(params.path, env)
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: params.name,
+    url: pageUrl,
+    numberOfItems: params.produtos.length,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    itemListElement: params.produtos.map((produto, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: `${pageUrl}#produto-${produto.id}`,
+      item: {
+        "@type": "Product",
+        name: produto.nome,
+        brand: {
+          "@type": "Brand",
+          name: produto.marca,
+        },
+        model: produto.modelo,
+        description: produto.resumo,
+      },
+    })),
+  }
+}
+
+/**
+ * Product JSON-LD estritamente técnico para Análises Individuais:
+ * inclui marca, modelo e descrição verificável, sem offers.price, review ou aggregateRating inventados.
+ */
+export function buildProductAnalysisJsonLd(
+  produto: ProdutoCatalogo,
+  path: string,
+  env: Record<string, string | undefined> = process.env
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: produto.nome,
+    brand: {
+      "@type": "Brand",
+      name: produto.marca,
+    },
+    model: produto.modelo,
+    description: produto.resumo,
+    url: absoluteUrl(path, env),
+  }
+}

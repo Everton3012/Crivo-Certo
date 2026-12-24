@@ -1,84 +1,52 @@
-# DESIGN_SYSTEM.md — Sistema Visual do Crivo Certo
+# DESIGN_SYSTEM.md — Sistema Visual do Crivo Certo (Caderno Técnico · D-014)
 
-> Referência de marca e naming: [`BRAND_IDENTITY.md`](file:///c:/repositorios/afiliado-ml/BRAND_IDENTITY.md)  
-> Fonte de runtime: [`app/globals.css`](file:///c:/repositorios/afiliado-ml/app/globals.css) (Tailwind CSS v4) + shadcn/ui `radix-nova` (`components/ui/button.tsx`).
-
----
-
-## 1. Estratégia de Tema
-
-- **Modo Editorial Claro explícito (`color-scheme: light`)**: após a auditoria da Fase 4, o bloco `.dark` órfão em `app/globals.css` e as variantes `dark:` inoperantes em `components/ui/button.tsx` foram removidos para eliminar contradições com os cards e superfícies claras.
+> Decisão arquitetural: [`DECISIONS.md` (`D-014`)](file:///c:/repositorios/afiliado-ml/DECISIONS.md) · Direções originais: [`PREMIUM_DESIGN_DIRECTIONS.md`](file:///c:/repositorios/afiliado-ml/PREMIUM_DESIGN_DIRECTIONS.md)  
+> Fonte de runtime: [`app/globals.css`](file:///c:/repositorios/afiliado-ml/app/globals.css) (Tailwind CSS v4) + [`app/layout.tsx`](file:///c:/repositorios/afiliado-ml/app/layout.tsx) + [`components/ui/button.tsx`](file:///c:/repositorios/afiliado-ml/components/ui/button.tsx).
 
 ---
 
-## 2. Paleta de Cores e Tokens Semânticos
+## 1. Filosofia Visual (*Caderno Técnico* + Descoberta + Comparação Objetiva)
 
-| Token CSS | Valor Hex | Função |
-| :--- | :--- | :--- |
-| `--background` (`cream`) | `#FAF8F4` | Fundo principal editorial quente |
-| `--surface-subtle` (`linen`) | `#F2EFE9` | Bandas secundárias, barra de categorias, cabeçalhos de tabela |
-| `--card` / `--popover` | `#FFFFFF` | Cards de produto, rankings, painéis e modais |
-| `--foreground` (`graphite`) | `#182026` | Títulos, texto forte, rodapé e bloco de transparência |
-| `--muted-foreground` | `#4B5762` | Metadados, datas, fontes e legendas (**>= 7.0:1**) |
-| `--primary` (`petrol`) | `#0F4C5C` | Cor principal da marca (CTAs internos, links, foco, destaques) |
-| `--color-petrol-dark` | `#0A3844` | Hover de controles primários |
-| `--accent` | `#ECF4F0` | Fundo verde-sálvia suave para selos positivos/critérios |
-| `--accent-foreground` | `#1F4E3A` | Texto sobre `--accent` |
-| `--color-sage` | `#2D6A4F` | Verde-sálvia editorial (prós, critérios, selos) |
-| `--editorial-accent` (`coral`) | `#C85A3A` | Acento editorial discreto (posição `#1`, emblema, eyebrows) |
-| `--brand-tint` | `#E8F2F4` | Destaque suave azul-petróleo (navegação ativa, notas editoriais) |
-| `--border` | `#E5DFD5` | Divisórias e bordas quentes |
-| `--input` | `#C9C1B4` | Contornos de campos de formulário |
-| `--destructive` | `#B91C1C` | Erros de formulário e alertas críticos |
-
-### Botões Multilojas Equilibrados (`data/lojas.ts` + `AffiliateButton.tsx`)
-
-Para evitar o efeito "semáforo" (amarelo saturado + laranja + preto), cada loja usa base equilibrada com **ponto colorido identificador** e contraste WCAG AA+:
-
-- **Mercado Livre**: fundo `#FEF9E7`, texto `#182026`, borda `#DFC05B`, ponto `#D99B00`
-- **Shopee**: fundo `#FFF3EE`, texto `#9A3412`, borda `#EFA585`, ponto `#EA580C`
-- **Amazon Brasil**: fundo `#182026`, texto `#FFFFFF`, borda `#182026`, ponto `#F59E0B`
-- **Magazine Luiza (stand-by)**: fundo `#EEF5FF`, texto `#1E40AF`, borda `#93C5FD`, ponto `#2563EB`
-
-### Separação de Publicidade (AdSense)
-- Container neutro `bg-[#F2EFE9]/65 border-[#E5DFD5]` com rótulo uppercase `"Publicidade"` em `text-[#4B5762]`, wrapper `#ad-container-*` em **todos** os slots e margem vertical `my-8` afastando anúncios de botões de compra.
+- **Modo Editorial Claro único (`color-scheme: light`)**: papel e tinta com alto contraste, sem tema escuro órfão.
+- **Geometria de cantos vivos (`0–2px`)**: abolição de `rounded-2xl`, `rounded-full` em excesso, gradientes decorativos e sombras desnecessárias. A hierarquia nasce da **tipografia**, do **espaço em branco** e de **filetes estruturais (`1px` `#D6D1C7` e `2px` `#111111`)**.
+- **Distinção estrutural entre *matéria* e *objeto***: prosa e índices fluem em papel aberto (`#F7F5F0` / `#EDEAE2`); produtos aparecem em **Prancheta Técnica (`ProductVisual`)** com moldura branca `1px` `#111111`.
 
 ---
 
-## 3. Tipografia Editorial
+## 2. Paleta Oficial
 
-- **Headings / Editorial (`--font-editorial`, `.font-editorial`)**: **`Source Serif 4`** (`600`, `700`, `next/font/google`).
-- **UI e Corpo (`--font-sans-ui`)**: **`Plus Jakarta Sans`** (`next/font/google`).
-- **Monoespaçada (`--font-geist-mono`)**: **`Geist Mono`** (dados técnicos e `/admin`).
-- **Alinhamento numérico**: `tabular-nums` em posições, datas, contagens e tabelas.
-- **Medida de leitura**: `.editorial-prose` limitada a `max-w-[68ch]`, `text-[15px] leading-7 text-[#2C363F]`.
+| Token CSS | Nome | Hex | Uso | Contraste |
+| :--- | :--- | :--- | :--- | :--- |
+| `--background` (`paper`) | **Papel Algodão** | `#F7F5F0` | Fundo principal editorial | Base |
+| `--surface-subtle` (`stone`) | **Pedra** | `#EDEAE2` | Bandas de descoberta, checklists, zonas de anúncio | Base alternada |
+| `--card` | **Branco Puro** | `#FFFFFF` | Prancheta de produto, matrizes comparativas, inputs | Superfície de dados |
+| `--foreground` (`ink`) | **Nanquim** | `#111111` | Títulos, regras fortes `2px`, CTAs primários | `> 17:1` (AAA) |
+| `--color-deep-ink` | **Tinta Profunda** | `#141413` | Manifesto editorial, placar A × B, rodapé expediente | Fundo escuro |
+| `--muted-foreground` (`graphite`) | **Grafite Editorial** | `#52504B` | Metadados, rubricas, legendas, fontes | `> 7.4:1` (AAA) |
+| `--border` (`rule`) | **Filete** | `#D6D1C7` | Divisórias horizontais e verticais `1px` | Hairline |
+| `--editorial-accent` (`seal`) | **Vermelho-Lacre** | `#A63429` | Acento editorial único (`#01`, vereditos, foco, rubrica principal) | `> 6.2:1` (AA+) |
+| Positivo técnico | **Verde Editorial** | `#1B5E43` | Marcadores `+ Pontos fortes` e status ativo | `> 7.3:1` (AAA) |
 
----
+### Botões Multilojas (`data/lojas.ts` + `AffiliateButton.tsx`)
+- Ações monocromáticas limpas (`bg-white border-[#111111]/[#B8B2A6] text-[#111111] hover:bg-[#111111] hover:text-[#F7F5F0]`), `rounded-[2px]`, `min-h-[44px]` no mobile, micro-quadrado identificador de `6px` por loja e seta `↗`. Zero competição visual de botões coloridos gritantes.
 
-## 4. `ProductVisual` Diferenciado por Categoria
-
-Quando não há foto oficial autorizada (`produto.imagem`), `components/products/ProductVisual.tsx` renderiza **5 temas técnicos distintos** (sempre rotulados como *"Ilustração técnica · Dados do fabricante"*):
-1. **Cozinha** (`casa-e-cozinha`): creme/terracota suave + coral `#C85A3A`.
-2. **Casa** (`eletrodomesticos`): verde-sálvia suave + `#2D6A4F`.
-3. **Tecnologia** (`celulares`, `informatica`, `tecnologia`): blueprint azul-petróleo + `#0F4C5C`.
-4. **Periféricos** (`teclados`, `mouses`, `headsets`): grafite técnico `#182026` + texto claro.
-5. **Ferramentas** (`ferramentas`, futuro): areia industrial + ocre `#8A5A12`.
-
----
-
-## 5. Ergonomia, Acessibilidade e Estados Interativos
-
-- **Alvos de toque mobile**: `min-h-[44px]` em controles primários (`AffiliateButton`, botões de busca/menu no `SiteHeader`, `SearchForm size="lg"`, `CookieConsentManager`).
-- **Âncoras sob cabeçalho sticky**: `scroll-mt-32` (`128px`) em rankings e guias; `AdSidebar` em `sticky top-32`.
-- **Rota ativa**: `aria-current="page"` e destaque visual no `SiteHeader`.
-- **Foco visível**: `focus-visible:ring-2 focus-visible:ring-[#0F4C5C]` em links, botões e `FaqAccordion`.
-- **Contraste WCAG AA**: nenhum uso de `text-slate-400` ou `placeholder:text-slate-400` em texto legível sobre fundos claros.
+### Separação Publicidade (Google AdSense)
+- `AdSlot.tsx`: faixa neutra delimitada por filetes (`border-y border-[#D6D1C7] bg-[#EDEAE2]/55 my-10 py-4`), rótulo `"PUBLICIDADE"` em `IBM Plex Mono` `10px` uppercase e `min-h` reservado.
 
 ---
 
-## 6. Componentes Base Padronizados
+## 3. Tipografia (`next/font/google`)
 
-- Marca: `BrandLogo` (`primary`, `horizontal`, `compact`, `mono`, `icon`)
-- Layout: `SiteHeader` (2 camadas + gaveta tablet de busca), `SiteFooter` (grafite `#182026`), `SearchForm`, `Breadcrumbs`
-- Editorial e Rankings: `RankingCard`, `ProductRankingCard`, `ProductVisual`, `ComparisonTable`, `FaqAccordion`
-- Monetização e Privacidade: `AffiliateButton`, `AffiliateDisclosureBanner`, `AdSlot`, `AdBanner`, `AdInFeed`, `AdInArticle`, `AdSidebar`, `CookieConsentManager`
+- **Display & Títulos (`.font-editorial`)**: **`Newsreader`** (`400`, `500`, `600`, `700`, normal e *itálico* para vereditos e citações).
+- **UI & Corpo (`--font-sans`)**: **`IBM Plex Sans`** (`400`, `500`, `600`, `700`).
+- **Rubricas, Specs, Índices & Unidades (`.font-mono-tech`, `.rubric`)**: **`IBM Plex Mono`** (`400`, `500`, `600`, `tabular-nums`, `11px` uppercase tracking `0.1em`).
+- **Largura de leitura (`.editorial-prose`)**: `max-w-[65ch]`, `16px`, `leading-[1.78]`, `h2` com filete superior `1px` `#111111`.
+
+---
+
+## 4. Componentes Base da Onda 1
+
+- **Marca**: `BrandLogo` (`primary`, `horizontal`, `compact`, `mono`, `icon`), `app/icon.tsx`, `app/apple-icon.tsx`, `app/manifest.ts`, `app/opengraph-image.tsx`.
+- **Navegação**: `SiteHeader` (1 linha `56px` + Mega-Painel *Explorar* + drawer mobile em 3 abas), `SearchOverlay` (`Ctrl K` + busca instantânea + atalhos por necessidade), `SiteFooter` (expediente `#141413`).
+- **Comparação e Produtos**: `ProductVisual` (Prancheta Técnica sem gradientes), `ComparisonTable` (toggle *"Mostrar somente diferenças"*, seleção de até 4 finalistas e barras proporcionais factuais via `lib/rankings/spec-scales.ts`), `ComparisonMatrixAB` (toggle *"Mostrar somente diferenças"* + seletor mobile `A × B / Só A / Só B`), `ProductRankingCard` (`detailed` para Top 10 e `compact` para Top 5), `RankingCard`.
+- **SEO, Monetização e LGPD**: `Breadcrumbs` (trilha mono `/`), `FaqAccordion` (filetes sem cards), `AffiliateButton`, `AffiliateDisclosureBanner`, `AdSlot` + wrappers (`AdBanner`, `AdInFeed`, `AdInArticle`, `AdSidebar sticky top-24`), `CookieConsentManager`.

@@ -17,26 +17,33 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          borderRadius: "40px",
-          background: `linear-gradient(145deg, ${BRAND_COLORS.petrol} 0%, ${BRAND_COLORS.petrolDark} 100%)`,
+          borderRadius: "12px",
+          background: BRAND_COLORS.ink,
         }}
       >
-        <svg width="128" height="128" viewBox="0 0 40 40" fill="none">
-          <path
-            d="M20 6L32 13V27L20 34L8 27V13L20 6Z"
-            fill="rgba(250,248,244,0.08)"
-            stroke={BRAND_COLORS.cream}
-            strokeWidth="1.6"
-            strokeOpacity="0.45"
+        <svg width="136" height="136" viewBox="0 0 36 36" fill="none">
+          <rect
+            x="3"
+            y="3"
+            width="30"
+            height="30"
+            stroke={BRAND_COLORS.paper}
+            strokeWidth="1.2"
+            strokeOpacity="0.32"
           />
           <path
-            d="M13.5 20.5L18.2 25.2L27 15.2"
-            stroke={BRAND_COLORS.cream}
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            d="M9.5 18.5L15 24L26 12"
+            stroke={BRAND_COLORS.paper}
+            strokeWidth="2.8"
+            strokeLinecap="square"
           />
-          <circle cx="29.5" cy="10.5" r="3" fill={BRAND_COLORS.coral} />
+          <rect
+            x="24"
+            y="23"
+            width="5.2"
+            height="5.2"
+            fill={BRAND_COLORS.seal}
+          />
         </svg>
       </div>
     ),

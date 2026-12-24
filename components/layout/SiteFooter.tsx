@@ -10,36 +10,34 @@ export function SiteFooter() {
   const anoAtual = new Date().getFullYear()
 
   return (
-    <footer className="mt-16 border-t border-[#26323B] bg-[#182026] text-[#D8DEE4]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
+    <footer className="mt-20 border-t-2 border-[#111111] bg-[#141413] text-[#D6D1C7]">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4 lg:border-r lg:border-white/15 lg:pr-8">
             <Link
               href="/"
-              className="inline-flex rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C85A3A]"
+              className="inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A63429]"
             >
               <BrandLogo variant="mono" tone="dark" />
             </Link>
-            <p className="mt-3 text-xs font-semibold tracking-wide text-[#F6A48B]">
-              {SITE_TAGLINE}
+            <p className="font-editorial mt-4 text-lg italic leading-snug text-[#F7F5F0]">
+              &ldquo;{SITE_TAGLINE}&rdquo;
             </p>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#BAC4CD]">
-              Portal editorial independente de recomendações, rankings e guias
-              de compra para o mercado brasileiro. Conteúdo baseado em
-              especificações oficiais de fabricantes.
+            <p className="mt-3 text-sm leading-relaxed text-[#B5B0A6]">
+              Caderno editorial independente de recomendações, comparações
+              objetivas e guias práticos para o Brasil. Conteúdo fundamentado em
+              especificações oficiais dos fabricantes.
             </p>
           </div>
 
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#FAF8F4]">
-              Rankings Populares
-            </h2>
-            <ul className="mt-3.5 space-y-2.5 text-sm text-[#BAC4CD]">
+          <div className="lg:col-span-3">
+            <h2 className="rubric text-[#F7F5F0]">Rankings em destaque</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#B5B0A6]">
               {rankings.map((rank) => (
                 <li key={rank.id}>
                   <Link
                     href={`/${rank.categoriaSlug}/${rank.slug}`}
-                    className="transition-colors hover:text-white hover:underline underline-offset-2"
+                    className="transition-colors hover:text-[#F7F5F0] hover:underline underline-offset-4"
                   >
                     {rank.titulo}
                   </Link>
@@ -48,16 +46,14 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#FAF8F4]">
-              Categorias
-            </h2>
-            <ul className="mt-3.5 space-y-2.5 text-sm text-[#BAC4CD]">
+          <div className="lg:col-span-2">
+            <h2 className="rubric text-[#F7F5F0]">Categorias</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#B5B0A6]">
               {categorias.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     href={`/${cat.slug}`}
-                    className="transition-colors hover:text-white hover:underline underline-offset-2"
+                    className="transition-colors hover:text-[#F7F5F0] hover:underline underline-offset-4"
                   >
                     {cat.nome}
                   </Link>
@@ -66,39 +62,29 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/categorias"
-                  className="font-semibold text-[#F6A48B] transition-colors hover:text-white hover:underline underline-offset-2"
+                  className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#E6887D] transition-colors hover:text-white"
                 >
-                  Ver todas as categorias →
+                  Ver todas →
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#FAF8F4]">
-              Institucional e Legal
-            </h2>
-            <ul className="mt-3.5 space-y-2.5 text-sm text-[#BAC4CD]">
+          <div className="lg:col-span-3">
+            <h2 className="rubric text-[#F7F5F0]">Expediente & Legal</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#B5B0A6]">
               <li>
                 <Link
                   href="/sobre"
-                  className="transition-colors hover:text-white hover:underline underline-offset-2"
+                  className="transition-colors hover:text-[#F7F5F0] hover:underline underline-offset-4"
                 >
-                  Sobre nós
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contato"
-                  className="transition-colors hover:text-white hover:underline underline-offset-2"
-                >
-                  Contato
+                  Sobre o {SITE_NAME}
                 </Link>
               </li>
               <li>
                 <Link
                   href="/politica-editorial"
-                  className="transition-colors hover:text-white hover:underline underline-offset-2"
+                  className="transition-colors hover:text-[#F7F5F0] hover:underline underline-offset-4"
                 >
                   Política Editorial
                 </Link>
@@ -106,15 +92,23 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/divulgacao-de-afiliados"
-                  className="transition-colors hover:text-white hover:underline underline-offset-2"
+                  className="transition-colors hover:text-[#F7F5F0] hover:underline underline-offset-4"
                 >
                   Divulgação de Afiliados
                 </Link>
               </li>
               <li>
                 <Link
+                  href="/contato"
+                  className="transition-colors hover:text-[#F7F5F0] hover:underline underline-offset-4"
+                >
+                  Contato
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/politica-de-privacidade"
-                  className="transition-colors hover:text-white hover:underline underline-offset-2"
+                  className="transition-colors hover:text-[#F7F5F0] hover:underline underline-offset-4"
                 >
                   Política de Privacidade
                 </Link>
@@ -122,7 +116,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/politica-de-cookies"
-                  className="transition-colors hover:text-white hover:underline underline-offset-2"
+                  className="transition-colors hover:text-[#F7F5F0] hover:underline underline-offset-4"
                 >
                   Política de Cookies
                 </Link>
@@ -130,7 +124,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/termos-de-uso"
-                  className="transition-colors hover:text-white hover:underline underline-offset-2"
+                  className="transition-colors hover:text-[#F7F5F0] hover:underline underline-offset-4"
                 >
                   Termos de Uso
                 </Link>
@@ -139,15 +133,15 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-[#BAC4CD] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-[#B5B0A6] sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-3xl leading-relaxed">
-            © {anoAtual} {SITE_NAME}. Links de lojas parceiras (Mercado Livre,
+            © {anoAtual} {SITE_NAME}. Links para lojas parceiras (Mercado Livre,
             Shopee e Amazon) podem gerar comissão de afiliado sem custo extra
-            para você. Valores e estoques são definidos exclusivamente por cada
-            lojista.
+            para você. Valores e disponibilidade são definidos exclusivamente
+            por cada lojista.
           </p>
           <CookiePreferencesButton
-            className="h-auto p-0 text-xs font-semibold text-[#F6A48B] hover:text-white"
+            className="h-auto p-0 font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#E6887D] hover:text-white"
             label="Preferências de cookies"
           />
         </div>

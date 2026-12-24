@@ -40,15 +40,15 @@ export function AdSlot({
         <aside
           aria-label="Espaço reservado para publicidade (modo desenvolvimento)"
           className={cn(
-            "my-8 flex flex-col items-center justify-center rounded-xl border border-dashed border-[#C9C1B4] bg-[#F2EFE9]/70 px-4 py-6 text-center text-xs text-[#4B5762]",
+            "my-10 flex flex-col items-center justify-center border-y border-dashed border-[#B8B2A6] bg-[#EDEAE2]/65 px-4 py-6 text-center text-xs text-[#52504B]",
             minHeightClass,
             className
           )}
         >
-          <span className="font-semibold uppercase tracking-wider text-[#2C363F]">
+          <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111111]">
             Publicidade · Preview Dev
           </span>
-          <span className="mt-1 font-mono text-[11px] text-[#4B5762]">
+          <span className="font-mono-tech mt-1 text-[11px] text-[#52504B]">
             slotKey: {slotKey}
           </span>
         </aside>
@@ -62,11 +62,11 @@ export function AdSlot({
     <aside
       aria-label="Publicidade"
       className={cn(
-        "my-8 overflow-hidden rounded-xl border border-[#E5DFD5] bg-[#F2EFE9]/65 px-3 py-2.5",
+        "my-10 overflow-hidden border-y border-[#D6D1C7] bg-[#EDEAE2]/55 px-3 py-4",
         className
       )}
     >
-      <div className="mb-1.5 text-center text-[11px] font-semibold uppercase tracking-wider text-[#4B5762]">
+      <div className="font-mono-tech mb-2 text-center text-[10px] font-medium uppercase tracking-[0.14em] text-[#52504B]">
         Publicidade
       </div>
       <div className={cn("flex w-full items-center justify-center", minHeightClass)}>

@@ -1,33 +1,34 @@
 # NEXT_STEPS.md — Próximos Passos Priorizados (Crivo Certo)
 
-> **Próxima tarefa recomendada**: **`NS-001`** (checkpoint Git, mediante autorização do usuário), seguida imediatamente por **`NS-002`** (exploração de 3 direções visuais para o redesign premium).
+> **Próxima tarefa recomendada**: **`NS-005`** (colar seus links reais de afiliado em [`data/links-afiliados.ts`](file:///c:/repositorios/afiliado-ml/data/links-afiliados.ts) seguindo [`AFFILIATE_LINK_MAP.md`](file:///c:/repositorios/afiliado-ml/AFFILIATE_LINK_MAP.md)), acompanhada de revisão visual no navegador (`NS-003`) e verificação INPI/Registro.br (`NS-007`) antes do commit e deploy na Vercel (`NS-008`).
 
 ---
 
 ### NS-001 — Checkpoint Git do trabalho acumulado (Missão 4.0 + Ecossistema de Skills)
 - **Prioridade**: P0
-- **Status**: AGUARDANDO AUTORIZAÇÃO DO USUÁRIO
-- **Dependências**: Revisão do usuário sobre as mudanças não commitadas no working tree.
+- **Status**: CONCLUÍDO (TESTADO)
+- **Dependências**: Nenhuma.
 - **Skills recomendadas**: `project-continuity`
-- **Arquivos relevantes**: working tree inteiro (`git status --short`).
+- **Arquivos relevantes**: histórico Git (`21fbdf6`).
 - **Critérios de aceitação**:
-  - [ ] Usuário autoriza criar commit local (ou branch) separando Missão 4.0 e ecossistema de Skills.
-  - [ ] Nenhum segredo (`.env.local`) entra no commit.
-  - [ ] Working tree limpo antes de iniciar `NS-002` (facilita rollback seguro).
-- **Notas / Evidências**: nenhum `git commit` nem `git push` foi executado automaticamente.
+  - [x] Commit criado pelo usuário (`21fbdf6 feat: Add Visual QA Report and enhance brand integration`).
+  - [x] Nenhum segredo (`.env.local`) commitado.
+  - [x] Working tree limpo antes de iniciar `NS-002`.
+- **Notas / Evidências**: confirmado via `git log --oneline -3` e `git status --short` em `2026-12-24`.
 
-### NS-002 — Redesign premium (3 direções visuais → escolha → implementação)
+### NS-002 — Redesign premium (3 direções visuais → escolha → Onda 1)
 - **Prioridade**: P1
-- **Status**: PENDENTE
-- **Dependências**: `NS-001` (recomendado) e aprovação explícita de uma direção visual pelo usuário (`D-013`).
+- **Status**: ONDA 1 IMPLEMENTADA E TESTADA EM GATES TÉCNICOS (QA VISUAL REAL EM `NS-003`)
+- **Dependências**: Inspeção visual em navegador real (`NS-003`) para validação estética final.
 - **Skills recomendadas**: `premium-product-design`, `design-system`, `frontend-design`, `responsive-design`, `conversion-design`, `quality-assurance`
-- **Arquivos relevantes**: `app/globals.css`, `app/layout.tsx`, `app/page.tsx`, `app/[categoria]/[slug]/page.tsx`, `app/guias/[slug]/page.tsx`, `app/comparativos/[slug]/page.tsx`, `components/layout/`, `components/products/ProductVisual.tsx`, `components/rankings/`, `DECISIONS.md`
+- **Arquivos relevantes**: `PREMIUM_DESIGN_DIRECTIONS.md`, `DESIGN_SYSTEM.md`, `REDESIGN_REPORT.md`, `app/globals.css`, `app/layout.tsx`, `app/page.tsx`, `app/[categoria]/[slug]/page.tsx`, `app/guias/[slug]/page.tsx`, `app/comparativos/[slug]/page.tsx`, `components/layout/`, `components/search/SearchOverlay.tsx`, `components/products/ProductVisual.tsx`, `components/rankings/`, `components/comparativos/ComparisonMatrixAB.tsx`, `lib/rankings/spec-scales.ts`, `DECISIONS.md`
 - **Critérios de aceitação**:
-  - [ ] Auditoria honesta dos problemas visuais atuais + brief criativo.
-  - [ ] 3 direções visuais distintas apresentadas antes de qualquer alteração em CSS/React.
-  - [ ] Direção escolhida registrada como novo ADR em `DECISIONS.md`.
-  - [ ] Implementação passa no checklist anti-"template de IA", em `tsc`/`lint`/`test`/`build` e em `smoke-test.ps1`.
-- **Notas / Evidências**: paleta/tipografia atuais são substituíveis (`D-013`).
+  - [x] Auditoria honesta dos problemas visuais atuais + pesquisa de referências reais + brief criativo (`PREMIUM_DESIGN_DIRECTIONS.md`, `2026-12-24`).
+  - [x] 3 direções visuais distintas apresentadas antes de qualquer alteração em CSS/React (`PREMIUM_DESIGN_DIRECTIONS.md`, `2026-12-24`).
+  - [x] Direção escolhida pelo usuário (Opção 4 — Síntese Recomendada) registrada como ADR `D-014` em `DECISIONS.md` (`2026-12-24`).
+  - [x] Implementação da Onda 1 aprovada no checklist anti-"template de IA", em `tsc` (`EXIT 0`), `lint` (`EXIT 0`), `npm test` (`37/37`), `npm run build` (`56/56`) e `smoke-test.ps1` (`FAILURES COUNT: 0`, `2026-12-24`).
+  - [ ] Confirmação visual em navegador real (`320/390/768/1023/1440px` — rastreada em `NS-003`).
+- **Notas / Evidências**: zero `rounded-xl/2xl/full`, zero gradientes decorativos e zero sombras nos 9 arquivos principais; build e smoke test verdes em `2026-12-24`.
 
 ### NS-003 — QA visual real em navegador (`320px`, `390px`, `768px`, `1023px`, `1440px`)
 - **Prioridade**: P1
@@ -41,41 +42,42 @@
   - [ ] `VISUAL_QA_REPORT.md` atualizado com evidências reais.
 - **Notas / Evidências**: bloqueio atual confirmado (`Test-Path "$env:LOCALAPPDATA\Google\Chrome\User Data\DevToolsActivePort"` → `False`).
 
-### NS-004 — Ampliação de formatos editoriais de conteúdo
+### NS-004 — Ampliação de formatos editoriais de conteúdo (Ondas 2 e 3)
 - **Prioridade**: P1
-- **Status**: PENDENTE
-- **Dependências**: ADR de modelagem e checagem de colisão de rotas com `[categoria]`; preferencialmente após direção visual de `NS-002`.
+- **Status**: CONCLUÍDO (TESTADO)
+- **Dependências**: Nenhuma.
 - **Skills recomendadas**: `content-experiences`, `seo-editorial`, `nextjs-architecture`, `quality-assurance`
-- **Arquivos relevantes**: `.agents/skills/content-experiences/references/formats.md`, `lib/validators/catalogo.ts`, `lib/catalogo.ts`, `app/sitemap.ts`, `data/`, `tests/catalogo.test.ts`, `DECISIONS.md`
+- **Arquivos relevantes**: `DECISIONS.md` (`D-015`), `lib/validators/catalogo.ts`, `data/experiencias.ts`, `lib/catalogo.ts`, `lib/seo/jsonld.ts`, `components/comparativos/MultiComparisonMatrix.tsx`, `app/comparar/`, `app/para/`, `app/orcamento/`, `app/alternativas/`, `app/analises/`, `app/selecoes/`, `app/sitemap.ts`, `tests/experiencias.test.ts`
 - **Critérios de aceitação**:
-  - [ ] Novo ADR define quais dos 7 formatos faltantes entram primeiro (ex.: comparação múltipla, por necessidade, alternativas, análise individual).
-  - [ ] Schemas Zod v4, helpers, rotas sem colisão com `[categoria]`, sitemap e testes adicionados.
-  - [ ] Layouts visualmente distintos do template de ranking padrão e zero dados fabricados.
-- **Notas / Evidências**: atualmente apenas `Ranking`, `GuiaCompra` e `Comparativo` (A vs B) estão modelados.
+  - [x] Novo ADR (`D-015`) definiu os 6 formatos faltantes e seus prefixos sem colisão com `[categoria]`.
+  - [x] Schemas Zod v4, helpers, 18 rotas estáticas/SSG (6 índices + 12 páginas publicadas), sitemap, busca, Mega-Painel e testes (`tests/experiencias.test.ts`) adicionados.
+  - [x] Layouts visualmente distintos no sistema *Caderno Técnico* (`NEW_FORMAT_SMELL_HITS=0`) e zero dados fabricados (`43/43` testes, build `74/74`, smoke test `FAILURES COUNT: 0`).
+- **Notas / Evidências**: concluído e validado em `2026-12-24`; todos os 10 formatos editoriais de `content-experiences` estão ativos.
 
 ### NS-005 — Cadastro de links reais de afiliados e credenciais de provedores
 - **Prioridade**: P1
-- **Status**: PENDENTE DE DADOS / CREDENCIAIS
+- **Status**: PENDENTE DE DADOS / CREDENCIAIS (INFRAESTRUTURA E MAPA PRONTOS)
 - **Dependências**: Contas aprovadas pelo proprietário (Mercado Livre, Shopee, Amazon Associados).
 - **Skills recomendadas**: `affiliate-integrations`, `vercel-operations`
-- **Arquivos relevantes**: `data/produtos.ts`, `data/lojas.ts`, `.env.example`, `ENV_SETUP_GUIDE.md`, `AFFILIATE_AUTOMATION.md`
+- **Arquivos relevantes**: `AFFILIATE_LINK_MAP.md`, `data/links-afiliados.ts`, `data/affiliate-links-template.csv`, `data/produtos.ts`, `data/lojas.ts`, `.env.example`, `ENV_SETUP_GUIDE.md`
 - **Critérios de aceitação**:
-  - [ ] Links reais importados/validados (CSV ou manual) com `statusLink: "afiliado_configurado"`.
-  - [ ] `auditarLinksAfiliados()` confirma zero links inválidos e cobertura atualizada.
-  - [ ] Credenciais opcionais (`SHOPEE_APP_ID`/`SECRET`, `AMAZON_ASSOCIATE_TAG`) configuradas em `.env.local` / Vercel sem expor segredos.
-- **Notas / Evidências**: atualmente `0/141` ofertas possuem `urlAfiliado` real.
+  - [x] Mapa central simplificado (`data/links-afiliados.ts`), planilha CSV modelo (`141` linhas validadas) e guia `AFFILIATE_LINK_MAP.md` entregues (`2026-12-24`).
+  - [ ] Links reais colados em `data/links-afiliados.ts` (ou importados via CSV) com `statusLink: "afiliado_configurado"`.
+  - [ ] `auditarLinksAfiliados()` confirma cobertura atualizada e zero links inválidos.
+  - [ ] Credenciais opcionais (`AMAZON_ASSOCIATE_TAG`, `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG`, `SHOPEE_APP_ID`/`SECRET`) configuradas em `.env.local` / Vercel sem expor segredos.
+- **Notas / Evidências**: atualmente `0/141` ofertas possuem `urlAfiliado` real; basta colar os links no arquivo único `data/links-afiliados.ts` e rodar `npm test`.
 
 ### NS-006 — Atualização controlada de segurança (`next` e `zod`)
 - **Prioridade**: P1
-- **Status**: AGUARDANDO DECISÃO DO USUÁRIO
-- **Dependências**: Aprovação do usuário para alterar versões em `package.json`.
+- **Status**: CONCLUÍDO (TESTADO)
+- **Dependências**: Nenhuma.
 - **Skills recomendadas**: `quality-assurance`, `vercel-operations`
 - **Arquivos relevantes**: `package.json`, `package-lock.json`, `VERCEL_DEPLOYMENT.md`
 - **Critérios de aceitação**:
-  - [ ] Upgrade controlado de `next` (`16.2.4` → `16.5.3`) e `zod` (`4.3.6` → `>=4.6.6`) avaliado e retestado.
-  - [ ] `npm audit --omit=dev`, `tsc`, `lint`, `npm test` e `npm run build` executados com evidências.
-  - [ ] Nenhum upgrade `--force` cego.
-- **Notas / Evidências**: advisories registrados na auditoria anterior em `VERCEL_DEPLOYMENT.md`.
+  - [x] Upgrade controlado executado: `next` (`16.2.4` → `16.5.3`), `eslint-config-next` (`16.2.4` → `16.5.3`) e `zod` (`4.3.6` → `4.6.7`).
+  - [x] `npm audit --omit=dev` (`found 0 vulnerabilities`), `tsc` (`EXIT 0`), `lint` (`EXIT 0`), `npm test` (`43/43`) e `npm run build` (`74/74`) executados com evidências (`2026-12-24`).
+  - [x] Nenhum upgrade `--force` cego.
+- **Notas / Evidências**: `found 0 vulnerabilities` confirmado em `2026-12-24` (além de trazer correções upstream do Turbopack no Next.js `16.5.3`).
 
 ### NS-007 — Verificação oficial da marca no INPI e domínio no Registro.br
 - **Prioridade**: P1

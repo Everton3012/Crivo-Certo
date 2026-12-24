@@ -8,6 +8,12 @@ const ALLOWED_STATIC_PATHS = new Set([
   "/categorias",
   "/guias",
   "/comparativos",
+  "/comparar",
+  "/para",
+  "/orcamento",
+  "/alternativas",
+  "/analises",
+  "/selecoes",
   "/sitemap.xml",
 ])
 
