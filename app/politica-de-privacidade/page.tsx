@@ -1,0 +1,106 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
+import { JsonLd } from "@/components/seo/JsonLd"
+import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+
+export const metadata: Metadata = {
+  title: "Política de Privacidade",
+  description:
+    "Saiba como o Afiliados ML trata dados de navegação, cookies, métricas de uso, links de afiliados e publicidade de terceiros em conformidade com a LGPD.",
+  alternates: { canonical: "/politica-de-privacidade" },
+}
+
+export default function PoliticaPrivacidadePage() {
+  const emailContato = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim()
+  const breadcrumbs = [
+    { name: "Início", path: "/" },
+    { name: "Política de Privacidade", path: "/politica-de-privacidade" },
+  ]
+
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
+      <Breadcrumbs items={breadcrumbs} />
+
+      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+        Política de Privacidade
+      </h1>
+      <p className="mt-2 text-xs text-slate-500">
+        Última atualização: 24/12/2026
+      </p>
+
+      <div className="editorial-prose mt-6 space-y-4">
+        <p>
+          Esta Política de Privacidade descreve como o{" "}
+          <strong>Afiliados ML</strong> lida com informações relacionadas à
+          sua navegação, em alinhamento com a Lei Geral de Proteção de Dados
+          Pessoais (LGPD — Lei nº 13.709/2018).
+        </p>
+
+        <h2>1. Dados que podemos coletar</h2>
+        <p>
+          Não exigimos cadastro nem coletamos dados financeiros ou documentos
+          pessoais dos visitantes. Durante a navegação podem ser tratados dados
+          técnicos padrão (como tipo de navegador, páginas acessadas, origem da
+          visita e endereço IP anonimizado) exclusivamente para segurança,
+          desempenho e métricas agregadas.
+        </p>
+
+        <h2>2. Cookies, Analytics e Consent Mode</h2>
+        <p>
+          Utilizamos armazenamento local para registrar sua escolha de
+          consentimento de cookies. Ferramentas de análise como Google Analytics
+          4 (quando ativadas) operam com Google Consent Mode v2 em estado padrão
+          negado até sua autorização. Saiba mais em{" "}
+          <Link
+            href="/politica-de-cookies"
+            className="font-medium text-teal-800 underline underline-offset-2"
+          >
+            Política de Cookies
+          </Link>
+          .
+        </p>
+
+        <h2>3. Publicidade de terceiros (Google AdSense)</h2>
+        <p>
+          Quando o Google AdSense estiver configurado e ativo no portal, o
+          Google e fornecedores terceiros poderão utilizar cookies para veicular
+          anúncios com base em visitas anteriores a este ou a outros sites,
+          respeitando suas escolhas de privacidade e consentimento. Você pode
+          gerenciar preferências de anúncios personalizados diretamente nas
+          configurações de anúncios da sua conta Google.
+        </p>
+
+        <h2>4. Links externos e programas de afiliados</h2>
+        <p>
+          Ao clicar em botões de lojas parceiras (Mercado Livre, Shopee, Amazon
+          e outras), você será redirecionado para sites externos com políticas
+          de privacidade próprias. Recomenda-se consultar as políticas da
+          respectiva loja antes de fornecer dados pessoais ou realizar compras.
+        </p>
+
+        <h2>5. Seus direitos (LGPD)</h2>
+        <p>
+          Nos termos da LGPD, você pode solicitar informações sobre eventual
+          tratamento de dados, revogar consentimentos (incluindo preferências de
+          cookies) e pedir esclarecimentos pelos canais informados em{" "}
+          <Link
+            href="/contato"
+            className="font-medium text-teal-800 underline underline-offset-2"
+          >
+            Contato
+          </Link>
+          {emailContato ? ` (${emailContato})` : ""}.
+        </p>
+
+        <h2>6. Atualizações desta política</h2>
+        <p>
+          Esta política poderá ser atualizada para refletir melhorias técnicas,
+          novas integrações ou exigências legais. A data da revisão mais recente
+          permanecerá indicada no topo da página.
+        </p>
+      </div>
+    </article>
+  )
+}

@@ -1,0 +1,137 @@
+const PUBLISHER_ID_REGEX = /^ca-pub-\d{16}$/
+const SLOT_ID_REGEX = /^\d{6,20}$/
+
+export type AdSlotKey =
+  | "home_mid"
+  | "home_feed"
+  | "ranking_top"
+  | "ranking_infeed"
+  | "ranking_bottom"
+  | "article_inarticle"
+  | "sidebar"
+
+export type AdSenseConfig = {
+  enabled: boolean
+  publisherId: string | null
+  adsTxtPublisherId: string | null
+  isConfigured: boolean
+  devPreview: boolean
+  slots: Record<AdSlotKey, string | null>
+}
+
+function sanitizePublisherId(raw?: string): string | null {
+  if (!raw) return null
+  const value = raw.trim()
+  return PUBLISHER_ID_REGEX.test(value) ? value : null
+}
+
+function sanitizeSlotId(raw?: string): string | null {
+  if (!raw) return null
+  const value = raw.trim()
+  return SLOT_ID_REGEX.test(value) ? value : null
+}
+
+export function getAdSenseConfig(
+  env: Record<string, string | undefined> = process.env
+): AdSenseConfig {
+  const enabled = env.NEXT_PUBLIC_ADSENSE_ENABLED === "true"
+  const publisherId = sanitizePublisherId(env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID)
+  const isConfigured = Boolean(enabled && publisherId)
+  const adsTxtPublisherId = publisherId
+    ? publisherId.replace(/^ca-/, "")
+    : null
+  const devPreview =
+    env.NODE_ENV !== "production" &&
+    env.NEXT_PUBLIC_ADSENSE_DEV_PREVIEW === "true"
+
+  return {
+    enabled,
+    publisherId,
+    adsTxtPublisherId,
+    isConfigured,
+    devPreview,
+    slots: {
+      home_mid: sanitizeSlotId(env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID),
+      home_feed: sanitizeSlotId(env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_FEED),
+      ranking_top: sanitizeSlotId(env.NEXT_PUBLIC_ADSENSE_SLOT_RANKING_TOP),
+      ranking_infeed: sanitizeSlotId(
+        env.NEXT_PUBLIC_ADSENSE_SLOT_RANKING_INFEED
+      ),
+      ranking_bottom: sanitizeSlotId(
+        env.NEXT_PUBLIC_ADSENSE_SLOT_RANKING_BOTTOM
+      ),
+      article_inarticle: sanitizeSlotId(
+        env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE_INARTICLE
+      ),
+      sidebar: sanitizeSlotId(env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR),
+    },
+  }
+}
+
+export function getSlotConfig(
+  slotKey: AdSlotKey,
+  env: Record<string, string | undefined> = process.env
+): { publisherId: string; slotId: string } | null {
+  const config = getAdSenseConfig(env)
+  if (!config.isConfigured || !config.publisherId) return null
+  const slotId = config.slots[slotKey]
+  if (!slotId) return null
+  return { publisherId: config.publisherId, slotId }
+}
+
+export function gerarConteudoAdsTxt(
+  env: Record<string, string | undefined> = process.env
+): string {
+  const config = getAdSenseConfig(env)
+  if (config.adsTxtPublisherId) {
+    return `google.com, ${config.adsTxtPublisherId}, DIRECT, f08c47fec0942fa0\n`
+  }
+
+  return [
+    "# Afiliados ML — ads.txt ainda não configurado.",
+    "# Defina NEXT_PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-XXXXXXXXXXXXXXXX nas variáveis de ambiente.",
+    "# Após a configuração, este endpoint publicará automaticamente a linha autorizada do Google AdSense.",
+    "",
+  ].join("\n")
+}
+
+export const AD_SLOT_LABELS: Record<
+  AdSlotKey,
+  { nome: string; onde: string; formato: string }
+> = {
+  home_mid: {
+    nome: "Home — Banner Intermediário",
+    onde: "Entre rankings em destaque e categorias",
+    formato: "Display responsivo horizontal",
+  },
+  home_feed: {
+    nome: "Home — Feed Editorial",
+    onde: "Entre guias/comparativos e transparência",
+    formato: "Display responsivo horizontal",
+  },
+  ranking_top: {
+    nome: "Ranking — Topo (após introdução)",
+    onde: "Abaixo do resumo e critérios, antes da lista #1",
+    formato: "Display responsivo horizontal",
+  },
+  ranking_infeed: {
+    nome: "Ranking — Entre Grupos de Produtos",
+    onde: "Após #3 (e #7 em rankings com 8+ itens)",
+    formato: "In-feed / responsivo",
+  },
+  ranking_bottom: {
+    nome: "Ranking — Pós-Comparativo",
+    onde: "Após a tabela comparativa e antes do FAQ",
+    formato: "Display responsivo horizontal",
+  },
+  article_inarticle: {
+    nome: "Artigos e Comparativos — In-Article",
+    onde: "Entre seções naturais de leitura",
+    formato: "Fluid in-article",
+  },
+  sidebar: {
+    nome: "Barra Lateral Desktop",
+    onde: "Guias e comparativos em telas lg+ (sticky)",
+    formato: "Display vertical / retângulo",
+  },
+}

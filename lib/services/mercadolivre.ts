@@ -1,69 +1,105 @@
-import { MlSearchResponseSchema } from "@/lib/validators/produto"
+import { MlSearchResponseSchema, type MlItem, type Produto } from "@/lib/validators/produto"
+import { normalizarProdutoMl } from "@/lib/normalizers/produto"
 
 const ML_BASE = "https://api.mercadolibre.com"
+const REQUEST_TIMEOUT_MS = 5000
+
+export type BuscaMlResultado = {
+  items: Produto[]
+  status: "ok" | "unconfigured" | "error"
+  message?: string
+}
+
+function buildHeaders(accessToken?: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+  }
+
+  if (accessToken && accessToken.trim().length > 0) {
+    headers.Authorization = `Bearer ${accessToken.trim()}`
+  }
+
+  return headers
+}
 
 async function fetchJson(url: string, init?: RequestInit) {
-  const res = await fetch(url, init)
+  const res = await fetch(url, {
+    ...init,
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  })
   const text = await res.text()
 
   if (!res.ok) {
-    // inclui corpo pra entender o motivo (alguns 403 vêm com mensagem)
     throw new Error(
-      `MercadoLivre API erro: ${res.status} ${res.statusText} | body: ${text.slice(0, 300)}`
+      `MercadoLivre API erro: ${res.status} ${res.statusText} | body: ${text.slice(0, 200)}`
     )
   }
 
   try {
     return JSON.parse(text)
   } catch {
-    throw new Error(`MercadoLivre API retornou não-JSON | body: ${text.slice(0, 300)}`)
+    throw new Error(
+      `MercadoLivre API retornou não-JSON | body: ${text.slice(0, 200)}`
+    )
   }
 }
 
-export async function buscarProdutosMl(query: string, limit = 12) {
-  // tenta endpoint padrão
+export async function buscarProdutosMl(
+  query: string,
+  limit = 12
+): Promise<MlItem[]> {
+  const safeLimit = Math.min(Math.max(1, Math.floor(limit)), 50)
+  const accessToken = process.env.MERCADOLIVRE_ACCESS_TOKEN
+  const headers = buildHeaders(accessToken)
+
   const url = new URL(`${ML_BASE}/sites/MLB/search`)
   url.searchParams.set("q", query)
-  url.searchParams.set("limit", String(limit))
+  url.searchParams.set("limit", String(safeLimit))
 
-  const commonHeaders = {
-    Accept: "application/json",
-    // alguns WAFs bloqueiam requests "genéricos"
-    "User-Agent":
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123 Safari/537.36",
-    Referer: "https://www.mercadolivre.com.br/",
-    "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+  const json = await fetchJson(url.toString(), {
+    next: { revalidate: 60 * 30 },
+    headers,
+  })
+
+  const parsed = MlSearchResponseSchema.safeParse(json)
+  if (!parsed.success) {
+    throw new Error("Resposta da API do Mercado Livre fora do schema esperado")
+  }
+
+  return parsed.data.results
+}
+
+export async function buscarProdutosMlSeguro(
+  query: string,
+  limit = 12
+): Promise<BuscaMlResultado> {
+  const accessToken = process.env.MERCADOLIVRE_ACCESS_TOKEN?.trim()
+
+  if (!accessToken) {
+    return {
+      items: [],
+      status: "unconfigured",
+      message:
+        "MERCADOLIVRE_ACCESS_TOKEN não configurado. Usando apenas o catálogo editorial validado.",
+    }
   }
 
   try {
-    const json = await fetchJson(url.toString(), {
-      next: { revalidate: 60 * 30 },
-      headers: commonHeaders,
-    })
-
-    const parsed = MlSearchResponseSchema.safeParse(json)
-    if (!parsed.success) {
-      throw new Error("Resposta da API do Mercado Livre fora do schema esperado")
+    const rawItems = await buscarProdutosMl(query, limit)
+    return {
+      items: rawItems.map(normalizarProdutoMl),
+      status: "ok",
     }
-    return parsed.data.results
-  } catch (e) {
-    // fallback: endpoint guest (algumas regiões bloqueiam o /sites/*)
-    const guestUrl = new URL(`${ML_BASE}/products/search`)
-    guestUrl.searchParams.set("status", "active")
-    guestUrl.searchParams.set("site_id", "MLB")
-    guestUrl.searchParams.set("q", query)
-    guestUrl.searchParams.set("limit", String(limit))
-
-    const json = await fetchJson(guestUrl.toString(), {
-      next: { revalidate: 60 * 30 },
-      headers: commonHeaders,
-    })
-
-    // esse endpoint costuma devolver { results: [...] } também, mas pode variar
-    const parsed = MlSearchResponseSchema.safeParse(json)
-    if (!parsed.success) {
-      throw e instanceof Error ? e : new Error(String(e))
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Falha desconhecida ao consultar API do Mercado Livre"
+    return {
+      items: [],
+      status: "error",
+      message,
     }
-    return parsed.data.results
   }
 }

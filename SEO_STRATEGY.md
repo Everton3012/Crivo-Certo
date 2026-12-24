@@ -1,0 +1,74 @@
+# SEO_STRATEGY.md — Estratégia de SEO Técnico e Editorial
+
+O foco exclusivo de aquisição do **Afiliados ML** é tráfego orgânico no Google (sem campanhas pagas do Google Ads), priorizando palavras-chave com intenção comercial e informacional de fundo/meio de funil no Brasil (`pt-BR`).
+
+---
+
+## 1. Arquitetura de URLs
+
+- `/` — Home editorial e hub de descoberta.
+- `/rankings` — Diretório filtrável de todos os rankings publicados.
+- `/categorias` — Diretório das categorias ativas (nenhuma categoria vazia).
+- `/[categoria]` — Hub temático (ex.: `/casa-e-cozinha`, `/celulares`).
+- `/[categoria]/[slug]` — Rankings Top 10 / curados (ex.: `/casa-e-cozinha/melhores-air-fryers`).
+- `/guias/[slug]` — Guias educativos de escolha.
+- `/comparativos/[slug]` — Comparativos diretos lado a lado.
+- `/buscar` — Busca interna SSR marcada como `noindex, follow`.
+- `/admin` e `/api/*` — Marcados como `X-Robots-Tag: noindex, nofollow` via `proxy.ts` e bloqueados no `robots.txt`.
+
+Rotas legadas preservadas sem quebra:
+- `/teclados/melhor-teclado-ate-200`
+- `/mouses/melhor-mouse-para-fps`
+- `/headsets/melhor-headset-custo-beneficio`
+
+---
+
+## 2. Clusters de Conteúdo Implementados no MVP
+
+| Cluster / Categoria | Ranking Principal | Guia / Comparativo Relacionado | Intenção |
+| :--- | :--- | :--- | :--- |
+| Casa e Cozinha | `/casa-e-cozinha/melhores-air-fryers` (Top 10) | `/guias/como-escolher-air-fryer` · `/comparativos/air-fryer-digital-ou-analogica` | Comercial + Comparação |
+| Casa e Cozinha | `/casa-e-cozinha/melhores-cafeteiras` | Link cruzado com Casa e Cozinha | Comercial |
+| Celulares | `/celulares/melhores-celulares-custo-beneficio` | `/guias/como-escolher-celular-custo-beneficio` | Comercial + Escolha |
+| Informática | `/informatica/melhores-notebooks-para-estudar` | `/guias/como-escolher-notebook-para-estudar` | Comercial + Escolha |
+| Tecnologia e Áudio | `/tecnologia/melhores-fones-bluetooth` | `/guias/como-escolher-fone-bluetooth` · `/comparativos/fone-intra-auricular-ou-over-ear` | Comercial + Comparação |
+| Eletrodomésticos | `/eletrodomesticos/melhores-aspiradores-robo` | `/guias/como-escolher-aspirador-robo` | Comercial + Escolha |
+| Teclados | `/teclados/melhor-teclado-ate-200` | `/comparativos/teclado-mecanico-ou-membrana` | Comercial (legado) |
+| Mouses | `/mouses/melhor-mouse-para-fps` | Links cruzados com periféricos gamer | Comercial (legado) |
+| Headsets | `/headsets/melhor-headset-custo-beneficio` | `/comparativos/fone-intra-auricular-ou-over-ear` | Comercial (legado) |
+
+> **Regra anti-thin content**: cada página possui conteúdo original em português brasileiro, critérios de seleção claros, tabela comparativa, pontos positivos/de atenção e FAQ. Não há páginas geradas em massa nem conteúdo duplicado.
+
+---
+
+## 3. SEO Técnico Implementado
+
+- `title` único com template `%s | Afiliados ML` e `meta description` dedicada em todas as páginas públicas.
+- `alternates.canonical` consistente com `NEXT_PUBLIC_SITE_URL` (`metadataBase` em `app/layout.tsx`).
+- Open Graph (`pt_BR`) + Twitter cards + imagem OG programática em `app/opengraph-image.tsx`.
+- Breadcrumbs visíveis + `BreadcrumbList` JSON-LD em categorias, rankings, guias, comparativos e páginas institucionais.
+- `sitemap.xml` programático (`app/sitemap.ts`) listando apenas conteúdos com `status: "publicado"` (exclui rascunhos, `/admin`, `/api`, `/buscar`).
+- `robots.txt` programático (`app/robots.ts`) permitindo `/` e bloqueando `/admin`, `/api/` e `/buscar`.
+- HTTP 404 real (`notFound()`) para slugs inexistentes e conteúdos não publicados (ex.: rascunho `melhores-smartwatches-custo-beneficio`).
+- Geração estática (SSG) via `generateStaticParams()` em categorias, rankings, guias e comparativos.
+
+---
+
+## 4. Dados Estruturados (JSON-LD)
+
+Implementados em `lib/seo/jsonld.ts` com serialização XSS-safe (`serializeJsonLd()` escapando `<` como `\u003c`):
+
+- `Organization` e `WebSite` (com `SearchAction`) na Home.
+- `BreadcrumbList` nas páginas internas.
+- `Article` em rankings, guias e comparativos (com `datePublished` e `dateModified`).
+- `ItemList` + `Product` (nome, marca, modelo, descrição) nos rankings — **estritamente sem** `offers.price`, `review` ou `aggregateRating` inventados.
+- `FAQPage` nas seções de perguntas frequentes.
+
+---
+
+## 5. Preparação para Google Search Console
+
+1. Após publicar o domínio final na Vercel, configure `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` com o token HTML do Search Console (ou valide via DNS).
+2. Envie a URL `https://seu-dominio/sitemap.xml`.
+3. Inspecione uma página de ranking (ex.: `/casa-e-cozinha/melhores-air-fryers`) com o **Rich Results Test** do Google e valide ausência de erros de schema.
+4. Acompanhe cobertura de indexação, consultas orgânicas e Core Web Vitals reais ao longo das primeiras semanas.

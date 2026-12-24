@@ -1,4 +1,14 @@
-export type Categoria = "teclados" | "mouses" | "headsets"
+import { rankings } from "@/data/rankings"
+
+export type Categoria =
+  | "teclados"
+  | "mouses"
+  | "headsets"
+  | "casa-e-cozinha"
+  | "celulares"
+  | "informatica"
+  | "tecnologia"
+  | "eletrodomesticos"
 
 export type PaginaSeo = {
   categoria: Categoria
@@ -7,26 +17,14 @@ export type PaginaSeo = {
   query: string
 }
 
-export const paginas: PaginaSeo[] = [
-  {
-    categoria: "teclados",
-    slug: "melhor-teclado-ate-200",
-    titulo: "Melhores teclados até R$ 200",
-    query: "teclado mecânico até 200",
-  },
-  {
-    categoria: "mouses",
-    slug: "melhor-mouse-para-fps",
-    titulo: "Melhores mouses para FPS",
-    query: "mouse gamer fps",
-  },
-  {
-    categoria: "headsets",
-    slug: "melhor-headset-custo-beneficio",
-    titulo: "Melhores headsets custo-benefício",
-    query: "headset gamer custo beneficio",
-  },
-]
+export const paginas: PaginaSeo[] = rankings
+  .filter((r) => r.status === "publicado")
+  .map((r) => ({
+    categoria: r.categoriaSlug as Categoria,
+    slug: r.slug,
+    titulo: r.titulo,
+    query: r.queryReferencia,
+  }))
 
 export function getPagina(categoria: string, slug: string) {
   return paginas.find((p) => p.categoria === categoria && p.slug === slug)

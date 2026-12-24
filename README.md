@@ -1,251 +1,125 @@
-# Afiliado ML 🚀
+# Afiliados ML
 
-Plataforma de afiliados orientada a SEO programático, focada em recomendação e comparação de produtos utilizando dados do Mercado Livre.
+Portal editorial brasileiro (`pt-BR`, `BRL`) de recomendações de produtos, rankings Top 10/curados, comparativos lado a lado e guias de compra, construído com **Next.js 16 (App Router)** e preparado para hospedagem na **Vercel**.
 
-> Projeto desenvolvido com foco em **escalabilidade, performance e geração de receita**, aplicando conceitos reais de produto digital e engenharia de software.
+O modelo de receita é baseado exclusivamente em:
+1. **Programas de Afiliados** (Mercado Livre, Shopee, Amazon Brasil e outros parceiros autorizados como Magazine Luiza).
+2. **Google AdSense** (exibição de anúncios de terceiros *dentro* do portal).
 
----
-
-## 📌 Objetivo
-
-Construir um sistema capaz de gerar múltiplas páginas com intenção de compra, capturando tráfego orgânico e monetizando via afiliados.
+> Não há campanhas pagas do Google Ads, gestão de orçamento ou lances neste projeto.
 
 ---
 
-## 🧠 Conceitos Aplicados
+## Stack Tecnológica Real
 
-* Programmatic SEO
-* Server-Side Rendering (SSR) e Static Generation (SSG)
-* Arquitetura modular (separação de responsabilidades)
-* Consumo e tratamento de APIs externas
-* Normalização de dados não estruturados
-* Performance e otimização para SEO (Core Web Vitals)
-* Conversão (UX orientado a clique)
-
----
-
-## 🏗️ Stack Tecnológica
-
-### Frontend & Backend
-
-* Next.js (App Router, Server Components, SSR, SSG)
-* React
-* TypeScript
-
-### Estilização
-
-* Tailwind CSS
-
-### UI
-
-* shadcn/ui
-* Lucide
-
-### Formulários & SEO
-
-* React Hook Form
-* next-seo
-
-### Validação
-
-* Zod (validação e tipagem de dados)
-
-### Integrações
-
-* API do Mercado Livre
-
-### Backend (API Routes)
-
-- Endpoints internos para busca e processamento de produtos
-- Camada de serviço desacoplada da UI
-- Preparado para cache e otimização futura
+- **Framework**: Next.js `16.2.4` (App Router, Turbopack, Server Components, SSG/SSR, Route Handlers, `proxy.ts`)
+- **UI**: React `19.2.4`, TypeScript `5`, Tailwind CSS `v4`, shadcn/ui (`radix-nova`, `radix-ui`), Lucide React `1.11.0`
+- **Validação e Formulários**: Zod `4.3.6`, React Hook Form `7.73.1`
+- **Testes**: Node built-in test runner (`node --test`) com resolver ESM em `tests/register-alias.mjs`
+- **Lint**: ESLint `9` (`eslint-config-next@16.2.4`)
+- **Persistência no MVP**: Módulos TypeScript versionados no Git em `data/` e validados por Zod (`lib/validators/`). Sem escrita em disco efêmero da Vercel.
 
 ---
 
-## 📂 Arquitetura do Projeto
+## Estrutura de Diretórios
+
+Não existe pasta `src/` neste repositório — os diretórios ficam diretamente na raiz:
+
+```text
+app/                        # Rotas App Router (públicas, institucionais, SEO, APIs e /admin)
+  [categoria]/              # Hubs de categoria (SSG)
+    [slug]/                 # Rankings Top 10 / curados (SSG)
+  admin/                    # Painel administrativo fail-closed (noindex)
+  ads.txt/route.ts          # Endpoint dinâmico de ads.txt
+  api/                      # health, produtos/buscar, admin/login, logout, validate-url
+  buscar/                   # Busca SSR no portal (noindex, follow)
+  categorias/               # Diretório de categorias ativas
+  comparativos/             # Índice e detalhes de comparativos (SSG)
+  guias/                    # Índice e detalhes de guias de compra (SSG)
+  rankings/                 # Diretório filtrável de rankings
+  sobre/ contato/           # Páginas institucionais e legais (sem anúncios)
+  politica-de-privacidade/
+  politica-de-cookies/
+  termos-de-uso/
+  divulgacao-de-afiliados/
+  politica-editorial/
+  opengraph-image.tsx       # Imagem OG via next/og
+  robots.ts sitemap.ts
+  not-found.tsx error.tsx
+components/                 # UI modular (ads, affiliates, analytics, icons, layout, privacy, products, rankings, search, seo, admin, ui)
+data/                       # Catálogo e conteúdo editorial (categorias, comparativos, guias, lojas, paginas, produtos, rankings)
+lib/                        # Regras de negócio (ads, affiliates, analytics, auth, catalogo, normalizers, seo, services, validators, utils)
+public/                     # Assets estáticos
+tests/                      # 5 suítes automatizadas (20 testes) + register-alias.mjs
+proxy.ts                    # Proxy Next.js 16 (X-Robots-Tag noindex em /admin e /api)
+```
+
+---
+
+## Conteúdo Inicial Validado (MVP)
+
+- **8 categorias ativas** (zero categorias vazias): Casa e Cozinha, Celulares, Informática, Tecnologia e Áudio, Eletrodomésticos, Teclados, Mouses e Headsets.
+- **47 produtos reais** com especificações oficiais de fabricantes (sem preços, estoques, descontos ou avaliações inventadas).
+- **9 rankings publicados** (incluindo Top 10 Air Fryers e as 3 rotas legadas preservadas) + **1 rascunho** interno para validar estados editoriais (`rascunho`, `em_revisao`, `publicado`, `arquivado`).
+- **5 guias de compra** e **3 comparativos diretos**.
+- **7 páginas institucionais/legais** (Sobre, Contato, Política de Privacidade, Política de Cookies, Termos de Uso, Divulgação de Afiliados e Política Editorial).
+
+---
+
+## Como Executar Localmente
 
 ```bash
-/src
-  /app
-    /teclados/[slug]
-    /mouses/[slug]
-    /headsets/[slug]
-    /comparar/[slug]
-    /api
+# 1. Instalar dependências exatamente como no lockfile
+npm ci
 
-  /components
-    ProductCard.tsx
-    ComparisonTable.tsx
+# 2. Copiar variáveis de ambiente de exemplo (opcional para desenvolvimento)
+cp .env.example .env.local
 
-  /lib
-    /services        # integração com APIs externas
-    /normalizers     # padronização de dados
-    /validators      # schemas Zod
-
-  /data
-    paginas.ts       # fonte de verdade das páginas SEO
-
-  /types
-```
-
----
-
-## ⚙️ Funcionamento
-
-### 1. Programmatic SEO
-
-As páginas são geradas dinamicamente a partir de uma estrutura de dados:
-
-```ts
-export const paginas = [
-  {
-    slug: "melhor-teclado-ate-200",
-    query: "teclado mecânico até 200",
-    categoria: "teclados"
-  }
-];
-```
-
----
-
-### 2. Consumo de API externa
-
-* Integração com a API do Mercado Livre
-* Normalização de atributos inconsistentes (ex: RAM, DPI, etc.)
-* Transformação de dados para exibição padronizada
-
----
-
-### 3. Validação de dados (Zod)
-
-Os dados externos são validados antes de serem utilizados:
-
-```ts
-import { z } from "zod";
-
-export const ProdutoSchema = z.object({
-  id: z.string(),
-  titulo: z.string(),
-  preco: z.number(),
-  link: z.string().url(),
-});
-
-export type Produto = z.infer<typeof ProdutoSchema>;
-```
-
-**Benefícios:**
-
-* Segurança ao consumir APIs externas
-* Tipagem confiável
-* Redução de erros em runtime
-
----
-
-### 4. Renderização
-
-* SSR/SSG para melhor indexação no Google
-* Páginas otimizadas para Core Web Vitals
-
----
-
-## 💰 Monetização
-
-* Links de afiliado do Mercado Livre
-* Estrutura preparada para:
-
-  * Google AdSense
-  * Email marketing
-
----
-
-## 📈 Escalabilidade
-
-O sistema permite crescimento através de:
-
-* Adição de novas páginas via configuração
-* Reutilização de templates
-* Expansão por nichos (teclados, mouses, headsets)
-
----
-
-## 🧪 Desafios Técnicos Resolvidos
-
-* Normalização de dados inconsistentes de API externa
-* Geração dinâmica de páginas SEO-friendly
-* Separação clara entre UI, lógica e integração
-* Estrutura preparada para cache e alta escala
-
----
-
-## 🚀 Roadmap
-
-### Fase 1
-
-* [ ] Integração com API
-* [ ] Listagem de produtos
-* [ ] Links afiliados
-
-### Fase 2
-
-* [ ] Comparador de produtos
-* [ ] SEO avançado
-* [ ] Deploy
-
-### Fase 3
-
-* [ ] Sistema de usuários
-* [ ] Email marketing
-* [ ] Automações
-
----
-
-## ▶️ Como rodar o projeto
-
-```bash
-# instalar dependências
-npm install
-
-# rodar ambiente de desenvolvimento
+# 3. Rodar em desenvolvimento
 npm run dev
 ```
 
-Acesse:
+Acesse `http://localhost:3000`.
 
+### Comandos de Validação
+
+```bash
+npx tsc --noEmit    # Verificação de tipos TypeScript
+npm run lint        # ESLint
+npm test            # Testes unitários e de integridade (20 testes)
+npm run build       # Build de produção
+npm run start       # Servidor de produção local
 ```
-http://localhost:3000
-```
 
 ---
 
-## 🧠 Decisões Técnicas
+## Variáveis de Ambiente
 
-- Uso de Programmatic SEO ao invés de CMS tradicional para escala
-- Estrutura baseada em configuração (paginas.ts) para facilitar expansão
-- Normalização de dados para lidar com inconsistência da API externa
-- Separação entre camada de dados, UI e integração
+Todas as variáveis estão documentadas em `.env.example` (nenhum ID fictício é ativado em produção):
 
----
-
-## 🎯 Diferenciais do Projeto
-
-* Aplicação real com potencial de monetização
-* Arquitetura pensada para escala
-* Uso de SEO como estratégia de produto
-* Integração com API externa em ambiente real
-* Validação robusta de dados com Zod
-* Foco em performance e conversão
+- `NEXT_PUBLIC_SITE_URL` — URL canônica final do portal (configure **antes** do build na Vercel para canonical/sitemap/robots).
+- `NEXT_PUBLIC_CONTACT_EMAIL` — E-mail oficial exibido em `/contato`.
+- `NEXT_PUBLIC_ADSENSE_ENABLED`, `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` e `NEXT_PUBLIC_ADSENSE_SLOT_*` — Google AdSense.
+- `NEXT_PUBLIC_GA4_MEASUREMENT_ID` — Google Analytics 4 (Consent Mode v2 `denied` por padrão).
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` — Meta tag de verificação do Google Search Console.
+- `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG` — Tag opcional do Associados Amazon Brasil.
+- `MERCADOLIVRE_ACCESS_TOKEN` — Token OAuth opcional (somente servidor) para enriquecer `/api/produtos/buscar?live=1`.
+- `ADMIN_PASSWORD` e `ADMIN_SESSION_SECRET` — Habilitam o login em `/admin` (modo fail-closed).
 
 ---
 
-## 👨‍💻 Autor
+## Documentação Adicional
 
-Everton Brandão de Moura
-
-* GitHub: https://github.com/Everton3012
-* LinkedIn: https://www.linkedin.com/in/evertonbrandao/
+- [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md), [`CLAUDE.md`](./CLAUDE.md) — Guias para agentes e desenvolvimento.
+- [`PROJECT_ROADMAP.md`](./PROJECT_ROADMAP.md) — Classificação P0/P1/P2/P3.
+- [`SEO_STRATEGY.md`](./SEO_STRATEGY.md) — Estratégia de clusters, URLs e dados estruturados.
+- [`MONETIZATION.md`](./MONETIZATION.md) — Afiliados multilojas e Google AdSense.
+- [`ADSENSE_READINESS.md`](./ADSENSE_READINESS.md) — Auditoria técnica e etapas para aprovação do AdSense.
+- [`VERCEL_DEPLOYMENT.md`](./VERCEL_DEPLOYMENT.md) — Guia passo a passo de publicação na Vercel.
+- [`FINAL_PROJECT_REPORT.md`](./FINAL_PROJECT_REPORT.md) — Relatório completo da entrega e pendências externas.
 
 ---
 
-## 📄 Licença
+## Licença
 
 MIT

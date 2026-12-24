@@ -1,0 +1,52 @@
+# GEMINI.md — Instruções Operacionais para Gemini e Antigravity
+
+> Consulte sempre **`AGENTS.md`** na raiz como referência central da arquitetura, convenções e regras comerciais do projeto **Afiliados ML**.
+
+## Como Trabalhar Neste Repositório
+
+1. **Audite antes de alterar**: verifique os arquivos existentes (`app/`, `components/`, `data/`, `lib/`, `tests/`), o `package.json` e o estado do Git. Não recrie recursos que já funcionam.
+2. **Consulte a documentação local do Next.js 16.2.4**: antes de alterar APIs do framework (`proxy.ts`, `generateMetadata`, `sitemap.ts`, `robots.ts`, Route Handlers, `next/image`, `next/script`), leia o guia correspondente em `node_modules/next/dist/docs/`.
+3. **Preserve a arquitetura**:
+   - Não existe diretório `src/`.
+   - Use Server Components por padrão e `"use client"` apenas quando necessário.
+   - Sempre use `await params` e `await searchParams` em rotas/metadados Next.js 16.
+   - Mantenha compatibilidade com `/teclados/melhor-teclado-ate-200`, `/mouses/melhor-mouse-para-fps`, `/headsets/melhor-headset-custo-beneficio` e exports de `data/paginas.ts` e `lib/services/mercadolivre.ts`.
+4. **Trabalhe de forma incremental**: faça mudanças coesas, pequenas e fáceis de validar. Evite atualizar versões principais de dependências sem avaliar riscos.
+
+## Priorização Comercial e Monetização
+
+- **Foco exclusivo**: tráfego orgânico (SEO), conversão via links de afiliados (Mercado Livre, Shopee, Amazon, Magalu) e receita de exibição via **Google AdSense**.
+- **Nunca** adicione recursos de campanhas pagas do Google Ads, orçamentos ou lances.
+- Ao adicionar conteúdo ou páginas:
+  - Priorize intenção de compra comercial (ex.: "melhor...", "custo-benefício", comparativos, guias de escolha).
+  - Organize em clusters com links internos bidirecionais (Categoria ↔ Ranking ↔ Guia ↔ Comparativo).
+  - Use apenas dados e especificações verificáveis de fabricantes — nunca invente preços, descontos, estoque, estrelas, reviews ou testes físicos.
+  - Adicione produtos em `data/produtos.ts` e associe via `data/rankings.ts` com `status: "rascunho"` até revisão, ou `"publicado"` quando completo.
+
+## Checklist de SEO e AdSense em Qualquer Alteração
+
+- Título único, meta description, canonical e Open Graph presentes.
+- Dados estruturados JSON-LD via `serializeJsonLd()` sem preços/avaliações fictícias.
+- Links de afiliados validados pela allowlist (`lib/affiliates.ts`) com `rel="noopener noreferrer nofollow sponsored"`.
+- Nenhum ID de AdSense, GA4 ou link de afiliado inventado.
+- Slots AdSense retornam `null` em produção quando não configurados e não aparecem em páginas institucionais, `/admin`, `/buscar`, `404` ou `error`.
+- Nenhum armazenamento em filesystem local para persistência em produção (compatibilidade Vercel).
+
+## Validação Obrigatória
+
+Execute antes de finalizar:
+```powershell
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
+```
+
+No Windows PowerShell 5.1, não use `&&` nem utilitários POSIX (`head`, `grep`, `rm -rf`). Use `;` e cheque `$LASTEXITCODE`.
+
+## Documentação e Continuidade
+
+- Documente somente o que foi realmente implementado e validado.
+- Diferencie claramente: *Implementado*, *Testado*, *Pronto para deploy*, *Pendente de configuração* e *Pendente de aprovação externa*.
+- Atualize `PROJECT_ROADMAP.md`, `ADSENSE_READINESS.md`, `VERCEL_DEPLOYMENT.md` e `FINAL_PROJECT_REPORT.md` sempre que o status real mudar.
+- Não execute deploy real na Vercel nem `git push` sem autorização explícita do usuário.
