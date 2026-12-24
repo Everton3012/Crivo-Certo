@@ -1,7 +1,11 @@
 <!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
 <!-- END:nextjs-agent-rules -->
 
 # AGENTS.md — Guia Central do Projeto Crivo Certo (ex-Afiliados ML)
@@ -240,3 +244,11 @@ Detalhamento completo em `.agents/skills/project-continuity/SKILL.md`:
 - **Durante**: trabalhar em pequenos passos, registrar decisões (`D-###`), rodar testes, evitar regressões e registrar bloqueios com evidência.
 - **Ao finalizar**: atualizar `PROJECT_STATE.md`, `NEXT_STEPS.md`, `DECISIONS.md` (se aplicável), listar arquivos alterados, testes executados (comando + resultado + data) e pendências externas.
 - **Regra inegociável**: arquivos de continuidade **não substituem** o código nem os testes; nenhuma tarefa é marcada como concluída sem evidência real.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
