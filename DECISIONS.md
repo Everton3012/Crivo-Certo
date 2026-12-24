@@ -137,3 +137,15 @@
   - Todos os novos formatos seguem rigorosamente a direção `D-014` (*Caderno Técnico*), publicam apenas `status: "publicado"` em `app/sitemap.ts` e `SearchOverlay`, e nunca emitem `offers.price`, `review` ou `aggregateRating` em JSON-LD.
 - **Consequências**: O Crivo Certo passa a operar os 10 formatos editoriais distintos, ampliando captura de cauda longa comercial e descoberta interna mantendo a arquitetura Git/Zod/SSG.
 - **Alternativas consideradas**: Reutilizar `RankingSchema` para todos os formatos (descartado por violar diferenciação editorial e de UX em `content-experiences`).
+
+### D-016 — Expansão Universal do Catálogo: Taxonomia Flexível, Níveis Contextuais e Atributos Dinâmicos
+- **Data**: 2026-12-24
+- **Status**: Aceita
+- **Contexto**: O portal precisava evoluir de 8 categorias fixas para uma plataforma extensível de descoberta, comparação e recomendação capaz de atender múltiplos departamentos brasileiros (de tecnologia e casa a escritório, ferramentas, esporte, beleza, automotivo, pets, bebês, viagem, moda e hobbies) sem refatoração constante, sem gerar páginas vazias e sem inventar preços ou pontuações.
+- **Decisão**:
+  - Modelar taxonomia hierárquica flexível (`Departamento → Categoria → Subcategoria (opcional) → TipoProduto → Família (opcional) → Produto → Variantes (opcional) → Ofertas`) em `lib/validators/taxonomia.ts` e `data/taxonomia.ts`, com **13 departamentos** (`3` `ativo` + `10` `em_expansao` fora do sitemap até terem produtos verificados) e **14 `TipoProduto`** (`9` ativos + `5` blueprints prontos).
+  - Substituir a ideia de escala única linear por **níveis contextuais configuráveis por `TipoProduto`** + **classificação multidimensional em 6 eixos ortogonais** (`data/classificacao-produtos.ts` cobrindo todos os 47 produtos reais com `criterioVerificavel` obrigatório, mantendo luxo ≠ nível técnico e custo-benefício ≠ preço mais baixo).
+  - Criar motor de descoberta (`lib/discovery.ts`) com **atributos dinâmicos por tipo**, **zero filtros vazios**, **comparação inteligente contextual** (bloqueia comparações absurdas entre tipos incompatíveis) e rotas `/explorar` (`noindex, follow` quando filtrada por query params) + `/departamentos` + `/departamentos/[slug]` (SSG somente para `ativo`; 404 real para `em_expansao`).
+  - Estender `db/schema.sql`, `lib/storage/types.ts`, `lib/affiliates/csv-importer.ts`, `/api/cron/check-catalog` e `/admin` (nova aba *Taxonomia & Expansão* + `POST /api/admin/taxonomy-blueprint` sem escrita em disco).
+- **Consequências**: Preserva 100% das rotas legadas e dos 47 produtos reais, garante zero colisão com `[categoria]`, protege crawl budget contra explosão de facetas e prepara a arquitetura para escalar de 100 até 50.000+ produtos (com caminho claro para PostgreSQL na Fase P2).
+- **Alternativas consideradas**: Criar centenas de categorias vazias no sitemap (descartado por thin content/SEO); formulário único com dezenas de colunas fixas (descartado por rigidez); filtros por preço fictício em R$ (descartado por violar tolerância zero a fabricação).

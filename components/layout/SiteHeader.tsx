@@ -77,6 +77,8 @@ const NEED_DISCOVERY = [
 ]
 
 const EDITORIAL_LINKS = [
+  { href: "/explorar", label: "Explorar catálogo (filtros)" },
+  { href: "/departamentos", label: "Departamentos & taxonomia" },
   { href: "/rankings", label: "Rankings Top 10 & Top 5" },
   { href: "/comparar", label: "Comparações múltiplas" },
   { href: "/comparativos", label: "Comparações A vs B" },
@@ -245,9 +247,20 @@ export function SiteHeader({
             className="hidden border-t border-[#111111] bg-[#F7F5F0] md:block"
           >
             <div className="mx-auto grid max-w-6xl grid-cols-12 gap-0 px-6 py-7">
-              {/* Coluna 1: Por Categoria */}
+              {/* Coluna 1: Por Departamento & Categoria */}
               <div className="col-span-4 border-r border-[#D6D1C7] pr-6">
-                <div className="rubric text-[#A63429]">01 · Por categoria</div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="rubric text-[#A63429]">
+                    01 · Departamentos & categorias
+                  </div>
+                  <Link
+                    href="/departamentos"
+                    onClick={closeAll}
+                    className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-[#52504B] hover:text-[#111111]"
+                  >
+                    Ver todos →
+                  </Link>
+                </div>
                 <div className="mt-4 space-y-4">
                   {CATEGORY_GROUPS.map((group) => (
                     <div key={group.group}>

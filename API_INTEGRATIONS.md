@@ -52,8 +52,20 @@ lib/integrations/
 
 ## 3. O Que Funciona Imediatamente Sem Chaves Externas
 
-- Busca, categorias, rankings, comparativos, guias e páginas institucionais (SSG/ISR).
+- Busca, departamentos, taxonomia extensível, filtros contextuais (`/explorar`), categorias, rankings, comparativos, guias e páginas institucionais (SSG/SSR).
 - Links transparentes de busca oficial nas lojas (`construirUrlBuscaOficial()`).
-- Importador CSV (`RFC-4180`), auditoria de links e construtor de rascunhos de ranking.
+- Importador CSV (`RFC-4180`) com validação opcional de `departamentoSlug`, `tipoProdutoSlug` e `nivelContextualSlug`, auditoria de links, construtor de rascunhos de ranking e gerador de blueprint de expansão (`POST /api/admin/taxonomy-blueprint`).
 - Verificação HTML do Google Search Console (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) e coleta GA4 client-side com Consent Mode v2 (`NEXT_PUBLIC_GA4_MEASUREMENT_ID`).
 - Cartões técnicos diferenciados por categoria em `ProductVisual.tsx`.
+
+---
+
+## 4. Integração entre Expansão Universal do Catálogo e APIs Oficiais (`D-016`)
+
+Ao expandir novos departamentos ou tipos de produto (ver `CATALOG_EXPANSION.md`):
+1. O importador CSV e o painel `/admin` identificam `departamentoSlug`, `categoriaSlug`, `tipoProdutoSlug` e `nivelContextualSlug` validados contra `data/taxonomia.ts`.
+2. Para cada loja ativa (`mercadolivre`, `shopee`, `amazon`), o fluxo aciona **exclusivamente** o adaptador oficial correspondente (`lib/affiliates/providers/`):
+   - **Shopee**: busca e shortlink automático apenas com `SHOPEE_APP_ID` + `SHOPEE_APP_SECRET`.
+   - **Amazon**: aplicação de `?tag=` por ASIN imediata com `AMAZON_ASSOCIATE_TAG`; Creators API somente após elegibilidade oficial.
+   - **Mercado Livre**: portal manual oficial (`meli.la` / `/sec/`) sem inventar API pública inexistente.
+3. Nenhuma oferta ou novo tipo de produto é publicado automaticamente sem passar pela allowlist HTTPS e pela revisão editorial humana.

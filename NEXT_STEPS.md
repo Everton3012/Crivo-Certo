@@ -113,3 +113,28 @@
   - [ ] `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` e Slot IDs reais configurados com `NEXT_PUBLIC_ADSENSE_ENABLED=true`.
   - [ ] `/ads.txt` validado com linha oficial `google.com, pub-...` e In-Page Auto Ads mantido desligado.
 - **Notas / Evidências**: nunca declarar aprovação sem confirmação oficial do Google.
+
+### NS-010 — Expansão Universal do Catálogo (Taxonomia Flexível, Níveis Contextuais e Atributos Dinâmicos)
+- **Prioridade**: P1
+- **Status**: CONCLUÍDO (TESTADO)
+- **Dependências**: Nenhuma.
+- **Skills recomendadas**: `nextjs-architecture`, `seo-editorial`, `content-experiences`, `affiliate-integrations`, `quality-assurance`
+- **Arquivos relevantes**: `PRODUCT_TAXONOMY.md`, `PRODUCT_CLASSIFICATION.md`, `PRODUCT_ATTRIBUTES.md`, `CATALOG_EXPANSION.md`, `lib/validators/taxonomia.ts`, `data/taxonomia.ts`, `data/classificacao-produtos.ts`, `lib/discovery.ts`, `components/discovery/CatalogExplorer.tsx`, `app/explorar/page.tsx`, `app/departamentos/`, `db/schema.sql`, `tests/taxonomia.test.ts`
+- **Critérios de aceitação**:
+  - [x] Taxonomia hierárquica flexível com 13 departamentos (3 ativos + 10 `em_expansao` sem páginas vazias) e 14 tipos de produto.
+  - [x] Classificação multidimensional (6 eixos) + níveis contextuais por tipo + atributos dinâmicos validados para todos os 47 produtos (`50/50` testes).
+  - [x] Filtros dinâmicos sem opções vazias e comparação inteligente contextual em `/explorar` (`noindex, follow` quando filtrado).
+  - [x] Blueprint PostgreSQL (`db/schema.sql`), CSV com colunas de taxonomia e aba *Taxonomia & Expansão* no `/admin` (`POST /api/admin/taxonomy-blueprint`) validados (`build 80/80`, `smoke-test FAILURES COUNT: 0`).
+- **Notas / Evidências**: ADR `D-016` registrado e validado em `2026-12-24`.
+
+### NS-011 — Curadoria de Produtos Reais para Departamentos em Expansão
+- **Prioridade**: P2
+- **Status**: PENDENTE DE DADOS (CURADORIA EDITORIAL)
+- **Dependências**: `NS-010` concluído; priorizar após lançamento inicial (`NS-005` + `NS-008`).
+- **Skills recomendadas**: `content-experiences`, `seo-editorial`, `affiliate-integrations`
+- **Arquivos relevantes**: `CATALOG_EXPANSION.md`, `data/taxonomia.ts`, `data/produtos.ts`, `data/classificacao-produtos.ts`, `data/links-afiliados.ts`
+- **Critérios de aceitação**:
+  - [ ] Selecionar o primeiro departamento `em_expansao` (ex.: `escritorio-e-estudos` com `cadeira-ergonomica`, ou `ferramentas-e-construcao` com `furadeira-parafusadeira`).
+  - [ ] Cadastrar fichas técnicas 100% oficiais, classificação multidimensional, links afiliados e conteúdo editorial revisado antes de promover `status: "ativo"`.
+  - [ ] Revalidar `npm test` (`validarIntegridadeCatalogo` + `validarIntegridadeTaxonomia`) e `npm run build`.
+- **Notas / Evidências**: 5 schemas blueprint já estão prontos em `data/taxonomia.ts` sem exigir edição de código.

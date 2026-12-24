@@ -1,0 +1,133 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { importarCsvAfiliados } from "../lib/affiliates/csv-importer"
+import {
+  compararProdutosContextualmente,
+  filtrarCatalogo,
+  gerarBlueprintTipoProduto,
+  getDepartamentoAtivoBySlug,
+  getDepartamentosAtivos,
+  getDepartamentosEmExpansao,
+  getProdutosEnriquecidos,
+  getTodosDepartamentos,
+  getTodosTiposProduto,
+  validarIntegridadeTaxonomia,
+} from "../lib/discovery"
+import { produtos } from "../data/produtos"
+
+test("taxonomia universal inteira passa na validação Zod e integridade referencial", () => {
+  const res = validarIntegridadeTaxonomia()
+  assert.deepEqual(res.erros, [])
+  assert.equal(res.valido, true)
+})
+
+test("cobre 13 departamentos (ativos vs em_expansao) e nunca expõe departamento vazio como ativo", () => {
+  const todos = getTodosDepartamentos()
+  const ativos = getDepartamentosAtivos()
+  const expansao = getDepartamentosEmExpansao()
+
+  assert.equal(todos.length, 13)
+  assert.ok(ativos.length >= 3)
+  assert.ok(expansao.length >= 9)
+  assert.equal(getDepartamentoAtivoBySlug("automotivo"), undefined)
+  assert.ok(getDepartamentoAtivoBySlug("tecnologia-e-eletronicos"))
+})
+
+test("todos os 47 produtos possuem classificação multidimensional, nível contextual e atributos estruturados", () => {
+  const enriquecidos = getProdutosEnriquecidos()
+  assert.equal(enriquecidos.length, produtos.length)
+  assert.equal(enriquecidos.length, 47)
+
+  const cafeteiraEntusiasta = enriquecidos.find(
+    (e) => e.produto.id === "oster-primalatte"
+  )
+  assert.ok(cafeteiraEntusiasta)
+  assert.equal(cafeteiraEntusiasta.tipoProduto.slug, "cafeteira")
+  assert.equal(cafeteiraEntusiasta.nivelContextual.slug, "entusiasta")
+})
+
+test("filtros dinâmicos nunca retornam opções vazias e exibem atributos específicos apenas para o tipo ativo", () => {
+  const geral = filtrarCatalogo({})
+  assert.equal(geral.total, 47)
+  assert.equal(geral.facetas.atributosDinamicos.length, 0)
+  for (const d of geral.facetas.departamentos) {
+    assert.ok(d.contagem > 0)
+  }
+
+  const airFryers = filtrarCatalogo({ tipoProduto: "air-fryer" })
+  assert.equal(airFryers.total, 10)
+  assert.ok(airFryers.facetas.niveisContextuais.length >= 3)
+  assert.ok(
+    airFryers.facetas.atributosDinamicos.some((a) => a.codigo === "painel")
+  )
+  assert.equal(
+    airFryers.facetas.atributosDinamicos.some((a) => a.codigo === "camera_ois"),
+    false
+  )
+
+  const oven = filtrarCatalogo({
+    tipoProduto: "air-fryer",
+    atributos: { formato: "Oven (Forno)" },
+  })
+  assert.equal(oven.total, 3)
+
+  const robosSlim = filtrarCatalogo({
+    tipoProduto: "aspirador-robo",
+    atributos: { perfil_slim: "true" },
+  })
+  assert.equal(robosSlim.total, 1)
+  assert.equal(robosSlim.itens[0].produto.id, "electrolux-erb20")
+})
+
+test("comparação inteligente contextual compara modelos compatíveis e bloqueia tipos incompatíveis", () => {
+  const incompativel = compararProdutosContextualmente([
+    "mondial-afn-50-bi",
+    "logitech-g305-lightspeed",
+  ])
+  assert.equal(incompativel.compativel, false)
+
+  const compativel = compararProdutosContextualmente([
+    "samsung-galaxy-a55-5g",
+    "motorola-moto-g84-5g",
+    "xiaomi-redmi-note-13-5g",
+  ])
+  assert.equal(compativel.compativel, true)
+  if (compativel.compativel) {
+    assert.equal(compativel.tipoProduto.slug, "smartphone")
+    assert.ok(compativel.linhas.some((l) => l.codigo === "camera_ois"))
+    assert.ok(compativel.linhas.some((l) => l.codigo === "protecao_ip"))
+  }
+})
+
+test("importador CSV valida colunas opcionais de taxonomia e rejeita nível incompatível com tipo", () => {
+  const csvValido = [
+    "produtoId;lojaId;urlAfiliado;termoBusca;departamentoSlug;tipoProdutoSlug;nivelContextualSlug",
+    "mondial-afn-40-bi;mercadolivre;https://meli.la/abc123;Air Fryer Mondial;casa-e-cozinha;air-fryer;essencial",
+  ].join("\n")
+  const ok = importarCsvAfiliados(csvValido)
+  assert.equal(ok.validas, 1)
+  assert.equal(ok.invalidas, 0)
+
+  const csvNivelInvalido = [
+    "produtoId;lojaId;departamentoSlug;tipoProdutoSlug;nivelContextualSlug",
+    "mondial-afn-40-bi;mercadolivre;casa-e-cozinha;air-fryer;workstation",
+  ].join("\n")
+  const bad = importarCsvAfiliados(csvNivelInvalido)
+  assert.equal(bad.invalidas, 1)
+})
+
+test("gerador de blueprint de expansão valida novo TipoProduto e o cria em status em_expansao", () => {
+  const bp = gerarBlueprintTipoProduto({
+    slug: "monitor-produtividade",
+    nome: "Monitor",
+    nomePlural: "Monitores",
+    departamentoSlug: "tecnologia-e-eletronicos",
+    descricao: "Monitores para trabalho e estudo avaliados por painel IPS, resolução e ergonomia.",
+    niveisTexto: "Entrada\nIntermediário\nProfissional",
+    atributosTexto:
+      "tamanho_pol|Tamanho (pol)|numero|pol\npainel|Painel|enum\najuste_altura|Ajuste de altura|booleano",
+  })
+  assert.equal(bp.valido, true)
+  assert.ok(bp.snippetTs?.includes('"status": "em_expansao"'))
+  assert.ok(getTodosTiposProduto().length >= 14)
+})

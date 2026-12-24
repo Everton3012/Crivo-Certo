@@ -298,10 +298,18 @@ export default function HomePage() {
                 Comece pelo que você precisa resolver
               </h2>
             </div>
-            <p className="max-w-sm text-sm text-[#52504B]">
-              Não sabe por qual modelo começar? Escolha o cenário mais próximo
-              da sua rotina.
-            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="max-w-sm text-sm text-[#52504B]">
+                Filtre por necessidade, tipo de produto, nível contextual e
+                especificações oficiais.
+              </p>
+              <Link
+                href="/explorar"
+                className="font-mono-tech inline-flex min-h-[44px] items-center border border-[#111111] bg-[#111111] px-4 text-xs uppercase tracking-[0.08em] text-[#F7F5F0] transition-colors hover:border-[#A63429] hover:bg-[#A63429]"
+              >
+                Abrir filtros dinâmicos →
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 divide-y divide-[#D6D1C7] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
@@ -614,12 +622,20 @@ export default function HomePage() {
                 Explorar por categoria
               </h2>
             </div>
-            <Link
-              href="/categorias"
-              className="font-mono-tech text-xs uppercase tracking-[0.08em] text-[#111111] hover:text-[#A63429]"
-            >
-              Diretório completo →
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/departamentos"
+                className="font-mono-tech text-xs uppercase tracking-[0.08em] text-[#A63429] hover:underline underline-offset-4"
+              >
+                Departamentos (13 modelados) →
+              </Link>
+              <Link
+                href="/categorias"
+                className="font-mono-tech text-xs uppercase tracking-[0.08em] text-[#111111] hover:text-[#A63429]"
+              >
+                Diretório completo →
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 divide-y divide-[#D6D1C7] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">

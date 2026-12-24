@@ -4,6 +4,8 @@ import { isAdminAuthenticated } from "@/lib/auth/admin"
 
 const ALLOWED_STATIC_PATHS = new Set([
   "/",
+  "/explorar",
+  "/departamentos",
   "/rankings",
   "/categorias",
   "/guias",

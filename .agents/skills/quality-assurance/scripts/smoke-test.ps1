@@ -26,6 +26,12 @@ try {
     "/",
     "/rankings",
     "/categorias",
+    "/departamentos",
+    "/departamentos/tecnologia-e-eletronicos",
+    "/departamentos/casa-e-cozinha",
+    "/departamentos/games-e-entretenimento",
+    "/explorar",
+    "/explorar?tipo=air-fryer",
     "/casa-e-cozinha",
     "/casa-e-cozinha/melhores-air-fryers",
     "/teclados/melhor-teclado-ate-200",
@@ -122,6 +128,8 @@ try {
 
   $routes404 = @(
     "/casa-e-cozinha/melhores-smartwatches-custo-beneficio",
+    "/departamentos/automotivo",
+    "/departamentos/slug-inexistente-404",
     "/comparar/slug-inexistente-404",
     "/para/slug-inexistente-404",
     "/orcamento/slug-inexistente-404",

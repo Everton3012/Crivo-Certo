@@ -21,6 +21,7 @@ import type {
 import type { ProviderConfigStatus } from "@/lib/affiliates/providers/types"
 import type { IntegrationStatusItem } from "@/lib/integrations/types"
 import type { CsvImportResult } from "@/lib/affiliates/csv-importer"
+import type { BlueprintTipoProdutoResult } from "@/lib/discovery"
 import type { DraftRankingResult } from "@/lib/rankings/draft-builder"
 import type {
   Categoria,
@@ -32,9 +33,15 @@ import type {
   Ranking,
   StatusConteudo,
 } from "@/lib/validators/catalogo"
+import type {
+  Departamento,
+  JornadaNecessidade,
+  TipoProduto,
+} from "@/lib/validators/taxonomia"
 
 type AdminTab =
   | "visao"
+  | "taxonomia"
   | "links"
   | "csv"
   | "construtor"
@@ -69,6 +76,9 @@ type AdminDashboardProps = {
   produtos: ProdutoCatalogo[]
   lojas: Loja[]
   categorias: Categoria[]
+  departamentos: Departamento[]
+  tiposProduto: TipoProduto[]
+  jornadasNecessidade: JornadaNecessidade[]
   guias: GuiaCompra[]
   comparativos: Comparativo[]
   envStatus: {
@@ -133,6 +143,9 @@ export function AdminDashboard({
   produtos,
   lojas,
   categorias,
+  departamentos,
+  tiposProduto,
+  jornadasNecessidade,
   guias,
   comparativos,
   envStatus,
@@ -181,6 +194,66 @@ export function AdminDashboard({
   )
   const [draftResult, setDraftResult] = useState<DraftRankingResult | null>(null)
   const [draftLoading, setDraftLoading] = useState(false)
+
+  // Blueprint de Expansão de Taxonomia (novo TipoProduto)
+  const [bpSlug, setBpSlug] = useState("")
+  const [bpNome, setBpNome] = useState("")
+  const [bpNomePlural, setBpNomePlural] = useState("")
+  const [bpDepartamento, setBpDepartamento] = useState(
+    departamentos[0]?.slug ?? "tecnologia-e-eletronicos"
+  )
+  const [bpDescricao, setBpDescricao] = useState("")
+  const [bpNiveis, setBpNiveis] = useState(
+    "Entrada\nIntermediário\nAvançado\nProfissional"
+  )
+  const [bpAtributos, setBpAtributos] = useState(
+    "potencia_w|Potência (W)|numero|W\nmaterial|Material principal|enum\nuso_profissional|Indicado para uso intenso|booleano"
+  )
+  const [bpResult, setBpResult] = useState<BlueprintTipoProdutoResult | null>(
+    null
+  )
+  const [bpLoading, setBpLoading] = useState(false)
+
+  const handleGenerateBlueprint = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setBpLoading(true)
+    setBpResult(null)
+    try {
+      const res = await fetch("/api/admin/taxonomy-blueprint", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slug: bpSlug,
+          nome: bpNome,
+          nomePlural: bpNomePlural,
+          departamentoSlug: bpDepartamento,
+          descricao: bpDescricao,
+          niveisTexto: bpNiveis,
+          atributosTexto: bpAtributos,
+        }),
+      })
+      const data = (await res.json()) as BlueprintTipoProdutoResult & {
+        error?: string
+      }
+      if (data.error) {
+        setBpResult({
+          valido: false,
+          erros: [data.error],
+          checklistExpansao: [],
+        })
+      } else {
+        setBpResult(data)
+      }
+    } catch {
+      setBpResult({
+        valido: false,
+        erros: ["Falha de comunicação ao gerar blueprint de expansão."],
+        checklistExpansao: [],
+      })
+    } finally {
+      setBpLoading(false)
+    }
+  }
 
   const handleLogout = async () => {
     await fetch("/api/admin/logout", { method: "POST" })
@@ -340,6 +413,7 @@ export function AdminDashboard({
 
   const TABS: Array<{ id: AdminTab; label: string }> = [
     { id: "visao", label: "Visão Geral & Provedores" },
+    { id: "taxonomia", label: "Taxonomia & Expansão" },
     { id: "links", label: "Gerenciador de Links" },
     { id: "csv", label: "Importação CSV" },
     { id: "construtor", label: "Construtor de Ranking" },
@@ -1169,6 +1243,223 @@ export function AdminDashboard({
               </tbody>
             </table>
           </div>
+        </div>
+      )}
+
+      {/* TAXONOMIA & EXPANSÃO UNIVERSAL */}
+      {tab === "taxonomia" && (
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="text-xs font-semibold uppercase text-slate-500">
+                Departamentos modelados
+              </div>
+              <div className="mt-1 text-2xl font-bold text-slate-950">
+                {departamentos.length}
+              </div>
+              <div className="mt-1 text-xs text-slate-600">
+                {departamentos.filter((d) => d.status === "ativo").length}{" "}
+                ativos ·{" "}
+                {departamentos.filter((d) => d.status === "em_expansao").length}{" "}
+                em expansão
+              </div>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="text-xs font-semibold uppercase text-slate-500">
+                Tipos de produto (schemas)
+              </div>
+              <div className="mt-1 text-2xl font-bold text-slate-950">
+                {tiposProduto.length}
+              </div>
+              <div className="mt-1 text-xs text-slate-600">
+                {tiposProduto.filter((t) => t.status === "ativo").length} ativos
+                · {tiposProduto.filter((t) => t.status === "em_expansao").length}{" "}
+                blueprints prontos
+              </div>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="text-xs font-semibold uppercase text-slate-500">
+                Jornadas por necessidade
+              </div>
+              <div className="mt-1 text-2xl font-bold text-slate-950">
+                {jornadasNecessidade.length}
+              </div>
+              <div className="mt-1 text-xs text-slate-600">
+                {jornadasNecessidade.filter((j) => j.status === "ativo").length}{" "}
+                ativas no explorador
+              </div>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table className="w-full min-w-[720px] text-left text-xs">
+              <thead className="border-b border-slate-200 bg-slate-50 uppercase text-slate-600">
+                <tr>
+                  <th className="px-4 py-3">Tipo de Produto</th>
+                  <th className="px-4 py-3">Departamento</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3">Níveis Contextuais</th>
+                  <th className="px-4 py-3">Atributos Dinâmicos</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {tiposProduto.map((t) => (
+                  <tr key={t.slug}>
+                    <td className="px-4 py-3 font-semibold text-slate-900">
+                      {t.nomePlural}
+                      <div className="font-mono text-[10px] font-normal text-slate-500">
+                        {t.slug}
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-slate-700">
+                      {t.departamentoSlug}
+                    </td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          t.status === "ativo"
+                            ? "bg-emerald-100 text-emerald-900"
+                            : "bg-amber-100 text-amber-900"
+                        }`}
+                      >
+                        {t.status}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-slate-600">
+                      {t.escalaNiveis.map((n) => n.rotulo).join(" → ")}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-[11px] text-slate-600">
+                      {t.atributosDefinidos.map((a) => a.codigo).join(", ")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Gerador de Blueprint para Novo Tipo de Produto */}
+          <form
+            onSubmit={handleGenerateBlueprint}
+            className="space-y-4 rounded-xl border border-slate-200 bg-white p-6"
+          >
+            <div>
+              <h2 className="text-lg font-bold text-slate-950">
+                Gerar Blueprint de Expansão (Novo Tipo de Produto)
+              </h2>
+              <p className="mt-1 text-xs text-slate-600">
+                Define departamento, escala contextual própria e atributos
+                dinâmicos sem gravar no disco da Vercel. O JSON validado por Zod
+                nasce em <code>status: &quot;em_expansao&quot;</code> pronto para colar em{" "}
+                <code>data/taxonomia.ts</code>.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <label className="block text-xs font-semibold text-slate-700">
+                Slug (ex.: monitor-gamer)
+                <input
+                  value={bpSlug}
+                  onChange={(e) => setBpSlug(e.target.value)}
+                  required
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs"
+                />
+              </label>
+              <label className="block text-xs font-semibold text-slate-700">
+                Nome singular
+                <input
+                  value={bpNome}
+                  onChange={(e) => setBpNome(e.target.value)}
+                  required
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                />
+              </label>
+              <label className="block text-xs font-semibold text-slate-700">
+                Nome plural
+                <input
+                  value={bpNomePlural}
+                  onChange={(e) => setBpNomePlural(e.target.value)}
+                  required
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                />
+              </label>
+              <label className="block text-xs font-semibold text-slate-700">
+                Departamento
+                <select
+                  value={bpDepartamento}
+                  onChange={(e) => setBpDepartamento(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                >
+                  {departamentos.map((d) => (
+                    <option key={d.slug} value={d.slug}>
+                      {d.nome} ({d.status})
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <label className="block text-xs font-semibold text-slate-700">
+              Descrição editorial do tipo
+              <input
+                value={bpDescricao}
+                onChange={(e) => setBpDescricao(e.target.value)}
+                required
+                placeholder="Ex.: Monitores para trabalho e jogos avaliados por painel IPS/OLED, resolução e taxa de atualização."
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              />
+            </label>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <label className="block text-xs font-semibold text-slate-700">
+                Escala contextual de níveis (1 por linha)
+                <textarea
+                  rows={4}
+                  value={bpNiveis}
+                  onChange={(e) => setBpNiveis(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 font-mono text-xs"
+                />
+              </label>
+              <label className="block text-xs font-semibold text-slate-700">
+                Atributos dinâmicos (codigo|Rótulo|numero/enum/booleano|unidade)
+                <textarea
+                  rows={4}
+                  value={bpAtributos}
+                  onChange={(e) => setBpAtributos(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 font-mono text-xs"
+                />
+              </label>
+            </div>
+
+            <Button type="submit" disabled={bpLoading}>
+              {bpLoading ? "Validando..." : "Validar e gerar snippet TipoProduto"}
+            </Button>
+
+            {bpResult && (
+              <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+                {bpResult.erros.length > 0 && (
+                  <ul className="list-disc space-y-1 pl-5 text-xs text-rose-800">
+                    {bpResult.erros.map((err) => (
+                      <li key={err}>{err}</li>
+                    ))}
+                  </ul>
+                )}
+                {bpResult.checklistExpansao.length > 0 && (
+                  <ul className="space-y-1 text-xs text-slate-700">
+                    {bpResult.checklistExpansao.map((c) => (
+                      <li key={c.etapa}>
+                        {c.concluido ? "✓" : "○"} {c.etapa}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {bpResult.snippetTs && (
+                  <pre className="max-h-72 overflow-auto rounded-lg bg-slate-900 p-3 font-mono text-[11px] text-slate-100">
+                    {bpResult.snippetTs}
+                  </pre>
+                )}
+              </div>
+            )}
+          </form>
         </div>
       )}
 

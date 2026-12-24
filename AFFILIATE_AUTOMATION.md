@@ -47,12 +47,13 @@ Todos os provedores implementam a interface `AffiliateProvider` ([types.ts](file
 
 ---
 
-## 4. Importação em Massa via CSV (`lib/affiliates/csv-importer.ts`)
+## 4. Importação em Massa via CSV e Expansão de Taxonomia (`lib/affiliates/csv-importer.ts`)
 
 - Parser RFC-4180 sem dependências externas (aceita `,` e `;`, compatível com Excel brasileiro e células entre aspas).
-- Valida cada linha com Zod e com a allowlist do provedor correspondente.
+- Valida cada linha com Zod, com a allowlist do provedor correspondente **e com as colunas opcionais de taxonomia universal** (`departamentoSlug`, `tipoProdutoSlug`, `nivelContextualSlug` — bloqueando níveis que não pertençam à escala do tipo informado).
 - Detecta duplicações `(produtoId, lojaId)`, identifica campos faltantes e **nunca** publica automaticamente (`statusPublicacao: "rascunho"`).
-- Disponível em `/admin` → **Importação CSV** (com download de modelo `.csv`) e via `POST /api/admin/import-csv` (autenticado).
+- Planilha modelo completa (141 linhas) em [`data/affiliate-links-template.csv`](file:///c:/repositorios/afiliado-ml/data/affiliate-links-template.csv), mapa simplificado em [`data/links-afiliados.ts`](file:///c:/repositorios/afiliado-ml/data/links-afiliados.ts) e guia operacional em [`AFFILIATE_LINK_MAP.md`](file:///c:/repositorios/afiliado-ml/AFFILIATE_LINK_MAP.md).
+- Disponível em `/admin` → **Importação CSV** e via `POST /api/admin/import-csv` (autenticado). Novos tipos de produto são validados em `/admin` → **Taxonomia & Expansão** (`POST /api/admin/taxonomy-blueprint`).
 
 ---
 
@@ -75,8 +76,8 @@ Fluxo de 9 etapas integrado em `/admin` → **Construtor de Ranking** e `POST /a
 
 - **`vercel.json`**: agenda execução diária única (`0 6 * * *`) em `GET /api/cron/check-catalog`.
 - **Segurança fail-closed**: exige `Authorization: Bearer ${CRON_SECRET}` (mín. 16 chars) comparado via `timingSafeEqual` (HTTP 503 sem `CRON_SECRET`, HTTP 401 com token inválido).
-- **Escopo seguro**: executa apenas `validarIntegridadeCatalogo()`, `auditarLinksAfiliados()` e `getProvidersStatusReport()` — sem scraping nem chamadas excessivas.
-- **Revalidação on-demand**: `POST /api/admin/revalidate` (autenticado) aciona `revalidatePath()` apenas em rotas públicas da allowlist.
+- **Escopo seguro**: executa `validarIntegridadeCatalogo()`, `validarIntegridadeTaxonomia()`, `auditarLinksAfiliados()` e `getProvidersStatusReport()` — sem scraping nem chamadas excessivas.
+- **Revalidação on-demand**: `POST /api/admin/revalidate` (autenticado) aciona `revalidatePath()` apenas em rotas públicas da allowlist (incluindo `/explorar` e `/departamentos`).
 
 ---
 

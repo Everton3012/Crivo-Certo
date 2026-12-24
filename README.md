@@ -135,6 +135,10 @@ Para facilitar o desenvolvimento contínuo entre sessões e agentes (Claude, Gem
 - [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — Tokens visuais, tipografia (`Source Serif 4 + Plus Jakarta Sans`), cards e estados.
 - [`REDESIGN_REPORT.md`](./REDESIGN_REPORT.md) — Resumo antes/depois do redesign editorial e limpeza segura.
 - [`VISUAL_QA_REPORT.md`](./VISUAL_QA_REPORT.md) — Auditoria responsiva (`320px–1440px`) e status honesto do navegador.
+- [`PRODUCT_TAXONOMY.md`](./PRODUCT_TAXONOMY.md) — Taxonomia universal (13 departamentos, profundidade flexível, SEO anti-páginas vazias).
+- [`PRODUCT_CLASSIFICATION.md`](./PRODUCT_CLASSIFICATION.md) — Classificação multidimensional (6 eixos) e escalas contextuais por tipo de produto.
+- [`PRODUCT_ATTRIBUTES.md`](./PRODUCT_ATTRIBUTES.md) — Atributos dinâmicos por tipo, filtros sem opções vazias e comparação inteligente.
+- [`CATALOG_EXPANSION.md`](./CATALOG_EXPANSION.md) — Fluxo de expansão em 10 etapas e arquitetura de escalabilidade (`100` → `50.000+` produtos).
 - [`AFFILIATE_LINK_MAP.md`](./AFFILIATE_LINK_MAP.md) — Mapa completo dos 47 produtos e passo a passo para colar seus links de afiliado.
 - [`AFFILIATE_AUTOMATION.md`](./AFFILIATE_AUTOMATION.md) — Adaptadores de afiliados, link manager, CSV, construtor de rankings e Vercel Cron.
 - [`API_INTEGRATIONS.md`](./API_INTEGRATIONS.md) — Pesquisa de APIs públicas (afiliados, GSC, GA4 Data, Pexels/Unsplash) e camada `lib/integrations/`.

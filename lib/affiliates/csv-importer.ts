@@ -1,6 +1,10 @@
 import { z } from "zod"
 import { getProvider } from "@/lib/affiliates/providers/registry"
 import { getProdutoById, getTodasCategorias } from "@/lib/catalogo"
+import {
+  getDepartamentoBySlug,
+  getTipoProdutoBySlug,
+} from "@/lib/discovery"
 import { LojaIdSchema } from "@/lib/validators/catalogo"
 
 export const CSV_SAMPLE_TEMPLATE = [
@@ -18,6 +22,9 @@ const CsvRowSchema = z.object({
   marca: z.string().min(1).optional(),
   modelo: z.string().min(1).optional(),
   categoriaSlug: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  departamentoSlug: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  tipoProdutoSlug: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  nivelContextualSlug: z.string().regex(/^[a-z0-9_-]+$/).optional(),
   fonteEspecificacoes: z.string().min(3).optional(),
 })
 
@@ -43,6 +50,9 @@ export type CsvImportItem = {
     marca?: string
     modelo?: string
     categoriaSlug?: string
+    departamentoSlug?: string
+    tipoProdutoSlug?: string
+    nivelContextualSlug?: string
     fonteEspecificacoes?: string
   }
 }
@@ -191,6 +201,23 @@ export function importarCsvAfiliados(csvBruto: string): CsvImportResult {
       avisos.push("Sem urlAfiliado — será mantido fallback de busca oficial.")
     }
 
+    if (row.departamentoSlug && !getDepartamentoBySlug(row.departamentoSlug)) {
+      erros.push(`Departamento inexistente: ${row.departamentoSlug}.`)
+    }
+    if (row.tipoProdutoSlug) {
+      const tipo = getTipoProdutoBySlug(row.tipoProdutoSlug)
+      if (!tipo) {
+        erros.push(`Tipo de produto inexistente: ${row.tipoProdutoSlug}.`)
+      } else if (
+        row.nivelContextualSlug &&
+        !tipo.escalaNiveis.some((n) => n.slug === row.nivelContextualSlug)
+      ) {
+        erros.push(
+          `Nível "${row.nivelContextualSlug}" não pertence à escala de "${tipo.slug}".`
+        )
+      }
+    }
+
     if (!existente) {
       if (!row.nome || !row.marca || !row.modelo || !row.categoriaSlug) {
         avisos.push(
@@ -231,6 +258,9 @@ export function importarCsvAfiliados(csvBruto: string): CsvImportResult {
             marca: row.marca,
             modelo: row.modelo,
             categoriaSlug: row.categoriaSlug,
+            departamentoSlug: row.departamentoSlug,
+            tipoProdutoSlug: row.tipoProdutoSlug,
+            nivelContextualSlug: row.nivelContextualSlug,
             fonteEspecificacoes: row.fonteEspecificacoes,
           }
         : undefined,

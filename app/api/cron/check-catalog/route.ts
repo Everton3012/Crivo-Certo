@@ -2,6 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto"
 import { auditarLinksAfiliados } from "@/lib/affiliates/link-manager"
 import { getProvidersStatusReport } from "@/lib/affiliates/providers/registry"
 import { validarIntegridadeCatalogo } from "@/lib/catalogo"
+import { validarIntegridadeTaxonomia } from "@/lib/discovery"
 
 export const dynamic = "force-dynamic"
 
@@ -32,6 +33,7 @@ export async function GET(request: Request) {
   }
 
   const integridade = validarIntegridadeCatalogo()
+  const taxonomia = validarIntegridadeTaxonomia()
   const links = auditarLinksAfiliados()
   const provedores = getProvidersStatusReport().map((p) => ({
     lojaId: p.lojaId,
@@ -40,11 +42,15 @@ export async function GET(request: Request) {
   }))
 
   return Response.json({
-    ok: integridade.valido && links.totalInvalidos === 0,
+    ok: integridade.valido && taxonomia.valido && links.totalInvalidos === 0,
     executedAt: new Date().toISOString(),
     integridade: {
       valido: integridade.valido,
       erros: integridade.erros,
+    },
+    taxonomia: {
+      valido: taxonomia.valido,
+      erros: taxonomia.erros,
     },
     links: {
       totalOfertas: links.totalOfertas,

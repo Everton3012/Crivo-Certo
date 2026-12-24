@@ -1,0 +1,1460 @@
+import type {
+  Departamento,
+  FaixaMercado,
+  JornadaNecessidade,
+  NivelTecnico,
+  PosicionamentoProduto,
+  Subcategoria,
+  TipoProduto,
+} from "@/lib/validators/taxonomia"
+
+/**
+ * Prefixos reservados adicionais da plataforma de descoberta (além dos
+ * formatos em data/experiencias.ts) — garantem zero colisão com /[categoria].
+ */
+export const RESERVED_DISCOVERY_PREFIXES = [
+  "explorar",
+  "departamentos",
+] as const
+
+export const FAIXA_MERCADO_LABELS: Record<FaixaMercado, string> = {
+  entrada: "Patamar de Entrada",
+  intermediario: "Patamar Intermediário",
+  intermediario_avancado: "Intermediário Avançado",
+  superior: "Patamar Superior",
+  luxo: "Patamar Luxo",
+}
+
+export const NIVEL_TECNICO_LABELS: Record<NivelTecnico, string> = {
+  basico: "Básico",
+  funcional: "Funcional",
+  intermediario: "Intermediário",
+  avancado: "Avançado",
+  profissional: "Profissional",
+  especializado: "Especializado",
+}
+
+export const POSICIONAMENTO_LABELS: Record<PosicionamentoProduto, string> = {
+  economico: "Econômico",
+  essencial: "Essencial",
+  custo_beneficio: "Custo-benefício",
+  equilibrado: "Equilibrado",
+  design_premium: "Design & Acabamento",
+  especializado: "Especializado",
+  profissional: "Profissional",
+  luxo: "Luxo",
+}
+
+// =============================================================================
+// 13 DEPARTAMENTOS UNIVERSALMENTE MODELADOS (BRASIL)
+// Apenas departamentos com status "ativo" geram páginas indexáveis e sitemap.
+// Departamentos "em_expansao" estão prontos na arquitetura para receber produtos
+// via data/ ou CSV/DB sem refatoração de código — nunca geram páginas vazias.
+// =============================================================================
+export const departamentos: Departamento[] = [
+  {
+    slug: "tecnologia-e-eletronicos",
+    nome: "Tecnologia e Eletrônicos",
+    descricaoCurta:
+      "Smartphones, notebooks, áudio sem fio e dispositivos digitais comparados por fichas técnicas reais.",
+    descricaoSeo:
+      "Hub de Tecnologia e Eletrônicos do Crivo Certo: compare smartphones 5G, notebooks para estudar, fones Bluetooth com ANC e eletrônicos por atributos objetivos.",
+    status: "ativo",
+    ordem: 1,
+    categoriasSlugs: ["celulares", "informatica", "tecnologia"],
+    subcategoriasPlanejadas: [
+      "Smartphones",
+      "Notebooks",
+      "Áudio e Fones Bluetooth",
+      "Tablets",
+      "Computadores",
+      "Monitores",
+      "Impressoras",
+      "Redes e Wi-Fi",
+      "Armazenamento",
+      "Smartwatches",
+      "Casa Inteligente",
+    ],
+  },
+  {
+    slug: "casa-e-cozinha",
+    nome: "Casa e Cozinha",
+    descricaoCurta:
+      "Eletroportáteis, cafeteiras, limpeza automatizada e equipamentos práticos para a rotina doméstica.",
+    descricaoSeo:
+      "Hub de Casa e Cozinha: compare air fryers de cesto e Oven, cafeteiras, aspiradores robôs e eletrodomésticos por capacidade, potência e medidas reais.",
+    status: "ativo",
+    ordem: 2,
+    categoriasSlugs: ["casa-e-cozinha", "eletrodomesticos"],
+    subcategoriasPlanejadas: [
+      "Eletroportáteis de Cozinha",
+      "Cafeteiras e Preparo de Café",
+      "Limpeza e Aspiradores Robôs",
+      "Eletrodomésticos",
+      "Utensílios",
+      "Organização",
+      "Climatização",
+      "Iluminação",
+      "Móveis e Decoração",
+      "Cama, Mesa e Banho",
+    ],
+  },
+  {
+    slug: "games-e-entretenimento",
+    nome: "Games e Entretenimento",
+    descricaoCurta:
+      "Periféricos competitivos — teclados mecânicos, mouses FPS e headsets — avaliados por sensores, peso e switches.",
+    descricaoSeo:
+      "Hub de Games e Entretenimento: compare teclados mecânicos ABNT2, mouses leves para FPS e headsets gamer por especificações técnicas verificáveis.",
+    status: "ativo",
+    ordem: 3,
+    categoriasSlugs: ["teclados", "mouses", "headsets"],
+    subcategoriasPlanejadas: [
+      "Teclados Mecânicos",
+      "Mouses para FPS",
+      "Headsets Gamer",
+      "Consoles e Controles",
+      "Monitores Gamer",
+      "Cadeiras Gamer",
+      "Streaming e Microfones",
+    ],
+  },
+  {
+    slug: "escritorio-e-estudos",
+    nome: "Escritório e Estudos",
+    descricaoCurta:
+      "Cadeiras ergonômicas, mesas, iluminação de bancada e equipamentos para produtividade e ergonomia.",
+    descricaoSeo:
+      "Departamento em expansão dedicado a ergonomia, cadeiras, mesas reguláveis, papelaria e equipamentos para home office e estudos no Brasil.",
+    status: "em_expansao",
+    ordem: 4,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Cadeiras Ergonômicas",
+      "Mesas e Estações de Trabalho",
+      "Suportes e Acessórios Ergonômicos",
+      "Papelaria e Organização",
+      "Iluminação de Escritório",
+    ],
+  },
+  {
+    slug: "ferramentas-e-construcao",
+    nome: "Ferramentas e Construção",
+    descricaoCurta:
+      "Ferramentas elétricas e manuais classificadas de uso ocasional doméstico até aplicação industrial.",
+    descricaoSeo:
+      "Departamento em expansão para furadeiras, parafusadeiras, medição, jardinagem e organização de oficina no Brasil.",
+    status: "em_expansao",
+    ordem: 5,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Ferramentas Elétricas",
+      "Ferramentas Manuais",
+      "Medição e Nivelamento",
+      "Jardinagem",
+      "Pintura e Acabamento",
+      "Organização de Oficina",
+    ],
+  },
+  {
+    slug: "esporte-e-lazer",
+    nome: "Esporte e Lazer",
+    descricaoCurta:
+      "Equipamentos para corrida, musculação, ciclismo, trilhas e camping avaliados por aplicação real.",
+    descricaoSeo:
+      "Departamento em expansão para calçados de corrida, fitness doméstico, ciclismo, camping e acessórios esportivos.",
+    status: "em_expansao",
+    ordem: 6,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Corrida e Caminhada",
+      "Fitness e Musculação",
+      "Ciclismo",
+      "Camping e Trilhas",
+      "Esportes Coletivos",
+    ],
+  },
+  {
+    slug: "beleza-e-cuidados-pessoais",
+    nome: "Beleza e Cuidados Pessoais",
+    descricaoCurta:
+      "Equipamentos de cabelo, barbear, cuidados com a pele e higiene analisados por especificações e segurança.",
+    descricaoSeo:
+      "Departamento em expansão para secadores, modeladores, aparadores, skincare e equipamentos de cuidados pessoais.",
+    status: "em_expansao",
+    ordem: 7,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Cuidados com Cabelo",
+      "Barbear e Aparadores",
+      "Cuidados com a Pele",
+      "Higiene Oral e Corporal",
+      "Perfumes e Maquiagem",
+    ],
+  },
+  {
+    slug: "automotivo",
+    nome: "Automotivo",
+    descricaoCurta:
+      "Eletrônicos veiculares, limpeza automotiva, segurança e ferramentas práticas para carros e motos.",
+    descricaoSeo:
+      "Departamento em expansão para câmeras veiculares, compressores portáteis, limpeza automotiva e organização veicular.",
+    status: "em_expansao",
+    ordem: 8,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Eletrônicos Automotivos",
+      "Limpeza e Estética Automotiva",
+      "Ferramentas e Emergência",
+      "Segurança Veicular",
+      "Organização e Acessórios",
+    ],
+  },
+  {
+    slug: "pets",
+    nome: "Pets",
+    descricaoCurta:
+      "Alimentação, bebedouros, higiene, transporte e acessórios selecionados por material e porte do animal.",
+    descricaoSeo:
+      "Departamento em expansão para comedouros automáticos, fontes de água, caixas de transporte, camas e higiene pet.",
+    status: "em_expansao",
+    ordem: 9,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Alimentação e Hidratação",
+      "Higiene e Limpeza Pet",
+      "Camas e Conforto",
+      "Transporte e Passeio",
+      "Brinquedos e Enriquecimento",
+    ],
+  },
+  {
+    slug: "bebes-e-criancas",
+    nome: "Bebês e Crianças",
+    descricaoCurta:
+      "Carrinhos, cadeirinhas certificadas, berços, alimentação infantil e segurança doméstica.",
+    descricaoSeo:
+      "Departamento em expansão com foco em segurança certificada (Inmetro), ergonomia e durabilidade para bebês e crianças.",
+    status: "em_expansao",
+    ordem: 10,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Carrinhos e Mobilidade",
+      "Cadeirinhas e Segurança",
+      "Berços e Quarto",
+      "Alimentação Infantil",
+      "Brinquedos Educativos",
+    ],
+  },
+  {
+    slug: "viagem-e-mobilidade",
+    nome: "Viagem e Mobilidade",
+    descricaoCurta:
+      "Malas de bordo e despacho, mochilas técnicas, organizadores e equipamentos portáteis.",
+    descricaoSeo:
+      "Departamento em expansão para malas padronizadas ANAC, mochilas de notebook, adaptadores e acessórios de viagem.",
+    status: "em_expansao",
+    ordem: 11,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Malas de Bordo e Despacho",
+      "Mochilas de Viagem e Notebook",
+      "Organizadores e Nécessaires",
+      "Acessórios Portáteis e Energia",
+    ],
+  },
+  {
+    slug: "moda-e-acessorios",
+    nome: "Moda e Acessórios",
+    descricaoCurta:
+      "Calçados, bolsas, mochilas, relógios e moda esportiva avaliados por materiais e construção.",
+    descricaoSeo:
+      "Departamento em expansão para calçados funcionais, mochilas, relógios e peças utilitárias do dia a dia.",
+    status: "em_expansao",
+    ordem: 12,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Calçados",
+      "Mochilas e Bolsas",
+      "Relógios",
+      "Moda Esportiva",
+      "Acessórios Funcionais",
+    ],
+  },
+  {
+    slug: "hobbies-e-criatividade",
+    nome: "Hobbies e Criatividade",
+    descricaoCurta:
+      "Fotografia, áudio musical, instrumentos, mesas digitalizadoras e equipamentos criativos.",
+    descricaoSeo:
+      "Departamento em expansão para câmeras, microfones, instrumentos musicais, desenho digital e artesanato.",
+    status: "em_expansao",
+    ordem: 13,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Fotografia e Vídeo",
+      "Música e Instrumentos",
+      "Desenho e Ilustração Digital",
+      "Artesanato e Maker",
+    ],
+  },
+]
+
+// =============================================================================
+// SUBCATEGORIAS OPCIONAIS (PROFUNDIDADE VARIÁVEL SEM HIERARQUIA ARTIFICIAL)
+// =============================================================================
+export const subcategorias: Subcategoria[] = [
+  {
+    slug: "eletroportateis-cozinha",
+    nome: "Eletroportáteis de Cozinha",
+    departamentoSlug: "casa-e-cozinha",
+    categoriaSlug: "casa-e-cozinha",
+    descricao: "Fritadeiras sem óleo de cesto e forno (Oven) para preparo diário.",
+    status: "ativo",
+  },
+  {
+    slug: "preparo-de-cafe",
+    nome: "Preparo de Café",
+    departamentoSlug: "casa-e-cozinha",
+    categoriaSlug: "casa-e-cozinha",
+    descricao: "Cafeteiras de cápsulas, espresso semiautomáticas e elétricas de filtro.",
+    status: "ativo",
+  },
+  {
+    slug: "limpeza-inteligente",
+    nome: "Limpeza Inteligente",
+    departamentoSlug: "casa-e-cozinha",
+    categoriaSlug: "eletrodomesticos",
+    descricao: "Aspiradores robôs de entrada, perfil slim e mapeamento a laser LDS.",
+    status: "ativo",
+  },
+  {
+    slug: "smartphones-5g",
+    nome: "Smartphones 5G",
+    departamentoSlug: "tecnologia-e-eletronicos",
+    categoriaSlug: "celulares",
+    descricao: "Celulares intermediários e de entrada com conectividade 5G no Brasil.",
+    status: "ativo",
+  },
+  {
+    slug: "notebooks-produtividade",
+    nome: "Notebooks para Estudos e Produtividade",
+    departamentoSlug: "tecnologia-e-eletronicos",
+    categoriaSlug: "informatica",
+    descricao: "Notebooks de 15,6\" com SSD NVMe focados em rotina acadêmica e trabalho.",
+    status: "ativo",
+  },
+  {
+    slug: "audio-sem-fio",
+    nome: "Áudio Sem Fio",
+    departamentoSlug: "tecnologia-e-eletronicos",
+    categoriaSlug: "tecnologia",
+    descricao: "Fones Bluetooth intra-auriculares TWS, on-ear e over-ear com ANC.",
+    status: "ativo",
+  },
+  {
+    slug: "perifericos-competitivos",
+    nome: "Periféricos Competitivos e Setup",
+    departamentoSlug: "games-e-entretenimento",
+    descricao: "Teclados mecânicos, mouses de baixa latência e headsets multiplataforma.",
+    status: "ativo",
+  },
+]
+
+// =============================================================================
+// TIPOS DE PRODUTO CONFIGURÁVEIS (9 ATIVOS + 5 BLUEPRINTS DE EXPANSÃO)
+// Cada tipo define: (1) escala contextual própria de níveis e (2) atributos
+// técnicos dinâmicos que alimentam filtros e comparações contextuais.
+// =============================================================================
+export const tiposProduto: TipoProduto[] = [
+  // --- 1. AIR FRYER (ATIVO) ---
+  {
+    slug: "air-fryer",
+    nome: "Air Fryer",
+    nomePlural: "Air Fryers",
+    departamentoSlug: "casa-e-cozinha",
+    categoriaSlug: "casa-e-cozinha",
+    subcategoriaSlug: "eletroportateis-cozinha",
+    descricao:
+      "Fritadeiras elétricas sem óleo nos formatos de cesto tradicional ou forno (Oven).",
+    status: "ativo",
+    escalaNiveis: [
+      {
+        slug: "economico",
+        rotulo: "Compacta Econômica",
+        descricao: "Modelos diretos de 4 L e painel mecânico para 1 a 2 pessoas.",
+        ordem: 1,
+        criterioVerificavel: "Volume até 4 L, potência até 1500 W e painel mecânico.",
+      },
+      {
+        slug: "essencial",
+        rotulo: "Essencial Otimizada",
+        descricao: "Compactas com cesto quadrado ou corpo estreito em inox.",
+        ordem: 2,
+        criterioVerificavel: "Cesto quadrado 4 L ou compacto 4,6 L com 1500 W.",
+      },
+      {
+        slug: "intermediario",
+        rotulo: "Família 5 L / Digital",
+        descricao: "Maior área útil (5 L · 1800–1900 W) ou painel digital touch com 2 anos de garantia.",
+        ordem: 3,
+        criterioVerificavel: "Capacidade de 5 L (1800–1900 W) ou painel digital touch.",
+      },
+      {
+        slug: "avancado",
+        rotulo: "Grande Porte / Oven 12 L",
+        descricao: "Cestos de 7,5 L ou fornos multifuncionais de 12 L com múltiplas bandejas.",
+        ordem: 4,
+        criterioVerificavel: "Capacidade ≥ 7,5 L ou formato Oven 12 L com painel digital.",
+      },
+    ],
+    atributosDefinidos: [
+      {
+        codigo: "capacidade_litros",
+        rotulo: "Capacidade (L)",
+        tipo: "numero",
+        unidade: "L",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 1,
+      },
+      {
+        codigo: "potencia_w",
+        rotulo: "Potência (W)",
+        tipo: "numero",
+        unidade: "W",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 2,
+      },
+      {
+        codigo: "formato",
+        rotulo: "Formato",
+        tipo: "enum",
+        opcoesPermitidas: ["Cesto tradicional", "Cesto quadrado", "Oven (Forno)"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 3,
+      },
+      {
+        codigo: "painel",
+        rotulo: "Tipo de painel",
+        tipo: "enum",
+        opcoesPermitidas: ["Mecânico", "Digital Touch"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 4,
+      },
+      {
+        codigo: "visor_frontal",
+        rotulo: "Visor transparente",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 5,
+      },
+    ],
+    criteriosComparacao: [
+      "Capacidade total e formato do cesto",
+      "Potência nominal proporcional ao volume",
+      "Tipo de painel e facilidade de higienização",
+    ],
+  },
+
+  // --- 2. CAFETEIRA (ATIVO) ---
+  {
+    slug: "cafeteira",
+    nome: "Cafeteira",
+    nomePlural: "Cafeteiras",
+    departamentoSlug: "casa-e-cozinha",
+    categoriaSlug: "casa-e-cozinha",
+    subcategoriaSlug: "preparo-de-cafe",
+    descricao:
+      "Máquinas de café coado elétrico, cápsulas espresso, multibebidas e semiautomáticas.",
+    status: "ativo",
+    escalaNiveis: [
+      {
+        slug: "essencial",
+        rotulo: "Essencial (Coado)",
+        descricao: "Cafeteiras elétricas de filtro com baixo custo por xícara.",
+        ordem: 1,
+        criterioVerificavel: "Sistema de filtro elétrico (550–600 W) com corta-pingos.",
+      },
+      {
+        slug: "intermediario",
+        rotulo: "Intermediária (Cápsulas)",
+        descricao: "Extração sob pressão (15–19 bar) para espresso ou multibebidas rápidas.",
+        ordem: 2,
+        criterioVerificavel: "Sistema de cápsulas com bomba de 15 bar ou 19 bar.",
+      },
+      {
+        slug: "entusiasta",
+        rotulo: "Entusiasta (Semiautomática)",
+        descricao: "Permite café moído, cápsulas e preparo automático com leite fresco.",
+        ordem: 3,
+        criterioVerificavel: "Extração 19 bar 3 em 1 com reservatório de leite removível.",
+      },
+      {
+        slug: "profissional",
+        rotulo: "Profissional / Barista",
+        descricao: "Controle térmico PID, moedor integrado ou grupo comercial (em expansão).",
+        ordem: 4,
+        criterioVerificavel: "Controle de temperatura PID e vaporização manual dedicada.",
+      },
+    ],
+    atributosDefinidos: [
+      {
+        codigo: "sistema_extracao",
+        rotulo: "Sistema",
+        tipo: "enum",
+        opcoesPermitidas: [
+          "Filtro (Coado)",
+          "Cápsulas Espresso",
+          "Cápsulas Multibebidas",
+          "Semiautomática 3 em 1",
+        ],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 1,
+      },
+      {
+        codigo: "pressao_bar",
+        rotulo: "Pressão (bar)",
+        tipo: "numero",
+        unidade: "bar",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 2,
+      },
+      {
+        codigo: "reservatorio_ml",
+        rotulo: "Reservatório (ml)",
+        tipo: "numero",
+        unidade: "ml",
+        filtravel: false,
+        comparavel: true,
+        ordemComparacao: 3,
+      },
+      {
+        codigo: "leite_fresco",
+        rotulo: "Espumador de leite fresco",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 4,
+      },
+    ],
+    criteriosComparacao: [
+      "Tipo de bebida e insumo (pó vs. cápsula)",
+      "Pressão nominal e capacidade do reservatório",
+      "Rotina de limpeza e custo recorrente por xícara",
+    ],
+  },
+
+  // --- 3. SMARTPHONE (ATIVO) ---
+  {
+    slug: "smartphone",
+    nome: "Smartphone",
+    nomePlural: "Smartphones",
+    departamentoSlug: "tecnologia-e-eletronicos",
+    categoriaSlug: "celulares",
+    subcategoriaSlug: "smartphones-5g",
+    descricao:
+      "Celulares 5G avaliados por painel, estabilização óptica (OIS), proteção IP e atualizações.",
+    status: "ativo",
+    escalaNiveis: [
+      {
+        slug: "entrada",
+        rotulo: "Entrada 5G",
+        descricao: "Foco em conectividade 5G acessível e bateria de 5.000 mAh.",
+        ordem: 1,
+        criterioVerificavel: "Tela IPS LCD 120 Hz com 5G e proteção básica IP52.",
+      },
+      {
+        slug: "intermediario",
+        rotulo: "Intermediário",
+        descricao: "Salto para painel OLED/AMOLED 120 Hz, 8 GB RAM ou IP67.",
+        ordem: 2,
+        criterioVerificavel: "Tela AMOLED/pOLED 120 Hz com 5G e 5.000 mAh.",
+      },
+      {
+        slug: "intermediario_avancado",
+        rotulo: "Intermediário Avançado",
+        descricao: "Alumínio + vidro Victus+, IP67, OIS e 4 gerações de Android garantidas.",
+        ordem: 3,
+        criterioVerificavel: "IP67 + OIS + acabamento alumínio/vidro + política longa de updates.",
+      },
+      {
+        slug: "premium",
+        rotulo: "Premium / Flagship",
+        descricao: "Teleobjetiva dedicada, carregamento sem fio e chip topo de linha (em expansão).",
+        ordem: 4,
+        criterioVerificavel: "Conjunto óptico com telefoto e plataforma flagship.",
+      },
+    ],
+    atributosDefinidos: [
+      {
+        codigo: "tela_tecnologia",
+        rotulo: "Tipo de tela",
+        tipo: "enum",
+        opcoesPermitidas: ["Super AMOLED", "AMOLED", "pOLED", "IPS LCD"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 1,
+      },
+      {
+        codigo: "taxa_atualizacao_hz",
+        rotulo: "Taxa de tela (Hz)",
+        tipo: "numero",
+        unidade: "Hz",
+        filtravel: false,
+        comparavel: true,
+        ordemComparacao: 2,
+      },
+      {
+        codigo: "camera_ois",
+        rotulo: "Estabilização óptica (OIS)",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 3,
+      },
+      {
+        codigo: "protecao_ip",
+        rotulo: "Proteção água/poeira",
+        tipo: "enum",
+        opcoesPermitidas: ["IP67", "IP54", "IP52"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 4,
+      },
+      {
+        codigo: "bateria_mah",
+        rotulo: "Bateria (mAh)",
+        tipo: "numero",
+        unidade: "mAh",
+        filtravel: false,
+        comparavel: true,
+        ordemComparacao: 5,
+      },
+      {
+        codigo: "recarga_w",
+        rotulo: "Recarga máxima (W)",
+        tipo: "numero",
+        unidade: "W",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 6,
+      },
+    ],
+    criteriosComparacao: [
+      "Qualidade de tela e proteção contra impactos/água",
+      "Câmera principal com estabilização óptica (OIS)",
+      "Política oficial de atualizações e memória nativa",
+    ],
+  },
+
+  // --- 4. NOTEBOOK (ATIVO) ---
+  {
+    slug: "notebook",
+    nome: "Notebook",
+    nomePlural: "Notebooks",
+    departamentoSlug: "tecnologia-e-eletronicos",
+    categoriaSlug: "informatica",
+    subcategoriaSlug: "notebooks-produtividade",
+    descricao:
+      "Notebooks de 15,6\" para estudo, trabalho e produtividade avaliados por tela, RAM e upgrade.",
+    status: "ativo",
+    escalaNiveis: [
+      {
+        slug: "entrada",
+        rotulo: "Entrada Acadêmica",
+        descricao: "SSD NVMe e 8 GB RAM para textos, navegador e aulas online.",
+        ordem: 1,
+        criterioVerificavel: "SSD NVMe + 8 GB RAM com SKUs de tela HD/FHD.",
+      },
+      {
+        slug: "intermediario",
+        rotulo: "Intermediário Produtividade",
+        descricao: "Tela 15,6\" Full HD, Core i5/Ryzen 5 e opção de upgrade ou corpo fino.",
+        ordem: 2,
+        criterioVerificavel: "Tela 15,6\" Full HD + SSD NVMe + linha Core i5 / Ryzen 5.",
+      },
+      {
+        slug: "avancado",
+        rotulo: "Avançado / Expansível",
+        descricao: "Chassi com tela IPS ou 120 Hz e facilidade documentada de upgrade.",
+        ordem: 3,
+        criterioVerificavel: "Tela FHD IPS ou 120 Hz + expansão de RAM/SSD.",
+      },
+      {
+        slug: "profissional",
+        rotulo: "Profissional / Workstation",
+        descricao: "GPU dedicada ou certificação corporativa para 3D/CAD (em expansão).",
+        ordem: 4,
+        criterioVerificavel: "GPU dedicada e 16–32 GB RAM para cargas pesadas.",
+      },
+    ],
+    atributosDefinidos: [
+      {
+        codigo: "tela_pol",
+        rotulo: "Tela (pol)",
+        tipo: "numero",
+        unidade: "pol",
+        filtravel: false,
+        comparavel: true,
+        ordemComparacao: 1,
+      },
+      {
+        codigo: "resolucao_tela",
+        rotulo: "Resolução principal",
+        tipo: "enum",
+        opcoesPermitidas: ["Full HD (IPS opcional)", "Full HD (120 Hz opcional)", "Full HD", "HD / Full HD (conforme SKU)"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 2,
+      },
+      {
+        codigo: "ram_expansivel",
+        rotulo: "RAM expansível",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 3,
+      },
+      {
+        codigo: "armazenamento_tipo",
+        rotulo: "Armazenamento",
+        tipo: "enum",
+        opcoesPermitidas: ["SSD NVMe"],
+        filtravel: false,
+        comparavel: true,
+        ordemComparacao: 4,
+      },
+      {
+        codigo: "teclado_abnt2",
+        rotulo: "Teclado ABNT2",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 5,
+      },
+    ],
+    criteriosComparacao: [
+      "Qualidade do painel (Full HD/IPS vs. TN)",
+      "Expansibilidade de memória RAM e SSD NVMe",
+      "Ergonomia de teclado ABNT2 e portabilidade",
+    ],
+  },
+
+  // --- 5. FONE BLUETOOTH (ATIVO) ---
+  {
+    slug: "fone-bluetooth",
+    nome: "Fone Bluetooth",
+    nomePlural: "Fones Bluetooth",
+    departamentoSlug: "tecnologia-e-eletronicos",
+    categoriaSlug: "tecnologia",
+    subcategoriaSlug: "audio-sem-fio",
+    descricao:
+      "Fones sem fio intra-auriculares TWS, on-ear e over-ear avaliados por ANC e autonomia real.",
+    status: "ativo",
+    escalaNiveis: [
+      {
+        slug: "economico",
+        rotulo: "Econômico (TWS Entrada)",
+        descricao: "Liberdade sem fio com IPX4 e boa bateria no estojo, sem ANC.",
+        ordem: 1,
+        criterioVerificavel: "TWS de entrada com ENC de chamadas e IPX4.",
+      },
+      {
+        slug: "intermediario",
+        rotulo: "Intermediário",
+        descricao: "On-ear de longuíssima autonomia ou TWS compacto já com ANC.",
+        ordem: 2,
+        criterioVerificavel: "Multiponto 57 h (on-ear) ou TWS com ANC dedicado.",
+      },
+      {
+        slug: "premium",
+        rotulo: "Avançado com ANC Híbrido",
+        descricao: "Over-ear circumaural com ANC híbrido, Hi-Res e 40–60 h de bateria.",
+        ordem: 3,
+        criterioVerificavel: "Over-ear com ANC híbrido, certificação Hi-Res e ≥ 49 h.",
+      },
+      {
+        slug: "referencia_audio",
+        rotulo: "Referência em Áudio",
+        descricao: "Modelos audiófilos ou ANC flagship de topo (em expansão).",
+        ordem: 4,
+        criterioVerificavel: "Drivers de referência e codecs sem perda de alta taxa.",
+      },
+    ],
+    atributosDefinidos: [
+      {
+        codigo: "formato_fone",
+        rotulo: "Formato",
+        tipo: "enum",
+        opcoesPermitidas: ["Over-ear", "On-ear", "TWS Intra-auricular"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 1,
+      },
+      {
+        codigo: "tem_anc",
+        rotulo: "Cancelamento ativo (ANC)",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 2,
+      },
+      {
+        codigo: "autonomia_max_h",
+        rotulo: "Autonomia máx. (h)",
+        tipo: "numero",
+        unidade: "h",
+        filtravel: false,
+        comparavel: true,
+        ordemComparacao: 3,
+      },
+      {
+        codigo: "multiponto",
+        rotulo: "Conexão multiponto",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 4,
+      },
+      {
+        codigo: "hires_audio",
+        rotulo: "Certificação Hi-Res",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 5,
+      },
+    ],
+    criteriosComparacao: [
+      "Formato físico (TWS, on-ear ou over-ear)",
+      "Cancelamento ativo de ruído (ANC) real vs. ENC",
+      "Autonomia contínua e recursos de conectividade",
+    ],
+  },
+
+  // --- 6. ASPIRADOR ROBÔ (ATIVO) ---
+  {
+    slug: "aspirador-robo",
+    nome: "Aspirador Robô",
+    nomePlural: "Aspiradores Robôs",
+    departamentoSlug: "casa-e-cozinha",
+    categoriaSlug: "eletrodomesticos",
+    subcategoriaSlug: "limpeza-inteligente",
+    descricao:
+      "Robôs de limpeza residencial classificados por navegação, sucção em Pa e altura útil.",
+    status: "ativo",
+    escalaNiveis: [
+      {
+        slug: "entrada",
+        rotulo: "Entrada (Aleatório)",
+        descricao: "Manutenção leve de poeira e migalhas sem mapeamento ou base automática.",
+        ordem: 1,
+        criterioVerificavel: "Navegação aleatória e recarga manual por cabo.",
+      },
+      {
+        slug: "intermediario",
+        rotulo: "Intermediário (Base Auto / Slim)",
+        descricao: "Retorno automático à base ou perfil ultra slim de 7 cm com filtro HEPA.",
+        ordem: 2,
+        criterioVerificavel: "Base de retorno automático ou altura ≤ 7 cm com filtro HEPA.",
+      },
+      {
+        slug: "avancado",
+        rotulo: "Avançado (Laser LDS)",
+        descricao: "Mapeamento a laser 360°, rotas inteligentes, app e sucção de 2.000 a 5.000 Pa.",
+        ordem: 3,
+        criterioVerificavel: "Sensor laser LDS com mapa por cômodos e retorno à base.",
+      },
+      {
+        slug: "especializado",
+        rotulo: "Especializado (Autolimpeza)",
+        descricao: "Estação coletora de pó e lavagem automática de mop (em expansão).",
+        ordem: 4,
+        criterioVerificavel: "Torre autolimpante integrada + detecção de tapetes.",
+      },
+    ],
+    atributosDefinidos: [
+      {
+        codigo: "navegacao",
+        rotulo: "Navegação",
+        tipo: "enum",
+        opcoesPermitidas: ["Laser LDS", "Sensores / Base Auto", "Aleatória"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 1,
+      },
+      {
+        codigo: "succao_pa",
+        rotulo: "Sucção (Pa)",
+        tipo: "numero",
+        unidade: "Pa",
+        filtravel: false,
+        comparavel: true,
+        ordemComparacao: 2,
+      },
+      {
+        codigo: "base_automatica",
+        rotulo: "Retorno automático à base",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 3,
+      },
+      {
+        codigo: "perfil_slim",
+        rotulo: "Perfil ultra slim (≤ 7,5 cm)",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 4,
+      },
+      {
+        codigo: "reservatorio_po_ml",
+        rotulo: "Reservatório de pó (ml)",
+        tipo: "numero",
+        unidade: "ml",
+        filtravel: false,
+        comparavel: true,
+        ordemComparacao: 5,
+      },
+    ],
+    criteriosComparacao: [
+      "Tipo de navegação (aleatória vs. laser LDS)",
+      "Sucção nominal em Pa e capacidade do depósito",
+      "Altura total do chassi sob móveis baixos",
+    ],
+  },
+
+  // --- 7. TECLADO MECÂNICO (ATIVO) ---
+  {
+    slug: "teclado-mecanico",
+    nome: "Teclado Mecânico",
+    nomePlural: "Teclados Mecânicos",
+    departamentoSlug: "games-e-entretenimento",
+    categoriaSlug: "teclados",
+    subcategoriaSlug: "perifericos-competitivos",
+    descricao:
+      "Teclados mecânicos em formatos 60%, TKL e Full Size avaliados por layout ABNT2 e switches.",
+    status: "ativo",
+    escalaNiveis: [
+      {
+        slug: "entrada",
+        rotulo: "Entrada Mecânico",
+        descricao: "Switches mecânicos de entrada com anti-ghosting completo e formatos compactos.",
+        ordem: 1,
+        criterioVerificavel: "Switches Outemu/Huano com N-Key Rollover.",
+      },
+      {
+        slug: "intermediario",
+        rotulo: "Intermediário / Construção Reforçada",
+        descricao: "Switches Gateron ou TTC, cabo destacável ou chassi em alumínio.",
+        ordem: 2,
+        criterioVerificavel: "Switches Gateron/TTC ou estrutura superior em alumínio.",
+      },
+      {
+        slug: "entusiasta",
+        rotulo: "Entusiasta / Customizável",
+        descricao: "Gasket mount, keycaps PBT doubleshot e hot-swap universal (em expansão).",
+        ordem: 3,
+        criterioVerificavel: "Construção gasket mount e switches pré-lubrificados.",
+      },
+    ],
+    atributosDefinidos: [
+      {
+        codigo: "formato_teclado",
+        rotulo: "Formato",
+        tipo: "enum",
+        opcoesPermitidas: ["60%", "TKL (80%)", "Compacto (60–90%)", "Full Size (100%)"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 1,
+      },
+      {
+        codigo: "layout_abnt2",
+        rotulo: "Layout ABNT2 (com Ç)",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 2,
+      },
+      {
+        codigo: "hot_swap",
+        rotulo: "Hot-Swap",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 3,
+      },
+      {
+        codigo: "switch_marca",
+        rotulo: "Família de switches",
+        tipo: "enum",
+        opcoesPermitidas: ["Outemu", "Gateron", "Huano", "TTC Red"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 4,
+      },
+    ],
+    criteriosComparacao: [
+      "Formato físico (60%, TKL ou Full Size)",
+      "Presença nativa do padrão ABNT2",
+      "Tipo de switch e facilidade de troca (hot-swap)",
+    ],
+  },
+
+  // --- 8. MOUSE GAMER (ATIVO) ---
+  {
+    slug: "mouse-gamer",
+    nome: "Mouse Gamer",
+    nomePlural: "Mouses Gamer",
+    departamentoSlug: "games-e-entretenimento",
+    categoriaSlug: "mouses",
+    subcategoriaSlug: "perifericos-competitivos",
+    descricao:
+      "Mouses ópticos para FPS avaliados por peso em gramas, sensor, pegada e conexão 1 ms.",
+    status: "ativo",
+    escalaNiveis: [
+      {
+        slug: "entrada",
+        rotulo: "Entrada Competitiva",
+        descricao: "Sensores ópticos confiáveis com fio e 1.000 Hz para começar bem no FPS.",
+        ordem: 1,
+        criterioVerificavel: "Com fio, sensor óptico 6.400–8.000 DPI e peso 85–96 g.",
+      },
+      {
+        slug: "intermediario",
+        rotulo: "Competitivo Leve / Sem Fio 1 ms",
+        descricao: "Ultraleve de 58 g ou wireless Lightspeed 2,4 GHz com sensor HERO.",
+        ordem: 2,
+        criterioVerificavel: "Peso ≤ 60 g (Speedflex) ou sem fio 2,4 GHz 1 ms (HERO).",
+      },
+      {
+        slug: "profissional",
+        rotulo: "Esports / Profissional",
+        descricao: "Wireless ultraleve abaixo de 60 g com sensor topo de linha (em expansão).",
+        ordem: 3,
+        criterioVerificavel: "Sem fio 2,4 GHz com peso ≤ 60 g e polling ≥ 1.000 Hz.",
+      },
+    ],
+    atributosDefinidos: [
+      {
+        codigo: "peso_g",
+        rotulo: "Peso (g)",
+        tipo: "numero",
+        unidade: "g",
+        filtravel: false,
+        comparavel: true,
+        ordemComparacao: 1,
+      },
+      {
+        codigo: "sem_fio",
+        rotulo: "Conexão sem fio 2,4 GHz",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 2,
+      },
+      {
+        codigo: "formato_pegada",
+        rotulo: "Formato",
+        tipo: "enum",
+        opcoesPermitidas: ["Simétrico compacto", "Simétrico clássico", "Ergonômico (Destro)"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 3,
+      },
+      {
+        codigo: "dpi_max",
+        rotulo: "DPI máximo",
+        tipo: "numero",
+        unidade: "DPI",
+        filtravel: false,
+        comparavel: true,
+        ordemComparacao: 4,
+      },
+    ],
+    criteriosComparacao: [
+      "Peso total e agilidade em movimentos rápidos",
+      "Tipo de conexão (cabo flexível vs. wireless 1 ms)",
+      "Formato ergonômico vs. simétrico conforme pegada",
+    ],
+  },
+
+  // --- 9. HEADSET GAMER (ATIVO) ---
+  {
+    slug: "headset-gamer",
+    nome: "Headset Gamer",
+    nomePlural: "Headsets Gamer",
+    departamentoSlug: "games-e-entretenimento",
+    categoriaSlug: "headsets",
+    subcategoriaSlug: "perifericos-competitivos",
+    descricao:
+      "Headsets com microfone dedicado avaliados por drivers, peso, construção e compatibilidade P3/USB.",
+    status: "ativo",
+    escalaNiveis: [
+      {
+        slug: "entrada",
+        rotulo: "Entrada Plug-and-Play",
+        descricao: "Leves e compatíveis via P3 para PC, consoles e chamadas cotidianas.",
+        ordem: 1,
+        criterioVerificavel: "Conexão P3 universal, foco em leveza (220–275 g).",
+      },
+      {
+        slug: "intermediario",
+        rotulo: "Intermediário Reforçado",
+        descricao: "Drivers de 53 mm, haste metálica ou conchas circumaurais amplas.",
+        ordem: 2,
+        criterioVerificavel: "Drivers de 53 mm e estrutura reforçada em metal ou USB/P3.",
+      },
+      {
+        slug: "profissional",
+        rotulo: "Avançado / Wireless 2,4 GHz",
+        descricao: "Sem fio de baixa latência e microfone broadcast (em expansão).",
+        ordem: 3,
+        criterioVerificavel: "Conexão wireless 2,4 GHz dedicada + drivers de alta precisão.",
+      },
+    ],
+    atributosDefinidos: [
+      {
+        codigo: "driver_mm",
+        rotulo: "Drivers (mm)",
+        tipo: "numero",
+        unidade: "mm",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 1,
+      },
+      {
+        codigo: "microfone_removivel",
+        rotulo: "Microfone destacável",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 2,
+      },
+      {
+        codigo: "conexao_headset",
+        rotulo: "Conexão",
+        tipo: "enum",
+        opcoesPermitidas: ["P3 (3,5 mm)", "P3 + Adaptador P2", "P3 ou USB (conforme SKU)"],
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 3,
+      },
+      {
+        codigo: "haste_metalica",
+        rotulo: "Haste reforçada em metal",
+        tipo: "booleano",
+        filtravel: true,
+        comparavel: true,
+        ordemComparacao: 4,
+      },
+    ],
+    criteriosComparacao: [
+      "Tamanho dos drivers e vedação passiva",
+      "Peso e conforto em sessões longas",
+      "Tipo de microfone e compatibilidade de conexão",
+    ],
+  },
+
+  // ===========================================================================
+  // 5 TIPOS DE PRODUTO BLUEPRINT (EM EXPANSÃO — PRONTOS SEM ALTERAR CÓDIGO!)
+  // ===========================================================================
+  {
+    slug: "cadeira-ergonomica",
+    nome: "Cadeira Ergonômica",
+    nomePlural: "Cadeiras Ergonômicas",
+    departamentoSlug: "escritorio-e-estudos",
+    descricao:
+      "Cadeiras de escritório e home office avaliadas por NR-17, ajustes 3D/4D, tela mesh e carga suportada.",
+    status: "em_expansao",
+    escalaNiveis: [
+      {
+        slug: "economico",
+        rotulo: "Econômica",
+        descricao: "Uso esporádico com ajuste básico de altura.",
+        ordem: 1,
+        criterioVerificavel: "Pistão classe 3 e encosto simples sem lombar ajustável.",
+      },
+      {
+        slug: "funcional",
+        rotulo: "Funcional (NR-17)",
+        descricao: "Apoio lombar, braços reguláveis e uso diário de 6–8 horas.",
+        ordem: 2,
+        criterioVerificavel: "Conformidade NR-17, braços 3D e suporte lombar ajustável.",
+      },
+      {
+        slug: "design_premium",
+        rotulo: "Design & Ergonomia Premium",
+        descricao: "Mecanismo sincronizado, assento deslizante e garantia estendida.",
+        ordem: 3,
+        criterioVerificavel: "Mecanismo syncron, braços 4D, pistão classe 4 e garantia ≥ 3 anos.",
+      },
+      {
+        slug: "luxo",
+        rotulo: "Luxo / Referência Corporativa",
+        descricao: "Projetos icônicos com certificação BIFMA e 10+ anos de garantia.",
+        ordem: 4,
+        criterioVerificavel: "Certificação internacional BIFMA e garantia de longo prazo.",
+      },
+    ],
+    atributosDefinidos: [
+      { codigo: "peso_suportado_kg", rotulo: "Peso suportado (kg)", tipo: "numero", unidade: "kg", filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "revestimento", rotulo: "Revestimento", tipo: "enum", opcoesPermitidas: ["Tela Mesh", "Tecido", "Couro Sintético"], filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "nr17", rotulo: "Atende NR-17", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+      { codigo: "ajuste_bracos", rotulo: "Ajuste de braços", tipo: "enum", opcoesPermitidas: ["Fixo", "1D", "3D", "4D"], filtravel: true, comparavel: true, ordemComparacao: 4 },
+    ],
+    criteriosComparacao: [
+      "Ajustes ergonômicos (lombar, braços, assento)",
+      "Peso suportado e classe do pistão",
+      "Respirabilidade do revestimento e garantia",
+    ],
+  },
+  {
+    slug: "furadeira-parafusadeira",
+    nome: "Furadeira / Parafusadeira",
+    nomePlural: "Furadeiras e Parafusadeiras",
+    departamentoSlug: "ferramentas-e-construcao",
+    descricao:
+      "Ferramentas elétricas e a bateria classificadas por torque em Nm, motor brushless e ciclo de trabalho.",
+    status: "em_expansao",
+    escalaNiveis: [
+      { slug: "uso_ocasional", rotulo: "Uso Ocasional", descricao: "Montagem leve de móveis e pequenos reparos.", ordem: 1, criterioVerificavel: "Bateria 12V e torque até 25 Nm sem impacto." },
+      { slug: "hobby", rotulo: "Hobby / Bricolagem", descricao: "Madeira, metal leve e alvenaria eventual.", ordem: 2, criterioVerificavel: "Função impacto ou bateria 18–20V com 30–45 Nm." },
+      { slug: "semiprofissional", rotulo: "Semiprofissional", descricao: "Uso frequente em oficina doméstica e instalações.", ordem: 3, criterioVerificavel: "Motor brushless, mandril 13 mm e torque ≥ 50 Nm." },
+      { slug: "profissional", rotulo: "Profissional", descricao: "Rotina intensa em obra com plataforma de baterias intercambiáveis.", ordem: 4, criterioVerificavel: "Linha profissional brushless, mandril metálico e proteção eletrônica." },
+      { slug: "industrial", rotulo: "Industrial", descricao: "Trabalho contínuo pesado com alto torque e assistência dedicada.", ordem: 5, criterioVerificavel: "Torque elevado ≥ 90 Nm e especificação industrial." },
+    ],
+    atributosDefinidos: [
+      { codigo: "torque_nm", rotulo: "Torque máx. (Nm)", tipo: "numero", unidade: "Nm", filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "alimentacao", rotulo: "Alimentação", tipo: "enum", opcoesPermitidas: ["Bateria 12V", "Bateria 18V/20V", "Com fio (Elétrica)"], filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "funcao_impacto", rotulo: "Função impacto (alvenaria)", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+      { codigo: "motor_brushless", rotulo: "Motor Brushless", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 4 },
+    ],
+    criteriosComparacao: [
+      "Torque máximo em Nm e tipo de motor",
+      "Presença de impacto para alvenaria",
+      "Ecossistema de baterias e segurança",
+    ],
+  },
+  {
+    slug: "tenis-corrida",
+    nome: "Tênis de Corrida",
+    nomePlural: "Tênis de Corrida",
+    departamentoSlug: "esporte-e-lazer",
+    descricao:
+      "Calçados para corrida avaliados por tipo de pisada, drop em mm, amortecimento e placa.",
+    status: "em_expansao",
+    escalaNiveis: [
+      { slug: "iniciante", rotulo: "Iniciante / Caminhada", descricao: "Conforto e estabilidade para primeiros quilômetros.", ordem: 1, criterioVerificavel: "Entressola EVA simples e foco em durabilidade." },
+      { slug: "treino_diario", rotulo: "Treino Diário", descricao: "Equilíbrio entre amortecimento responsivo e solado resistente.", ordem: 2, criterioVerificavel: "Espuma responsiva dedicada e boa borracha no solado." },
+      { slug: "performance", rotulo: "Performance / Velocidade", descricao: "Baixo peso e resposta rápida para treinos de ritmo.", ordem: 3, criterioVerificavel: "Peso reduzido e espuma de alto retorno de energia." },
+      { slug: "competicao", rotulo: "Competição (Placa)", descricao: "Placa de carbono ou nylon voltada para provas.", ordem: 4, criterioVerificavel: "Placa propulsora declarada e superespuma." },
+    ],
+    atributosDefinidos: [
+      { codigo: "drop_mm", rotulo: "Drop (mm)", tipo: "numero", unidade: "mm", filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "peso_g", rotulo: "Peso aprox. (g)", tipo: "numero", unidade: "g", filtravel: false, comparavel: true, ordemComparacao: 2 },
+      { codigo: "placa_propulsora", rotulo: "Placa propulsora", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Drop e altura de amortecimento",
+      "Peso e tipo de espuma",
+      "Indicação de treino vs. prova",
+    ],
+  },
+  {
+    slug: "secador-modelador",
+    nome: "Secador / Modelador",
+    nomePlural: "Secadores e Modeladores",
+    departamentoSlug: "beleza-e-cuidados-pessoais",
+    descricao:
+      "Equipamentos térmicos capilares avaliados por potência, motor AC/digital, íons e controle térmico.",
+    status: "em_expansao",
+    escalaNiveis: [
+      { slug: "essencial", rotulo: "Essencial Doméstico", descricao: "Secagem rápida cotidiana com motor DC.", ordem: 1, criterioVerificavel: "Motor DC e 2 níveis de temperatura." },
+      { slug: "intermediario", rotulo: "Intermediário (Íons + Cerâmica)", descricao: "Maior proteção térmica e difusor/bico direcionador.", ordem: 2, criterioVerificavel: "Tecnologia iônica, jato frio e acessórios inclusos." },
+      { slug: "profissional", rotulo: "Salão / Motor AC", descricao: "Alta vazão de ar e cabo longo para uso prolongado.", ordem: 3, criterioVerificavel: "Motor AC de longa duração, ≥ 2000 W e cabo ≥ 2,5 m." },
+      { slug: "luxo", rotulo: "Luxo / Motor Digital Inteligente", descricao: "Controle ativo de temperatura com sensores térmicos.", ordem: 4, criterioVerificavel: "Motor digital brushless com termostato ativo." },
+    ],
+    atributosDefinidos: [
+      { codigo: "potencia_w", rotulo: "Potência (W)", tipo: "numero", unidade: "W", filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "tipo_motor", rotulo: "Motor", tipo: "enum", opcoesPermitidas: ["DC", "AC Profissional", "Digital Brushless"], filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "tecnologia_ions", rotulo: "Tecnologia Íons", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Tipo de motor e potência nominal",
+      "Controle de temperatura e íons",
+      "Voltagem e acessórios inclusos",
+    ],
+  },
+  {
+    slug: "mala-viagem",
+    nome: "Mala de Viagem",
+    nomePlural: "Malas de Viagem",
+    departamentoSlug: "viagem-e-mobilidade",
+    descricao:
+      "Malas de bordo (padrão ANAC) e despacho avaliadas por material do casco, rodinhas 360° e cadeado TSA.",
+    status: "em_expansao",
+    escalaNiveis: [
+      { slug: "economico", rotulo: "Econômica (ABS)", descricao: "Para viagens ocasionais priorizando baixo custo.", ordem: 1, criterioVerificavel: "Casco em ABS com 4 rodas." },
+      { slug: "funcional", rotulo: "Funcional (Polipropileno)", descricao: "Mais resistente a impactos em despachos frequentes.", ordem: 2, criterioVerificavel: "Casco em polipropileno ou policarbonato + rodas duplas 360°." },
+      { slug: "premium", rotulo: "Premium (Policarbonato + TSA)", descricao: "Leveza, zíper antifurto e cadeado TSA embutido.", ordem: 3, criterioVerificavel: "Policarbonato virgem, cadeado TSA e garantia estendida." },
+      { slug: "alto_luxo", rotulo: "Alto Luxo (Alumínio / Assinatura)", descricao: "Acabamento de prestígio em alumínio aeronáutico.", ordem: 4, criterioVerificavel: "Estrutura metálica rígida e garantia vitalícia." },
+    ],
+    atributosDefinidos: [
+      { codigo: "padrao_bordo_anac", rotulo: "Padrão bordo ANAC", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "material_casco", rotulo: "Material", tipo: "enum", opcoesPermitidas: ["ABS", "Polipropileno", "Policarbonato", "Tecido", "Alumínio"], filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "cadeado_tsa", rotulo: "Cadeado TSA", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Conformidade com medidas de bordo ANAC",
+      "Resistência do material do casco",
+      "Qualidade de rodinhas e segurança TSA",
+    ],
+  },
+]
+
+// =============================================================================
+// JORNADAS DE DESCOBERTA POR NECESSIDADE (PROBLEM-ORIENTED DISCOVERY)
+// =============================================================================
+export const jornadasNecessidade: JornadaNecessidade[] = [
+  {
+    slug: "montar-home-office-e-estudos",
+    titulo: "Quero montar meu home office ou espaço de estudos",
+    perguntaConsumidor: "Preciso de equipamentos confiáveis para estudar e trabalhar em casa sem travar.",
+    resumo:
+      "Conecta notebooks Full HD com SSD NVMe, headphones com ANC híbrido e periféricos confortáveis para longas jornadas.",
+    status: "ativo",
+    departamentosSlugs: ["tecnologia-e-eletronicos", "games-e-entretenimento"],
+    categoriasSlugs: ["informatica", "tecnologia", "teclados"],
+    tiposProdutoSlugs: ["notebook", "fone-bluetooth", "teclado-mecanico"],
+    criteriosEscolha: [
+      "Tela 15,6\" Full HD com mínimo de 8 GB de RAM e SSD NVMe",
+      "Fone over-ear com cancelamento ativo de ruído (ANC) e multiponto",
+      "Teclado padrão ABNT2 confortável para digitação prolongada",
+    ],
+    finalidadeFiltro: "produtividade-estudos",
+    paraSlug: "estudar-e-trabalhar-em-casa-com-foco",
+    rankingSlugs: ["melhores-notebooks-para-estudar", "melhores-fones-bluetooth"],
+  },
+  {
+    slug: "equipar-minha-cozinha",
+    titulo: "Quero equipar minha cozinha com praticidade",
+    perguntaConsumidor: "Quais eletroportáteis realmente facilitam a rotina diária de café e refeições?",
+    resumo:
+      "Reúne air fryers de 4 L a 12 L e cafeteiras de cápsula, espresso ou filtro conforme o tamanho da casa.",
+    status: "ativo",
+    departamentosSlugs: ["casa-e-cozinha"],
+    categoriasSlugs: ["casa-e-cozinha"],
+    tiposProdutoSlugs: ["air-fryer", "cafeteira"],
+    criteriosEscolha: [
+      "Volume da air fryer proporcional ao número de moradores",
+      "Voltagem correta (127V ou 220V) e corrente da tomada",
+      "Sistema de café alinhado ao hábito diário (coado vs. cápsula vs. leite)",
+    ],
+    finalidadeFiltro: "cozinha-pratica",
+    rankingSlugs: ["melhores-air-fryers", "melhores-cafeteiras"],
+  },
+  {
+    slug: "apartamento-pequeno-inteligente",
+    titulo: "Preciso de produtos para apartamento pequeno",
+    perguntaConsumidor: "Como escolher eletros eficientes quando a bancada e os móveis são compactos?",
+    resumo:
+      "Prioriza dimensões reduzidas, cafeteira ultracompacta e aspirador robô slim de 7 cm para móveis baixos.",
+    status: "ativo",
+    departamentosSlugs: ["casa-e-cozinha"],
+    categoriasSlugs: ["casa-e-cozinha", "eletrodomesticos"],
+    tiposProdutoSlugs: ["air-fryer", "cafeteira", "aspirador-robo"],
+    criteriosEscolha: [
+      "Chassi estreito com folga para ventilação na bancada",
+      "Robô aspirador de 7 cm quando o vão do sofá impede torre laser",
+      "Fácil lavagem em pias pequenas com poucos acessórios soltos",
+    ],
+    finalidadeFiltro: "espaco-compacto",
+    paraSlug: "apartamento-pequeno-cozinha-e-limpeza",
+    rankingSlugs: ["melhores-air-fryers", "melhores-aspiradores-robo"],
+  },
+  {
+    slug: "melhorar-setup-gamer-competitivo",
+    titulo: "Quero melhorar meu setup gamer competitivo",
+    perguntaConsumidor: "O que priorizar em mouse, teclado mecânico e headset sem gastar à toa?",
+    resumo:
+      "Combina mouses leves de 1 ms, teclados TKL/60% com anti-ghosting e headsets confortáveis com drivers de 50–53 mm.",
+    status: "ativo",
+    departamentosSlugs: ["games-e-entretenimento"],
+    categoriasSlugs: ["teclados", "mouses", "headsets"],
+    tiposProdutoSlugs: ["mouse-gamer", "teclado-mecanico", "headset-gamer"],
+    criteriosEscolha: [
+      "Sensor óptico estável, 1.000 Hz e peso compatível com sua pegada",
+      "Teclado compacto (TKL ou 60%) liberando espaço para o mouse",
+      "Microfone claro e conforto para longas sessões",
+    ],
+    finalidadeFiltro: "precisao-competitiva",
+    rankingSlugs: [
+      "melhor-mouse-para-fps",
+      "melhor-teclado-ate-200",
+      "melhor-headset-custo-beneficio",
+    ],
+  },
+  {
+    slug: "manter-casa-limpa-com-pets",
+    titulo: "Quero manter a casa limpa com pets e menos esforço",
+    perguntaConsumidor: "Qual aspirador robô lida bem com pelos de cachorro ou gato e vários cômodos?",
+    resumo:
+      "Filtra robôs por sucção nominal em Pa, mapeamento a laser LDS, filtro HEPA e retorno automático à base.",
+    status: "ativo",
+    departamentosSlugs: ["casa-e-cozinha"],
+    categoriasSlugs: ["eletrodomesticos"],
+    tiposProdutoSlugs: ["aspirador-robo"],
+    criteriosEscolha: [
+      "Alta sucção (2.000 a 5.000 Pa) e filtro tipo HEPA",
+      "Mapeamento a laser LDS para cobrir todos os cômodos sem repetir trajetos",
+      "Conferência da altura livre sob sofás e camas",
+    ],
+    finalidadeFiltro: "limpeza-automatizada",
+    rankingSlugs: ["melhores-aspiradores-robo"],
+  },
+  {
+    slug: "comecar-a-correr",
+    titulo: "Quero começar a correr com segurança",
+    perguntaConsumidor: "Como escolher o primeiro tênis de corrida sem cair em marketing de placa?",
+    resumo:
+      "Jornada estruturada na arquitetura (departamento Esporte e Lazer) pronta para receber modelos verificados na próxima onda de catálogo.",
+    status: "em_expansao",
+    departamentosSlugs: ["esporte-e-lazer"],
+    categoriasSlugs: [],
+    tiposProdutoSlugs: ["tenis-corrida"],
+    criteriosEscolha: [
+      "Priorizar amortecimento e estabilidade antes de placa de carbono",
+      "Conferir drop (mm) compatível com adaptação articular",
+      "Solado com boa borracha para asfalto brasileiro",
+    ],
+    finalidadeFiltro: "corrida-iniciante",
+    rankingSlugs: [],
+  },
+  {
+    slug: "montar-oficina-domestica",
+    titulo: "Quero montar uma oficina doméstica funcional",
+    perguntaConsumidor: "Qual furadeira/parafusadeira escolher entre uso ocasional, hobby e semiprofissional?",
+    resumo:
+      "Jornada estruturada na arquitetura (departamento Ferramentas e Construção) pronta para receber fichas verificadas na próxima onda.",
+    status: "em_expansao",
+    departamentosSlugs: ["ferramentas-e-construcao"],
+    categoriasSlugs: [],
+    tiposProdutoSlugs: ["furadeira-parafusadeira"],
+    criteriosEscolha: [
+      "Definir se há perfuração em alvenaria (função impacto)",
+      "Escolher torque em Nm e plataforma de bateria adequada à frequência de uso",
+      "Verificar mandril, iluminação LED e disponibilidade de assistência",
+    ],
+    finalidadeFiltro: "oficina-domestica",
+    rankingSlugs: [],
+  },
+]

@@ -24,6 +24,11 @@ import {
   getTodosProdutos,
   getTodosRankings,
 } from "@/lib/catalogo"
+import {
+  getTodasJornadasNecessidade,
+  getTodosDepartamentos,
+  getTodosTiposProduto,
+} from "@/lib/discovery"
 
 export const dynamic = "force-dynamic"
 
@@ -89,6 +94,9 @@ export default async function AdminPage() {
         produtos={getTodosProdutos()}
         lojas={lojas}
         categorias={getCategoriasAtivas()}
+        departamentos={getTodosDepartamentos()}
+        tiposProduto={getTodosTiposProduto()}
+        jornadasNecessidade={getTodasJornadasNecessidade()}
         guias={getTodosGuias()}
         comparativos={getTodosComparativos()}
         envStatus={{

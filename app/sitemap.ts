@@ -11,9 +11,11 @@ import {
   getSelecoesNecessidadePublicadas,
   getSelecoesOrcamentoPublicadas,
 } from "@/lib/catalogo"
+import { getDepartamentosAtivos } from "@/lib/discovery"
 import { absoluteUrl, INSTITUTIONAL_PATHS } from "@/lib/seo/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const departamentosAtivos = getDepartamentosAtivos()
   const categorias = getCategoriasAtivas()
   const rankings = getRankingsPublicados()
   const guias = getGuiasPublicados()
@@ -50,6 +52,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: absoluteUrl("/departamentos"),
+      lastModified: latestDate,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
+      url: absoluteUrl("/explorar"),
+      lastModified: latestDate,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    ...departamentosAtivos.map((dept) => ({
+      url: absoluteUrl(`/departamentos/${dept.slug}`),
+      lastModified: latestDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
     {
       url: absoluteUrl("/guias"),
       lastModified: latestDate,

@@ -38,7 +38,7 @@ Priorize sempre nesta ordem:
 - **Framework**: Next.js `16.5.3` (App Router, Turbopack, Server Components, SSG/ISR, Route Handlers, `proxy.ts`)
 - **UI**: React `19.2.4`, TypeScript `5`, Tailwind CSS `v4`, shadcn/ui (`radix-nova`, `radix-ui`), Lucide React `1.11.0`
 - **Validação e Formulários**: Zod `4.6.7`, React Hook Form `7.73.1`
-- **Qualidade**: ESLint `9` (`eslint-config-next@16.5.3`), TypeScript strict, Node built-in test runner (`node --test`, 43 testes em 11 suítes)
+- **Qualidade**: ESLint `9` (`eslint-config-next@16.5.3`), TypeScript strict, Node built-in test runner (`node --test`, 50 testes em 12 suítes)
 - **Persistência no MVP**: Módulos TypeScript versionados no Git em `data/`, validados em tempo de execução/testes por schemas Zod (`lib/validators/`). **Não** use filesystem local da Vercel para gravar dados em produção (armazenamento serverless é efêmero/somente leitura). Blueprint PostgreSQL futuro em `db/schema.sql`.
 
 > Nota de compatibilidade Zod v4: use `z.record(z.string(), z.string())` (sempre 2 argumentos).
@@ -57,6 +57,8 @@ app/                        # App Router (rotas públicas, institucionais, SEO, 
   api/                      # Route Handlers (health, busca de produtos, auth/validação admin)
   buscar/                   # Busca SSR no portal (noindex, follow)
   categorias/               # Diretório de categorias ativas
+  departamentos/[slug]/     # Taxonomia universal: hubs SSG para departamentos ativos (404 para em_expansao)
+  explorar/                 # Descoberta com filtros contextuais, atributos dinâmicos e comparador inteligente (noindex quando filtrado)
   comparativos/[slug]/      # Comparativos lado a lado (A vs B)
   comparar/[slug]/          # Comparações múltiplas (3–5 modelos)
   para/[slug]/              # Produtos por necessidade (use-case)
@@ -93,14 +95,14 @@ components/
   seo/                      # JsonLd, Breadcrumbs, FaqAccordion (unificado)
   ui/                       # Componentes base shadcn/ui (ex: button.tsx)
 data/                       # Fonte de verdade do MVP (validada por Zod)
-  categorias.ts comparativos.ts experiencias.ts guias.ts links-afiliados.ts lojas.ts paginas.ts produtos.ts rankings.ts
+  categorias.ts classificacao-produtos.ts comparativos.ts experiencias.ts guias.ts links-afiliados.ts lojas.ts paginas.ts produtos.ts rankings.ts taxonomia.ts
   affiliate-links-template.csv # Planilha modelo de 141 ofertas para importação CSV
 lib/
   ads/config.ts             # Configuração estrita e validação do AdSense
   affiliates/
     providers/              # Adaptadores oficiais: mercadolivre, shopee, amazon, magalu, registry
     link-manager.ts         # Auditoria e cobertura de links afiliados
-    csv-importer.ts         # Importação/validação CSV (, ou ;) sem auto-publicação
+    csv-importer.ts         # Importação/validação CSV (, ou ;) com colunas opcionais de taxonomia sem auto-publicação
   affiliates.ts             # Facade compatível com allowlist, URLs oficiais e resolução de links
   analytics/                # Configuração GA4 e helpers seguros de eventos
   auth/
@@ -108,15 +110,16 @@ lib/
     session.ts              # Criptografia/sessão HMAC-SHA256 fail-closed (testável no Node)
   brand.ts                  # Configuração central da marca (Crivo Certo + NEXT_PUBLIC_SITE_NAME)
   catalogo.ts               # Consultas, busca sem acentos e checagem de integridade
+  discovery.ts              # Motor universal de taxonomia, filtros dinâmicos, comparação contextual e blueprints de expansão
   integrations/             # Camada modular de APIs públicas (types, registry, google-apis, editorial-images)
   normalizers/produto.ts    # Normalização de payloads do Mercado Livre
   rankings/
     draft-builder.ts        # Construtor semiautomático de rascunhos + checklist SEO
   seo/site.ts jsonld.ts     # Canonical URLs e builders JSON-LD XSS-safe
   services/mercadolivre.ts  # Integração opcional ML com timeout e fallback seguro
-  storage/types.ts          # Contrato futuro para Supabase/Neon PostgreSQL
+  storage/types.ts          # Contrato futuro para Supabase/Neon PostgreSQL (incluindo taxonomia e queryCatalogo)
   utils.ts                  # Helper `cn()`
-  validators/               # Schemas Zod (`produto.ts`, `catalogo.ts`)
+  validators/               # Schemas Zod (`produto.ts`, `catalogo.ts`, `taxonomia.ts`)
 db/schema.sql               # Blueprint PostgreSQL opcional (P2)
 public/                     # Assets estáticos (limpo de SVGs padrão não usados)
 tests/                      # 9 suítes automatizadas (34 testes) com `node --test`

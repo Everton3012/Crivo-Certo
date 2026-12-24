@@ -1,6 +1,6 @@
 # VERCEL_DEPLOYMENT.md — Guia de Publicação na Vercel
 
-O projeto **Crivo Certo** (repositório `afiliado-ml`) está tecnicamente preparado para deploy na Vercel (build de produção validado localmente com Next.js `16.5.3` / Turbopack, `74/74` páginas estáticas/SSG e zero escrita em filesystem local).
+O projeto **Crivo Certo** (repositório `afiliado-ml`) está tecnicamente preparado para deploy na Vercel (build de produção validado localmente com Next.js `16.5.3` / Turbopack, `80/80` páginas estáticas/SSG e zero escrita em filesystem local).
 
 > **Importante**: nenhum deploy automático nem `git push` foi executado neste ambiente. Siga os passos abaixo quando decidir publicar.
 
@@ -62,7 +62,7 @@ Em `2026-12-24` (`NS-006`), foi executada atualização controlada sem `--force`
 - `next`: `16.2.4` → **`16.5.3`** (junto com `eslint-config-next@16.5.3`)
 - `zod`: `4.3.6` → **`4.6.7`**
 - `shadcn` mantido em `devDependencies` e correções transitivas seguras aplicadas via `npm audit fix`.
-- **Resultado verificado (`2026-12-24`)**: `npm audit --omit=dev` retornou **`found 0 vulnerabilities`** (`EXIT 0`), com todos os testes (`43/43`), `tsc`, `lint` e `build` (`74/74`) aprovados.
+- **Resultado verificado (`2026-12-24`)**: `npm audit --omit=dev` retornou **`found 0 vulnerabilities`** (`EXIT 0`), com todos os testes (`50/50`), `tsc`, `lint` e `build` (`80/80`) aprovados.
 
 ---
 

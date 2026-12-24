@@ -9,6 +9,8 @@ O foco exclusivo de aquisição do **Crivo Certo** (ex-*Afiliados ML*) é tráfe
 - `/` — Home editorial e hub de descoberta.
 - `/rankings` — Diretório filtrável de todos os rankings publicados.
 - `/categorias` — Diretório das categorias ativas (nenhuma categoria vazia).
+- `/departamentos` e `/departamentos/[slug]` — Hubs SSG apenas para departamentos com `status: "ativo"` (`em_expansao` retorna HTTP 404 real e fica fora do sitemap).
+- `/explorar` — Plataforma de descoberta com filtros dinâmicos (URL base indexável com canonical `/explorar`; qualquer combinação de filtros por query string emite `robots: noindex, follow` para evitar explosão de facetas duplicadas).
 - `/[categoria]` — Hub temático (ex.: `/casa-e-cozinha`, `/celulares`).
 - `/[categoria]/[slug]` — Rankings Top 10 / curados (ex.: `/casa-e-cozinha/melhores-air-fryers`).
 - `/guias/[slug]` — Guias educativos de escolha.
