@@ -19,6 +19,7 @@ import type {
   RegistroLinkAfiliado,
 } from "@/lib/affiliates/link-manager"
 import type { ProviderConfigStatus } from "@/lib/affiliates/providers/types"
+import type { IntegrationStatusItem } from "@/lib/integrations/types"
 import type { CsvImportResult } from "@/lib/affiliates/csv-importer"
 import type { DraftRankingResult } from "@/lib/rankings/draft-builder"
 import type {
@@ -60,6 +61,7 @@ type AdminDashboardProps = {
     ofertasPendentes: number
   }
   providersStatus: ProviderConfigStatus[]
+  integrationsStatus: IntegrationStatusItem[]
   auditoriaLinks: AuditoriaLinksResultado
   registrosLinks: RegistroLinkAfiliado[]
   csvTemplate: string
@@ -104,9 +106,26 @@ const PROVIDER_STATUS_LABEL: Record<ProviderConfigStatus["status"], string> = {
   pending_credentials: "Pendente de credenciais",
 }
 
+const INTEGRATION_STATE_BADGE: Record<IntegrationStatusItem["status"], string> = {
+  ativo: "bg-emerald-100 text-emerald-900",
+  ativo_parcial: "bg-sky-100 text-sky-900",
+  manual_only: "bg-slate-200 text-slate-800",
+  pending_credentials: "bg-amber-100 text-amber-900",
+  desativado: "bg-slate-100 text-slate-700",
+}
+
+const INTEGRATION_STATE_LABEL: Record<IntegrationStatusItem["status"], string> = {
+  ativo: "Ativa",
+  ativo_parcial: "Parcial",
+  manual_only: "Portal manual",
+  pending_credentials: "Pendente de credenciais",
+  desativado: "Desativada",
+}
+
 export function AdminDashboard({
   stats,
   providersStatus,
+  integrationsStatus,
   auditoriaLinks,
   registrosLinks,
   csvTemplate,
@@ -513,6 +532,54 @@ export function AdminDashboard({
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 className="text-base font-bold text-slate-900">
+              Integrações e APIs oficiais
+            </h2>
+            <p className="mt-1 text-xs text-slate-600">
+              Matriz consolidada de afiliados, Google AdSense, SEO/Analytics e
+              mídia editorial opcional (sem serviços pagos contratados).
+            </p>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[680px] border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50 font-bold uppercase tracking-wide text-slate-600">
+                    <th className="px-3 py-2.5">Integração</th>
+                    <th className="px-3 py-2.5">Prioridade</th>
+                    <th className="px-3 py-2.5">Status</th>
+                    <th className="px-3 py-2.5">Custo / Cota</th>
+                    <th className="px-3 py-2.5">Autenticação</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {integrationsStatus.map((item) => (
+                    <tr key={item.id}>
+                      <td className="px-3 py-2.5 font-semibold text-slate-900">
+                        {item.nome}
+                      </td>
+                      <td className="px-3 py-2.5 font-mono text-[11px] text-slate-700">
+                        {item.prioridade}
+                      </td>
+                      <td className="px-3 py-2.5">
+                        <span
+                          className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${INTEGRATION_STATE_BADGE[item.status]}`}
+                        >
+                          {INTEGRATION_STATE_LABEL[item.status]}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2.5 text-slate-600">
+                        {item.custo}
+                      </td>
+                      <td className="px-3 py-2.5 text-slate-600">
+                        {item.autenticacao}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

@@ -11,11 +11,11 @@ import {
   getRankingsPorCategoria,
 } from "@/lib/catalogo"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Categorias de Produtos",
-  description:
-    "Navegue pelas categorias ativas do Afiliados ML: Casa e Cozinha, Celulares, Informática, Tecnologia e Áudio, Eletrodomésticos e Periféricos Gamer.",
+  description: `Navegue pelas categorias ativas do ${SITE_NAME}: Casa e Cozinha, Celulares, Informática, Tecnologia e Áudio, Eletrodomésticos e Periféricos Gamer.`,
   alternates: { canonical: "/categorias" },
 }
 

@@ -1,6 +1,6 @@
 # VERCEL_DEPLOYMENT.md — Guia de Publicação na Vercel
 
-O projeto **Afiliados ML** está tecnicamente preparado para deploy na Vercel (build de produção validado localmente com Next.js `16.2.4` / Turbopack e zero escrita em filesystem local).
+O projeto **Crivo Certo** (repositório `afiliado-ml`) está tecnicamente preparado para deploy na Vercel (build de produção validado localmente com Next.js `16.2.4` / Turbopack e zero escrita em filesystem local).
 
 > **Importante**: nenhum deploy automático nem `git push` foi executado neste ambiente. Siga os passos abaixo quando decidir publicar.
 
@@ -26,7 +26,8 @@ Configure em **Project Settings → Environment Variables** *antes* de disparar 
 
 | Variável | Obrigatória para lançar? | Escopo | Observação crítica |
 | :--- | :--- | :--- | :--- |
-| `NEXT_PUBLIC_SITE_URL` | **Sim (recomendada)** | Público | Ex.: `https://afiliadosml.com.br` (sem barra no final). **Defina antes do build**, pois `sitemap.xml`, `robots.txt`, `metadataBase` e canonicals estáticos são gerados no build! |
+| `NEXT_PUBLIC_SITE_URL` | **Sim (recomendada)** | Público | Ex.: `https://crivocerto.com.br` (sem barra no final, após registro oficial de domínio). **Defina antes do build**, pois `sitemap.xml`, `robots.txt`, `metadataBase` e canonicals estáticos são gerados no build! |
+| `NEXT_PUBLIC_SITE_NAME` | Opcional | Público | Padrão: `Crivo Certo` (alterável após checagem INPI/Registro.br). |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | **Sim (antes do AdSense)** | Público | E-mail real exibido em `/contato` e `/politica-de-privacidade`. |
 | `ADMIN_PASSWORD` | Opcional (necessária para `/admin`) | Servidor | Senha forte (mín. 6 caracteres). Sem ela, `/admin` fica desativado (HTTP 503). |
 | `ADMIN_SESSION_SECRET` | Opcional (necessária para `/admin`) | Servidor | Segredo aleatório (mín. 16–32 caracteres). |
@@ -40,7 +41,9 @@ Configure em **Project Settings → Environment Variables** *antes* de disparar 
 | `MERCADOLIVRE_ACCESS_TOKEN` | Opcional | Servidor | Token OAuth para enriquecimento opcional em `/api/produtos/buscar?live=1`. |
 | `NEXT_PUBLIC_ADSENSE_ENABLED` | Manter `false` até aprovação | Público | Ative (`true`) somente após aprovação oficial do Google AdSense. |
 | `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` | Pós-cadastro AdSense | Público | Formato `ca-pub-XXXXXXXXXXXXXXXX`. Atualiza `/ads.txt` automaticamente. |
-| `NEXT_PUBLIC_ADSENSE_SLOT_*` | Pós-aprovação AdSense | Público | 7 variáveis listadas em `.env.example` (6 a 20 dígitos numéricos). |
+| `NEXT_PUBLIC_ADSENSE_SLOT_*` | Pós-aprovação AdSense | Público | 8 variáveis listadas em `.env.example` (6 a 20 dígitos numéricos). |
+| `GSC_SITE_URL` / `GA4_PROPERTY_ID` / `GOOGLE_SERVICE_ACCOUNT_*` | Opcional (P2) | Servidor | Relatórios automáticos futuros via Search Console API e GA4 Data API v1. |
+| `PEXELS_API_KEY` / `UNSPLASH_ACCESS_KEY` | Opcional | Servidor | Imagens editoriais com atribuição (nunca como fotos reais de produtos). |
 | `NEXT_PUBLIC_ADSENSE_DEV_PREVIEW` | **Não usar em produção** | Dev | Sempre `false` ou ausente em produção. |
 
 ---

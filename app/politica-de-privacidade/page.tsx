@@ -3,11 +3,11 @@ import Link from "next/link"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
-  description:
-    "Saiba como o Afiliados ML trata dados de navegação, cookies, métricas de uso, links de afiliados e publicidade de terceiros em conformidade com a LGPD.",
+  description: `Saiba como o ${SITE_NAME} trata dados de navegação, cookies, métricas de uso, links de afiliados e publicidade de terceiros em conformidade com a LGPD.`,
   alternates: { canonical: "/politica-de-privacidade" },
 }
 
@@ -33,7 +33,7 @@ export default function PoliticaPrivacidadePage() {
       <div className="editorial-prose mt-6 space-y-4">
         <p>
           Esta Política de Privacidade descreve como o{" "}
-          <strong>Afiliados ML</strong> lida com informações relacionadas à
+          <strong>{SITE_NAME}</strong> lida com informações relacionadas à
           sua navegação, em alinhamento com a Lei Geral de Proteção de Dados
           Pessoais (LGPD — Lei nº 13.709/2018).
         </p>

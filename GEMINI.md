@@ -1,6 +1,16 @@
 # GEMINI.md — Instruções Operacionais para Gemini e Antigravity
 
-> Consulte sempre **`AGENTS.md`** na raiz como referência central da arquitetura, convenções e regras comerciais do projeto **Afiliados ML**.
+> Consulte sempre **`AGENTS.md`** na raiz como referência central da arquitetura, convenções e regras comerciais do projeto **Crivo Certo (ex-Afiliados ML)**.
+
+## Skills e Continuidade
+
+- O Antigravity descobre automaticamente as **15 Skills** em `.agents/skills/*/SKILL.md` (índice e fronteiras em `SKILLS_CATALOG.md`). Carregue **apenas** as Skills relevantes à tarefa atual.
+- **Ordem obrigatória de sessão** (ver `project-context` e `project-continuity`):
+  1. Ler `AGENTS.md`, `PROJECT_STATE.md` e `NEXT_STEPS.md` (e checar `DECISIONS.md` se aplicável).
+  2. Ler somente as Skills pertinentes ao pedido.
+  3. Confirmar o estado real do repositório (`git status --short`, arquivos alvo, `package.json`).
+  4. Executar incrementalmente e validar com evidências reais (`quality-assurance`).
+  5. Ao encerrar, atualizar `PROJECT_STATE.md`, `NEXT_STEPS.md` e `DECISIONS.md`.
 
 ## Como Trabalhar Neste Repositório
 
@@ -48,5 +58,5 @@ No Windows PowerShell 5.1, não use `&&` nem utilitários POSIX (`head`, `grep`,
 
 - Documente somente o que foi realmente implementado e validado.
 - Diferencie claramente: *Implementado*, *Testado*, *Pronto para deploy*, *Pendente de configuração* e *Pendente de aprovação externa*.
-- Atualize `PROJECT_ROADMAP.md`, `ADSENSE_READINESS.md`, `VERCEL_DEPLOYMENT.md`, `AFFILIATE_AUTOMATION.md`, `ENV_SETUP_GUIDE.md` e `FINAL_PROJECT_REPORT.md` sempre que o status real mudar.
+- Atualize `PROJECT_STATE.md`, `NEXT_STEPS.md`, `DECISIONS.md`, `PROJECT_ROADMAP.md`, `ADSENSE_READINESS.md`, `VERCEL_DEPLOYMENT.md`, `AFFILIATE_AUTOMATION.md`, `API_INTEGRATIONS.md`, `BRAND_IDENTITY.md`, `REDESIGN_REPORT.md`, `VISUAL_QA_REPORT.md`, `ENV_SETUP_GUIDE.md` e `FINAL_PROJECT_REPORT.md` sempre que o status real mudar.
 - Não execute deploy real na Vercel nem `git push` sem autorização explícita do usuário.

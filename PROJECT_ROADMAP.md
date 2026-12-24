@@ -1,4 +1,4 @@
-# PROJECT_ROADMAP.md — Roadmap Comercial Afiliados ML
+# PROJECT_ROADMAP.md — Roadmap Comercial Crivo Certo (ex-Afiliados ML)
 
 Este documento separa o que foi **implementado e testado** no MVP comercial (P0 e P1) das melhorias planejadas para pós-lançamento (P2 e P3).
 
@@ -31,7 +31,8 @@ Este documento separa o que foi **implementado e testado** no MVP comercial (P0 
 - [x] Missão Master 2.0: pesquisa de concorrentes (`COMPETITOR_RESEARCH.md`), estratégia Modelo C (`PRODUCT_STRATEGY.md`), design system (`DESIGN_SYSTEM.md`), redesign completo (header 2 camadas, home editorial com destaques e conteúdos recentes, rankings com Top 3 Spotlight + tabela comparativa acima da lista + guia integrado).
 - [x] Limpeza segura: 5 SVGs obsoletos do starter removidos de `public/`, dependência não usada `next-seo` removida, `shadcn` movido para `devDependencies`, `!.env.example` liberado no `.gitignore`.
 - [x] Arquitetura modular de afiliados (`lib/affiliates/providers/*` para ML, Shopee Open API GraphQL, Amazon ASIN/tag + Creators API e Magalu), Gerenciador de Links, Importador CSV (`;` / `,`), Construtor semiautomático de rankings com checklist SEO, Vercel Cron diário fail-closed (`vercel.json` + `/api/cron/check-catalog`), revalidação on-demand (`/api/admin/revalidate`) e blueprint SQL (`db/schema.sql`).
-- [x] Documentação operacional completa (`COMPETITOR_RESEARCH.md`, `PRODUCT_STRATEGY.md`, `DESIGN_SYSTEM.md`, `AFFILIATE_AUTOMATION.md`, `ENV_SETUP_GUIDE.md`, README, SEO, Monetização, AdSense, Vercel, Relatório Final).
+- [x] Missão Master 4.0: rebranding configurável (`Crivo Certo` em `lib/brand.ts`, `BrandLogo` SVG 5 variantes, `/icon`, `/apple-icon`, `/manifest.webmanifest`, `/opengraph-image`), 5 correções P0 e padronizações P1 (`FaqAccordion`, rota ativa, contraste WCAG AA, cookies compactos mobile, `#ad-container-*` + `my-8`), redesign editorial completo (`Source Serif 4 + Plus Jakarta Sans`, paleta quente `#FAF8F4`/`#0F4C5C`/`#2D6A4F`/`#182026`/`#C85A3A`), `ProductVisual` com 5 temas por categoria, limpeza do `.dark` órfão e camada modular `lib/integrations/` (GSC API, GA4 Data API, Pexels/Unsplash opcionais editoriais).
+- [x] Documentação operacional completa (19 documentos sincronizados com código real, incluindo `BRAND_IDENTITY.md`, `REDESIGN_REPORT.md`, `VISUAL_QA_REPORT.md` e `API_INTEGRATIONS.md`).
 
 ### Pendências Externas para Lançamento (P1 do Proprietário)
 

@@ -10,6 +10,7 @@ import {
   listarLinksAfiliados,
 } from "@/lib/affiliates/link-manager"
 import { getProvidersStatusReport } from "@/lib/affiliates/providers/registry"
+import { getAllIntegrationsStatus } from "@/lib/integrations/registry"
 import {
   getGa4MeasurementId,
   getGoogleSiteVerification,
@@ -80,6 +81,7 @@ export default async function AdminPage() {
       <AdminDashboard
         stats={getEstatisticasCatalogo()}
         providersStatus={getProvidersStatusReport()}
+        integrationsStatus={getAllIntegrationsStatus()}
         auditoriaLinks={auditarLinksAfiliados()}
         registrosLinks={listarLinksAfiliados()}
         csvTemplate={CSV_SAMPLE_TEMPLATE}

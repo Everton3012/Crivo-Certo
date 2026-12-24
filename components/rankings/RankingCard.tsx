@@ -10,49 +10,49 @@ export function RankingCard({ ranking }: { ranking: Ranking }) {
   const dataBr = ranking.atualizadoEm.split("-").reverse().join("/")
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-teal-400 hover:shadow-md">
+    <article className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5DFD5] bg-white p-5 transition-all hover:border-[#0F4C5C]/50 hover:shadow-md">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="rounded-full bg-teal-50 px-2.5 py-0.5 font-semibold text-teal-800 ring-1 ring-teal-200/80">
+          <span className="rounded-full bg-[#E8F2F4] px-2.5 py-0.5 font-semibold text-[#0F4C5C]">
             {categoria?.nome ?? ranking.categoriaSlug}
           </span>
-          <span className="tabular-nums inline-flex items-center gap-1 text-slate-500">
+          <span className="tabular-nums inline-flex items-center gap-1 text-[#4B5762]">
             <Calendar className="size-3.5" aria-hidden="true" />
             {dataBr}
           </span>
         </div>
 
-        <h3 className="mt-3 text-lg font-extrabold leading-snug text-slate-950 group-hover:text-teal-800">
+        <h3 className="font-editorial mt-3 text-xl font-bold leading-snug text-[#182026] group-hover:text-[#0F4C5C]">
           <Link href={`/${ranking.categoriaSlug}/${ranking.slug}`}>
             {ranking.titulo}
           </Link>
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#4B5762]">
           {ranking.subtitulo}
         </p>
 
         {topProduto && (
-          <div className="mt-3.5 flex items-start gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-700">
+          <div className="mt-3.5 flex items-start gap-2 rounded-xl bg-[#FAF8F4] px-3 py-2 text-xs text-[#2C363F] ring-1 ring-[#E5DFD5]/80">
             <Award
-              className="mt-0.5 size-3.5 shrink-0 text-teal-700"
+              className="mt-0.5 size-3.5 shrink-0 text-[#C85A3A]"
               aria-hidden="true"
             />
             <span className="leading-snug">
-              <strong className="text-slate-900">#1 na lista:</strong>{" "}
+              <strong className="text-[#182026]">#1 na lista:</strong>{" "}
               {topProduto.nome}
             </span>
           </div>
         )}
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-        <span className="tabular-nums text-xs font-medium text-slate-500">
+      <div className="mt-4 flex items-center justify-between border-t border-[#F2EFE9] pt-3">
+        <span className="tabular-nums text-xs font-medium text-[#4B5762]">
           {ranking.itens.length} modelos comparados
         </span>
         <Link
           href={`/${ranking.categoriaSlug}/${ranking.slug}`}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-teal-800 hover:text-teal-950"
+          className="inline-flex min-h-[36px] items-center gap-1 text-sm font-semibold text-[#0F4C5C] hover:text-[#0A3844]"
         >
           Ver lista
           <ArrowRight

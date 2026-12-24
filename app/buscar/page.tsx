@@ -3,11 +3,11 @@ import Link from "next/link"
 import { SearchForm } from "@/components/search/SearchForm"
 import { RankingCard } from "@/components/rankings/RankingCard"
 import { buscarNoPortal, getRankingsDestaqueHome } from "@/lib/catalogo"
+import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Buscar Produtos, Rankings e Guias",
-  description:
-    "Pesquise no catálogo editorial do Afiliados ML por produto, categoria, ranking ou guia de compra.",
+  description: `Pesquise no catálogo editorial do ${SITE_NAME} por produto, categoria, ranking ou guia de compra.`,
   robots: {
     index: false,
     follow: true,

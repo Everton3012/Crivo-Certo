@@ -4,10 +4,10 @@ description: >-
   Use this skill when building, reviewing, or fixing mobile-first layouts,
   Tailwind CSS breakpoints, navigation bars, comparison tables, search forms,
   images, sticky headers, touch targets, and AdSense containers across 320px,
-  390px, 768px, and 1440px viewports in Afiliados ML.
+  390px, 768px, and 1440px viewports in Crivo Certo.
 ---
 
-# Responsive Design — Afiliados ML
+# Responsive Design — Crivo Certo
 
 Guarantee zero horizontal page overflow, comfortable touch ergonomics, and balanced reading density from `320px` small phones up to `1440px` desktop monitors.
 

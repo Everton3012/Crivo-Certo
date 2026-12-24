@@ -1,8 +1,9 @@
-export const SITE_NAME = "Afiliados ML"
-export const SITE_TAGLINE =
-  "Rankings, comparativos e guias de compra independentes para o Brasil"
+import { DEFAULT_BRAND_TAGLINE, getBrandName } from "@/lib/brand"
+
+export const SITE_NAME = getBrandName()
+export const SITE_TAGLINE = DEFAULT_BRAND_TAGLINE
 export const SITE_DESCRIPTION =
-  "Portal editorial de recomendações de produtos com rankings curados, comparativos objetivos e guias de compra baseados em especificações oficiais dos fabricantes."
+  "Portal editorial independente de recomendações, rankings curados, comparativos objetivos e guias de compra baseados em especificações oficiais dos fabricantes no Brasil."
 
 export const INSTITUTIONAL_PATHS = [
   "/sobre",

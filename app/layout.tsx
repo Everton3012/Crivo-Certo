@@ -1,5 +1,9 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import {
+  Geist_Mono,
+  Plus_Jakarta_Sans,
+  Source_Serif_4,
+} from "next/font/google"
 import { AdSenseScript } from "@/components/ads/AdSenseScript"
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics"
 import { SiteFooter } from "@/components/layout/SiteFooter"
@@ -9,8 +13,14 @@ import { getGoogleSiteVerification } from "@/lib/analytics/config"
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo/site"
 import "./globals.css"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sourceSerif = Source_Serif_4({
+  variable: "--font-editorial",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+})
+
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans-ui",
   subsets: ["latin"],
 })
 
@@ -60,12 +70,12 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${sourceSerif.variable} ${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <a
           href="#conteudo-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-teal-800 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#0F4C5C] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:ring-2 focus:ring-[#C85A3A]"
         >
           Ir para o conteúdo principal
         </a>

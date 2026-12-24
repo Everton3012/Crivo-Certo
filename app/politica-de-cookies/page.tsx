@@ -3,11 +3,11 @@ import { CookiePreferencesButton } from "@/components/privacy/CookiePreferencesB
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Política de Cookies",
-  description:
-    "Entenda quais tipos de cookies o Afiliados ML utiliza (essenciais, métricas e publicidade) e gerencie suas preferências a qualquer momento.",
+  description: `Entenda quais tipos de cookies o ${SITE_NAME} utiliza (essenciais, métricas e publicidade) e gerencie suas preferências a qualquer momento.`,
   alternates: { canonical: "/politica-de-cookies" },
 }
 
@@ -33,7 +33,7 @@ export default function PoliticaCookiesPage() {
         <p>
           Cookies são pequenos arquivos armazenados no navegador para manter
           preferências e apoiar métricas ou exibição de anúncios. No{" "}
-          <strong>Afiliados ML</strong>, você tem controle sobre categorias
+          <strong>{SITE_NAME}</strong>, você tem controle sobre categorias
           opcionais.
         </p>
 

@@ -3,11 +3,11 @@ import Link from "next/link"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Sobre Nós",
-  description:
-    "Conheça a proposta editorial do Afiliados ML: recomendações transparentes baseadas em especificações oficiais para consumidores brasileiros.",
+  description: `Conheça a proposta editorial do ${SITE_NAME}: recomendações transparentes baseadas em especificações oficiais para consumidores brasileiros.`,
   alternates: { canonical: "/sobre" },
 }
 
@@ -23,12 +23,12 @@ export default function SobrePage() {
       <Breadcrumbs items={breadcrumbs} />
 
       <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-        Sobre o Afiliados ML
+        Sobre o {SITE_NAME}
       </h1>
 
       <div className="editorial-prose mt-6 space-y-4">
         <p>
-          O <strong>Afiliados ML</strong> é um portal editorial brasileiro
+          O <strong>{SITE_NAME}</strong> é um portal editorial brasileiro
           dedicado a ajudar consumidores a comparar produtos e tomar decisões de
           compra mais informadas, reunindo rankings organizados, comparativos
           diretos e guias práticos em português.
@@ -61,7 +61,7 @@ export default function SobrePage() {
 
         <h2>Como o portal é mantido</h2>
         <p>
-          O Afiliados ML é financiado de forma transparente por comissões de
+          O {SITE_NAME} é financiado de forma transparente por comissões de
           programas de afiliados (sem custo adicional para quem compra) e por
           publicidade exibida via Google AdSense (quando habilitada e aprovada).
           Saiba mais na página de{" "}

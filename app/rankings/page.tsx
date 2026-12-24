@@ -9,12 +9,12 @@ import {
   getRankingsPublicados,
 } from "@/lib/catalogo"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+import { SITE_NAME } from "@/lib/seo/site"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: "Rankings de Produtos",
-  description:
-    "Lista completa de rankings curados do Afiliados ML: air fryers, celulares, notebooks, fones Bluetooth, aspiradores robôs, cafeteiras e periféricos gamer.",
+  description: `Lista completa de rankings curados do ${SITE_NAME}: air fryers, celulares, notebooks, fones Bluetooth, aspiradores robôs, cafeteiras e periféricos gamer.`,
   alternates: { canonical: "/rankings" },
 }
 

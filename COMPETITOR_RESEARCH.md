@@ -19,14 +19,14 @@
 
 ---
 
-## 2. Recomendações Aplicadas no Redesign do Afiliados ML
+## 2. Recomendações Aplicadas no Redesign do Crivo Certo (Missão 4.0)
 
-1. **Regra da resposta imediata (Wirecutter + Escolha Segura)**: todo ranking exibe no topo o bloco **"Resumo das principais recomendações" (#1, #2, #3)** com perfil indicado, 2 especificações-chave, botão de loja e âncora direta para a análise detalhada.
-2. **Tabela comparativa antes da rolagem longa (RTINGS)**: a matriz de especificações fica posicionada logo após introdução/critérios (e acessível pela barra de salto de seções), com primeira coluna fixa (`sticky left-0`) no mobile.
-3. **Header em 2 camadas (portais brasileiros)**: marca + busca + links principais na camada 1; barra horizontal de categorias na camada 2 (sem rolagem horizontal da página).
-4. **Identidade editorial própria, não de loja**: paleta neutra de papel claro (`#f6f8fa`), tipografia escura de alto contraste (`#0f172a`) e acento esmeralda/teal (`#0f766e`) para transmitir confiança e diferenciar claramente links editoriais de botões de lojas externas.
-5. **Higiene publicitária (evitar erro do TechTudo)**: poucos blocos AdSense manuais responsivos com `min-h` fixo e separação rígida dos botões de compra de afiliados.
-6. **Honestidade radical**: sem histórico de preços falso, sem estrelas/notas inventadas e sem alegar testes físicos de laboratório inexistentes.
+1. **Regra da resposta imediata (Wirecutter + Escolha Segura)**: todo ranking exibe no topo o bloco **"Resumo das principais recomendações" (#1, #2, #3)** com perfil indicado, especificações-chave, até **2 opções de loja transparentes** e âncora direta para a análise completa.
+2. **Tabela comparativa antes da rolagem longa (RTINGS)**: a matriz de especificações fica posicionada logo após introdução/critérios, com coluna `# / Modelo` limitada em mobile (`w-[136px] max-w-[144px]`), aviso de rolagem e fade lateral direito.
+3. **Header em 2 camadas com busca universal (portais brasileiros)**: busca inline no desktop (`lg+`), gaveta de busca dedicada no tablet (`768–1023px`), atalhos `44×44px` no mobile e destaque de rota ativa (`aria-current="page"`).
+4. **Identidade editorial própria (não de loja)**: paleta quente de papel e linho (`#FAF8F4` / `#F2EFE9`), tipografia **`Source Serif 4 + Plus Jakarta Sans`**, azul-petróleo (`#0F4C5C`), verde-sálvia (`#2D6A4F`), grafite (`#182026`) e coral discreto (`#C85A3A`).
+5. **Higiene publicitária (evitar erro do TechTudo e excessos de Tecnoblog/Canaltech)**: poucos blocos AdSense manuais responsivos com `#ad-container-*`, `min-h` reservado e respiro `my-8` separando anúncios dos CTAs de afiliados.
+6. **Honestidade radical**: fichas técnicas ilustradas claramente rotuladas (*"Ilustração técnica · Dados do fabricante"*), sem histórico de preços falso, sem estrelas/notas inventadas e sem alegar testes físicos de laboratório inexistentes.
 
 ---
 

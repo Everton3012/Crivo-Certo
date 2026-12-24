@@ -3,11 +3,11 @@ import Link from "next/link"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Política Editorial",
-  description:
-    "Conheça os critérios de pesquisa, transparência metodológica e política de correções aplicados aos rankings e guias do Afiliados ML.",
+  description: `Conheça os critérios de pesquisa, transparência metodológica e política de correções aplicados aos rankings e guias do ${SITE_NAME}.`,
   alternates: { canonical: "/politica-editorial" },
 }
 
@@ -31,7 +31,7 @@ export default function PoliticaEditorialPage() {
 
       <div className="editorial-prose mt-6 space-y-4">
         <p>
-          O objetivo da equipe do <strong>Afiliados ML</strong> é oferecer
+          O objetivo da equipe do <strong>{SITE_NAME}</strong> é oferecer
           conteúdo útil, verificável e honesto para quem pesquisa produtos antes
           de comprar no Brasil.
         </p>

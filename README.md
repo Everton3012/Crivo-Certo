@@ -1,4 +1,6 @@
-# Afiliados ML
+# Crivo Certo (ex-Afiliados ML)
+
+> Nova marca editorial recomendada (**Crivo Certo**, configurável via `NEXT_PUBLIC_SITE_NAME`). Verificação jurídica oficial no INPI e disponibilidade de domínio no Registro.br permanecem **pendentes** antes do registro definitivo — detalhes em [`BRAND_IDENTITY.md`](./BRAND_IDENTITY.md).
 
 Portal editorial brasileiro (`pt-BR`, `BRL`) de recomendações de produtos, rankings Top 10/curados, comparativos lado a lado e guias de compra, construído com **Next.js 16 (App Router)** e preparado para hospedagem na **Vercel**.
 
@@ -43,15 +45,18 @@ app/                        # Rotas App Router (públicas, institucionais, SEO, 
   termos-de-uso/
   divulgacao-de-afiliados/
   politica-editorial/
-  opengraph-image.tsx       # Imagem OG via next/og
+  opengraph-image.tsx       # Imagem OG via next/og (Crivo Certo)
+  icon.tsx apple-icon.tsx   # Favicons PNG gerados via next/og
+  manifest.ts               # Web App Manifest (/manifest.webmanifest)
   robots.ts sitemap.ts
   not-found.tsx error.tsx
-components/                 # UI modular (ads, affiliates, analytics, icons, layout, privacy, products, rankings, search, seo, admin, ui)
+components/                 # UI modular (ads, affiliates, analytics, brand, icons, layout, privacy, products, rankings, search, seo, admin, ui)
 data/                       # Catálogo e conteúdo editorial (categorias, comparativos, guias, lojas, paginas, produtos, rankings)
-lib/                        # Regras de negócio (ads, affiliates, analytics, auth, catalogo, normalizers, seo, services, validators, utils)
-public/                     # Assets estáticos
-tests/                      # 5 suítes automatizadas (20 testes) + register-alias.mjs
+lib/                        # Regras de negócio (ads, affiliates, analytics, auth, brand, catalogo, integrations, normalizers, rankings, seo, services, storage, validators, utils)
+public/                     # Assets estáticos (limpo)
+tests/                      # 9 suítes automatizadas (34 testes) + register-alias.mjs
 proxy.ts                    # Proxy Next.js 16 (X-Robots-Tag noindex em /admin e /api)
+vercel.json                 # Vercel Cron diário (/api/cron/check-catalog)
 ```
 
 ---
@@ -86,7 +91,7 @@ Acesse `http://localhost:3000`.
 ```bash
 npx tsc --noEmit    # Verificação de tipos TypeScript
 npm run lint        # ESLint
-npm test            # Testes unitários e de integridade (20 testes)
+npm test            # Testes unitários e de integridade (9 suítes, 34 testes)
 npm run build       # Build de produção
 npm run start       # Servidor de produção local
 ```
@@ -108,13 +113,28 @@ Todas as variáveis estão documentadas em `.env.example` (nenhum ID fictício �
 
 ---
 
+## Ecossistema de Skills e Continuidade
+
+Para facilitar o desenvolvimento contínuo entre sessões e agentes (Claude, Gemini, Antigravity), o repositório mantém **15 Agent Skills** em `.agents/skills/` (fonte única) e arquivos de continuidade versionados na raiz:
+
+- [`SKILLS_CATALOG.md`](./SKILLS_CATALOG.md) — Índice das 15 Skills, quando usar cada uma e fronteiras de delegação.
+- [`PROJECT_STATE.md`](./PROJECT_STATE.md) — Estado operacional atual, problemas conhecidos e últimas evidências de validação.
+- [`DECISIONS.md`](./DECISIONS.md) — Registro de decisões arquiteturais e de produto (ADRs `D-###`).
+- [`NEXT_STEPS.md`](./NEXT_STEPS.md) — Backlog priorizado (`NS-###`) com dependências e critérios de aceitação.
+
+---
+
 ## Documentação Adicional
 
 - [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md), [`CLAUDE.md`](./CLAUDE.md) — Guias para agentes e desenvolvimento.
 - [`COMPETITOR_RESEARCH.md`](./COMPETITOR_RESEARCH.md) — Pesquisa de referências (Wirecutter, RTINGS, TechTudo, Canaltech, Escolha Segura, Zoom/Buscapé, Promobit, Tecnoblog).
 - [`PRODUCT_STRATEGY.md`](./PRODUCT_STRATEGY.md) — Escolha do Modelo C e avaliação de banco de dados (`db/schema.sql`).
-- [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — Tokens visuais, tipografia, cards, responsividade e componentes base.
+- [`BRAND_IDENTITY.md`](./BRAND_IDENTITY.md) — Pesquisa de naming (`Crivo Certo` vs `Garimpo Certo` + alternativas), paleta e logotipo SVG.
+- [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — Tokens visuais, tipografia (`Source Serif 4 + Plus Jakarta Sans`), cards e estados.
+- [`REDESIGN_REPORT.md`](./REDESIGN_REPORT.md) — Resumo antes/depois do redesign editorial e limpeza segura.
+- [`VISUAL_QA_REPORT.md`](./VISUAL_QA_REPORT.md) — Auditoria responsiva (`320px–1440px`) e status honesto do navegador.
 - [`AFFILIATE_AUTOMATION.md`](./AFFILIATE_AUTOMATION.md) — Adaptadores de afiliados, link manager, CSV, construtor de rankings e Vercel Cron.
+- [`API_INTEGRATIONS.md`](./API_INTEGRATIONS.md) — Pesquisa de APIs públicas (afiliados, GSC, GA4 Data, Pexels/Unsplash) e camada `lib/integrations/`.
 - [`ENV_SETUP_GUIDE.md`](./ENV_SETUP_GUIDE.md) — Guia completo de variáveis de ambiente públicas e privadas.
 - [`PROJECT_ROADMAP.md`](./PROJECT_ROADMAP.md) — Classificação P0/P1/P2/P3.
 - [`SEO_STRATEGY.md`](./SEO_STRATEGY.md) — Estratégia de clusters, URLs e dados estruturados.

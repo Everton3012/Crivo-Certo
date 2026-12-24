@@ -2,14 +2,19 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans-ui), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-editorial), Georgia, Cambria, serif;
+  --color-petrol: #0f4c5c;
+  --color-petrol-dark: #0a3844;
+  --color-sage: #2d6a4f;
+  --color-cream: #faf8f4;
+  --color-linen: #f2efe9;
+  --color-coral: #c85a3a;
+  --color-graphite: #182026;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,78 +54,44 @@
 }
 
 :root {
-  --background: #f6f8fa;
-  --foreground: #0f172a;
-  --surface-subtle: #f1f5f9;
-  --ink-strong: #020617;
-  --brand-tint: #ecfdf5;
+  color-scheme: light;
+  --background: #faf8f4;
+  --foreground: #182026;
+  --surface-subtle: #f2efe9;
+  --ink-strong: #10171d;
+  --brand-tint: #e8f2f4;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #182026;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #0f766e;
+  --popover-foreground: #182026;
+  --primary: #0f4c5c;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --accent: #ecfdf5;
-  --accent-foreground: #115e59;
-  --destructive: #dc2626;
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --ring: #0f766e;
-  --chart-1: #0f766e;
-  --chart-2: #0284c7;
-  --chart-3: #d97706;
-  --chart-4: #475569;
-  --chart-5: #0f172a;
+  --secondary: #f2efe9;
+  --secondary-foreground: #182026;
+  --muted: #f2efe9;
+  --muted-foreground: #4b5762;
+  --accent: #ecf4f0;
+  --accent-foreground: #1f4e3a;
+  --editorial-accent: #c85a3a;
+  --editorial-accent-soft: #fdf1ec;
+  --destructive: #b91c1c;
+  --border: #e5dfd5;
+  --input: #c9c1b4;
+  --ring: #0f4c5c;
+  --chart-1: #0f4c5c;
+  --chart-2: #2d6a4f;
+  --chart-3: #c85a3a;
+  --chart-4: #4b5762;
+  --chart-5: #182026;
   --radius: 0.75rem;
-  --sidebar: #f8fafc;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #0f766e;
+  --sidebar: #f2efe9;
+  --sidebar-foreground: #182026;
+  --sidebar-primary: #0f4c5c;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ecfdf5;
-  --sidebar-accent-foreground: #115e59;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #0f766e;
-}
-
-.dark {
-  --background: #0b1120;
-  --foreground: #f8fafc;
-  --surface-subtle: #1e293b;
-  --ink-strong: #ffffff;
-  --brand-tint: #134e4a;
-  --card: #0f172a;
-  --card-foreground: #f8fafc;
-  --popover: #0f172a;
-  --popover-foreground: #f8fafc;
-  --primary: #14b8a6;
-  --primary-foreground: #042f2e;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #134e4a;
-  --accent-foreground: #ccfbf1;
-  --destructive: #ef4444;
-  --border: rgb(255 255 255 / 12%);
-  --input: rgb(255 255 255 / 16%);
-  --ring: #14b8a6;
-  --chart-1: #14b8a6;
-  --chart-2: #38bdf8;
-  --chart-3: #fbbf24;
-  --chart-4: #94a3b8;
-  --chart-5: #e2e8f0;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #14b8a6;
-  --sidebar-primary-foreground: #042f2e;
-  --sidebar-accent: #134e4a;
-  --sidebar-accent-foreground: #ccfbf1;
-  --sidebar-border: rgb(255 255 255 / 12%);
-  --sidebar-ring: #14b8a6;
+  --sidebar-accent: #e8f2f4;
+  --sidebar-accent-foreground: #0f4c5c;
+  --sidebar-border: #e5dfd5;
+  --sidebar-ring: #0f4c5c;
 }
 
 @layer base {
@@ -135,6 +106,10 @@
   }
 }
 
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, Cambria, serif;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -145,23 +120,33 @@
 
 .visual-grid-bg {
   background-image:
-    linear-gradient(to right, rgb(15 118 110 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 118 110 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(15 76 92 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 76 92 / 0.06) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
+.editorial-prose {
+  max-width: 68ch;
+}
+
 .editorial-prose p {
-  @apply text-[15px] leading-7 text-slate-700;
+  @apply text-[15px] leading-7 text-[#2C363F];
 }
 
 .editorial-prose h2 {
-  @apply mt-8 mb-3 text-2xl font-semibold tracking-tight text-slate-900;
+  font-family: var(--font-editorial), Georgia, Cambria, serif;
+  @apply mt-9 mb-3 text-2xl font-bold tracking-tight text-[#182026];
 }
 
 .editorial-prose h3 {
-  @apply mt-6 mb-2 text-lg font-semibold text-slate-900;
+  font-family: var(--font-editorial), Georgia, Cambria, serif;
+  @apply mt-6 mb-2 text-lg font-bold text-[#182026];
 }
 
 .editorial-prose ul {
-  @apply my-3 list-disc space-y-1.5 pl-5 text-[15px] leading-7 text-slate-700;
+  @apply my-3 list-disc space-y-1.5 pl-5 text-[15px] leading-7 text-[#2C363F];
+}
+
+.editorial-prose code {
+  @apply rounded bg-[#F2EFE9] px-1.5 py-0.5 font-mono text-[13px] text-[#0F4C5C];
 }

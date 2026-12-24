@@ -15,7 +15,7 @@
 | Transparência de afiliados | Implementado | Banner nos rankings + página dedicada + `rel="noopener noreferrer nofollow sponsored"` |
 | Política de cookies e Consent Mode v2 | Implementado | `CookieConsentManager` com recusa/personalização/aceite e Consent Mode `denied` por padrão |
 | Ausência de conteúdo enganoso | Implementado | Sem preços inventados, estrelas falsas, testes físicos fictícios ou anúncios disfarçados |
-| Separação anúncios vs. afiliados | Implementado | Slots AdSense com rótulo `"Publicidade"`, borda neutra e `min-h` reservado |
+| Separação anúncios vs. afiliados | Implementado | Slots AdSense com `#ad-container-*`, rótulo `"Publicidade"`, borda neutra, margem `my-8` e `min-h` reservado |
 | Zero anúncios em páginas restritas | Implementado | Sem `AdSlot` em páginas institucionais, `/admin`, `/buscar`, `404` ou `error` |
 | `ads.txt` dinâmico | Implementado e testado | `/ads.txt` retorna `text/plain` e **não** publica ID falso antes da configuração |
 | `adsbygoogle.js` travado sem ID válido | Implementado e testado | Verificado no smoke test: HTML de `/` não carrega `adsbygoogle.js` sem env config |

@@ -15,6 +15,7 @@ import {
   getRankingsPorCategoria,
 } from "@/lib/catalogo"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+import { SITE_NAME } from "@/lib/seo/site"
 
 type Params = { categoria: string }
 
@@ -39,7 +40,7 @@ export async function generateMetadata({
     description: categoria.descricaoSeo,
     alternates: { canonical: `/${categoria.slug}` },
     openGraph: {
-      title: `${categoria.nome} | Afiliados ML`,
+      title: `${categoria.nome} | ${SITE_NAME}`,
       description: categoria.descricaoSeo,
       type: "website",
     },

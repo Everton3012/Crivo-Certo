@@ -20,7 +20,7 @@
 
 ## 2. Decisão Oficial: **Modelo C (MVP Comercial)**
 
-O **Afiliados ML** adota o **Modelo C — Portal Híbrido de Rankings, Comparativos e Recomendações Editoriais**.
+O **Crivo Certo** (anteriormente *Afiliados ML*) adota o **Modelo C — Portal Híbrido de Rankings, Comparativos e Recomendações Editoriais**.
 
 ### Por que NÃO construir um comparador de preços em tempo real agora?
 - O **Mercado Livre** não oferece API pública oficial de afiliados e restringe buscas abertas na API comercial (`PolicyAgent` / HTTP 403).

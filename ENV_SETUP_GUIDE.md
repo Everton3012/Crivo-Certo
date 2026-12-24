@@ -9,7 +9,7 @@
 | Variável | Escopo | Obrigatória? | Onde obter / para que serve |
 | :--- | :--- | :--- | :--- |
 | `NEXT_PUBLIC_SITE_URL` | Pública | **Sim (produção)** | Seu domínio final com `https://` sem barra no final. **Configure antes do build na Vercel** para canonicals, `sitemap.xml` e `robots.txt`. |
-| `NEXT_PUBLIC_SITE_NAME` | Pública | Opcional | Padrão: `Afiliados ML`. |
+| `NEXT_PUBLIC_SITE_NAME` | Pública | Opcional | Padrão: `Crivo Certo` (pode ser alterado para `Garimpo Certo` ou outro nome após checagem INPI/Registro.br). |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Pública | **Recomendada** | E-mail editorial real exibido em `/contato` e `/politica-de-privacidade`. |
 | `ADMIN_PASSWORD` | **Privada (Servidor)** | Para usar `/admin` | Senha forte (mín. 6 chars; recomendamos 16+). Sem ela, `/admin` fica desativado (HTTP 503). |
 | `ADMIN_SESSION_SECRET` | **Privada (Servidor)** | Para usar `/admin` | String aleatória (mín. 16–32 chars) usada para assinar cookies HMAC-SHA256. |
@@ -32,6 +32,12 @@
 | `NEXT_PUBLIC_ADSENSE_SLOT_*` | Pública | Pós-aprovação AdSense | 8 IDs numéricos (6–20 dígitos): `HOME_MID`, `HOME_FEED`, `CATEGORY_MID`, `RANKING_TOP`, `RANKING_INFEED`, `RANKING_BOTTOM`, `ARTICLE_INARTICLE`, `SIDEBAR`. |
 | `NEXT_PUBLIC_GA4_MEASUREMENT_ID` | Pública | Opcional | Google Analytics 4 (`G-XXXXXXXXXX`). Consent Mode v2 `denied` por padrão. |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Pública | Opcional | Valor `content` da meta tag de verificação do Google Search Console. |
+| `GSC_SITE_URL` | **Privada (Servidor)** | Opcional (P2) | Propriedade do Google Search Console para API (`sc-domain:seudominio.com.br` ou `https://seudominio.com.br/`). |
+| `GA4_PROPERTY_ID` | **Privada (Servidor)** | Opcional (P2) | ID numérico da propriedade GA4 para Data API v1. |
+| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | **Privada (Servidor)** | Opcional (P2) | Service Account do Google Cloud compartilhada para GSC/GA4 Data API. |
+| `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` | **Privada (Servidor)** | Opcional (P2) | Chave privada PEM da Service Account (somente servidor). |
+| `PEXELS_API_KEY` | **Privada (Servidor)** | Opcional | API gratuita Pexels (uso exclusivo em banners editoriais, nunca fotos falsas de produtos). |
+| `UNSPLASH_ACCESS_KEY` | **Privada (Servidor)** | Opcional | API gratuita Unsplash (uso exclusivo em banners editoriais com atribuição). |
 | `DATABASE_URL` | **Privada (Servidor)** | Somente Fase P2 | Comentada no `.env.example` para futura migração Supabase/Neon (`db/schema.sql`). |
 
 ---

@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { BookOpen, Check } from "lucide-react"
+import { ArrowRightLeft, BookOpen, Check } from "lucide-react"
 import { AdInArticle } from "@/components/ads/AdInArticle"
 import { AdSidebar } from "@/components/ads/AdSidebar"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
+import { FaqAccordion } from "@/components/seo/FaqAccordion"
 import { JsonLd } from "@/components/seo/JsonLd"
 import {
   getCategoriaBySlug,
@@ -91,24 +92,24 @@ export default async function ComparativoDetailPage({
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_300px]">
         <article className="min-w-0">
-          <header className="border-b border-slate-200 pb-6">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+          <header className="border-b border-[#E5DFD5] pb-6">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#4B5762]">
               {categoria && (
                 <Link
                   href={`/${categoria.slug}`}
-                  className="rounded-full bg-teal-50 px-3 py-1 font-semibold text-teal-800 ring-1 ring-teal-200"
+                  className="rounded-full bg-[#E8F2F4] px-3 py-1 font-semibold text-[#0F4C5C] hover:bg-[#d8e8ec]"
                 >
                   {categoria.nome}
                 </Link>
               )}
-              <span>
+              <span className="tabular-nums">
                 Atualizado em {comp.atualizadoEm.split("-").reverse().join("/")}
               </span>
             </div>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+            <h1 className="font-editorial mt-4 text-3xl font-bold tracking-tight text-[#182026] sm:text-4xl">
               {comp.titulo}
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#3B4752] sm:text-lg">
               {comp.resumo}
             </p>
           </header>
@@ -119,45 +120,67 @@ export default async function ComparativoDetailPage({
             ))}
           </div>
 
-          {/* Tabela lado a lado */}
+          {/* Tabela lado a lado responsiva */}
           <section className="mt-8">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h2 className="font-editorial text-2xl font-bold tracking-tight text-[#182026]">
               Comparação lado a lado
             </h2>
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-              <table className="w-full min-w-[540px] border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-600">
-                    <th scope="col" className="px-4 py-3.5">
-                      Critério
-                    </th>
-                    <th scope="col" className="px-4 py-3.5 text-teal-900">
-                      {comp.opcaoANome}
-                    </th>
-                    <th scope="col" className="px-4 py-3.5 text-slate-900">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-[#E5DFD5] bg-white shadow-2xs">
+              <div className="flex items-center justify-between gap-2 border-b border-[#E5DFD5] bg-[#F2EFE9]/70 px-4 py-2 text-[11px] font-semibold text-[#4B5762] sm:hidden">
+                <span className="inline-flex items-center gap-1.5">
+                  <ArrowRightLeft className="size-3.5 text-[#0F4C5C]" aria-hidden="true" />
+                  Deslize para ver as duas opções
+                </span>
+                <span aria-hidden="true" className="text-[#0F4C5C]">→</span>
+              </div>
+              <div className="relative">
+                <div className="w-full overflow-x-auto">
+                  <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+                    <caption className="sr-only">
+                      Comparação lado a lado entre {comp.opcaoANome} e{" "}
                       {comp.opcaoBNome}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {comp.tabela.map((row) => (
-                    <tr key={row.criterio}>
-                      <th
-                        scope="row"
-                        className="px-4 py-3.5 font-semibold text-slate-900"
-                      >
-                        {row.criterio}
-                      </th>
-                      <td className="px-4 py-3.5 text-slate-700">
-                        {row.opcaoA}
-                      </td>
-                      <td className="px-4 py-3.5 text-slate-700">
-                        {row.opcaoB}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                    </caption>
+                    <thead>
+                      <tr className="border-b border-[#E5DFD5] bg-[#F2EFE9] text-xs font-bold uppercase tracking-wider text-[#3B4752]">
+                        <th
+                          scope="col"
+                          className="sticky left-0 z-10 w-[128px] max-w-[140px] bg-[#F2EFE9] px-3 py-3 shadow-[1px_0_0_0_#e5dfd5] sm:w-auto sm:max-w-none sm:px-4 sm:py-3.5"
+                        >
+                          Critério
+                        </th>
+                        <th scope="col" className="px-4 py-3.5 text-[#0F4C5C]">
+                          {comp.opcaoANome}
+                        </th>
+                        <th scope="col" className="px-4 py-3.5 text-[#1F4E3A]">
+                          {comp.opcaoBNome}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#F2EFE9]">
+                      {comp.tabela.map((row) => (
+                        <tr key={row.criterio} className="hover:bg-[#FAF8F4]">
+                          <th
+                            scope="row"
+                            className="sticky left-0 z-10 w-[128px] max-w-[140px] bg-white px-3 py-3 font-semibold leading-snug text-[#182026] shadow-[1px_0_0_0_#e5dfd5] sm:w-auto sm:max-w-none sm:px-4 sm:py-3.5"
+                          >
+                            {row.criterio}
+                          </th>
+                          <td className="px-4 py-3.5 text-[#2C363F]">
+                            {row.opcaoA}
+                          </td>
+                          <td className="px-4 py-3.5 text-[#2C363F]">
+                            {row.opcaoB}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-white via-white/75 to-transparent sm:hidden"
+                />
+              </div>
             </div>
           </section>
 
@@ -165,80 +188,73 @@ export default async function ComparativoDetailPage({
 
           {/* Vantagens de cada opção */}
           <section className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="text-lg font-bold text-slate-900">
-                Vantagens: {comp.opcaoANome}
+            <div className="rounded-2xl border border-[#CBDCE2] bg-white p-5">
+              <span className="inline-block rounded-full bg-[#E8F2F4] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#0F4C5C]">
+                Opção A
+              </span>
+              <h2 className="font-editorial mt-2 text-xl font-bold text-[#182026]">
+                {comp.opcaoANome}
               </h2>
-              <ul className="mt-3 space-y-2 text-sm text-slate-700">
+              <ul className="mt-3 space-y-2 text-sm text-[#2C363F]">
                 {comp.prosOpcaoA.map((p) => (
                   <li key={p} className="flex items-start gap-2">
                     <Check
-                      className="mt-0.5 size-4 shrink-0 text-teal-700"
+                      className="mt-0.5 size-4 shrink-0 text-[#0F4C5C]"
                       aria-hidden="true"
                     />
                     <span>{p}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
-                <strong>Quando escolher:</strong> {comp.quandoEscolherA}
+              <p className="mt-4 rounded-xl bg-[#E8F2F4]/60 p-3 text-xs leading-relaxed text-[#2C363F]">
+                <strong className="text-[#0F4C5C]">Quando escolher:</strong>{" "}
+                {comp.quandoEscolherA}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="text-lg font-bold text-slate-900">
-                Vantagens: {comp.opcaoBNome}
+            <div className="rounded-2xl border border-[#CCE0D4] bg-white p-5">
+              <span className="inline-block rounded-full bg-[#ECF4F0] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#1F4E3A]">
+                Opção B
+              </span>
+              <h2 className="font-editorial mt-2 text-xl font-bold text-[#182026]">
+                {comp.opcaoBNome}
               </h2>
-              <ul className="mt-3 space-y-2 text-sm text-slate-700">
+              <ul className="mt-3 space-y-2 text-sm text-[#2C363F]">
                 {comp.prosOpcaoB.map((p) => (
                   <li key={p} className="flex items-start gap-2">
                     <Check
-                      className="mt-0.5 size-4 shrink-0 text-teal-700"
+                      className="mt-0.5 size-4 shrink-0 text-[#2D6A4F]"
                       aria-hidden="true"
                     />
                     <span>{p}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
-                <strong>Quando escolher:</strong> {comp.quandoEscolherB}
+              <p className="mt-4 rounded-xl bg-[#ECF4F0]/70 p-3 text-xs leading-relaxed text-[#2C363F]">
+                <strong className="text-[#1F4E3A]">Quando escolher:</strong>{" "}
+                {comp.quandoEscolherB}
               </p>
             </div>
           </section>
 
           {/* Veredito */}
-          <section className="mt-8 rounded-2xl border border-teal-200 bg-teal-50/50 p-6">
-            <h2 className="text-xl font-bold text-slate-900">Veredito prático</h2>
-            <p className="mt-2 text-[15px] leading-7 text-slate-700">
+          <section className="mt-8 rounded-2xl border border-[#0F4C5C]/25 bg-[#E8F2F4]/60 p-6">
+            <h2 className="font-editorial text-xl font-bold text-[#182026]">
+              Veredito prático
+            </h2>
+            <p className="mt-2 text-[15px] leading-7 text-[#2C363F]">
               {comp.veredito}
             </p>
           </section>
 
-          {/* FAQ */}
+          {/* FAQ unificado */}
           <section className="mt-10">
-            <h2 className="text-2xl font-bold text-slate-900">
-              Perguntas frequentes
-            </h2>
-            <div className="mt-4 space-y-3">
-              {comp.faq.map((item) => (
-                <details
-                  key={item.pergunta}
-                  className="rounded-xl border border-slate-200 bg-white p-4"
-                >
-                  <summary className="cursor-pointer font-semibold text-slate-900">
-                    {item.pergunta}
-                  </summary>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                    {item.resposta}
-                  </p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion items={comp.faq} />
           </section>
 
           {(rankingsRel.length > 0 || guiasRel.length > 0) && (
-            <section className="mt-10 border-t border-slate-200 pt-8">
-              <h2 className="text-xl font-bold text-slate-900">
+            <section className="mt-10 border-t border-[#E5DFD5] pt-8">
+              <h2 className="font-editorial text-xl font-bold text-[#182026]">
                 Explore também
               </h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -246,25 +262,29 @@ export default async function ComparativoDetailPage({
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="rounded-xl border border-slate-200 bg-white p-4 hover:border-teal-300"
+                    className="rounded-xl border border-[#E5DFD5] bg-white p-4 transition-colors hover:border-[#0F4C5C]/45"
                   >
-                    <span className="text-xs font-semibold text-teal-800">
+                    <span className="text-xs font-semibold text-[#0F4C5C]">
                       Ranking relacionado
                     </span>
-                    <div className="mt-1 font-bold text-slate-900">{r.titulo}</div>
+                    <div className="font-editorial mt-1 text-base font-bold text-[#182026]">
+                      {r.titulo}
+                    </div>
                   </Link>
                 ))}
                 {guiasRel.map((g) => (
                   <Link
                     key={g.slug}
                     href={`/guias/${g.slug}`}
-                    className="rounded-xl border border-slate-200 bg-white p-4 hover:border-teal-300"
+                    className="rounded-xl border border-[#E5DFD5] bg-white p-4 transition-colors hover:border-[#0F4C5C]/45"
                   >
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2D6A4F]">
                       <BookOpen className="size-3.5" aria-hidden="true" />
                       Guia relacionado
                     </span>
-                    <div className="mt-1 font-bold text-slate-900">{g.titulo}</div>
+                    <div className="font-editorial mt-1 text-base font-bold text-[#182026]">
+                      {g.titulo}
+                    </div>
                   </Link>
                 ))}
               </div>

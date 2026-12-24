@@ -2,19 +2,19 @@
 name: frontend-design
 description: >-
   Use this skill when designing, creating, or refactoring pages, layouts, and
-  reusable UI components in Afiliados ML (Next.js 16 App Router, React 19,
+  reusable UI components in Crivo Certo (Next.js App Router, React,
   Tailwind CSS v4, shadcn/ui radix-nova), including editorial Home sections,
   Category Hubs, Top 10 Rankings, Comparisons, Buying Guides, and Product Cards.
 ---
 
-# Frontend Design — Afiliados ML
+# Frontend Design — Crivo Certo
 
 Design distinctive, trustworthy **editorial commerce** interfaces (product-recommendation publication, never a generic SaaS dashboard or online store checkout).
 
 ## Scope & Delegation
 
 - **Owns**: Page composition, editorial visual rhythm, component structure, typography pairing, imagery framing, and Next.js/React/Tailwind v4 implementation quality.
-- **Delegates** (do not duplicate rules): tokens and component states → `design-system`; breakpoints/touch/tables/AdSense sizing → `responsive-design`; buyer journey & affiliate CTA rules → `conversion-design`; browser verification → `ui-ux-audit`.
+- **Delegates** (do not duplicate rules): art direction / exploring visual directions before a redesign → `premium-product-design`; tokens and component states → `design-system`; breakpoints/touch/tables/AdSense sizing → `responsive-design`; buyer journey & affiliate CTA rules → `conversion-design`; browser verification → `ui-ux-audit`; release gates → `quality-assurance`.
 
 ## Architecture Rules
 

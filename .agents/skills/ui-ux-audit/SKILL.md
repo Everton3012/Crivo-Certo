@@ -3,18 +3,18 @@ name: ui-ux-audit
 description: >-
   Use this skill when auditing visual quality, user experience, navigation,
   information hierarchy, accessibility, button clarity, or editorial organization
-  across Afiliados ML pages—preferring real browser inspection at 1440px, 768px,
+  across Crivo Certo pages—preferring real browser inspection at 1440px, 768px,
   390px, and 320px, with an explicit static fallback when Chrome debugging is unavailable.
 ---
 
-# UI/UX Audit — Afiliados ML
+# UI/UX Audit — Crivo Certo
 
 Inspect rendered pages systematically and turn concrete visual/UX findings into prioritized, actionable fixes. **Never claim a live browser check ran if Chrome could not be reached.**
 
 ## Scope & Delegation
 
 - **Owns**: Live inspection procedure, static audit fallback, navigation/wayfinding checks, accessibility review, severity triage, and audit reporting.
-- **Cross-checks with**: `responsive-design` (breakpoints/overflow/touch), `conversion-design` (CTA clarity/ad separation), `design-system` (tokens/contrast/drift), `frontend-design` (composition fixes).
+- **Cross-checks with**: `responsive-design` (breakpoints/overflow/touch), `conversion-design` (CTA clarity/ad separation), `design-system` (tokens/contrast/drift), `frontend-design` (composition fixes), `premium-product-design` (when findings are art-direction issues rather than bugs), `quality-assurance` (gates, evidence, and 1023px viewport).
 
 ## Core Page Set to Audit
 

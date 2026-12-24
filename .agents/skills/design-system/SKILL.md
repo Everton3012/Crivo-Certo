@@ -1,15 +1,17 @@
 ---
 name: design-system
 description: >-
-  Use this skill when defining, standardizing, or auditing Afiliados ML design
+  Use this skill when defining, standardizing, or auditing Crivo Certo design
   tokens, color palette, typography scale, spacing, radii, shadows, shared UI
   primitives (buttons, cards, accordions, badges, forms), interactive states,
   and WCAG AA accessibility contrast across the repository.
 ---
 
-# Design System — Afiliados ML
+# Design System — Crivo Certo
 
-Maintain one coherent, accessible visual language across every route in Afiliados ML.
+Maintain one coherent, accessible visual language across every route in Crivo Certo.
+
+**Delegates to / Related skills**: art direction / exploring visual directions before a redesign → `premium-product-design`; release gates → `quality-assurance`.
 
 ## Source of Truth
 

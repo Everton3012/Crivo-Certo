@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ArrowRightLeft } from "lucide-react"
 import type { ProdutoCatalogo } from "@/lib/validators/catalogo"
 
 type ComparisonTableProps = {
@@ -27,60 +28,91 @@ function getSpecValue(produto: ProdutoCatalogo, chaveColuna: string): string {
 
 export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
   return (
-    <div className="w-full overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
-      <table className="w-full min-w-[620px] border-collapse text-left text-sm">
-        <caption className="sr-only">
-          Tabela comparativa de especificações dos produtos selecionados
-        </caption>
-        <thead>
-          <tr className="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-600">
-            <th
-              scope="col"
-              className="sticky left-0 z-10 bg-slate-50 px-4 py-3.5 shadow-[1px_0_0_0_#e2e8f0]"
-            >
-              # / Modelo
-            </th>
-            <th scope="col" className="px-4 py-3.5">
-              Perfil indicado
-            </th>
-            {colunas.map((col) => (
-              <th key={col} scope="col" className="px-4 py-3.5">
-                {col}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {itens.map((entry) => (
-            <tr key={entry.produto.id} className="group hover:bg-teal-50/30">
-              <td className="sticky left-0 z-10 bg-white px-4 py-3.5 font-semibold text-slate-900 shadow-[1px_0_0_0_#e2e8f0] group-hover:bg-teal-50/30">
-                <Link
-                  href={`#produto-${entry.produto.id}`}
-                  className="hover:text-teal-800 hover:underline underline-offset-2"
+    <div className="overflow-hidden rounded-2xl border border-[#E5DFD5] bg-white shadow-2xs">
+      {/* P0-5: Indicação visual de rolagem horizontal em telas menores */}
+      <div className="flex items-center justify-between gap-2 border-b border-[#E5DFD5] bg-[#F2EFE9]/70 px-4 py-2 text-[11px] font-semibold text-[#4B5762] md:hidden">
+        <span className="inline-flex items-center gap-1.5">
+          <ArrowRightLeft className="size-3.5 text-[#0F4C5C]" aria-hidden="true" />
+          Deslize para comparar todas as especificações
+        </span>
+        <span aria-hidden="true" className="text-[#0F4C5C]">→</span>
+      </div>
+
+      <div className="relative">
+        <div className="w-full overflow-x-auto">
+          <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+            <caption className="sr-only">
+              Tabela comparativa de especificações dos produtos selecionados
+            </caption>
+            <thead>
+              <tr className="border-b border-[#E5DFD5] bg-[#F2EFE9] text-[11px] font-bold uppercase tracking-wider text-[#3B4752]">
+                <th
+                  scope="col"
+                  className="sticky left-0 z-10 w-[136px] max-w-[144px] bg-[#F2EFE9] px-3 py-3 shadow-[1px_0_0_0_#e5dfd5] sm:w-auto sm:max-w-none sm:px-4 sm:py-3.5"
                 >
-                  <span className="tabular-nums mr-1.5 inline-flex size-5 items-center justify-center rounded bg-slate-900 text-[11px] font-bold text-white">
-                    {entry.posicao}
-                  </span>
-                  {entry.produto.nome}
-                </Link>
-              </td>
-              <td className="px-4 py-3.5">
-                <span className="inline-block rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-800 ring-1 ring-teal-200/70">
-                  {entry.seloPerfil}
-                </span>
-              </td>
-              {colunas.map((col) => (
-                <td
-                  key={col}
-                  className="tabular-nums px-4 py-3.5 text-slate-700"
+                  # / Modelo
+                </th>
+                <th scope="col" className="px-3.5 py-3 sm:px-4 sm:py-3.5">
+                  Perfil indicado
+                </th>
+                {colunas.map((col) => (
+                  <th
+                    key={col}
+                    scope="col"
+                    className="px-3.5 py-3 sm:px-4 sm:py-3.5"
+                  >
+                    {col}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#F2EFE9]">
+              {itens.map((entry) => (
+                <tr
+                  key={entry.produto.id}
+                  className="group transition-colors hover:bg-[#E8F2F4]/40"
                 >
-                  {getSpecValue(entry.produto, col)}
-                </td>
+                  <td className="sticky left-0 z-10 w-[136px] max-w-[144px] bg-white px-3 py-3 font-semibold leading-snug text-[#182026] shadow-[1px_0_0_0_#e5dfd5] group-hover:bg-[#F3F8F9] sm:w-auto sm:max-w-none sm:px-4 sm:py-3.5">
+                    <Link
+                      href={`#produto-${entry.produto.id}`}
+                      className="inline-flex items-start gap-1.5 text-xs hover:text-[#0F4C5C] hover:underline underline-offset-2 sm:text-sm"
+                    >
+                      <span
+                        className={`tabular-nums mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded text-[11px] font-bold text-white ${
+                          entry.posicao === 1 ? "bg-[#C85A3A]" : "bg-[#182026]"
+                        }`}
+                      >
+                        {entry.posicao}
+                      </span>
+                      <span className="line-clamp-2 sm:line-clamp-none">
+                        {entry.produto.nome}
+                      </span>
+                    </Link>
+                  </td>
+                  <td className="px-3.5 py-3 sm:px-4 sm:py-3.5">
+                    <span className="inline-block rounded-full bg-[#ECF4F0] px-2.5 py-0.5 text-xs font-semibold text-[#1F4E3A] ring-1 ring-[#2D6A4F]/20">
+                      {entry.seloPerfil}
+                    </span>
+                  </td>
+                  {colunas.map((col) => (
+                    <td
+                      key={col}
+                      className="tabular-nums px-3.5 py-3 text-xs text-[#2C363F] sm:px-4 sm:py-3.5 sm:text-sm"
+                    >
+                      {getSpecValue(entry.produto, col)}
+                    </td>
+                  ))}
+                </tr>
               ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+            </tbody>
+          </table>
+        </div>
+        {/* Fade lateral discreto indicando mais colunas no mobile */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-white via-white/75 to-transparent md:hidden"
+        />
+      </div>
     </div>
   )
 }

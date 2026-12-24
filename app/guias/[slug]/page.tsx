@@ -5,6 +5,7 @@ import { CheckSquare, Clock, Scale } from "lucide-react"
 import { AdInArticle } from "@/components/ads/AdInArticle"
 import { AdSidebar } from "@/components/ads/AdSidebar"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
+import { FaqAccordion } from "@/components/seo/FaqAccordion"
 import { JsonLd } from "@/components/seo/JsonLd"
 import {
   getCategoriaBySlug,
@@ -91,26 +92,28 @@ export default async function GuiaDetailPage({
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_300px]">
         <article className="min-w-0">
-          <header className="border-b border-slate-200 pb-6">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+          <header className="max-w-[68ch] border-b border-[#E5DFD5] pb-6">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#4B5762]">
               {categoria && (
                 <Link
                   href={`/${categoria.slug}`}
-                  className="rounded-full bg-teal-50 px-3 py-1 font-semibold text-teal-800 ring-1 ring-teal-200"
+                  className="rounded-full bg-[#E8F2F4] px-3 py-1 font-semibold text-[#0F4C5C] hover:bg-[#d8e8ec]"
                 >
                   {categoria.nome}
                 </Link>
               )}
               <span className="inline-flex items-center gap-1">
-                <Clock className="size-3.5" aria-hidden="true" />
+                <Clock className="size-3.5 text-[#0F4C5C]" aria-hidden="true" />
                 {guia.tempoLeituraMin} min de leitura
               </span>
-              <span>Atualizado em {guia.atualizadoEm.split("-").reverse().join("/")}</span>
+              <span className="tabular-nums">
+                Atualizado em {guia.atualizadoEm.split("-").reverse().join("/")}
+              </span>
             </div>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+            <h1 className="font-editorial mt-4 text-3xl font-bold tracking-tight text-[#182026] sm:text-4xl">
               {guia.titulo}
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-3 text-base leading-relaxed text-[#3B4752] sm:text-lg">
               {guia.resumo}
             </p>
           </header>
@@ -118,17 +121,17 @@ export default async function GuiaDetailPage({
           {/* Sumário */}
           <nav
             aria-label="Neste guia"
-            className="mt-6 rounded-xl border border-slate-200 bg-white p-4"
+            className="mt-6 max-w-[68ch] rounded-xl border border-[#E5DFD5] bg-white p-5"
           >
-            <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F4C5C]">
               Neste guia
             </h2>
-            <ul className="mt-2 space-y-1.5 text-sm">
+            <ul className="mt-2.5 space-y-1.5 text-sm">
               {guia.secoes.map((secao) => (
                 <li key={secao.id}>
                   <a
                     href={`#${secao.id}`}
-                    className="font-medium text-teal-800 hover:underline underline-offset-2"
+                    className="inline-flex min-h-[32px] items-center font-medium text-[#2C363F] hover:text-[#0F4C5C] hover:underline underline-offset-2"
                   >
                     {secao.titulo}
                   </a>
@@ -144,7 +147,8 @@ export default async function GuiaDetailPage({
 
             {guia.secoes.map((secao, idx) => (
               <div key={secao.id}>
-                <section id={secao.id} className="scroll-mt-24">
+                {/* P0-2: scroll-mt-32 compensa o cabeçalho sticky de 2 camadas */}
+                <section id={secao.id} className="scroll-mt-32">
                   <h2>{secao.titulo}</h2>
                   <div className="space-y-3">
                     {secao.paragrafos.map((p) => (
@@ -165,47 +169,30 @@ export default async function GuiaDetailPage({
           </div>
 
           {/* Checklist */}
-          <section className="mt-10 rounded-2xl border border-teal-200 bg-teal-50/50 p-6">
-            <h2 className="inline-flex items-center gap-2 text-lg font-bold text-slate-900">
-              <CheckSquare className="size-5 text-teal-700" aria-hidden="true" />
+          <section className="mt-10 max-w-[68ch] rounded-2xl border border-[#CCE0D4] bg-[#ECF4F0]/65 p-6">
+            <h2 className="font-editorial inline-flex items-center gap-2 text-xl font-bold text-[#182026]">
+              <CheckSquare className="size-5 text-[#2D6A4F]" aria-hidden="true" />
               Checklist antes de finalizar a compra
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-slate-700">
+            <ul className="mt-3 space-y-2 text-sm text-[#2C363F]">
               {guia.checklist.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-teal-700" />
+                <li key={item} className="flex items-start gap-2.5">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#2D6A4F]" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </section>
 
-          {/* FAQ */}
-          <section className="mt-10">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-              Perguntas frequentes
-            </h2>
-            <div className="mt-4 space-y-3">
-              {guia.faq.map((item) => (
-                <details
-                  key={item.pergunta}
-                  className="rounded-xl border border-slate-200 bg-white p-4"
-                >
-                  <summary className="cursor-pointer font-semibold text-slate-900">
-                    {item.pergunta}
-                  </summary>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                    {item.resposta}
-                  </p>
-                </details>
-              ))}
-            </div>
+          {/* FAQ unificado */}
+          <section className="mt-10 max-w-[68ch]">
+            <FaqAccordion items={guia.faq} />
           </section>
 
           {/* Relacionados */}
           {(rankingsRel.length > 0 || comparativosRel.length > 0) && (
-            <section className="mt-10 border-t border-slate-200 pt-8">
-              <h2 className="text-xl font-bold text-slate-900">
+            <section className="mt-10 max-w-[68ch] border-t border-[#E5DFD5] pt-8">
+              <h2 className="font-editorial text-xl font-bold text-[#182026]">
                 Rankings e comparativos relacionados
               </h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -213,25 +200,29 @@ export default async function GuiaDetailPage({
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="rounded-xl border border-slate-200 bg-white p-4 hover:border-teal-300"
+                    className="rounded-xl border border-[#E5DFD5] bg-white p-4 transition-colors hover:border-[#0F4C5C]/45"
                   >
-                    <span className="text-xs font-semibold text-teal-800">
+                    <span className="text-xs font-semibold text-[#0F4C5C]">
                       Ranking completo
                     </span>
-                    <div className="mt-1 font-bold text-slate-900">{r.titulo}</div>
+                    <div className="font-editorial mt-1 text-base font-bold text-[#182026]">
+                      {r.titulo}
+                    </div>
                   </Link>
                 ))}
                 {comparativosRel.map((c) => (
                   <Link
                     key={c.slug}
                     href={`/comparativos/${c.slug}`}
-                    className="rounded-xl border border-slate-200 bg-white p-4 hover:border-teal-300"
+                    className="rounded-xl border border-[#E5DFD5] bg-white p-4 transition-colors hover:border-[#0F4C5C]/45"
                   >
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2D6A4F]">
                       <Scale className="size-3.5" aria-hidden="true" />
                       Comparativo
                     </span>
-                    <div className="mt-1 font-bold text-slate-900">{c.titulo}</div>
+                    <div className="font-editorial mt-1 text-base font-bold text-[#182026]">
+                      {c.titulo}
+                    </div>
                   </Link>
                 ))}
               </div>
@@ -241,8 +232,8 @@ export default async function GuiaDetailPage({
 
         <aside className="space-y-6">
           {rankingsRel.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="text-sm font-bold uppercase tracking-wide text-slate-900">
+            <div className="rounded-2xl border border-[#E5DFD5] bg-white p-5">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F4C5C]">
                 Veja os modelos
               </h2>
               <ul className="mt-3 space-y-2.5 text-sm">
@@ -250,7 +241,7 @@ export default async function GuiaDetailPage({
                   <li key={r.id}>
                     <Link
                       href={`/${r.categoriaSlug}/${r.slug}`}
-                      className="font-semibold text-teal-800 hover:underline underline-offset-2"
+                      className="font-semibold text-[#182026] hover:text-[#0F4C5C] hover:underline underline-offset-2"
                     >
                       {r.titulo}
                     </Link>

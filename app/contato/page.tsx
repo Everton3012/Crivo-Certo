@@ -4,11 +4,11 @@ import { Mail } from "lucide-react"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Contato",
-  description:
-    "Canal de contato editorial do Afiliados ML para dúvidas, correções técnicas em fichas de produtos e solicitações relacionadas a dados pessoais (LGPD).",
+  description: `Canal de contato editorial do ${SITE_NAME} para dúvidas, correções técnicas em fichas de produtos e solicitações relacionadas a dados pessoais (LGPD).`,
   alternates: { canonical: "/contato" },
 }
 
@@ -68,7 +68,7 @@ export default function ContatoPage() {
 
         <h2>Importante sobre pedidos em lojas parceiras</h2>
         <p>
-          O Afiliados ML <strong>não vende produtos diretamente</strong> e não
+          O {SITE_NAME} <strong>não vende produtos diretamente</strong> e não
           tem acesso a pedidos, pagamentos, entregas ou garantias. Questões
           sobre compras realizadas devem ser tratadas diretamente com a loja
           onde o pedido foi finalizado (Mercado Livre, Shopee, Amazon ou outro

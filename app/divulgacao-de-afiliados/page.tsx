@@ -3,11 +3,11 @@ import Link from "next/link"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Divulgação de Afiliados",
-  description:
-    "Entenda como funcionam os links de afiliados (Mercado Livre, Shopee, Amazon) e a publicidade no Afiliados ML com total transparência.",
+  description: `Entenda como funcionam os links de afiliados (Mercado Livre, Shopee, Amazon) e a publicidade no ${SITE_NAME} com total transparência.`,
   alternates: { canonical: "/divulgacao-de-afiliados" },
 }
 
@@ -31,7 +31,7 @@ export default function DivulgacaoAfiliadosPage() {
 
       <div className="editorial-prose mt-6 space-y-4">
         <p>
-          O <strong>Afiliados ML</strong> participa — ou poderá participar — de
+          O <strong>{SITE_NAME}</strong> participa — ou poderá participar — de
           programas oficiais de afiliados de lojas confiáveis no Brasil, como:
         </p>
         <ul>

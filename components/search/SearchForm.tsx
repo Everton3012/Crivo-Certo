@@ -1,5 +1,6 @@
 import { Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SITE_NAME } from "@/lib/seo/site"
 import { cn } from "@/lib/utils"
 
 type SearchFormProps = {
@@ -12,7 +13,7 @@ type SearchFormProps = {
 
 export function SearchForm({
   defaultValue = "",
-  placeholder = "Buscar produtos, rankings ou guias (ex.: air fryer, celular, notebook)...",
+  placeholder = "Buscar air fryer, celular, notebook...",
   size = "sm",
   className,
   autoFocus = false,
@@ -22,13 +23,17 @@ export function SearchForm({
       action="/buscar"
       method="GET"
       role="search"
-      aria-label="Buscar no Afiliados ML"
-      className={cn("flex w-full items-center gap-2", className)}
+      aria-label={`Buscar no ${SITE_NAME}`}
+      className={cn(
+        "flex w-full gap-2",
+        size === "lg" ? "flex-col sm:flex-row sm:items-center" : "items-center",
+        className
+      )}
     >
       <div className="relative flex-1">
         <Search
           className={cn(
-            "pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400",
+            "pointer-events-none absolute top-1/2 -translate-y-1/2 text-[#4B5762]",
             size === "lg" ? "left-3.5 size-5" : "left-3 size-4"
           )}
           aria-hidden="true"
@@ -41,10 +46,10 @@ export function SearchForm({
           placeholder={placeholder}
           aria-label="Termo de busca"
           className={cn(
-            "w-full rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20",
+            "w-full rounded-xl border border-[#C9C1B4] bg-white text-[#182026] placeholder:text-[#5B6773] transition-colors focus:border-[#0F4C5C] focus:outline-none focus:ring-2 focus:ring-[#0F4C5C]/20",
             size === "lg"
-              ? "h-12 pr-4 pl-11 text-base shadow-sm"
-              : "h-9 pr-3 pl-9 text-sm"
+              ? "h-12 pr-4 pl-11 text-base shadow-2xs"
+              : "h-10 pr-3 pl-9 text-sm"
           )}
         />
       </div>
@@ -52,8 +57,10 @@ export function SearchForm({
         type="submit"
         size={size === "lg" ? "lg" : "default"}
         className={cn(
-          "shrink-0 rounded-xl font-semibold",
-          size === "lg" ? "h-12 px-6 text-sm" : "h-9 px-4"
+          "shrink-0 rounded-xl bg-[#0F4C5C] font-semibold text-white hover:bg-[#0A3844]",
+          size === "lg"
+            ? "h-12 min-h-[44px] w-full px-6 text-sm sm:w-auto"
+            : "h-10 min-h-[40px] px-4"
         )}
       >
         Buscar

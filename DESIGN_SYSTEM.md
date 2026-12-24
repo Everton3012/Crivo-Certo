@@ -1,72 +1,84 @@
-# DESIGN_SYSTEM.md — Sistema Visual do Afiliados ML
+# DESIGN_SYSTEM.md — Sistema Visual do Crivo Certo
 
-Define os padrões visuais aplicados no portal editorial **Afiliados ML** (Tailwind CSS v4 + tokens CSS em [globals.css](file:///c:/repositorios/afiliado-ml/app/globals.css) + shadcn/ui `radix-nova`).
+> Referência de marca e naming: [`BRAND_IDENTITY.md`](file:///c:/repositorios/afiliado-ml/BRAND_IDENTITY.md)  
+> Fonte de runtime: [`app/globals.css`](file:///c:/repositorios/afiliado-ml/app/globals.css) (Tailwind CSS v4) + shadcn/ui `radix-nova` (`components/ui/button.tsx`).
 
 ---
 
-## 1. Paleta de Cores
+## 1. Estratégia de Tema
 
-| Token | Valor | Uso |
+- **Modo Editorial Claro explícito (`color-scheme: light`)**: após a auditoria da Fase 4, o bloco `.dark` órfão em `app/globals.css` e as variantes `dark:` inoperantes em `components/ui/button.tsx` foram removidos para eliminar contradições com os cards e superfícies claras.
+
+---
+
+## 2. Paleta de Cores e Tokens Semânticos
+
+| Token CSS | Valor Hex | Função |
 | :--- | :--- | :--- |
-| `--background` | `#f6f8fa` | Fundo principal de página (papel claro confortável) |
-| `--card` | `#ffffff` | Cards de produto, rankings, resumo, tabelas e formulários |
-| `--foreground` | `#0f172a` | Texto principal (alto contraste) |
-| `--ink-strong` | `#020617` | Títulos H1/H2 de destaque e bloco institucional escuro |
-| `--muted-foreground` | `#475569` | Textos secundários, datas, fontes e legendas |
-| `--primary` | `#0f766e` | Cor de marca (confiança editorial, links, foco, destaques) |
-| `--accent` / `--brand-tint` | `#ecfdf5` | Fundo suave de selos editoriais e notas |
-| `--border` | `#e2e8f0` | Bordas discretas entre seções e cards |
-| `--destructive` | `#dc2626` | Erros de formulário e alertas críticos |
+| `--background` (`cream`) | `#FAF8F4` | Fundo principal editorial quente |
+| `--surface-subtle` (`linen`) | `#F2EFE9` | Bandas secundárias, barra de categorias, cabeçalhos de tabela |
+| `--card` / `--popover` | `#FFFFFF` | Cards de produto, rankings, painéis e modais |
+| `--foreground` (`graphite`) | `#182026` | Títulos, texto forte, rodapé e bloco de transparência |
+| `--muted-foreground` | `#4B5762` | Metadados, datas, fontes e legendas (**>= 7.0:1**) |
+| `--primary` (`petrol`) | `#0F4C5C` | Cor principal da marca (CTAs internos, links, foco, destaques) |
+| `--color-petrol-dark` | `#0A3844` | Hover de controles primários |
+| `--accent` | `#ECF4F0` | Fundo verde-sálvia suave para selos positivos/critérios |
+| `--accent-foreground` | `#1F4E3A` | Texto sobre `--accent` |
+| `--color-sage` | `#2D6A4F` | Verde-sálvia editorial (prós, critérios, selos) |
+| `--editorial-accent` (`coral`) | `#C85A3A` | Acento editorial discreto (posição `#1`, emblema, eyebrows) |
+| `--brand-tint` | `#E8F2F4` | Destaque suave azul-petróleo (navegação ativa, notas editoriais) |
+| `--border` | `#E5DFD5` | Divisórias e bordas quentes |
+| `--input` | `#C9C1B4` | Contornos de campos de formulário |
+| `--destructive` | `#B91C1C` | Erros de formulário e alertas críticos |
 
-### Cores semânticas de botões de lojas (`data/lojas.ts`)
-- **Mercado Livre**: `bg-amber-400 text-slate-950 hover:bg-amber-300`
-- **Shopee**: `bg-orange-600 text-white hover:bg-orange-500`
-- **Amazon Brasil**: `bg-slate-900 text-white hover:bg-slate-800`
-- **Magazine Luiza (stand-by)**: `bg-blue-600 text-white hover:bg-blue-500`
+### Botões Multilojas Equilibrados (`data/lojas.ts` + `AffiliateButton.tsx`)
 
-### Cores semânticas editoriais
-- **Pontos positivos**: `bg-emerald-50/40 border-emerald-200/70` + ícone `text-emerald-600`.
-- **Pontos de atenção**: `bg-amber-50/40 border-amber-200/70` + ícone `text-amber-600`.
-- **Publicidade (AdSense)**: neutro `bg-slate-50/70 border-slate-200/80` com rótulo `"Publicidade"` em `text-slate-500` (nunca imita botões de compra).
+Para evitar o efeito "semáforo" (amarelo saturado + laranja + preto), cada loja usa base equilibrada com **ponto colorido identificador** e contraste WCAG AA+:
 
----
+- **Mercado Livre**: fundo `#FEF9E7`, texto `#182026`, borda `#DFC05B`, ponto `#D99B00`
+- **Shopee**: fundo `#FFF3EE`, texto `#9A3412`, borda `#EFA585`, ponto `#EA580C`
+- **Amazon Brasil**: fundo `#182026`, texto `#FFFFFF`, borda `#182026`, ponto `#F59E0B`
+- **Magazine Luiza (stand-by)**: fundo `#EEF5FF`, texto `#1E40AF`, borda `#93C5FD`, ponto `#2563EB`
 
-## 2. Tipografia
-
-- **Família principal (`--font-sans`)**: `Geist` (`next/font/google`, subsets `latin`), fallback `ui-sans-serif, system-ui, sans-serif`.
-- **Monoespaçada (`--font-mono`)**: `Geist Mono`, usada apenas em códigos técnicos, IDs e painel `/admin`.
-- **Números tabulares**: classe `tabular-nums` aplicada em posições (`#1`), contagens, datas e especificações em tabelas.
-- **Escala**:
-  - H1 Hero: `text-3xl sm:text-5xl font-extrabold tracking-tight`
-  - H1 Página interna: `text-3xl sm:text-4xl font-extrabold tracking-tight`
-  - H2 Seção: `text-2xl font-extrabold tracking-tight`
-  - Corpo editorial (`.editorial-prose p`): `text-[15px] leading-7 text-slate-700`
+### Separação de Publicidade (AdSense)
+- Container neutro `bg-[#F2EFE9]/65 border-[#E5DFD5]` com rótulo uppercase `"Publicidade"` em `text-[#4B5762]`, wrapper `#ad-container-*` em **todos** os slots e margem vertical `my-8` afastando anúncios de botões de compra.
 
 ---
 
-## 3. Espaçamento, Bordas e Elevação
+## 3. Tipografia Editorial
 
-- Containers principais: `max-w-6xl` (Home, categorias, guias, admin) e `max-w-5xl` (Rankings e busca), com `px-4 sm:px-6`.
-- Raios padronizados: `rounded-2xl` para seções/cards principais, `rounded-xl` para blocos internos e botões de busca, `rounded-lg` para badges numéricos e inputs.
-- Sombras discretas: `shadow-2xs` / `shadow-xs` em repouso e `hover:shadow-md` em cards clicáveis.
-- Fundo técnico sutil `.visual-grid-bg` nos cards `ProductVisual` quando não há foto oficial autorizada.
-- Zero animações excessivas (apenas transições sutis de cor/hover e `animate-spin` no botão manual de revalidação).
-
----
-
-## 4. Responsividade e Breakpoints
-
-- **Mobile-first**: `320px`–`639px` (1 coluna, header com menu hambúrguer, barra de categorias e barra de salto roláveis internamente com `.no-scrollbar`).
-- **`sm` (≥640px)** / **`md` (≥768px)**: grids de 2 colunas e layout split no card de produto (`md:grid-cols-[248px_1fr]`).
-- **`lg` (≥1024px)**: grids de 3–4 colunas, busca integrada na barra superior do header e `AdSidebar` sticky em guias e comparativos.
-- **Proteção contra overflow**: `body` com `overflow-x-clip`; `ComparisonTable` com `overflow-x-auto` interno e coluna `# / Modelo` fixa (`sticky left-0`).
+- **Headings / Editorial (`--font-editorial`, `.font-editorial`)**: **`Source Serif 4`** (`600`, `700`, `next/font/google`).
+- **UI e Corpo (`--font-sans-ui`)**: **`Plus Jakarta Sans`** (`next/font/google`).
+- **Monoespaçada (`--font-geist-mono`)**: **`Geist Mono`** (dados técnicos e `/admin`).
+- **Alinhamento numérico**: `tabular-nums` em posições, datas, contagens e tabelas.
+- **Medida de leitura**: `.editorial-prose` limitada a `max-w-[68ch]`, `text-[15px] leading-7 text-[#2C363F]`.
 
 ---
 
-## 5. Componentes Base Padronizados
+## 4. `ProductVisual` Diferenciado por Categoria
 
-- `SiteHeader` (2 camadas), `SiteFooter`, `SearchForm`, `Breadcrumbs`
-- `RankingCard`, `ProductRankingCard`, `ProductVisual`, `ComparisonTable`
-- `AffiliateButton`, `AffiliateDisclosureBanner`
-- `AdSlot`, `AdBanner`, `AdInFeed`, `AdInArticle`, `AdSidebar`
-- `Button` (shadcn/ui `radix-nova`), `CookieConsentManager`
+Quando não há foto oficial autorizada (`produto.imagem`), `components/products/ProductVisual.tsx` renderiza **5 temas técnicos distintos** (sempre rotulados como *"Ilustração técnica · Dados do fabricante"*):
+1. **Cozinha** (`casa-e-cozinha`): creme/terracota suave + coral `#C85A3A`.
+2. **Casa** (`eletrodomesticos`): verde-sálvia suave + `#2D6A4F`.
+3. **Tecnologia** (`celulares`, `informatica`, `tecnologia`): blueprint azul-petróleo + `#0F4C5C`.
+4. **Periféricos** (`teclados`, `mouses`, `headsets`): grafite técnico `#182026` + texto claro.
+5. **Ferramentas** (`ferramentas`, futuro): areia industrial + ocre `#8A5A12`.
+
+---
+
+## 5. Ergonomia, Acessibilidade e Estados Interativos
+
+- **Alvos de toque mobile**: `min-h-[44px]` em controles primários (`AffiliateButton`, botões de busca/menu no `SiteHeader`, `SearchForm size="lg"`, `CookieConsentManager`).
+- **Âncoras sob cabeçalho sticky**: `scroll-mt-32` (`128px`) em rankings e guias; `AdSidebar` em `sticky top-32`.
+- **Rota ativa**: `aria-current="page"` e destaque visual no `SiteHeader`.
+- **Foco visível**: `focus-visible:ring-2 focus-visible:ring-[#0F4C5C]` em links, botões e `FaqAccordion`.
+- **Contraste WCAG AA**: nenhum uso de `text-slate-400` ou `placeholder:text-slate-400` em texto legível sobre fundos claros.
+
+---
+
+## 6. Componentes Base Padronizados
+
+- Marca: `BrandLogo` (`primary`, `horizontal`, `compact`, `mono`, `icon`)
+- Layout: `SiteHeader` (2 camadas + gaveta tablet de busca), `SiteFooter` (grafite `#182026`), `SearchForm`, `Breadcrumbs`
+- Editorial e Rankings: `RankingCard`, `ProductRankingCard`, `ProductVisual`, `ComparisonTable`, `FaqAccordion`
+- Monetização e Privacidade: `AffiliateButton`, `AffiliateDisclosureBanner`, `AdSlot`, `AdBanner`, `AdInFeed`, `AdInArticle`, `AdSidebar`, `CookieConsentManager`

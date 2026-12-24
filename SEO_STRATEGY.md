@@ -1,6 +1,6 @@
 # SEO_STRATEGY.md — Estratégia de SEO Técnico e Editorial
 
-O foco exclusivo de aquisição do **Afiliados ML** é tráfego orgânico no Google (sem campanhas pagas do Google Ads), priorizando palavras-chave com intenção comercial e informacional de fundo/meio de funil no Brasil (`pt-BR`).
+O foco exclusivo de aquisição do **Crivo Certo** (ex-*Afiliados ML*) é tráfego orgânico no Google (sem campanhas pagas do Google Ads), priorizando palavras-chave com intenção comercial e informacional de fundo/meio de funil no Brasil (`pt-BR`).
 
 ---
 
@@ -43,9 +43,9 @@ Rotas legadas preservadas sem quebra:
 
 ## 3. SEO Técnico Implementado
 
-- `title` único com template `%s | Afiliados ML` e `meta description` dedicada em todas as páginas públicas.
+- `title` único com template `%s | Crivo Certo` (dinâmico via `SITE_NAME` / `NEXT_PUBLIC_SITE_NAME`) e `meta description` dedicada em todas as páginas públicas.
 - `alternates.canonical` consistente com `NEXT_PUBLIC_SITE_URL` (`metadataBase` em `app/layout.tsx`).
-- Open Graph (`pt_BR`) + Twitter cards + imagem OG programática em `app/opengraph-image.tsx`.
+- Open Graph (`pt_BR`) + Twitter cards + imagem OG programática (`app/opengraph-image.tsx`) + favicons (`app/icon.tsx`, `app/apple-icon.tsx`) + `app/manifest.ts`.
 - Breadcrumbs visíveis + `BreadcrumbList` JSON-LD em categorias, rankings, guias, comparativos e páginas institucionais.
 - `sitemap.xml` programático (`app/sitemap.ts`) listando apenas conteúdos com `status: "publicado"` (exclui rascunhos, `/admin`, `/api`, `/buscar`).
 - `robots.txt` programático (`app/robots.ts`) permitindo `/` e bloqueando `/admin`, `/api/` e `/buscar`.

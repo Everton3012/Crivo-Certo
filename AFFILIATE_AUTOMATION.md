@@ -77,3 +77,9 @@ Fluxo de 9 etapas integrado em `/admin` → **Construtor de Ranking** e `POST /a
 - **Segurança fail-closed**: exige `Authorization: Bearer ${CRON_SECRET}` (mín. 16 chars) comparado via `timingSafeEqual` (HTTP 503 sem `CRON_SECRET`, HTTP 401 com token inválido).
 - **Escopo seguro**: executa apenas `validarIntegridadeCatalogo()`, `auditarLinksAfiliados()` e `getProvidersStatusReport()` — sem scraping nem chamadas excessivas.
 - **Revalidação on-demand**: `POST /api/admin/revalidate` (autenticado) aciona `revalidatePath()` apenas em rotas públicas da allowlist.
+
+---
+
+## 7. Integração com a Camada Modular de APIs (`lib/integrations/`)
+
+Na Missão Master 4.0, os adaptadores de afiliados passaram a ser consolidados junto ao Google AdSense, Google Search Console API, GA4 Data API v1 e APIs opcionais de mídia editorial em [`lib/integrations/registry.ts`](file:///c:/repositorios/afiliado-ml/lib/integrations/registry.ts) — exibidos diretamente na aba **Visão Geral & Provedores** do painel `/admin`. Detalhes completos de cotas, custos e permissões em [`API_INTEGRATIONS.md`](file:///c:/repositorios/afiliado-ml/API_INTEGRATIONS.md).

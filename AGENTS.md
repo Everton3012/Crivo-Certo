@@ -4,13 +4,13 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-# AGENTS.md — Guia Central do Projeto Afiliados ML
+# AGENTS.md — Guia Central do Projeto Crivo Certo (ex-Afiliados ML)
 
-> Este arquivo é a referência central para qualquer agente de IA ou desenvolvedor trabalhando no repositório **Afiliados ML**. `GEMINI.md` e `CLAUDE.md` complementam este documento e devem permanecer consistentes com ele.
+> Este arquivo é a referência central para qualquer agente de IA ou desenvolvedor trabalhando no repositório **afiliado-ml** (nova marca editorial: **Crivo Certo**, configurável via `NEXT_PUBLIC_SITE_NAME`). `GEMINI.md` e `CLAUDE.md` complementam este documento e devem permanecer consistentes com ele.
 
 ## 1. Visão Geral
 
-- **Nome**: Afiliados ML
+- **Marca editorial**: **Crivo Certo** (repositório `afiliado-ml`; verificação oficial INPI e Registro.br pendentes — detalhes em `BRAND_IDENTITY.md`)
 - **Mercado**: Brasil (`pt-BR`, moeda `BRL`)
 - **Hospedagem alvo**: Vercel
 - **Natureza**: Portal editorial de recomendações de produtos, rankings Top 10/curados, comparativos e guias de compra orientados a tráfego orgânico no Google.
@@ -34,7 +34,7 @@ Priorize sempre nesta ordem:
 - **Framework**: Next.js `16.2.4` (App Router, Turbopack, Server Components, SSG/ISR, Route Handlers, `proxy.ts`)
 - **UI**: React `19.2.4`, TypeScript `5`, Tailwind CSS `v4`, shadcn/ui (`radix-nova`, `radix-ui`), Lucide React `1.11.0`
 - **Validação e Formulários**: Zod `4.3.6`, React Hook Form `7.73.1`
-- **Qualidade**: ESLint `9` (`eslint-config-next@16.2.4`), TypeScript strict, Node built-in test runner (`node --test`, 29 testes em 7 suítes)
+- **Qualidade**: ESLint `9` (`eslint-config-next@16.2.4`), TypeScript strict, Node built-in test runner (`node --test`, 34 testes em 9 suítes)
 - **Persistência no MVP**: Módulos TypeScript versionados no Git em `data/`, validados em tempo de execução/testes por schemas Zod (`lib/validators/`). **Não** use filesystem local da Vercel para gravar dados em produção (armazenamento serverless é efêmero/somente leitura). Blueprint PostgreSQL futuro em `db/schema.sql`.
 
 > Nota de compatibilidade Zod v4: use `z.record(z.string(), z.string())` (sempre 2 argumentos).
@@ -44,7 +44,7 @@ Priorize sempre nesta ordem:
 Não existe pasta `src/` neste repositório. A estrutura fica na raiz:
 
 ```text
-.agents/skills/             # 5 Skills especializadas de design, UX, responsividade e conversão
+.agents/skills/             # 15 Agent Skills (ver SKILLS_CATALOG.md)
 app/                        # App Router (rotas públicas, institucionais, SEO, APIs e /admin)
   [categoria]/              # Hub de categoria (/casa-e-cozinha, /celulares, etc.)
     [slug]/                 # Páginas de rankings (/casa-e-cozinha/melhores-air-fryers, etc.)
@@ -62,7 +62,9 @@ app/                        # App Router (rotas públicas, institucionais, SEO, 
   termos-de-uso/
   divulgacao-de-afiliados/
   politica-editorial/
-  opengraph-image.tsx       # Imagem OG gerada via next/og
+  opengraph-image.tsx       # Imagem OG gerada via next/og (Crivo Certo)
+  icon.tsx apple-icon.tsx   # Favicons PNG gerados via next/og
+  manifest.ts               # Web App Manifest (/manifest.webmanifest)
   robots.ts                 # robots.txt programático
   sitemap.ts                # sitemap.xml programático
   not-found.tsx error.tsx   # Recuperação amigável (sem anúncios)
@@ -72,12 +74,13 @@ components/
   ads/                      # AdSenseScript, AdSlot, AdBanner, AdInFeed, AdInArticle, AdSidebar
   affiliates/               # AffiliateButton, AffiliateDisclosureBanner
   analytics/                # GoogleAnalytics (Consent Mode v2)
-  layout/                   # SiteHeader, SiteFooter
-  privacy/                  # CookieConsentManager, CookiePreferencesButton
-  products/                 # ProductVisual (next/image ou card editorial zero-CLS)
+  brand/                    # BrandLogo SVG (5 variantes: primary, horizontal, compact, mono, icon)
+  layout/                   # SiteHeader (2 camadas + gaveta tablet), SiteFooter (grafite)
+  privacy/                  # CookieConsentManager (compacto mobile), CookiePreferencesButton
+  products/                 # ProductVisual (next/image ou 5 temas técnicos por categoria)
   rankings/                 # ProductRankingCard, ComparisonTable, RankingCard
-  search/                   # SearchForm
-  seo/                      # JsonLd, Breadcrumbs
+  search/                   # SearchForm (empilhamento 320px)
+  seo/                      # JsonLd, Breadcrumbs, FaqAccordion (unificado)
   ui/                       # Componentes base shadcn/ui (ex: button.tsx)
 data/                       # Fonte de verdade do MVP (validada por Zod)
   categorias.ts comparativos.ts guias.ts lojas.ts paginas.ts produtos.ts rankings.ts
@@ -92,7 +95,9 @@ lib/
   auth/
     admin.ts                # Wrapper server-side (cookies) para /admin
     session.ts              # Criptografia/sessão HMAC-SHA256 fail-closed (testável no Node)
+  brand.ts                  # Configuração central da marca (Crivo Certo + NEXT_PUBLIC_SITE_NAME)
   catalogo.ts               # Consultas, busca sem acentos e checagem de integridade
+  integrations/             # Camada modular de APIs públicas (types, registry, google-apis, editorial-images)
   normalizers/produto.ts    # Normalização de payloads do Mercado Livre
   rankings/
     draft-builder.ts        # Construtor semiautomático de rascunhos + checklist SEO
@@ -103,22 +108,36 @@ lib/
   validators/               # Schemas Zod (`produto.ts`, `catalogo.ts`)
 db/schema.sql               # Blueprint PostgreSQL opcional (P2)
 public/                     # Assets estáticos (limpo de SVGs padrão não usados)
-tests/                      # 7 suítes automatizadas (29 testes) com `node --test`
+tests/                      # 9 suítes automatizadas (34 testes) com `node --test`
 proxy.ts                    # Proxy Next.js 16 (X-Robots-Tag noindex em /admin e /api)
 vercel.json                 # Vercel Cron diário (/api/cron/check-catalog)
+PROJECT_STATE.md            # Estado atual, problemas conhecidos e evidências de teste
+DECISIONS.md                # Registro de decisões arquiteturais (ADRs D-###)
+NEXT_STEPS.md               # Backlog priorizado (NS-###) com critérios de aceitação
+SKILLS_CATALOG.md           # Índice completo das 15 Skills e fronteiras de atuação
 ```
 
-### Skills Especializadas (`.agents/skills/`)
+### Skills Especializadas (`.agents/skills/` — índice completo em `SKILLS_CATALOG.md`)
 
-As 5 Skills abaixo são descobertas automaticamente pelo Antigravity via *progressive disclosure* e complementam este guia sem duplicar regras:
+Fonte única em `.agents/skills/<nome>/SKILL.md` (não duplicar em `.claude/skills/`). Carregue apenas as Skills relevantes à tarefa:
 
-| Skill | Arquivo | Quando utilizar |
-| :--- | :--- | :--- |
-| `frontend-design` | `.agents/skills/frontend-design/SKILL.md` | Criar ou refatorar páginas, layouts editoriais, cards de produtos, rankings Top 10, comparativos e componentes React/Tailwind v4. |
-| `ui-ux-audit` | `.agents/skills/ui-ux-audit/SKILL.md` | Auditar páginas reais no navegador (ou fallback estático documentado), navegação, acessibilidade, hierarquia e clareza de botões. |
-| `responsive-design` | `.agents/skills/responsive-design/SKILL.md` | Validar e corrigir layouts mobile-first, menus, tabelas comparativas, alvos de toque, `scroll-mt-*` e slots AdSense em `320px`, `390px`, `768px` e `1440px`. |
-| `conversion-design` | `.agents/skills/conversion-design/SKILL.md` | Otimizar jornada de escolha, cards de produto, CTAs multilojas, transparência comercial e separação rígida entre anúncios AdSense e botões de afiliados. |
-| `design-system` | `.agents/skills/design-system/SKILL.md` | Definir, padronizar ou auditar tokens CSS, paleta, contraste WCAG AA, tipografia, raios, componentes reutilizáveis e estados interativos. |
+| Skill | Quando utilizar |
+| :--- | :--- |
+| `project-context` | Onboarding rápido, leitura progressiva e mapa do código real. |
+| `project-continuity` | Retomar sessão, registrar ADRs, bloqueios e handoff (`PROJECT_STATE.md`, `DECISIONS.md`, `NEXT_STEPS.md`). |
+| `nextjs-architecture` | Rotas App Router, Server/Client, Route Handlers, revalidação, `proxy.ts` e compatibilidade Next.js. |
+| `premium-product-design` | Direção de arte, crítica honesta e 3 direções visuais antes de qualquer redesign. |
+| `frontend-design` | Implementação editorial em Next.js/React/Tailwind v4 após direção aprovada. |
+| `design-system` | Tokens CSS, paleta, tipografia, primitivas, estados e contraste WCAG AA. |
+| `responsive-design` | Mobile-first, breakpoints, tabelas, touch targets (`44px`) e `scroll-mt-*`. |
+| `ui-ux-audit` | Auditoria visual/UX no navegador real (ou fallback estático documentado). |
+| `content-experiences` | Estruturas e regras para 10 formatos editoriais distintos. |
+| `seo-editorial` | Metadados, canonical, sitemap, robots, JSON-LD, clusters e anticanibalização. |
+| `conversion-design` | Jornada de escolha, cards, CTAs multilojas, transparência e separação AdSense. |
+| `affiliate-integrations` | Provedores oficiais (ML, Shopee, Amazon, Magalu), allowlist HTTPS e importação CSV. |
+| `adsense-monetization` | Slots manuais, `ads.txt`, Consent Mode v2, CLS e políticas AdSense. |
+| `quality-assurance` | Gates (`tsc`, `lint`, `test`, `build`, smoke test), acessibilidade, segurança e evidências. |
+| `vercel-operations` | Preflight de deploy, env vars, Cron, logs, `npm audit` e rollback. |
 
 ## 5. Convenções de Código e Componentes
 
@@ -198,10 +217,19 @@ npm run start       # Executar build de produção localmente
 Antes de considerar qualquer mudança concluída:
 1. `npx tsc --noEmit`, `npm run lint`, `npm test` e `npm run build` devem passar sem erros.
 2. Rotas alteradas validadas em runtime local (HTTP esperado, 404 real para slugs inválidos).
-3. Documentação atualizada apenas com recursos realmente implementados.
+3. Documentação atualizada apenas com recursos realmente implementados, incluindo `PROJECT_STATE.md`, `NEXT_STEPS.md` e `DECISIONS.md` quando houver mudanças ou decisões relevantes.
 
 Processo de deploy (detalhes em `VERCEL_DEPLOYMENT.md`):
 - Conectar repositório GitHub à Vercel (framework preset: Next.js).
 - Configurar variáveis de ambiente conforme `.env.example`.
 - Publicar sem usar disco local para persistência; novos conteúdos são adicionados/validados em `data/` via Git.
 - Após publicação: configurar domínio próprio, Search Console (`sitemap.xml`) e, somente com conteúdo consolidado, solicitar análise do Google AdSense com `ads.txt` válido.
+
+## 13. Protocolo de Continuidade entre Sessões
+
+Detalhamento completo em `.agents/skills/project-continuity/SKILL.md`:
+
+- **Ao iniciar**: (1) ler `AGENTS.md`; (2) identificar a tarefa; (3) consultar `PROJECT_STATE.md`; (4) consultar `NEXT_STEPS.md` e ADRs relevantes em `DECISIONS.md`; (5) carregar apenas as Skills pertinentes (`SKILLS_CATALOG.md`); (6) inspecionar os arquivos alvo; (7) confirmar o estado real do código/Git; (8) continuar incrementalmente.
+- **Durante**: trabalhar em pequenos passos, registrar decisões (`D-###`), rodar testes, evitar regressões e registrar bloqueios com evidência.
+- **Ao finalizar**: atualizar `PROJECT_STATE.md`, `NEXT_STEPS.md`, `DECISIONS.md` (se aplicável), listar arquivos alterados, testes executados (comando + resultado + data) e pendências externas.
+- **Regra inegociável**: arquivos de continuidade **não substituem** o código nem os testes; nenhuma tarefa é marcada como concluída sem evidência real.

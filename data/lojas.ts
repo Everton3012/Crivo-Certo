@@ -16,8 +16,9 @@ export const lojas: Loja[] = [
       "meli.la",
     ],
     ativo: true,
-    corBadge: "bg-amber-100 text-amber-900 border-amber-200",
-    corBotao: "bg-amber-400 text-slate-950 hover:bg-amber-300 border-amber-500/40",
+    corBadge: "bg-[#FEF9E7] text-[#6B4E00] border-[#E7CE7B]",
+    corBotao:
+      "bg-[#FEF9E7] text-[#182026] hover:bg-[#FCEFB8] border-[#DFC05B]",
   },
   {
     id: "shopee",
@@ -32,8 +33,9 @@ export const lojas: Loja[] = [
       "s.shopee.com.br",
     ],
     ativo: true,
-    corBadge: "bg-orange-100 text-orange-900 border-orange-200",
-    corBotao: "bg-orange-600 text-white hover:bg-orange-500 border-orange-700/30",
+    corBadge: "bg-[#FFF3EE] text-[#9A3412] border-[#F0B39A]",
+    corBotao:
+      "bg-[#FFF3EE] text-[#9A3412] hover:bg-[#FFE3D6] border-[#EFA585]",
   },
   {
     id: "amazon",
@@ -41,14 +43,10 @@ export const lojas: Loja[] = [
     nomeCurto: "Amazon",
     ctaLabel: "Ver na Amazon",
     dominioPrincipal: "amazon.com.br",
-    dominiosPermitidos: [
-      "amazon.com.br",
-      "www.amazon.com.br",
-      "amzn.to",
-    ],
+    dominiosPermitidos: ["amazon.com.br", "www.amazon.com.br", "amzn.to"],
     ativo: true,
-    corBadge: "bg-sky-100 text-sky-900 border-sky-200",
-    corBotao: "bg-slate-900 text-white hover:bg-slate-800 border-slate-950/30",
+    corBadge: "bg-[#EDF2F7] text-[#182026] border-[#CBD5E1]",
+    corBotao: "bg-[#182026] text-white hover:bg-[#2A3640] border-[#182026]",
   },
   {
     id: "magalu",
@@ -63,8 +61,9 @@ export const lojas: Loja[] = [
       "www.magazinevoce.com.br",
     ],
     ativo: false,
-    corBadge: "bg-blue-100 text-blue-900 border-blue-200",
-    corBotao: "bg-blue-600 text-white hover:bg-blue-500 border-blue-700/30",
+    corBadge: "bg-[#EEF5FF] text-[#1E40AF] border-[#93C5FD]",
+    corBotao:
+      "bg-[#EEF5FF] text-[#1E40AF] hover:bg-[#DBEAFE] border-[#93C5FD]",
   },
 ]
 

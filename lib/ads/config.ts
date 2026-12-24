@@ -1,3 +1,5 @@
+import { SITE_NAME } from "@/lib/seo/site"
+
 const PUBLISHER_ID_REGEX = /^ca-pub-\d{16}$/
 const SLOT_ID_REGEX = /^\d{6,20}$/
 
@@ -90,7 +92,7 @@ export function gerarConteudoAdsTxt(
   }
 
   return [
-    "# Afiliados ML — ads.txt ainda não configurado.",
+    `# ${SITE_NAME} — ads.txt ainda não configurado.`,
     "# Defina NEXT_PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-XXXXXXXXXXXXXXXX nas variáveis de ambiente.",
     "# Após a configuração, este endpoint publicará automaticamente a linha autorizada do Google AdSense.",
     "",

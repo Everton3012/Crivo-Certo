@@ -3,11 +3,11 @@ import Link from "next/link"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
+import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Termos de Uso",
-  description:
-    "Termos e condições gerais de uso do portal informativo Afiliados ML, incluindo limitações sobre preços, disponibilidade e links para lojas terceiras.",
+  description: `Termos e condições gerais de uso do portal informativo ${SITE_NAME}, incluindo limitações sobre preços, disponibilidade e links para lojas terceiras.`,
   alternates: { canonical: "/termos-de-uso" },
 }
 
@@ -31,7 +31,7 @@ export default function TermosUsoPage() {
 
       <div className="editorial-prose mt-6 space-y-4">
         <p>
-          Ao acessar e utilizar o <strong>Afiliados ML</strong>, você concorda
+          Ao acessar e utilizar o <strong>{SITE_NAME}</strong>, você concorda
           com os termos descritos abaixo. Caso não concorde com algum item,
           interrompa a utilização do portal.
         </p>
@@ -64,7 +64,7 @@ export default function TermosUsoPage() {
         <h2>4. Propriedade intelectual</h2>
         <p>
           Textos editoriais, tabelas comparativas e organização do portal
-          pertencem ao Afiliados ML. Nomes de marcas, modelos e marcas
+          pertencem ao {SITE_NAME}. Nomes de marcas, modelos e marcas
           registradas citados pertencem aos seus respectivos fabricantes e são
           usados exclusivamente para identificação informativa.
         </p>

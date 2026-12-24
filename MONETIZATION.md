@@ -1,6 +1,6 @@
 # MONETIZATION.md — Estratégia de Monetização (Afiliados + AdSense)
 
-O **Afiliados ML** utiliza exclusivamente duas fontes de receita legítimas e orgânicas:
+O **Crivo Certo** (ex-*Afiliados ML*) utiliza exclusivamente duas fontes de receita legítimas e orgânicas:
 1. **Programas de Afiliados** multilojas.
 2. **Google AdSense** (exibição de anúncios de terceiros dentro do portal).
 

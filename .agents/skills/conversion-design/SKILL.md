@@ -3,11 +3,11 @@ name: conversion-design
 description: >-
   Use this skill when designing or optimizing affiliate product cards, Top 10
   rankings, comparison tables, multi-store purchase CTAs, trust disclosures,
-  and Google AdSense separation in Afiliados ML to improve buyer decision clarity
+  and Google AdSense separation in Crivo Certo to improve buyer decision clarity
   and legitimate affiliate click quality without deceptive patterns.
 ---
 
-# Conversion Design — Afiliados ML
+# Conversion Design — Crivo Certo
 
 Increase **decision clarity and qualified affiliate clicks** (Mercado Livre, Shopee, Amazon, Magalu) while protecting reader trust and Google AdSense policy compliance. **Never optimize for accidental clicks or fake urgency.**
 

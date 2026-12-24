@@ -8,6 +8,7 @@ import {
   Package,
   Smartphone,
   UtensilsCrossed,
+  Wrench,
 } from "lucide-react"
 
 export function CategoryIcon({
@@ -34,6 +35,8 @@ export function CategoryIcon({
       return <Mouse className={className} aria-hidden="true" />
     case "Mic":
       return <Mic className={className} aria-hidden="true" />
+    case "Wrench":
+      return <Wrench className={className} aria-hidden="true" />
     default:
       return <Package className={className} aria-hidden="true" />
   }
