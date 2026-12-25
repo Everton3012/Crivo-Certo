@@ -22,14 +22,15 @@ export default function TermosUsoPage() {
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-        Termos de Uso
-      </h1>
-      <p className="mt-2 text-xs text-slate-500">
-        Última atualização: 24/12/2026
-      </p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#1F2937]">
+          Termos de Uso
+        </h1>
+        <p className="mt-2 text-xs text-slate-500">
+          Última atualização: 24/12/2026
+        </p>
 
-      <div className="editorial-prose mt-6 space-y-4">
+        <div className="guide-prose mt-6 space-y-4">
         <p>
           Ao acessar e utilizar o <strong>{SITE_NAME}</strong>, você concorda
           com os termos descritos abaixo. Caso não concorde com algum item,
@@ -74,19 +75,20 @@ export default function TermosUsoPage() {
           Consulte também nossa{" "}
           <Link
             href="/politica-de-privacidade"
-            className="font-medium text-teal-800 underline underline-offset-2"
+            className="font-semibold text-[#2563EB] underline underline-offset-2"
           >
             Política de Privacidade
           </Link>{" "}
           e{" "}
           <Link
             href="/divulgacao-de-afiliados"
-            className="font-medium text-teal-800 underline underline-offset-2"
+            className="font-semibold text-[#2563EB] underline underline-offset-2"
           >
             Divulgação de Afiliados
           </Link>
           .
         </p>
+      </div>
       </div>
     </article>
   )

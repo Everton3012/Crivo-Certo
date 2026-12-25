@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, CheckCircle2, Scale } from "lucide-react"
 import { AdInArticle } from "@/components/ads/AdInArticle"
 import { AdSidebar } from "@/components/ads/AdSidebar"
 import { ComparisonMatrixAB } from "@/components/comparativos/ComparisonMatrixAB"
@@ -76,7 +76,7 @@ export default async function ComparativoDetailPage({
     .filter((g) => g !== undefined)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <JsonLd
         data={buildArticleJsonLd({
@@ -91,77 +91,77 @@ export default async function ComparativoDetailPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      {/* PLACAR FRENTE A FRENTE — DISTINÇÃO TOTAL EM RELAÇÃO A GUIAS E RANKINGS */}
-      <header className="border-t-2 border-[#A63429] bg-[#141413] px-6 py-8 text-[#F7F5F0] sm:px-10 sm:py-10">
-        <div className="font-mono-tech flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.1em] text-[#B5B0A6]">
-          <span className="text-[#E6887D]">Comparativo direto</span>
+      {/* Placar amigável A vs B */}
+      <header className="rounded-3xl border border-blue-200 bg-gradient-to-br from-[#EFF6FF] via-white to-[#F0FDF4] p-6 shadow-2xs sm:p-8">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-bold text-[#1D4ED8] shadow-2xs">
+            <Scale className="size-3.5" aria-hidden="true" />
+            Comparativo A vs B
+          </span>
           {categoria && (
-            <>
-              <span aria-hidden="true">/</span>
-              <Link
-                href={`/${categoria.slug}`}
-                className="text-[#F7F5F0] hover:underline underline-offset-4"
-              >
-                {categoria.nome}
-              </Link>
-            </>
+            <Link
+              href={`/${categoria.slug}`}
+              className="inline-flex rounded-full bg-white px-3 py-1 font-semibold text-slate-700 shadow-2xs hover:text-[#2563EB]"
+            >
+              {categoria.nome}
+            </Link>
           )}
-          <span aria-hidden="true">/</span>
-          <span className="tabular-nums">
+          <span className="text-slate-500 tabular-nums">
             Atualizado em {comp.atualizadoEm.split("-").reverse().join("/")}
           </span>
         </div>
 
-        <h1 className="font-editorial mt-4 text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-[#F7F5F0] sm:text-5xl">
+        <h1 className="font-heading mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
           {comp.titulo}
         </h1>
 
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#C9C4BA]">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
           {comp.resumo}
         </p>
 
-        {/* Barra de duelo A × B */}
-        <div className="mt-7 grid grid-cols-1 items-center gap-3 border-t border-white/15 pt-6 sm:grid-cols-[1fr_auto_1fr]">
-          <div>
-            <span className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#B5B0A6]">
+        <div className="mt-6 grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+          <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-2xs">
+            <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
               Opção A
             </span>
-            <div className="font-editorial mt-0.5 text-2xl font-medium text-[#F7F5F0]">
+            <div className="font-heading mt-1.5 text-xl font-extrabold text-[#1F2937]">
               {comp.opcaoANome}
             </div>
           </div>
 
           <span
             aria-hidden="true"
-            className="font-editorial text-2xl italic text-[#E6887D] sm:px-6"
+            className="mx-auto inline-flex size-10 items-center justify-center rounded-full bg-[#2563EB] text-xs font-extrabold text-white shadow-2xs"
           >
-            ×
+            VS
           </span>
 
-          <div className="sm:text-right">
-            <span className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#E6887D]">
+          <div className="rounded-2xl border border-green-200 bg-white p-4 shadow-2xs">
+            <span className="inline-flex rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
               Opção B
             </span>
-            <div className="font-editorial mt-0.5 text-2xl font-medium text-[#F7F5F0]">
+            <div className="font-heading mt-1.5 text-xl font-extrabold text-[#1F2937]">
               {comp.opcaoBNome}
             </div>
           </div>
         </div>
       </header>
 
-      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_280px]">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0">
-          <div className="editorial-prose space-y-4">
+          <div className="guide-prose space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
             {comp.introducao.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}
           </div>
 
           {/* Matriz comparativa interativa A vs B */}
-          <section className="mt-10">
+          <section className="mt-8">
             <div className="mb-4">
-              <span className="rubric text-[#A63429]">Diferenças objetivas</span>
-              <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
+              <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+                Diferenças reais
+              </span>
+              <h2 className="font-heading mt-1.5 text-2xl font-extrabold text-[#1F2937]">
                 Comparação critério a critério
               </h2>
             </div>
@@ -174,115 +174,122 @@ export default async function ComparativoDetailPage({
 
           <AdInArticle />
 
-          {/* Duelo aberto em duas colunas sem cards arredondados */}
-          <section className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-0">
-            <div className="border-t-2 border-[#111111] pt-5 sm:pr-8">
-              <span className="rubric text-[#52504B]">Opção A</span>
-              <h2 className="font-editorial mt-1 text-2xl font-medium text-[#111111]">
+          {/* Vantagens lado a lado */}
+          <section className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="rounded-2xl border border-blue-200 bg-white p-6 shadow-2xs">
+              <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+                Opção A
+              </span>
+              <h2 className="font-heading mt-2 text-xl font-extrabold text-[#1F2937]">
                 Vantagens: {comp.opcaoANome}
               </h2>
-              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[#222220]">
+              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700">
                 {comp.prosOpcaoA.map((p) => (
                   <li key={p} className="flex items-start gap-2">
-                    <span
+                    <CheckCircle2
                       aria-hidden="true"
-                      className="font-mono-tech font-semibold text-[#111111]"
-                    >
-                      +
-                    </span>
+                      className="mt-0.5 size-4 shrink-0 text-[#2563EB]"
+                    />
                     <span>{p}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 border-l-2 border-[#111111] pl-3.5 text-xs leading-relaxed text-[#3A3936]">
-                <strong className="font-mono-tech uppercase tracking-[0.06em] text-[#111111]">
+              <div className="mt-5 rounded-xl bg-[#EFF6FF]/70 p-3.5 text-xs leading-relaxed text-slate-700">
+                <strong className="font-bold text-[#1D4ED8]">
                   Quando escolher:
                 </strong>{" "}
                 {comp.quandoEscolherA}
-              </p>
+              </div>
             </div>
 
-            <div className="border-t-2 border-[#A63429] pt-5 sm:border-l sm:border-l-[#D6D1C7] sm:pl-8">
-              <span className="rubric text-[#A63429]">Opção B</span>
-              <h2 className="font-editorial mt-1 text-2xl font-medium text-[#111111]">
+            <div className="rounded-2xl border border-green-200 bg-white p-6 shadow-2xs">
+              <span className="inline-flex rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-xs font-bold text-[#15803D]">
+                Opção B
+              </span>
+              <h2 className="font-heading mt-2 text-xl font-extrabold text-[#1F2937]">
                 Vantagens: {comp.opcaoBNome}
               </h2>
-              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[#222220]">
+              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700">
                 {comp.prosOpcaoB.map((p) => (
                   <li key={p} className="flex items-start gap-2">
-                    <span
+                    <CheckCircle2
                       aria-hidden="true"
-                      className="font-mono-tech font-semibold text-[#A63429]"
-                    >
-                      +
-                    </span>
+                      className="mt-0.5 size-4 shrink-0 text-[#16A34A]"
+                    />
                     <span>{p}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 border-l-2 border-[#A63429] pl-3.5 text-xs leading-relaxed text-[#3A3936]">
-                <strong className="font-mono-tech uppercase tracking-[0.06em] text-[#A63429]">
+              <div className="mt-5 rounded-xl bg-[#F0FDF4]/80 p-3.5 text-xs leading-relaxed text-slate-700">
+                <strong className="font-bold text-[#15803D]">
                   Quando escolher:
                 </strong>{" "}
                 {comp.quandoEscolherB}
-              </p>
+              </div>
             </div>
           </section>
 
           {/* Veredito prático */}
-          <section className="mt-12 border-t-2 border-[#A63429] bg-[#EDEAE2] p-6 sm:p-8">
-            <span className="rubric text-[#A63429]">Síntese de decisão</span>
-            <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
+          <section className="mt-8 rounded-2xl border border-yellow-300 bg-[#FEFCE8] p-6 sm:p-8">
+            <span className="inline-flex rounded-full bg-[#FACC15] px-3 py-1 text-xs font-extrabold text-[#1F2937]">
+              Resumo da decisão
+            </span>
+            <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-[#1F2937]">
               Veredito prático
             </h2>
-            <p className="mt-3 max-w-[65ch] text-[16px] leading-[1.75] text-[#222220]">
+            <p className="mt-3 text-base leading-relaxed text-slate-700">
               {comp.veredito}
             </p>
           </section>
 
-          {/* FAQ */}
-          <section className="mt-14">
+          <section className="mt-10">
             <FaqAccordion items={comp.faq} />
           </section>
 
           {(rankingsRel.length > 0 || guiasRel.length > 0) && (
-            <section className="mt-14 border-t-2 border-[#111111] pt-6">
-              <h2 className="rubric font-semibold text-[#111111]">
-                Continue no mesmo tema
+            <section className="mt-10">
+              <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+                Continue pesquisando
               </h2>
-              <div className="mt-4 divide-y divide-[#D6D1C7]">
+              <div className="mt-4 space-y-3">
                 {rankingsRel.map((r) => (
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="group flex items-center justify-between gap-4 py-4"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
                   >
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#A63429]">
+                      <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
                         Ranking relacionado
                       </span>
-                      <div className="font-editorial mt-0.5 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
                         {r.titulo}
                       </div>
                     </div>
-                    <ArrowUpRight className="size-4 shrink-0 text-[#52504B]" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      aria-hidden="true"
+                    />
                   </Link>
                 ))}
                 {guiasRel.map((g) => (
                   <Link
                     key={g.slug}
                     href={`/guias/${g.slug}`}
-                    className="group flex items-center justify-between gap-4 py-4"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
                   >
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
+                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
                         Guia relacionado
                       </span>
-                      <div className="font-editorial mt-0.5 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
                         {g.titulo}
                       </div>
                     </div>
-                    <ArrowUpRight className="size-4 shrink-0 text-[#52504B]" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      aria-hidden="true"
+                    />
                   </Link>
                 ))}
               </div>
@@ -290,7 +297,7 @@ export default async function ComparativoDetailPage({
           )}
         </article>
 
-        <aside className="space-y-6 lg:border-l lg:border-[#D6D1C7] lg:pl-8">
+        <aside className="space-y-6">
           <AdSidebar />
         </aside>
       </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, Award, Scale } from "lucide-react"
 import { AdInArticle } from "@/components/ads/AdInArticle"
 import { AdSidebar } from "@/components/ads/AdSidebar"
 import { AffiliateButton } from "@/components/affiliates/AffiliateButton"
@@ -87,7 +87,7 @@ export default async function ComparacaoMultiplaDetailPage({
     .filter((g) => g !== undefined)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <JsonLd
         data={buildArticleJsonLd({
@@ -109,52 +109,47 @@ export default async function ComparacaoMultiplaDetailPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      {/* Placar de finalistas em tinta profunda */}
-      <header className="border-t-2 border-[#A63429] bg-[#141413] px-6 py-8 text-[#F7F5F0] sm:px-10 sm:py-10">
-        <div className="font-mono-tech flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.1em] text-[#B5B0A6]">
-          <span className="text-[#E6887D]">
+      <header className="rounded-3xl border border-green-200 bg-gradient-to-br from-[#F0FDF4] via-white to-[#EFF6FF] p-6 shadow-2xs sm:p-8">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-bold text-[#15803D] shadow-2xs">
+            <Scale className="size-3.5" aria-hidden="true" />
             Comparação múltipla ({produtos.length} modelos)
           </span>
           {categoria && (
-            <>
-              <span aria-hidden="true">/</span>
-              <Link
-                href={`/${categoria.slug}`}
-                className="text-[#F7F5F0] hover:underline underline-offset-4"
-              >
-                {categoria.nome}
-              </Link>
-            </>
+            <Link
+              href={`/${categoria.slug}`}
+              className="inline-flex rounded-full bg-white px-3 py-1 font-semibold text-slate-700 shadow-2xs hover:text-[#2563EB]"
+            >
+              {categoria.nome}
+            </Link>
           )}
-          <span aria-hidden="true">/</span>
-          <span className="tabular-nums">
+          <span className="text-slate-500 tabular-nums">
             Atualizado em {comp.atualizadoEm.split("-").reverse().join("/")}
           </span>
         </div>
 
-        <h1 className="font-editorial mt-4 text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-[#F7F5F0] sm:text-5xl">
+        <h1 className="font-heading mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
           {comp.titulo}
         </h1>
 
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#C9C4BA]">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
           {comp.resumo}
         </p>
 
-        {/* Índice horizontal rápido dos finalistas */}
-        <div className="mt-7 grid grid-cols-1 gap-3 border-t border-white/15 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {produtos.map((prod, idx) => (
             <a
               key={prod.id}
               href={`#produto-${prod.id}`}
-              className="group border border-white/15 bg-white/[0.03] px-3.5 py-3 transition-colors hover:border-[#E6887D]"
+              className="group rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
             >
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#E6887D] tabular-nums">
-                0{idx + 1} · {prod.marca}
+              <span className="inline-flex rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-bold text-[#1D4ED8] tabular-nums">
+                #{idx + 1} · {prod.marca}
               </span>
-              <div className="font-editorial mt-0.5 text-base font-medium leading-snug text-[#F7F5F0] group-hover:text-[#E6887D]">
+              <div className="font-heading mt-1.5 text-sm font-bold leading-snug text-[#1F2937] group-hover:text-[#2563EB]">
                 {prod.modelo}
               </div>
-              <div className="font-mono-tech mt-1 text-[10.5px] text-[#B5B0A6]">
+              <div className="mt-1 text-[11px] text-slate-500">
                 {prod.destaquesCurtos.join(" · ")}
               </div>
             </a>
@@ -162,16 +157,17 @@ export default async function ComparacaoMultiplaDetailPage({
         </div>
       </header>
 
-      <div className="mt-6">
+      <div className="mt-5">
         <AffiliateDisclosureBanner />
       </div>
 
-      {/* Matriz principal em largura completa para máxima legibilidade */}
-      <section id="matriz-multipla" className="mt-8 scroll-mt-20">
+      <section id="matriz-multipla" className="mt-8 scroll-mt-32">
         <div className="mb-4">
-          <span className="rubric text-[#A63429]">Régua técnica única</span>
-          <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
-            Matriz de especificações oficiais
+          <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+            Lado a lado
+          </span>
+          <h2 className="font-heading mt-1.5 text-2xl font-extrabold text-[#1F2937]">
+            Tabela de especificações oficiais
           </h2>
         </div>
         <MultiComparisonMatrix
@@ -180,44 +176,45 @@ export default async function ComparacaoMultiplaDetailPage({
         />
       </section>
 
-      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_280px]">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0">
-          <div className="editorial-prose space-y-4">
+          <div className="guide-prose space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
             {comp.introducao.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}
           </div>
 
-          {/* Vencedor técnico por critério objetivo */}
-          <section className="mt-10 border-t-2 border-[#111111] pt-6">
-            <span className="rubric text-[#A63429]">
-              Destaque por atributo oficial
+          {/* Destaques por critério */}
+          <section className="mt-8">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEFCE8] px-3 py-1 text-xs font-bold text-[#854D0E]">
+              <Award className="size-3.5" aria-hidden="true" />
+              Destaque por atributo
             </span>
-            <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
-              Onde cada finalista lidera na ficha técnica
+            <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
+              Onde cada modelo se destaca
             </h2>
-            <div className="mt-6 divide-y divide-[#D6D1C7] border-y border-[#D6D1C7] bg-white">
+            <div className="mt-4 space-y-3">
               {comp.destaquesPorCriterio.map((item) => {
                 const prod = getProdutoById(item.produtoId)
                 return (
                   <div
                     key={item.criterio}
-                    className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-[200px_1fr]"
+                    className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:grid-cols-[210px_1fr]"
                   >
                     <div>
-                      <div className="font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#A63429]">
+                      <div className="text-xs font-bold text-[#2563EB]">
                         {item.criterio}
                       </div>
                       {prod && (
                         <a
                           href={`#produto-${prod.id}`}
-                          className="font-editorial mt-1 block text-lg font-medium text-[#111111] hover:text-[#A63429]"
+                          className="font-heading mt-1 block text-base font-extrabold text-[#1F2937] hover:text-[#2563EB]"
                         >
                           {prod.nome}
                         </a>
                       )}
                     </div>
-                    <p className="text-sm leading-relaxed text-[#3A3936]">
+                    <p className="text-sm leading-relaxed text-slate-600">
                       {item.justificativa}
                     </p>
                   </div>
@@ -228,91 +225,94 @@ export default async function ComparacaoMultiplaDetailPage({
 
           <AdInArticle />
 
-          {/* Fichas resumidas + CTAs multilojas */}
-          <section className="mt-12">
-            <div className="border-b-2 border-[#111111] pb-3">
-              <span className="rubric text-[#52504B]">
-                Resumo e conferência em lojas
+          {/* Fichas e botões */}
+          <section className="mt-10 space-y-5">
+            <div>
+              <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+                Onde conferir
               </span>
-              <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
+              <h2 className="font-heading mt-1.5 text-2xl font-extrabold text-[#1F2937]">
                 Os {produtos.length} modelos desta comparação
               </h2>
             </div>
 
-            <div className="divide-y divide-[#D6D1C7]">
-              {produtos.map((produto, idx) => {
-                const ofertasResolvidas = produto.ofertas
-                  .filter(
-                    (o) => getLoja(o.lojaId).ativo && o.statusLink !== "inativo"
-                  )
-                  .map((o) => resolverLinkOferta(o, produto))
+            {produtos.map((produto, idx) => {
+              const ofertasResolvidas = produto.ofertas
+                .filter(
+                  (o) => getLoja(o.lojaId).ativo && o.statusLink !== "inativo"
+                )
+                .map((o) => resolverLinkOferta(o, produto))
 
-                return (
-                  <section
-                    key={produto.id}
-                    id={`produto-${produto.id}`}
-                    className="scroll-mt-20 py-8"
-                  >
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-[200px_1fr]">
-                      <ProductVisual produto={produto} posicao={idx + 1} />
-                      <div className="min-w-0">
-                        <span className="font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#A63429]">
-                          0{idx + 1} · {produto.marca}
-                        </span>
-                        <h3 className="font-editorial mt-1 text-2xl font-medium text-[#111111]">
-                          {produto.nome}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#3A3936]">
-                          {produto.resumo}
-                        </p>
-                        <p className="mt-2 text-xs text-[#52504B]">
-                          <strong className="font-semibold text-[#111111]">
-                            Ideal para:
-                          </strong>{" "}
-                          {produto.idealPara}
-                        </p>
+              return (
+                <section
+                  key={produto.id}
+                  id={`produto-${produto.id}`}
+                  className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6"
+                >
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-[200px_1fr]">
+                    <ProductVisual produto={produto} posicao={idx + 1} />
+                    <div className="min-w-0">
+                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                        #{idx + 1} · {produto.marca}
+                      </span>
+                      <h3 className="font-heading mt-2 text-xl font-extrabold text-[#1F2937]">
+                        {produto.nome}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                        {produto.resumo}
+                      </p>
+                      <p className="mt-2 text-xs text-slate-500">
+                        <strong className="font-bold text-[#1F2937]">
+                          Ideal para:
+                        </strong>{" "}
+                        {produto.idealPara}
+                      </p>
 
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {ofertasResolvidas.map((oferta, oIdx) => (
-                            <AffiliateButton
-                              key={oferta.lojaId}
-                              oferta={oferta}
-                              produtoId={produto.id}
-                              produtoNome={produto.nome}
-                              contexto={`comparar:${comp.slug}`}
-                              compact
-                              emphasis={oIdx === 0 ? "primary" : "secondary"}
-                            />
-                          ))}
-                        </div>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {ofertasResolvidas.map((oferta, oIdx) => (
+                          <AffiliateButton
+                            key={oferta.lojaId}
+                            oferta={oferta}
+                            produtoId={produto.id}
+                            produtoNome={produto.nome}
+                            contexto={`comparar:${comp.slug}`}
+                            compact
+                            emphasis={oIdx === 0 ? "primary" : "secondary"}
+                          />
+                        ))}
                       </div>
                     </div>
-                  </section>
-                )
-              })}
-            </div>
+                  </div>
+                </section>
+              )
+            })}
           </section>
 
           {/* Veredito por perfil */}
-          <section className="mt-10 border-t-2 border-[#A63429] bg-[#EDEAE2] p-6 sm:p-8">
-            <span className="rubric text-[#A63429]">Síntese por perfil</span>
-            <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
+          <section className="mt-10 rounded-2xl border border-green-200 bg-[#F0FDF4] p-6 sm:p-8">
+            <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-bold text-[#15803D]">
+              Resumo por perfil
+            </span>
+            <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
               Qual escolher conforme o seu uso
             </h2>
-            <ul className="mt-5 divide-y divide-[#D6D1C7]">
+            <ul className="mt-4 space-y-3">
               {comp.vereditosPorPerfil.map((veredito) => {
                 const prod = getProdutoById(veredito.produtoId)
                 return (
-                  <li key={veredito.perfil} className="py-4 first:pt-0 last:pb-0">
-                    <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.08em] text-[#111111]">
+                  <li
+                    key={veredito.perfil}
+                    className="rounded-xl bg-white p-4 shadow-2xs"
+                  >
+                    <div className="text-xs font-bold text-slate-500">
                       {veredito.perfil}
                     </div>
                     {prod && (
-                      <div className="font-editorial mt-0.5 text-xl font-medium text-[#A63429]">
+                      <div className="font-heading mt-0.5 text-lg font-extrabold text-[#15803D]">
                         → {prod.nome}
                       </div>
                     )}
-                    <p className="mt-1 text-sm leading-relaxed text-[#3A3936]">
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">
                       {veredito.motivo}
                     </p>
                   </li>
@@ -321,48 +321,54 @@ export default async function ComparacaoMultiplaDetailPage({
             </ul>
           </section>
 
-          <section className="mt-14">
+          <section className="mt-10">
             <FaqAccordion items={comp.faq} />
           </section>
 
           {(rankingsRel.length > 0 || guiasRel.length > 0) && (
-            <section className="mt-14 border-t-2 border-[#111111] pt-6">
-              <h2 className="rubric font-semibold text-[#111111]">
-                Aprofunde neste cluster
+            <section className="mt-10">
+              <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+                Continue pesquisando
               </h2>
-              <div className="mt-4 divide-y divide-[#D6D1C7]">
+              <div className="mt-4 space-y-3">
                 {rankingsRel.map((r) => (
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="group flex items-center justify-between gap-4 py-4"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
                   >
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#A63429]">
+                      <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
                         Ranking completo
                       </span>
-                      <div className="font-editorial mt-0.5 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
                         {r.titulo}
                       </div>
                     </div>
-                    <ArrowUpRight className="size-4 shrink-0 text-[#52504B]" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      aria-hidden="true"
+                    />
                   </Link>
                 ))}
                 {guiasRel.map((g) => (
                   <Link
                     key={g.slug}
                     href={`/guias/${g.slug}`}
-                    className="group flex items-center justify-between gap-4 py-4"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
                   >
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
+                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
                         Guia de compra
                       </span>
-                      <div className="font-editorial mt-0.5 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
                         {g.titulo}
                       </div>
                     </div>
-                    <ArrowUpRight className="size-4 shrink-0 text-[#52504B]" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      aria-hidden="true"
+                    />
                   </Link>
                 ))}
               </div>
@@ -370,7 +376,7 @@ export default async function ComparacaoMultiplaDetailPage({
           )}
         </article>
 
-        <aside className="space-y-6 lg:border-l lg:border-[#D6D1C7] lg:pl-8">
+        <aside className="space-y-6">
           <AdSidebar />
         </aside>
       </div>

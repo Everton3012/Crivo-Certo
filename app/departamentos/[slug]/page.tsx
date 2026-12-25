@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, SlidersHorizontal } from "lucide-react"
 import { AdBanner } from "@/components/ads/AdBanner"
 import { RankingCard } from "@/components/rankings/RankingCard"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
@@ -74,43 +74,44 @@ export default async function DepartamentoDetailPage({
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="flex flex-col justify-between gap-5 border-b-2 border-[#111111] pb-6 md:flex-row md:items-end">
+      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs md:flex-row md:items-end">
         <div className="max-w-3xl">
-          <span className="rubric text-[#A63429]">
-            Departamento · {produtosDept.length} modelos classificados
+          <span className="inline-flex rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+            Departamento · {produtosDept.length} modelos disponíveis
           </span>
-          <h1 className="font-editorial mt-2 text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
+          <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
             {dept.nome}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[#52504B]">
+          <p className="mt-2.5 text-base leading-relaxed text-slate-600">
             {dept.descricaoSeo}
           </p>
         </div>
 
         <Link
           href={`/explorar?departamento=${dept.slug}`}
-          className="font-mono-tech inline-flex min-h-[44px] shrink-0 items-center border border-[#111111] bg-[#111111] px-4 text-xs uppercase tracking-[0.08em] text-[#F7F5F0] hover:border-[#A63429] hover:bg-[#A63429]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-[#2563EB] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
         >
-          Filtrar {dept.nome} →
+          <SlidersHorizontal className="size-4" aria-hidden="true" />
+          Filtrar {dept.nome}
         </Link>
       </header>
 
-      {/* TIPOS DE PRODUTO COM ESCALAS CONTEXTUAIS E ATRIBUTOS PRÓPRIOS */}
+      {/* TIPOS DE PRODUTO */}
       <section className="mt-10">
-        <div className="border-b border-[#D6D1C7] pb-3">
-          <span className="rubric text-[#52504B]">
-            Taxonomia configurável por tipo
+        <div>
+          <span className="inline-flex rounded-full bg-[#F0FDF4] px-3 py-1 text-xs font-bold text-[#15803D]">
+            Escolha por tipo e nível
           </span>
-          <h2 className="font-editorial mt-1 text-2xl font-medium text-[#111111]">
-            Tipos de produto, níveis contextuais e atributos
+          <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
+            Tipos de produto em {dept.nome}
           </h2>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
           {tipos.map((tipo) => {
             const count = produtosDept.filter(
               (p) => p.tipoProduto.slug === tipo.slug
@@ -118,58 +119,60 @@ export default async function DepartamentoDetailPage({
             return (
               <div
                 key={tipo.slug}
-                className="border-t-2 border-[#111111] bg-white p-6"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs"
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-editorial text-2xl font-medium text-[#111111]">
-                    {tipo.nomePlural}
-                  </h3>
-                  <span className="font-mono-tech text-xs text-[#A63429] tabular-nums">
-                    {count} modelos
-                  </span>
-                </div>
-                <p className="mt-1.5 text-sm text-[#52504B]">
-                  {tipo.descricao}
-                </p>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-xl font-extrabold text-[#1F2937]">
+                      {tipo.nomePlural}
+                    </h3>
+                    <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8] tabular-nums">
+                      {count} modelos
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-sm text-slate-600">
+                    {tipo.descricao}
+                  </p>
 
-                <div className="mt-4 border-t border-[#EDEAE2] pt-3">
-                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.1em] text-[#52504B]">
-                    Escala própria de níveis
-                  </span>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {tipo.escalaNiveis.map((n) => (
-                      <Link
-                        key={n.slug}
-                        href={`/explorar?tipo=${tipo.slug}&nivel=${n.slug}`}
-                        className="font-mono-tech border border-[#D6D1C7] bg-[#F7F5F0] px-2.5 py-1 text-[10.5px] text-[#111111] hover:border-[#111111] hover:bg-[#111111] hover:text-[#F7F5F0]"
-                      >
-                        {n.rotulo}
-                      </Link>
-                    ))}
+                  <div className="mt-4 border-t border-slate-100 pt-3.5">
+                    <span className="text-xs font-bold text-slate-500">
+                      Filtrar por nível nesta categoria:
+                    </span>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {tipo.escalaNiveis.map((n) => (
+                        <Link
+                          key={n.slug}
+                          href={`/explorar?tipo=${tipo.slug}&nivel=${n.slug}`}
+                          className="inline-flex min-h-[34px] items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
+                        >
+                          {n.rotulo}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-4 border-t border-slate-100 pt-3">
+                    <span className="text-xs font-bold text-slate-500">
+                      Atributos comparáveis:
+                    </span>
+                    <p className="mt-1 text-xs text-slate-600">
+                      {tipo.atributosDefinidos.map((a) => a.rotulo).join(" · ")}
+                    </p>
                   </div>
                 </div>
 
-                <div className="mt-4 border-t border-[#EDEAE2] pt-3">
-                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.1em] text-[#52504B]">
-                    Atributos comparáveis
-                  </span>
-                  <p className="font-mono-tech mt-1 text-[11px] text-[#3A3936]">
-                    {tipo.atributosDefinidos.map((a) => a.rotulo).join(" · ")}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#D6D1C7] pt-3">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
                   <Link
                     href={`/explorar?tipo=${tipo.slug}`}
-                    className="font-mono-tech inline-flex min-h-[40px] items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#111111] hover:text-[#A63429]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
                   >
-                    Filtrar e comparar {tipo.nomePlural.toLowerCase()}
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    Filtrar {tipo.nomePlural.toLowerCase()}
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
                   </Link>
                   {tipo.categoriaSlug && (
                     <Link
                       href={`/${tipo.categoriaSlug}`}
-                      className="font-mono-tech text-[10.5px] uppercase tracking-[0.06em] text-[#52504B] hover:text-[#111111]"
+                      className="text-xs font-bold text-[#2563EB] hover:underline"
                     >
                       Categoria{" "}
                       {getCategoriaBySlug(tipo.categoriaSlug)?.nome ??
@@ -186,19 +189,19 @@ export default async function DepartamentoDetailPage({
 
       <AdBanner slotKey="category_mid" />
 
-      {/* RANKINGS PUBLICADOS DO DEPARTAMENTO */}
+      {/* RANKINGS PUBLICADOS */}
       {rankingsDept.length > 0 && (
-        <section className="mt-12">
-          <div className="flex items-end justify-between border-b border-[#D6D1C7] pb-3">
-            <h2 className="font-editorial text-2xl font-medium text-[#111111]">
+        <section className="mt-10">
+          <div className="flex items-end justify-between gap-2">
+            <h2 className="font-heading text-2xl font-extrabold text-[#1F2937]">
               Rankings publicados em {dept.nome}
             </h2>
-            <span className="font-mono-tech text-xs text-[#52504B] tabular-nums">
+            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 tabular-nums">
               {rankingsDept.length} selecionado
               {rankingsDept.length === 1 ? "" : "s"}
             </span>
           </div>
-          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {rankingsDept.map((ranking) => (
               <RankingCard key={ranking.id} ranking={ranking} />
             ))}

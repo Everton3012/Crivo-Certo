@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { SlidersHorizontal } from "lucide-react"
 import type { LinhaComparativo } from "@/lib/validators/catalogo"
 import { cn } from "@/lib/utils"
 
@@ -43,40 +44,34 @@ export function ComparisonMatrixAB({
   ).length
 
   return (
-    <div className="border-t-2 border-[#111111] border-b border-[#D6D1C7] bg-white">
-      {/* Controles de decisão objetiva */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D6D1C7] bg-[#EDEAE2]/65 px-4 py-3">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
+      {/* Controles de decisão */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-[#F8FAFC] px-4 py-3">
         <button
           type="button"
           role="switch"
           aria-checked={onlyDifferences}
           onClick={() => setOnlyDifferences((prev) => !prev)}
           className={cn(
-            "font-mono-tech inline-flex min-h-[38px] items-center gap-2 border px-3 text-[11px] uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A63429]",
+            "inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]",
             onlyDifferences
-              ? "border-[#111111] bg-[#111111] text-[#F7F5F0]"
-              : "border-[#B8B2A6] bg-white text-[#111111] hover:border-[#111111]"
+              ? "border-[#2563EB] bg-[#2563EB] text-white"
+              : "border-slate-200 bg-white text-[#1F2937] hover:border-[#2563EB]"
           )}
         >
-          <span
-            className={cn(
-              "size-2",
-              onlyDifferences ? "bg-[#A63429]" : "border border-[#52504B]"
-            )}
-            aria-hidden="true"
-          />
+          <SlidersHorizontal className="size-3.5" aria-hidden="true" />
           Mostrar somente diferenças
         </button>
 
-        {/* Seletor de foco no mobile (<sm) para leitura sem esmagar colunas */}
+        {/* Seletor de foco no mobile (<sm) */}
         <div
           role="group"
           aria-label="Modo de exibição no celular"
-          className="inline-flex border border-[#B8B2A6] bg-white sm:hidden"
+          className="inline-flex overflow-hidden rounded-xl border border-slate-200 bg-white sm:hidden"
         >
           {(
             [
-              { id: "ambos", label: "A × B" },
+              { id: "ambos", label: "A vs B" },
               { id: "a", label: "Só A" },
               { id: "b", label: "Só B" },
             ] as const
@@ -86,10 +81,10 @@ export function ComparisonMatrixAB({
               type="button"
               onClick={() => setMobileFocus(mode.id)}
               className={cn(
-                "font-mono-tech min-h-[36px] px-2.5 text-[10px] uppercase tracking-[0.08em]",
+                "min-h-[38px] px-3 text-xs font-semibold transition-colors",
                 mobileFocus === mode.id
-                  ? "bg-[#111111] text-[#F7F5F0]"
-                  : "text-[#52504B]"
+                  ? "bg-[#2563EB] text-white"
+                  : "text-slate-600"
               )}
             >
               {mode.label}
@@ -97,22 +92,22 @@ export function ComparisonMatrixAB({
           ))}
         </div>
 
-        <span className="hidden font-mono-tech text-[10.5px] uppercase tracking-[0.06em] text-[#52504B] sm:inline">
+        <span className="hidden text-xs font-medium text-slate-500 sm:inline">
           {onlyDifferences && identicalCount > 0
-            ? `${identicalCount} critério equivalente oculto`
+            ? `${identicalCount} critério igual oculto`
             : `${rows.length} critérios comparados`}
         </span>
       </div>
 
-      {/* Tabela desktop e mobile limpa */}
-      <div className="divide-y divide-[#D6D1C7]">
+      {/* Grade comparativa */}
+      <div className="divide-y divide-slate-200">
         {/* Cabeçalho desktop */}
-        <div className="hidden grid-cols-[180px_1fr_1fr] border-b border-[#111111] bg-[#F7F5F0] font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.1em] sm:grid">
-          <div className="px-4 py-3 text-[#52504B]">Critério</div>
-          <div className="border-l border-[#D6D1C7] px-4 py-3 text-[#111111]">
+        <div className="hidden grid-cols-[190px_1fr_1fr] bg-slate-50 text-xs font-bold sm:grid">
+          <div className="px-4 py-3 text-slate-500">Critério</div>
+          <div className="border-l border-slate-200 px-4 py-3 text-[#1D4ED8]">
             A · {opcaoANome}
           </div>
-          <div className="border-l border-[#D6D1C7] px-4 py-3 text-[#A63429]">
+          <div className="border-l border-slate-200 px-4 py-3 text-[#15803D]">
             B · {opcaoBNome}
           </div>
         </div>
@@ -120,27 +115,27 @@ export function ComparisonMatrixAB({
         {rows.map((row) => (
           <div
             key={row.criterio}
-            className="grid grid-cols-1 sm:grid-cols-[180px_1fr_1fr]"
+            className="grid grid-cols-1 sm:grid-cols-[190px_1fr_1fr]"
           >
-            <div className="bg-[#F7F5F0]/70 px-4 py-3 text-xs font-semibold text-[#111111] sm:bg-transparent sm:py-4 sm:text-sm">
+            <div className="bg-[#F8FAFC] px-4 py-3 text-xs font-bold text-[#1F2937] sm:bg-transparent sm:py-4 sm:text-sm">
               {row.criterio}
             </div>
 
             {mobileFocus !== "b" && (
-              <div className="border-t border-[#EDEAE2] px-4 py-3 text-sm leading-relaxed text-[#222220] sm:border-t-0 sm:border-l sm:border-[#D6D1C7] sm:py-4">
-                <span className="font-mono-tech mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-[#52504B] sm:hidden">
+              <div className="border-t border-slate-100 px-4 py-3 text-sm leading-relaxed text-slate-700 sm:border-t-0 sm:border-l sm:border-slate-200 sm:py-4">
+                <span className="mb-1 inline-flex rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-bold text-[#1D4ED8] sm:hidden">
                   A · {opcaoANome}
                 </span>
-                {row.opcaoA}
+                <div>{row.opcaoA}</div>
               </div>
             )}
 
             {mobileFocus !== "a" && (
-              <div className="border-t border-[#EDEAE2] px-4 py-3 text-sm leading-relaxed text-[#222220] sm:border-t-0 sm:border-l sm:border-[#D6D1C7] sm:py-4">
-                <span className="font-mono-tech mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-[#A63429] sm:hidden">
+              <div className="border-t border-slate-100 px-4 py-3 text-sm leading-relaxed text-slate-700 sm:border-t-0 sm:border-l sm:border-slate-200 sm:py-4">
+                <span className="mb-1 inline-flex rounded-full bg-[#F0FDF4] px-2 py-0.5 text-[11px] font-bold text-[#15803D] sm:hidden">
                   B · {opcaoBNome}
                 </span>
-                {row.opcaoB}
+                <div>{row.opcaoB}</div>
               </div>
             )}
           </div>

@@ -22,14 +22,15 @@ export default function PoliticaEditorialPage() {
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-        Política Editorial
-      </h1>
-      <p className="mt-2 text-xs text-slate-500">
-        Última atualização: 24/12/2026
-      </p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#1F2937]">
+          Política Editorial
+        </h1>
+        <p className="mt-2 text-xs text-slate-500">
+          Última atualização: 24/12/2026
+        </p>
 
-      <div className="editorial-prose mt-6 space-y-4">
+        <div className="guide-prose mt-6 space-y-4">
         <p>
           O objetivo da equipe do <strong>{SITE_NAME}</strong> é oferecer
           conteúdo útil, verificável e honesto para quem pesquisa produtos antes
@@ -74,12 +75,13 @@ export default function PoliticaEditorialPage() {
           identificar qualquer divergência técnica, avise-nos pela página de{" "}
           <Link
             href="/contato"
-            className="font-medium text-teal-800 underline underline-offset-2"
+            className="font-semibold text-[#2563EB] underline underline-offset-2"
           >
             Contato
           </Link>
           .
         </p>
+      </div>
       </div>
     </article>
   )

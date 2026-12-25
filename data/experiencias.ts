@@ -369,6 +369,85 @@ export const selecoesNecessidade: SelecaoNecessidade[] = [
       "como-escolher-fone-bluetooth",
     ],
   },
+  {
+    slug: "top-3-essenciais-para-rotina-diaria",
+    categoriaSlug: "casa-e-cozinha",
+    cenario: "Escolhas rápidas para casa e dia a dia (Top 3)",
+    titulo: "Top 3 Essenciais para Casa e Rotina: Escolhas Rápidas sem Dúvida",
+    tituloSeo: "Top 3 Essenciais para Casa e Rotina Diária",
+    metaDescription:
+      "Não quer comparar dezenas de fichas? Veja um Top 3 direto de itens práticos — air fryer, fone Bluetooth e robô aspirador — com critérios objetivos.",
+    resumo:
+      "Para quem quer decidir rápido: três escolhas diretas e equilibradas que resolvem preparo de refeições, foco no dia a dia e limpeza básica.",
+    status: "publicado",
+    publicadoEm: DATA_CURADORIA,
+    atualizadoEm: DATA_CURADORIA,
+    introducao: [
+      "Nem sempre você tem tempo para ler um Top 10 completo. Esta curadoria enxuta reúne apenas três produtos práticos do nosso catálogo que se destacam pela facilidade de uso no dia a dia brasileiro.",
+      "Cada escolha traz exatamente o porquê de entrar no Top 3 e quando vale olhar outra opção — sem preços fictícios nem avaliações inventadas.",
+    ],
+    requisitosObrigatorios: [
+      "Operação intuitiva logo no primeiro dia, sem configurações complicadas.",
+      "Especificações oficiais equilibradas para uso diário contínuo.",
+      "Disponibilidade recorrente nos grandes marketplaces brasileiros.",
+    ],
+    oQueDesqualifica: [
+      "Modelos excessivamente complexos ou volumosos que exigem adaptação especial em casa.",
+      "Produtos sem ficha técnica clara ou voltagem bem identificada.",
+    ],
+    itens: [
+      {
+        produtoId: "mondial-afn-50-bi",
+        papelNoCenario: "Top 1 · Cozinha prática (5 L · 1900 W)",
+        porQueAtende:
+          "Combina cesto quadrado de 5 litros com 1900 W e painel mecânico super fácil de usar por qualquer pessoa da família.",
+        quandoNaoServe:
+          "Se sua bancada for muito pequena (prefira 4 L) ou se fizer questão de painel digital.",
+      },
+      {
+        produtoId: "anker-soundcore-q30",
+        papelNoCenario: "Top 2 · Foco e descanso (ANC + até 60 h)",
+        porQueAtende:
+          "Cancelamento ativo de ruído híbrido, conexão multiponto para celular e notebook e bateria que dura a semana inteira.",
+        quandoNaoServe:
+          "Se você prefere fone de bolso para academia (prefira um TWS resistente a suor).",
+      },
+      {
+        produtoId: "xiaomi-robot-vacuum-s20",
+        papelNoCenario: "Top 3 · Manutenção da casa (Laser LDS · 5.000 Pa)",
+        porQueAtende:
+          "Mapeamento a laser 360° com rotas organizadas e alta sucção declarada para manter o piso limpo entre faxinas.",
+        quandoNaoServe:
+          "Se seus sofás e camas tiverem vão menor que 10,5 cm (prefira um robô slim de 7 cm).",
+      },
+    ],
+    checklistAmbiente: [
+      "Confirme a voltagem (127V ou 220V) dos eletros de cozinha antes de finalizar na loja.",
+      "Meça o espaço da bancada e a altura sob os móveis antes de escolher eletrodomésticos.",
+      "Compare frete e prazo de entrega entre Mercado Livre, Shopee e Amazon.",
+    ],
+    faq: [
+      {
+        pergunta: "Por que esta lista tem apenas 3 produtos?",
+        resposta:
+          "Para ajudar quem quer um ponto de partida simples e direto. Se quiser comparar mais opções em cada categoria, acesse os rankings completos abaixo.",
+      },
+      {
+        pergunta: "Posso conferir os preços reais desses 3 modelos agora?",
+        resposta:
+          "Sim! Os botões em cada card levam diretamente às buscas oficiais nas lojas parceiras para ver o preço e estoque atualizados.",
+      },
+    ],
+    rankingsRelacionados: [
+      "melhores-air-fryers",
+      "melhores-fones-bluetooth",
+      "melhores-aspiradores-robo",
+    ],
+    guiasRelacionados: [
+      "como-escolher-air-fryer",
+      "como-escolher-fone-bluetooth",
+    ],
+  },
 ]
 
 // =============================================================================
@@ -998,6 +1077,86 @@ export const selecoesEditoriais: SelecaoEditorial[] = [
     guiasRelacionados: [
       "como-escolher-air-fryer",
       "como-escolher-aspirador-robo",
+    ],
+  },
+  {
+    slug: "presentes-uteis-para-casa-e-tecnologia",
+    titulo: "Guia de Presentes Úteis: Ideias Práticas para Casa, Estudo e Lazer",
+    tituloSeo: "Presentes Úteis para Casa e Tecnologia: Kits por Perfil",
+    metaDescription:
+      "Ideias práticas de presentes para diferentes perfis e orçamentos — de fones Bluetooth e cafeteiras compactas a periféricos gamer e eletroportáteis.",
+    resumo:
+      "Escolher presente fica mais fácil quando você parte do hábito de quem vai receber. Separamos sugestões úteis do nosso catálogo em 3 perfis reais.",
+    sazonalidade: "Guia Permanente · Presentes & Datas Especiais",
+    validadeEditorial: "2027-12-31",
+    proximaRevisao: "2027-06-01",
+    status: "publicado",
+    publicadoEm: DATA_CURADORIA,
+    atualizadoEm: DATA_CURADORIA,
+    introducao: [
+      "Dar um presente útil evita itens esquecidos na gaveta. Em vez de listar produtos aleatórios, agrupamos opções reais do catálogo do Crivo Certo em três perfis fáceis de identificar: quem ama café e cozinha prática, quem vive com fone no ouvido e quem curte jogos ou trabalha no PC.",
+      "Não exibimos preços fixos porque promoções e fretes mudam todos os dias — clique na loja de sua preferência para conferir o valor ao vivo e a entrega para sua região.",
+    ],
+    grupos: [
+      {
+        id: "presentes-cafe-e-cozinha",
+        titulo: "01 · Para quem ama café e praticidade na cozinha",
+        descricao:
+          "Presentes com alto uso diário: cafeteira compacta de 19 bar, máquina multibebidas para toda a família ou air fryer quadrada de 4 L.",
+        produtoIds: [
+          "nespresso-essenza-mini",
+          "dolce-gusto-genio-s",
+          "mondial-afn-40-bi",
+        ],
+      },
+      {
+        id: "presentes-musica-e-foco",
+        titulo: "02 · Para quem ouve música, estuda ou viaja",
+        descricao:
+          "Fones sem fio para diferentes bolsos e gostos — do TWS compacto resistente a respingos até on-ear de 57 h e over-ear com ANC.",
+        produtoIds: [
+          "qcy-t13-enc",
+          "jbl-tune-520bt",
+          "anker-soundcore-q30",
+        ],
+      },
+      {
+        id: "presentes-setup-e-games",
+        titulo: "03 · Para quem joga ou passa horas no computador",
+        descricao:
+          "Periféricos que melhoram o uso na hora: mouse sem fio de baixa latência, teclado mecânico ABNT2 e headset leve multiplataforma.",
+        produtoIds: [
+          "logitech-g305-lightspeed",
+          "redragon-kumara-k552",
+          "hyperx-cloud-stinger-2",
+        ],
+      },
+    ],
+    checklistCompra: [
+      "Para cafeteiras e air fryers, confirme antes qual é a voltagem da casa da pessoa presenteada (127V ou 220V).",
+      "Verifique a política de troca da loja parceira e guarde a nota fiscal digital.",
+      "Se o presente for para PC/console, confirme se o headset usa conexão P3 compatível.",
+    ],
+    faq: [
+      {
+        pergunta: "Qual é o presente mais seguro quando não sei a voltagem da casa da pessoa?",
+        resposta:
+          "Fones Bluetooth, mouses, teclados e headsets não dependem de voltagem 127V/220V (carregam via USB ou pilha), eliminando o risco de erro na compra.",
+      },
+      {
+        pergunta: "Esses presentes servem tanto para o Dia das Mães, Dia dos Pais quanto Natal?",
+        resposta:
+          "Sim! Por serem organizados por hábito real de uso, funcionam durante o ano todo e são revisados periodicamente.",
+      },
+    ],
+    rankingsRelacionados: [
+      "melhores-cafeteiras",
+      "melhores-fones-bluetooth",
+      "melhor-mouse-para-fps",
+    ],
+    guiasRelacionados: [
+      "como-escolher-fone-bluetooth",
+      "como-escolher-air-fryer",
     ],
   },
 ]

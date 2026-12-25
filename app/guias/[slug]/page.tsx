@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, BookOpen, CheckCircle2, Clock } from "lucide-react"
 import { AdInArticle } from "@/components/ads/AdInArticle"
 import { AdSidebar } from "@/components/ads/AdSidebar"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
@@ -75,7 +75,7 @@ export default async function GuiaDetailPage({
     .filter((c) => c !== undefined)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <JsonLd
         data={buildArticleJsonLd({
@@ -90,55 +90,58 @@ export default async function GuiaDetailPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      {/* CABEÇALHO DE ENSAIO EDITORIAL */}
-      <header className="max-w-4xl border-b-2 border-[#111111] pb-8">
-        <div className="font-mono-tech flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.08em] text-[#52504B]">
-          <span className="font-semibold text-[#A63429]">Guia de compra</span>
+      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1 font-bold text-[#1D4ED8]">
+            <BookOpen className="size-3.5" aria-hidden="true" />
+            Guia de compra
+          </span>
           {categoria && (
-            <>
-              <span aria-hidden="true">/</span>
-              <Link
-                href={`/${categoria.slug}`}
-                className="text-[#111111] hover:text-[#A63429]"
-              >
-                {categoria.nome}
-              </Link>
-            </>
+            <Link
+              href={`/${categoria.slug}`}
+              className="inline-flex rounded-full bg-slate-100 px-3 py-1 font-semibold text-slate-700 hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
+            >
+              {categoria.nome}
+            </Link>
           )}
-          <span aria-hidden="true">/</span>
-          <span>{guia.tempoLeituraMin} min de leitura</span>
-          <span aria-hidden="true">/</span>
-          <span className="tabular-nums">
+          <span className="inline-flex items-center gap-1 text-slate-500">
+            <Clock className="size-3.5" aria-hidden="true" />
+            {guia.tempoLeituraMin} min de leitura
+          </span>
+          <span className="text-slate-400">·</span>
+          <span className="text-slate-500 tabular-nums">
             Atualizado em {guia.atualizadoEm.split("-").reverse().join("/")}
           </span>
         </div>
 
-        <h1 className="font-editorial mt-4 text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-[#111111] sm:text-5xl">
+        <h1 className="font-heading mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
           {guia.titulo}
         </h1>
 
-        <p className="mt-4 max-w-[65ch] text-lg leading-[1.68] text-[#3A3936]">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
           {guia.resumo}
         </p>
       </header>
 
-      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,65ch)_1fr]">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article className="min-w-0">
           {/* Sumário mobile (<lg) */}
           <nav
             aria-label="Neste guia"
-            className="mb-8 border-y border-[#D6D1C7] py-4 lg:hidden"
+            className="mb-6 rounded-2xl border border-blue-100 bg-[#EFF6FF]/60 p-5 lg:hidden"
           >
-            <div className="rubric text-[#A63429]">Neste guia</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
+              Neste guia
+            </div>
             <ol className="mt-3 space-y-2 text-sm">
               {guia.secoes.map((secao, idx) => (
                 <li key={secao.id}>
                   <a
                     href={`#${secao.id}`}
-                    className="inline-flex items-baseline gap-2.5 text-[#111111] hover:text-[#A63429]"
+                    className="inline-flex items-baseline gap-2.5 font-semibold text-[#1F2937] hover:text-[#2563EB]"
                   >
-                    <span className="font-mono-tech text-[11px] text-[#8D877C] tabular-nums">
-                      0{idx + 1}
+                    <span className="text-xs font-bold text-[#2563EB] tabular-nums">
+                      {idx + 1}.
                     </span>
                     <span>{secao.titulo}</span>
                   </a>
@@ -147,45 +150,53 @@ export default async function GuiaDetailPage({
             </ol>
           </nav>
 
-          {/* Texto corrido com largura de leitura otimizada */}
-          <div className="editorial-prose space-y-5">
-            {guia.introducao.map((p) => (
-              <p key={p.slice(0, 32)}>{p}</p>
-            ))}
+          {/* Corpo do guia */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+            <div className="guide-prose space-y-5">
+              {guia.introducao.map((p) => (
+                <p key={p.slice(0, 32)}>{p}</p>
+              ))}
 
-            {guia.secoes.map((secao, idx) => (
-              <div key={secao.id}>
-                <section id={secao.id} className="scroll-mt-24">
-                  <h2>{secao.titulo}</h2>
-                  <div className="space-y-4">
-                    {secao.paragrafos.map((p) => (
-                      <p key={p.slice(0, 32)}>{p}</p>
-                    ))}
-                  </div>
-                  {secao.topicos && secao.topicos.length > 0 && (
-                    <ul>
-                      {secao.topicos.map((t) => (
-                        <li key={t}>{t}</li>
+              {guia.secoes.map((secao, idx) => (
+                <div key={secao.id}>
+                  <section id={secao.id} className="scroll-mt-32">
+                    <h2>{secao.titulo}</h2>
+                    <div className="space-y-4">
+                      {secao.paragrafos.map((p) => (
+                        <p key={p.slice(0, 32)}>{p}</p>
                       ))}
-                    </ul>
-                  )}
-                </section>
-                {idx === 1 && <AdInArticle />}
-              </div>
-            ))}
+                    </div>
+                    {secao.topicos && secao.topicos.length > 0 && (
+                      <ul>
+                        {secao.topicos.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                  {idx === 1 && <AdInArticle />}
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Checklist editorial em Pedra */}
-          <section className="mt-12 border-t-2 border-[#111111] bg-[#EDEAE2] p-6 sm:p-7">
-            <span className="rubric text-[#A63429]">Conferência prática</span>
-            <h2 className="font-editorial mt-1 text-2xl font-medium text-[#111111]">
-              Checklist antes de finalizar a compra
+          {/* Checklist prático */}
+          <section className="mt-8 rounded-2xl border border-green-200 bg-[#F0FDF4]/80 p-6 sm:p-7">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#15803D]">
+              <CheckCircle2 className="size-3.5" aria-hidden="true" />
+              Checklist rápido
+            </span>
+            <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-[#1F2937]">
+              O que conferir antes de comprar
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#222220]">
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700">
               {guia.checklist.map((item, idx) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="font-mono-tech text-[11px] font-semibold text-[#A63429] tabular-nums">
-                    0{idx + 1}
+                <li
+                  key={item}
+                  className="flex items-start gap-3 rounded-xl bg-white p-3.5 shadow-2xs"
+                >
+                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-xs font-bold text-white tabular-nums">
+                    {idx + 1}
                   </span>
                   <span>{item}</span>
                 </li>
@@ -193,50 +204,54 @@ export default async function GuiaDetailPage({
             </ul>
           </section>
 
-          {/* FAQ unificado */}
-          <section className="mt-14">
+          <section className="mt-10">
             <FaqAccordion items={guia.faq} />
           </section>
 
-          {/* Relacionados */}
           {(rankingsRel.length > 0 || comparativosRel.length > 0) && (
-            <section className="mt-14 border-t-2 border-[#111111] pt-6">
-              <h2 className="rubric font-semibold text-[#111111]">
-                Próxima leitura recomendada
+            <section className="mt-10">
+              <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+                Próximas leituras recomendadas
               </h2>
-              <div className="mt-4 divide-y divide-[#D6D1C7]">
+              <div className="mt-4 space-y-3">
                 {rankingsRel.map((r) => (
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="group flex items-center justify-between gap-4 py-4"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
                   >
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#A63429]">
+                      <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
                         Ranking completo
                       </span>
-                      <div className="font-editorial mt-0.5 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
                         {r.titulo}
                       </div>
                     </div>
-                    <ArrowUpRight className="size-4 shrink-0 text-[#52504B]" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      aria-hidden="true"
+                    />
                   </Link>
                 ))}
                 {comparativosRel.map((c) => (
                   <Link
                     key={c.slug}
                     href={`/comparativos/${c.slug}`}
-                    className="group flex items-center justify-between gap-4 py-4"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#16A34A] hover:shadow-md"
                   >
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
-                        Comparativo A × B
+                      <span className="inline-flex rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
+                        Comparativo A vs B
                       </span>
-                      <div className="font-editorial mt-0.5 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#15803D]">
                         {c.titulo}
                       </div>
                     </div>
-                    <ArrowUpRight className="size-4 shrink-0 text-[#52504B]" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#15803D]"
+                      aria-hidden="true"
+                    />
                   </Link>
                 ))}
               </div>
@@ -244,23 +259,28 @@ export default async function GuiaDetailPage({
           )}
         </article>
 
-        {/* Coluna lateral editorial (lg+): Sumário + Rankings + AdSidebar */}
-        <aside className="space-y-8 lg:border-l lg:border-[#D6D1C7] lg:pl-8">
-          <nav aria-label="Sumário do guia" className="hidden lg:block">
-            <div className="rubric border-b border-[#111111] pb-2 text-[#111111]">
-              Sumário do guia
+        {/* Sidebar desktop */}
+        <aside className="space-y-6">
+          <nav
+            aria-label="Sumário do guia"
+            className="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:block"
+          >
+            <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+              Neste guia
             </div>
             <ol className="mt-3 space-y-2.5 text-sm">
               {guia.secoes.map((secao, idx) => (
                 <li key={secao.id}>
                   <a
                     href={`#${secao.id}`}
-                    className="flex items-baseline gap-2.5 text-[#52504B] transition-colors hover:text-[#A63429]"
+                    className="flex items-baseline gap-2.5 text-slate-600 transition-colors hover:text-[#2563EB]"
                   >
-                    <span className="font-mono-tech text-[10px] text-[#8D877C] tabular-nums">
-                      0{idx + 1}
+                    <span className="text-xs font-bold text-[#2563EB] tabular-nums">
+                      {idx + 1}.
                     </span>
-                    <span className="leading-snug">{secao.titulo}</span>
+                    <span className="leading-snug font-medium">
+                      {secao.titulo}
+                    </span>
                   </a>
                 </li>
               ))}
@@ -268,14 +288,16 @@ export default async function GuiaDetailPage({
           </nav>
 
           {rankingsRel.length > 0 && (
-            <div className="border-t border-[#D6D1C7] pt-5">
-              <div className="rubric text-[#A63429]">Modelos selecionados</div>
-              <ul className="mt-3 divide-y divide-[#EDEAE2]">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#15803D]">
+                Modelos selecionados
+              </div>
+              <ul className="mt-3 divide-y divide-slate-100">
                 {rankingsRel.map((r) => (
-                  <li key={r.id} className="py-2.5">
+                  <li key={r.id} className="py-2.5 first:pt-0 last:pb-0">
                     <Link
                       href={`/${r.categoriaSlug}/${r.slug}`}
-                      className="font-editorial text-lg font-medium leading-snug text-[#111111] hover:text-[#A63429]"
+                      className="font-heading text-sm font-bold leading-snug text-[#1F2937] hover:text-[#2563EB]"
                     >
                       {r.titulo}
                     </Link>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Award } from "lucide-react"
 import { RankingCard } from "@/components/rankings/RankingCard"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
@@ -39,18 +40,21 @@ export default async function RankingsPage({
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="max-w-3xl border-b-2 border-[#111111] pb-6">
-        <span className="rubric text-[#A63429]">Acervo editorial</span>
-        <h1 className="font-editorial mt-2 text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
+      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEFCE8] px-3 py-1 text-xs font-bold text-[#854D0E]">
+          <Award className="size-3.5" aria-hidden="true" />
+          Curadoria por categoria
+        </span>
+        <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
           Rankings de Produtos
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#52504B]">
-          Curadorias ordenadas por perfil de uso e especificações oficiais dos
-          fabricantes — sem preços ou notas fabricadas.
+        <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-600">
+          Listas claras ordenadas por perfil de uso e fichas técnicas oficiais —
+          sem preços congelados ou notas inventadas.
         </p>
       </header>
 
@@ -61,10 +65,10 @@ export default async function RankingsPage({
         <Link
           href="/rankings"
           className={cn(
-            "font-mono-tech inline-flex min-h-[40px] items-center border px-3.5 text-[11px] uppercase tracking-[0.08em] transition-colors",
+            "inline-flex min-h-[40px] items-center rounded-full border px-4 text-xs font-semibold transition-colors",
             !filtroValido
-              ? "border-[#111111] bg-[#111111] text-[#F7F5F0]"
-              : "border-[#D6D1C7] bg-white text-[#111111] hover:border-[#111111]"
+              ? "border-[#2563EB] bg-[#2563EB] text-white shadow-2xs"
+              : "border-slate-200 bg-white text-slate-700 hover:border-[#2563EB] hover:text-[#1D4ED8]"
           )}
         >
           Todas ({getRankingsPublicados().length})
@@ -78,10 +82,10 @@ export default async function RankingsPage({
               key={cat.slug}
               href={`/rankings?categoria=${cat.slug}`}
               className={cn(
-                "font-mono-tech inline-flex min-h-[40px] items-center border px-3.5 text-[11px] uppercase tracking-[0.08em] transition-colors",
+                "inline-flex min-h-[40px] items-center rounded-full border px-4 text-xs font-semibold transition-colors",
                 ativo
-                  ? "border-[#111111] bg-[#111111] text-[#F7F5F0]"
-                  : "border-[#D6D1C7] bg-white text-[#111111] hover:border-[#111111]"
+                  ? "border-[#2563EB] bg-[#2563EB] text-white shadow-2xs"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-[#2563EB] hover:text-[#1D4ED8]"
               )}
             >
               {cat.nome} ({count})
@@ -90,7 +94,7 @@ export default async function RankingsPage({
         })}
       </nav>
 
-      <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {rankings.map((ranking) => (
           <RankingCard key={ranking.id} ranking={ranking} />
         ))}

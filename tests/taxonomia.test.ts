@@ -21,22 +21,27 @@ test("taxonomia universal inteira passa na validação Zod e integridade referen
   assert.equal(res.valido, true)
 })
 
-test("cobre 13 departamentos (ativos vs em_expansao) e nunca expõe departamento vazio como ativo", () => {
+test("cobre 18 departamentos (ativos vs em_expansao) e nunca expõe departamento vazio como ativo", () => {
   const todos = getTodosDepartamentos()
   const ativos = getDepartamentosAtivos()
   const expansao = getDepartamentosEmExpansao()
 
-  assert.equal(todos.length, 13)
-  assert.ok(ativos.length >= 3)
-  assert.ok(expansao.length >= 9)
+  assert.equal(todos.length, 18)
+  assert.equal(ativos.length, 3)
+  assert.equal(expansao.length, 15)
   assert.equal(getDepartamentoAtivoBySlug("automotivo"), undefined)
+  assert.equal(getDepartamentoAtivoBySlug("casa-decoracao-e-moveis"), undefined)
   assert.ok(getDepartamentoAtivoBySlug("tecnologia-e-eletronicos"))
 })
 
-test("todos os 47 produtos possuem classificação multidimensional, nível contextual e atributos estruturados", () => {
+test("todos os 47 produtos possuem classificação multidimensional (incl. intensidadeUso), nível contextual e atributos estruturados", () => {
   const enriquecidos = getProdutosEnriquecidos()
   assert.equal(enriquecidos.length, produtos.length)
   assert.equal(enriquecidos.length, 47)
+
+  for (const item of enriquecidos) {
+    assert.ok(item.classificacao.intensidadeUso)
+  }
 
   const cafeteiraEntusiasta = enriquecidos.find(
     (e) => e.produto.id === "oster-primalatte"
@@ -44,6 +49,21 @@ test("todos os 47 produtos possuem classificação multidimensional, nível cont
   assert.ok(cafeteiraEntusiasta)
   assert.equal(cafeteiraEntusiasta.tipoProduto.slug, "cafeteira")
   assert.equal(cafeteiraEntusiasta.nivelContextual.slug, "entusiasta")
+  assert.equal(cafeteiraEntusiasta.classificacao.intensidadeUso, "intensivo")
+})
+
+test("filtro por intensidadeUso e facetas funcionam sem opções vazias", () => {
+  const geral = filtrarCatalogo({})
+  assert.equal(geral.facetas.intensidadesUso.length, 4)
+  for (const opt of geral.facetas.intensidadesUso) {
+    assert.ok(opt.contagem > 0)
+  }
+
+  const intensivo = filtrarCatalogo({ intensidadeUso: "intensivo" })
+  assert.ok(intensivo.total >= 5)
+  for (const item of intensivo.itens) {
+    assert.equal(item.classificacao.intensidadeUso, "intensivo")
+  }
 })
 
 test("filtros dinâmicos nunca retornam opções vazias e exibem atributos específicos apenas para o tipo ativo", () => {
@@ -129,5 +149,5 @@ test("gerador de blueprint de expansão valida novo TipoProduto e o cria em stat
   })
   assert.equal(bp.valido, true)
   assert.ok(bp.snippetTs?.includes('"status": "em_expansao"'))
-  assert.ok(getTodosTiposProduto().length >= 14)
+  assert.equal(getTodosTiposProduto().length, 20)
 })

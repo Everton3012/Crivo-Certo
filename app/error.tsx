@@ -11,10 +11,10 @@ export default function GlobalError({
 }) {
   return (
     <div className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
-      <p className="text-sm font-bold uppercase tracking-widest text-red-700">
+      <span className="inline-flex rounded-full bg-[#FFF1EE] px-3 py-1 text-xs font-bold text-[#C2410C]">
         Erro inesperado
-      </p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">
+      </span>
+      <h1 className="font-heading mt-3 text-3xl font-extrabold tracking-tight text-[#1F2937]">
         Não foi possível carregar esta página
       </h1>
       <p className="mt-3 text-base text-slate-600">

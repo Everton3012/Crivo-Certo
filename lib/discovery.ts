@@ -5,6 +5,7 @@ import { produtos } from "@/data/produtos"
 import {
   departamentos,
   FAIXA_MERCADO_LABELS,
+  INTENSIDADE_USO_LABELS,
   jornadasNecessidade,
   NIVEL_TECNICO_LABELS,
   POSICIONAMENTO_LABELS,
@@ -32,6 +33,7 @@ import {
   type DefinicaoAtributo,
   type Departamento,
   type FaixaMercado,
+  type IntensidadeUso,
   type JornadaNecessidade,
   type NivelContextual,
   type NivelTecnico,
@@ -164,6 +166,7 @@ export type FiltroCatalogo = {
   nivelContextual?: string
   faixaMercado?: FaixaMercado
   nivelTecnico?: NivelTecnico
+  intensidadeUso?: IntensidadeUso
   posicionamento?: PosicionamentoProduto
   perfilUso?: string
   finalidade?: string
@@ -195,6 +198,7 @@ export type FacetasDisponiveis = {
   niveisContextuais: OpcaoFaceta[]
   faixasMercado: OpcaoFaceta[]
   niveisTecnicos: OpcaoFaceta[]
+  intensidadesUso: OpcaoFaceta[]
   posicionamentos: OpcaoFaceta[]
   finalidades: OpcaoFaceta[]
   marcas: OpcaoFaceta[]
@@ -314,6 +318,14 @@ function aplicaFiltroBase(
     }
 
     if (
+      filtro.intensidadeUso &&
+      ignorarCampo !== "intensidadeUso" &&
+      classificacao.intensidadeUso !== filtro.intensidadeUso
+    ) {
+      return false
+    }
+
+    if (
       filtro.posicionamento &&
       ignorarCampo !== "posicionamento" &&
       classificacao.posicionamento !== filtro.posicionamento
@@ -403,6 +415,7 @@ export function construirFacetasDisponiveis(
   const paraNivelCtx = aplicaFiltroBase(todos, filtro, "nivelContextual")
   const paraFaixa = aplicaFiltroBase(todos, filtro, "faixaMercado")
   const paraNivelTec = aplicaFiltroBase(todos, filtro, "nivelTecnico")
+  const paraIntensidade = aplicaFiltroBase(todos, filtro, "intensidadeUso")
   const paraPosic = aplicaFiltroBase(todos, filtro, "posicionamento")
   const paraFin = aplicaFiltroBase(todos, filtro, "finalidade")
   const paraMarca = aplicaFiltroBase(todos, filtro, "marca")
@@ -492,6 +505,12 @@ export function construirFacetasDisponiveis(
       {
         valor: e.classificacao.nivelTecnico,
         rotulo: NIVEL_TECNICO_LABELS[e.classificacao.nivelTecnico],
+      },
+    ]),
+    intensidadesUso: contarOpcoes(paraIntensidade, (e) => [
+      {
+        valor: e.classificacao.intensidadeUso,
+        rotulo: INTENSIDADE_USO_LABELS[e.classificacao.intensidadeUso],
       },
     ]),
     posicionamentos: contarOpcoes(paraPosic, (e) => [
@@ -626,6 +645,17 @@ export function compararProdutosContextualmente(
       ),
       differs: columnHasDifferences(
         selecionados.map((s) => s.classificacao.faixaMercado)
+      ),
+      scales: selecionados.map(() => null),
+    },
+    {
+      codigo: "_intensidade_uso",
+      rotulo: "Intensidade de uso",
+      valores: selecionados.map(
+        (s) => INTENSIDADE_USO_LABELS[s.classificacao.intensidadeUso]
+      ),
+      differs: columnHasDifferences(
+        selecionados.map((s) => s.classificacao.intensidadeUso)
       ),
       scales: selecionados.map(() => null),
     },

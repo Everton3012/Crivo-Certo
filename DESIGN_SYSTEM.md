@@ -1,52 +1,48 @@
-# DESIGN_SYSTEM.md — Sistema Visual do Crivo Certo (Caderno Técnico · D-014)
+# DESIGN_SYSTEM.md — Design System Crivo Certo 5.0 (`D-017`)
 
-> Decisão arquitetural: [`DECISIONS.md` (`D-014`)](file:///c:/repositorios/afiliado-ml/DECISIONS.md) · Direções originais: [`PREMIUM_DESIGN_DIRECTIONS.md`](file:///c:/repositorios/afiliado-ml/PREMIUM_DESIGN_DIRECTIONS.md)  
-> Fonte de runtime: [`app/globals.css`](file:///c:/repositorios/afiliado-ml/app/globals.css) (Tailwind CSS v4) + [`app/layout.tsx`](file:///c:/repositorios/afiliado-ml/app/layout.tsx) + [`components/ui/button.tsx`](file:///c:/repositorios/afiliado-ml/components/ui/button.tsx).
-
----
-
-## 1. Filosofia Visual (*Caderno Técnico* + Descoberta + Comparação Objetiva)
-
-- **Modo Editorial Claro único (`color-scheme: light`)**: papel e tinta com alto contraste, sem tema escuro órfão.
-- **Geometria de cantos vivos (`0–2px`)**: abolição de `rounded-2xl`, `rounded-full` em excesso, gradientes decorativos e sombras desnecessárias. A hierarquia nasce da **tipografia**, do **espaço em branco** e de **filetes estruturais (`1px` `#D6D1C7` e `2px` `#111111`)**.
-- **Distinção estrutural entre *matéria* e *objeto***: prosa e índices fluem em papel aberto (`#F7F5F0` / `#EDEAE2`); produtos aparecem em **Prancheta Técnica (`ProductVisual`)** com moldura branca `1px` `#111111`.
+> **Status**: Implementado e validado em gates técnicos (`2026-12-25`) — substitui integralmente o antigo sistema *Caderno Técnico* (`D-014`).  
+> **Tokens CSS**: [`app/globals.css`](file:///c:/repositorios/afiliado-ml/app/globals.css) · **Cores JS**: [`lib/brand.ts`](file:///c:/repositorios/afiliado-ml/lib/brand.ts)
 
 ---
 
-## 2. Paleta Oficial
+## 1. Tipografia (`next/font/google` em `app/layout.tsx`)
 
-| Token CSS | Nome | Hex | Uso | Contraste |
-| :--- | :--- | :--- | :--- | :--- |
-| `--background` (`paper`) | **Papel Algodão** | `#F7F5F0` | Fundo principal editorial | Base |
-| `--surface-subtle` (`stone`) | **Pedra** | `#EDEAE2` | Bandas de descoberta, checklists, zonas de anúncio | Base alternada |
-| `--card` | **Branco Puro** | `#FFFFFF` | Prancheta de produto, matrizes comparativas, inputs | Superfície de dados |
-| `--foreground` (`ink`) | **Nanquim** | `#111111` | Títulos, regras fortes `2px`, CTAs primários | `> 17:1` (AAA) |
-| `--color-deep-ink` | **Tinta Profunda** | `#141413` | Manifesto editorial, placar A × B, rodapé expediente | Fundo escuro |
-| `--muted-foreground` (`graphite`) | **Grafite Editorial** | `#52504B` | Metadados, rubricas, legendas, fontes | `> 7.4:1` (AAA) |
-| `--border` (`rule`) | **Filete** | `#D6D1C7` | Divisórias horizontais e verticais `1px` | Hairline |
-| `--editorial-accent` (`seal`) | **Vermelho-Lacre** | `#A63429` | Acento editorial único (`#01`, vereditos, foco, rubrica principal) | `> 6.2:1` (AA+) |
-| Positivo técnico | **Verde Editorial** | `#1B5E43` | Marcadores `+ Pontos fortes` e status ativo | `> 7.3:1` (AAA) |
+Apenas **2 famílias tipográficas** (fontes variáveis sem array manual de pesos, garantindo compatibilidade total com Turbopack no Next.js `16.5.3`):
 
-### Botões Multilojas (`data/lojas.ts` + `AffiliateButton.tsx`)
-- Ações monocromáticas limpas (`bg-white border-[#111111]/[#B8B2A6] text-[#111111] hover:bg-[#111111] hover:text-[#F7F5F0]`), `rounded-[2px]`, `min-h-[44px]` no mobile, micro-quadrado identificador de `6px` por loja e seta `↗`. Zero competição visual de botões coloridos gritantes.
-
-### Separação Publicidade (Google AdSense)
-- `AdSlot.tsx`: faixa neutra delimitada por filetes (`border-y border-[#D6D1C7] bg-[#EDEAE2]/55 my-10 py-4`), rótulo `"PUBLICIDADE"` em `IBM Plex Mono` `10px` uppercase e `min-h` reservado.
+1. **Plus Jakarta Sans** (`--font-display`, classe `.font-heading`): títulos, logotipo, subtítulos de cards e destaques.
+2. **Nunito Sans** (`--font-sans-ui`, padrão do `body`): corpo de texto, botões, formulários, tabelas, filtros e rodapé.
 
 ---
 
-## 3. Tipografia (`next/font/google`)
+## 2. Cores Semânticas e Contraste WCAG AA
 
-- **Display & Títulos (`.font-editorial`)**: **`Newsreader`** (`400`, `500`, `600`, `700`, normal e *itálico* para vereditos e citações).
-- **UI & Corpo (`--font-sans`)**: **`IBM Plex Sans`** (`400`, `500`, `600`, `700`).
-- **Rubricas, Specs, Índices & Unidades (`.font-mono-tech`, `.rubric`)**: **`IBM Plex Mono`** (`400`, `500`, `600`, `tabular-nums`, `11px` uppercase tracking `0.1em`).
-- **Largura de leitura (`.editorial-prose`)**: `max-w-[65ch]`, `16px`, `leading-[1.78]`, `h2` com filete superior `1px` `#111111`.
+| Token / Uso | Cor | Contraste e Regra |
+| :--- | :--- | :--- |
+| Fundo (`--background`) | `#F8FAFC` | Canvas leve que destaca cards brancos |
+| Superfície (`--card`) | `#FFFFFF` | Bordas `border-slate-200` (`#E2E8F0`), `shadow-2xs` |
+| Texto principal (`--foreground`) | `#1F2937` | Contraste > 13:1 em `#FFFFFF` e `#F8FAFC` |
+| Texto secundário (`--muted-foreground`) | `#475569` | Contraste > 7:1 em `#FFFFFF` |
+| Primária (`--primary`) | `#2563EB` (`hover #1D4ED8`) | Texto branco `#FFFFFF` (> 4.5:1) |
+| Sucesso / Positivo | `#16A34A` (texto `#15803D` em `#F0FDF4`) | Evitar texto verde claro sobre branco |
+| Destaque / Selo `#1` | `#FACC15` (texto `#1F2937` ou `#854D0E` em `#FEFCE8`) | **Nunca** usar texto branco sobre amarelo |
+| Acento / Atenção / Kits | `#F97360` (texto `#C2410C` em `#FFF1EE`) | Contraste AA garantido com `#C2410C` |
+| Rodapé | `#0F172A` | Texto `#FFFFFF` / `slate-300` + destaques `#FACC15` |
 
 ---
 
-## 4. Componentes Base da Onda 1
+## 3. Raios, Elevação e Espaçamento
 
-- **Marca**: `BrandLogo` (`primary`, `horizontal`, `compact`, `mono`, `icon`), `app/icon.tsx`, `app/apple-icon.tsx`, `app/manifest.ts`, `app/opengraph-image.tsx`.
-- **Navegação**: `SiteHeader` (1 linha `56px` + Mega-Painel *Explorar* + drawer mobile em 3 abas), `SearchOverlay` (`Ctrl K` + busca instantânea + atalhos por necessidade), `SiteFooter` (expediente `#141413`).
-- **Comparação e Produtos**: `ProductVisual` (Prancheta Técnica sem gradientes), `ComparisonTable` (toggle *"Mostrar somente diferenças"*, seleção de até 4 finalistas e barras proporcionais factuais via `lib/rankings/spec-scales.ts`), `ComparisonMatrixAB` (toggle *"Mostrar somente diferenças"* + seletor mobile `A × B / Só A / Só B`), `ProductRankingCard` (`detailed` para Top 10 e `compact` para Top 5), `RankingCard`.
-- **SEO, Monetização e LGPD**: `Breadcrumbs` (trilha mono `/`), `FaqAccordion` (filetes sem cards), `AffiliateButton`, `AffiliateDisclosureBanner`, `AdSlot` + wrappers (`AdBanner`, `AdInFeed`, `AdInArticle`, `AdSidebar sticky top-24`), `CookieConsentManager`.
+- **Cards e contêineres**: `rounded-2xl` (`16px`) ou `rounded-3xl` em banners hero/destaque, com borda leve `border-slate-200` e sombra discreta `shadow-2xs` (`hover:shadow-md`).
+- **Botões e inputs**: `rounded-xl` (`12px`), altura mínima de toque `min-h-[44px]` em ações principais e mobile.
+- **Pílulas e chips de filtro**: `rounded-full` com `min-h-[34px]`–`min-h-[40px]`.
+- **Prose editorial**: classe `.guide-prose` em `app/globals.css` para guias e páginas institucionais (legibilidade `1.75` line-height, links em `#2563EB`).
+- **Âncoras sob header sticky**: `scroll-mt-32` em todos os `#produto-*`, `#criterios`, `#comparativo`, `#faq`, `#patamar-*` e `#grupo-*` (acomoda com folga o header mobile com busca sempre visível).
+
+---
+
+## 4. Primitivas e Separação Monetária
+
+- **Botões de Afiliados** (`components/affiliates/AffiliateButton.tsx`): `rounded-xl`, `min-h-[44px]`, ênfase primária azul (`#2563EB`) ou secundária branca com indicador de cor da loja (Mercado Livre, Shopee, Amazon, Magalu), sempre com `rel="noopener noreferrer nofollow sponsored"` e ícone externo.
+- **Blocos Google AdSense** (`components/ads/AdSlot.tsx`): fundo neutro `slate-100`, borda pontilhada `border-slate-300`, rótulo explícito *"Publicidade"* e altura mínima reservada para proteger CLS ≤ 0,1 — visualmente inconfundível frente aos botões de afiliados. Retorna `null` em produção sem env válida.
+- **Cartão Visual de Produto** (`components/products/ProductVisual.tsx`): 5 temas pastel por categoria, ícone ilustrativo, selo `#1` amarelo e legenda honesta *"Resumo da ficha oficial"* quando não há foto autorizada.
+- **Zero resíduos do sistema anterior**: auditoria estática confirmou `LEFTOVER_COUNT: 0` para tokens antigos (`#F7F5F0`, `#EDEAE2`, `#A63429`, `#141413`, `font-editorial`, `rubric`, `font-mono-tech`, `editorial-prose`) em `app/` e `components/`.

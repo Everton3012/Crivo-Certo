@@ -1,15 +1,100 @@
 import Image from "next/image"
+import {
+  Headphones,
+  Home,
+  Keyboard,
+  Laptop,
+  Mic,
+  Mouse,
+  Package,
+  Smartphone,
+  UtensilsCrossed,
+} from "lucide-react"
 import type { ProdutoCatalogo } from "@/lib/validators/catalogo"
 
-const CATEGORY_CODE: Record<string, string> = {
-  "casa-e-cozinha": "COZINHA",
-  eletrodomesticos: "CASA",
-  celulares: "MOBILE",
-  informatica: "INFORMÁTICA",
-  tecnologia: "ÁUDIO & TECH",
-  teclados: "PERIFÉRICOS",
-  mouses: "PERIFÉRICOS",
-  headsets: "ÁUDIO & SETUP",
+type CategoryTheme = {
+  label: string
+  surface: string
+  badgeBg: string
+  badgeText: string
+  iconColor: string
+  Icon: typeof Package
+}
+
+const CATEGORY_THEMES: Record<string, CategoryTheme> = {
+  "casa-e-cozinha": {
+    label: "Casa & Cozinha",
+    surface: "bg-[#FFF1EE] border-orange-200/80",
+    badgeBg: "bg-white/90 text-[#C2410C]",
+    badgeText: "text-[#C2410C]",
+    iconColor: "text-[#F97360]",
+    Icon: UtensilsCrossed,
+  },
+  eletrodomesticos: {
+    label: "Casa Inteligente",
+    surface: "bg-[#F0FDF4] border-emerald-200/80",
+    badgeBg: "bg-white/90 text-[#15803D]",
+    badgeText: "text-[#15803D]",
+    iconColor: "text-[#16A34A]",
+    Icon: Home,
+  },
+  celulares: {
+    label: "Celulares",
+    surface: "bg-[#EFF6FF] border-blue-200/80",
+    badgeBg: "bg-white/90 text-[#1D4ED8]",
+    badgeText: "text-[#1D4ED8]",
+    iconColor: "text-[#2563EB]",
+    Icon: Smartphone,
+  },
+  informatica: {
+    label: "Informática",
+    surface: "bg-indigo-50/80 border-indigo-200/80",
+    badgeBg: "bg-white/90 text-indigo-700",
+    badgeText: "text-indigo-700",
+    iconColor: "text-[#2563EB]",
+    Icon: Laptop,
+  },
+  tecnologia: {
+    label: "Áudio & Tech",
+    surface: "bg-sky-50/80 border-sky-200/80",
+    badgeBg: "bg-white/90 text-sky-800",
+    badgeText: "text-sky-800",
+    iconColor: "text-sky-600",
+    Icon: Headphones,
+  },
+  teclados: {
+    label: "Teclados",
+    surface: "bg-amber-50/75 border-amber-200/80",
+    badgeBg: "bg-white/90 text-amber-900",
+    badgeText: "text-amber-900",
+    iconColor: "text-amber-600",
+    Icon: Keyboard,
+  },
+  mouses: {
+    label: "Mouses FPS",
+    surface: "bg-emerald-50/75 border-emerald-200/80",
+    badgeBg: "bg-white/90 text-[#15803D]",
+    badgeText: "text-[#15803D]",
+    iconColor: "text-[#16A34A]",
+    Icon: Mouse,
+  },
+  headsets: {
+    label: "Headsets",
+    surface: "bg-rose-50/75 border-rose-200/80",
+    badgeBg: "bg-white/90 text-rose-800",
+    badgeText: "text-rose-800",
+    iconColor: "text-[#F97360]",
+    Icon: Mic,
+  },
+}
+
+const DEFAULT_THEME: CategoryTheme = {
+  label: "Produto",
+  surface: "bg-slate-50 border-slate-200",
+  badgeBg: "bg-white text-[#1F2937]",
+  badgeText: "text-[#1F2937]",
+  iconColor: "text-[#2563EB]",
+  Icon: Package,
 }
 
 export function ProductVisual({
@@ -19,12 +104,12 @@ export function ProductVisual({
   produto: ProdutoCatalogo
   posicao?: number
 }) {
-  const categoryCode =
-    CATEGORY_CODE[produto.categoriaSlug] ?? "ESPECIFICAÇÃO"
+  const theme = CATEGORY_THEMES[produto.categoriaSlug] ?? DEFAULT_THEME
+  const Icon = theme.Icon
 
   if (produto.imagem) {
     return (
-      <figure className="border border-[#D6D1C7] bg-white">
+      <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
         <div className="relative aspect-[4/3] w-full overflow-hidden">
           <Image
             src={produto.imagem}
@@ -34,51 +119,55 @@ export function ProductVisual({
             className="object-contain p-4"
           />
         </div>
-        <figcaption className="font-mono-tech border-t border-[#EDEAE2] px-3 py-1.5 text-[10px] uppercase tracking-[0.08em] text-[#52504B]">
-          {produto.marca} · {categoryCode}
+        <figcaption className="border-t border-slate-100 bg-[#F8FAFC] px-3 py-1.5 text-[11px] font-semibold text-[#475569]">
+          {produto.marca} · {theme.label}
         </figcaption>
       </figure>
     )
   }
 
   return (
-    <div className="flex aspect-[4/3] w-full flex-col justify-between border border-[#111111] bg-white p-4">
-      <div className="flex items-center justify-between gap-2 border-b border-[#D6D1C7] pb-2">
-        <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.12em] text-[#111111]">
-          {produto.marca}
+    <div
+      className={`flex aspect-[4/3] w-full flex-col justify-between rounded-2xl border p-4 shadow-2xs ${theme.surface}`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-2xs ${theme.badgeBg}`}
+        >
+          <Icon className={`size-3.5 ${theme.iconColor}`} aria-hidden="true" />
+          <span>{produto.marca}</span>
         </span>
-        <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
-          {categoryCode}
-        </span>
+        {typeof posicao === "number" && (
+          <span
+            className={`inline-flex items-center justify-center rounded-full px-2.5 py-0.5 text-xs font-extrabold tabular-nums ${
+              posicao === 1
+                ? "bg-[#FACC15] text-[#1F2937]"
+                : "bg-white text-[#1F2937] ring-1 ring-slate-200"
+            }`}
+          >
+            #{posicao}
+          </span>
+        )}
       </div>
 
       <div className="my-auto py-2">
-        {typeof posicao === "number" && (
-          <div
-            className={`font-editorial tabular-nums text-3xl leading-none ${
-              posicao === 1 ? "text-[#A63429]" : "text-[#8D877C]"
-            }`}
-          >
-            {String(posicao).padStart(2, "0")}
-          </div>
-        )}
-        <div className="font-editorial mt-1 line-clamp-2 text-[19px] font-medium leading-snug text-[#111111]">
+        <div className="font-heading line-clamp-2 text-lg font-extrabold leading-snug text-[#1F2937]">
           {produto.modelo}
         </div>
-        <ul className="font-mono-tech mt-2.5 space-y-1 text-[11px] text-[#52504B] tabular-nums">
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
           {produto.destaquesCurtos.slice(0, 3).map((destaque) => (
-            <li key={destaque} className="flex items-center gap-1.5">
-              <span aria-hidden="true" className="text-[#A63429]">
-                —
-              </span>
-              <span className="truncate">{destaque}</span>
-            </li>
+            <span
+              key={destaque}
+              className="rounded-lg bg-white/95 px-2 py-0.5 text-[11px] font-semibold text-[#334155] ring-1 ring-slate-200/80"
+            >
+              {destaque}
+            </span>
           ))}
-        </ul>
+        </div>
       </div>
 
-      <div className="font-mono-tech border-t border-[#EDEAE2] pt-2 text-[9.5px] uppercase tracking-[0.08em] text-[#6B6861]">
-        Ficha técnica oficial · Sem foto do fabricante
+      <div className="text-[10.5px] font-medium text-[#475569]">
+        Resumo da ficha oficial · {theme.label}
       </div>
     </div>
   )

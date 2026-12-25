@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useState, useSyncExternalStore } from "react"
-import { X } from "lucide-react"
+import { Cookie, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const STORAGE_KEY = "afiliados_ml_consent_v1"
@@ -125,35 +125,37 @@ export function CookieConsentManager() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="cookie-modal-title"
-        className="fixed inset-0 z-50 flex items-center justify-center bg-[#111111]/60 p-4 backdrop-blur-[1px]"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs"
       >
-        <div className="w-full max-w-lg border-2 border-[#111111] bg-[#F7F5F0] p-6">
-          <div className="flex items-start justify-between gap-4 border-b border-[#D6D1C7] pb-4">
+        <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+          <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
-              <span className="rubric text-[#A63429]">Privacidade · LGPD</span>
+              <span className="inline-flex rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+                Privacidade · LGPD
+              </span>
               <h2
                 id="cookie-modal-title"
-                className="font-editorial mt-1 text-2xl font-medium text-[#111111]"
+                className="font-heading mt-1.5 text-2xl font-extrabold text-[#1F2937]"
               >
-                Preferências de cookies
+                Suas preferências de cookies
               </h2>
             </div>
             <button
               type="button"
               onClick={() => setModalOpen(false)}
               aria-label="Fechar preferências de cookies"
-              className="inline-flex size-10 items-center justify-center border border-[#D6D1C7] text-[#111111] hover:border-[#111111]"
+              className="inline-flex size-10 items-center justify-center rounded-xl border border-slate-200 text-[#475569] hover:border-slate-300 hover:bg-slate-50 hover:text-[#1F2937]"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-[#52504B]">
-            Escolha quais categorias opcionais deseja autorizar. Consulte os
-            detalhes na{" "}
+          <p className="mt-4 text-sm leading-relaxed text-[#475569]">
+            Você controla quais cookies opcionais deseja permitir. Veja os
+            detalhes na nossa{" "}
             <Link
               href="/politica-de-cookies"
-              className="font-medium text-[#111111] underline underline-offset-4 hover:text-[#A63429]"
+              className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]"
               onClick={() => setModalOpen(false)}
             >
               Política de Cookies
@@ -161,54 +163,55 @@ export function CookieConsentManager() {
             .
           </p>
 
-          <div className="mt-5 divide-y divide-[#D6D1C7] border-y border-[#D6D1C7]">
+          <div className="mt-5 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4">
             <div className="flex items-start justify-between gap-4 py-3.5">
               <div>
-                <p className="text-sm font-semibold text-[#111111]">
+                <p className="text-sm font-bold text-[#1F2937]">
                   Essenciais (sempre ativos)
                 </p>
-                <p className="mt-0.5 text-xs text-[#52504B]">
-                  Navegação básica, segurança e registro desta preferência.
+                <p className="mt-0.5 text-xs text-[#475569]">
+                  Funcionamento básico do site, segurança e sua escolha de
+                  privacidade.
                 </p>
               </div>
-              <span className="font-mono-tech shrink-0 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#1B5E43]">
+              <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
                 Ativo
               </span>
             </div>
 
             <label className="flex cursor-pointer items-start justify-between gap-4 py-3.5">
               <div>
-                <span className="block text-sm font-semibold text-[#111111]">
-                  Métricas e desempenho (Analytics)
+                <span className="block text-sm font-bold text-[#1F2937]">
+                  Métricas de uso (Analytics)
                 </span>
-                <span className="mt-0.5 block text-xs text-[#52504B]">
-                  Ajuda a entender quais rankings e guias são mais úteis (GA4,
-                  quando configurado).
+                <span className="mt-0.5 block text-xs text-[#475569]">
+                  Ajuda a saber quais guias e comparativos são mais úteis (GA4,
+                  quando ativo).
                 </span>
               </div>
               <input
                 type="checkbox"
                 checked={analytics}
                 onChange={(e) => setAnalytics(e.target.checked)}
-                className="mt-1 size-4 accent-[#111111]"
+                className="mt-1 size-4 accent-[#2563EB]"
               />
             </label>
 
             <label className="flex cursor-pointer items-start justify-between gap-4 py-3.5">
               <div>
-                <span className="block text-sm font-semibold text-[#111111]">
+                <span className="block text-sm font-bold text-[#1F2937]">
                   Publicidade (Google AdSense)
                 </span>
-                <span className="mt-0.5 block text-xs text-[#52504B]">
-                  Cookies de exibição e medição de anúncios de terceiros, quando
-                  ativo.
+                <span className="mt-0.5 block text-xs text-[#475569]">
+                  Anúncios de terceiros que ajudam a manter o portal gratuito,
+                  quando habilitado.
                 </span>
               </div>
               <input
                 type="checkbox"
                 checked={advertising}
                 onChange={(e) => setAdvertising(e.target.checked)}
-                className="mt-1 size-4 accent-[#111111]"
+                className="mt-1 size-4 accent-[#2563EB]"
               />
             </label>
           </div>
@@ -251,37 +254,40 @@ export function CookieConsentManager() {
     <div
       role="region"
       aria-label="Aviso de cookies e privacidade"
-      className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-[#111111] bg-[#F7F5F0]/98 p-3.5 sm:px-6"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3.5 shadow-lg backdrop-blur-xs sm:px-6"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-6">
-        <p className="text-xs leading-snug text-[#222220] sm:text-sm">
-          <span className="font-mono-tech mr-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A63429]">
-            Cookies
-          </span>
-          Usamos cookies essenciais e, com sua permissão, de métricas e
-          publicidade. Leia{" "}
-          <Link
-            href="/politica-de-privacidade"
-            className="font-medium text-[#111111] underline underline-offset-4 hover:text-[#A63429]"
-          >
-            Privacidade
-          </Link>{" "}
-          e{" "}
-          <Link
-            href="/politica-de-cookies"
-            className="font-medium text-[#111111] underline underline-offset-4 hover:text-[#A63429]"
-          >
-            Cookies
-          </Link>
-          .
-        </p>
+        <div className="flex items-start gap-2.5 text-xs leading-snug text-[#334155] sm:text-sm">
+          <Cookie
+            className="mt-0.5 size-4 shrink-0 text-[#2563EB]"
+            aria-hidden="true"
+          />
+          <p>
+            Usamos cookies essenciais e, com sua permissão, de métricas e
+            anúncios. Leia nossa{" "}
+            <Link
+              href="/politica-de-privacidade"
+              className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]"
+            >
+              Privacidade
+            </Link>{" "}
+            e{" "}
+            <Link
+              href="/politica-de-cookies"
+              className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]"
+            >
+              Cookies
+            </Link>
+            .
+          </p>
+        </div>
 
         <div className="grid shrink-0 grid-cols-2 items-center gap-2 sm:flex">
           <Button
             type="button"
             variant="outline"
             size="sm"
-            className="min-h-[44px] text-xs sm:min-h-[36px]"
+            className="min-h-[44px] text-xs sm:min-h-[38px]"
             onClick={() =>
               savePreferences({ analytics: false, advertising: false })
             }
@@ -291,7 +297,7 @@ export function CookieConsentManager() {
           <Button
             type="button"
             size="sm"
-            className="min-h-[44px] text-xs sm:min-h-[36px]"
+            className="min-h-[44px] text-xs sm:min-h-[38px]"
             onClick={() =>
               savePreferences({ analytics: true, advertising: true })
             }
@@ -302,7 +308,7 @@ export function CookieConsentManager() {
             type="button"
             variant="ghost"
             size="sm"
-            className="col-span-2 h-8 text-xs font-medium text-[#52504B] underline underline-offset-4 hover:text-[#111111] sm:col-span-1 sm:h-9"
+            className="col-span-2 h-8 text-xs font-semibold text-[#475569] underline underline-offset-4 hover:text-[#1F2937] sm:col-span-1 sm:h-9"
             onClick={() => setModalOpen(true)}
           >
             Personalizar

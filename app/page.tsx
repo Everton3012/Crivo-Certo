@@ -1,10 +1,32 @@
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  ChefHat,
+  Cpu,
+  Gamepad2,
+  Gift,
+  Headphones,
+  Home,
+  Keyboard,
+  Laptop,
+  Mouse,
+  Scale,
+  ShieldCheck,
+  SlidersHorizontal,
+  Smartphone,
+  Sparkles,
+  Store,
+  Wallet,
+} from "lucide-react"
 import { AdBanner } from "@/components/ads/AdBanner"
+import { SearchForm } from "@/components/search/SearchForm"
 import { JsonLd } from "@/components/seo/JsonLd"
 import {
-  getCategoriaBySlug,
   getCategoriasAtivas,
+  getComparacoesMultiplasPublicadas,
   getComparativosPorCategoria,
   getComparativosPublicados,
   getGuiasPorCategoria,
@@ -13,339 +35,394 @@ import {
   getRankingsDestaqueHome,
   getRankingsPorCategoria,
   getRankingsPublicados,
+  getSelecoesEditoriaisPublicadas,
+  getSelecoesOrcamentoPublicadas,
+  getTodosProdutos,
 } from "@/lib/catalogo"
+import {
+  getDepartamentosAtivos,
+  getTodosDepartamentos,
+} from "@/lib/discovery"
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo/jsonld"
 
-function formatarDataCurta(iso: string): string {
-  return iso.split("-").reverse().join("/")
-}
+const HERO_SUGGESTIONS = [
+  { label: "Air fryer 5 litros", href: "/explorar?tipo=air-fryer" },
+  { label: "Notebook para estudar", href: "/para/estudar-e-trabalhar-em-casa-com-foco" },
+  { label: "Celular 5G", href: "/celulares/melhores-celulares-custo-beneficio" },
+  { label: "Apartamento pequeno", href: "/para/apartamento-pequeno-cozinha-e-limpeza" },
+  { label: "Fone Bluetooth ANC", href: "/tecnologia/melhores-fones-bluetooth" },
+  { label: "Mouse leve FPS", href: "/mouses/melhor-mouse-para-fps" },
+]
 
 const NECESSIDADES_HOME = [
   {
-    codigo: "01",
-    titulo: "Apartamento pequeno e bancada estreita",
-    criterio: "Eletros enxutos, cafeteira compacta e robô slim de 7 cm",
+    badge: "Casa prática",
+    badgeClass: "bg-[#FFF1EE] text-[#C2410C]",
+    titulo: "Apartamento pequeno",
+    descricao: "Air fryer compacta, cafeteira slim e robô de 7 cm para espaços enxutos.",
     href: "/para/apartamento-pequeno-cozinha-e-limpeza",
-    formato: "Por necessidade",
   },
   {
-    codigo: "02",
-    titulo: "Estudar e trabalhar em casa com foco",
-    criterio: "Notebook Full HD expansível + headphone com ANC híbrido",
+    badge: "Estudo & Trabalho",
+    badgeClass: "bg-[#EFF6FF] text-[#1D4ED8]",
+    titulo: "Estudar e trabalhar com foco",
+    descricao: "Notebook Full HD expansível + fone com cancelamento de ruído real.",
     href: "/para/estudar-e-trabalhar-em-casa-com-foco",
-    formato: "Por necessidade",
   },
   {
-    codigo: "03",
-    titulo: "Subir de patamar sem gastar à toa",
-    criterio: "Escada técnica Entrada → Intermediário → Avançado",
+    badge: "Orçamento inteligente",
+    badgeClass: "bg-[#F0FDF4] text-[#15803D]",
+    titulo: "Escolher por faixa de investimento",
+    descricao: "Entenda o que realmente muda do básico ao avançado antes de gastar mais.",
     href: "/orcamento/air-fryers-entrada-intermediaria-e-oven",
-    formato: "Por orçamento",
   },
   {
-    codigo: "04",
-    titulo: "Substitutos reais ao Galaxy A55 5G",
-    criterio: "Delta objetivo: o que iguala e o que muda em 4 rivais",
+    badge: "Alternativas",
+    badgeClass: "bg-[#FEFCE8] text-[#854D0E]",
+    titulo: "Alternativas a modelos famosos",
+    descricao: "Veja opções com recursos parecidos ao Galaxy A55 5G e entenda o que muda.",
     href: "/alternativas/alternativas-samsung-galaxy-a55-5g",
-    formato: "Alternativas",
   },
   {
-    codigo: "05",
-    titulo: "4 finalistas na mesma régua técnica",
-    criterio: "Matriz múltipla com filtro de diferenças e escalas reais",
+    badge: "Comparar",
+    badgeClass: "bg-[#EFF6FF] text-[#1D4ED8]",
+    titulo: "4 finalistas lado a lado",
+    descricao: "Compare especificações oficiais filtrando apenas as diferenças reais.",
     href: "/comparar/air-fryers-cesto-mondial-electrolux-oster-philips",
-    formato: "Comparar",
   },
   {
-    codigo: "06",
-    titulo: "Kits prontos para volta às aulas e casa nova",
-    criterio: "Edições sazonais com data de validade e revisão declarada",
+    badge: "Kits & Presentes",
+    badgeClass: "bg-[#FFF1EE] text-[#C2410C]",
+    titulo: "Volta às aulas, casa nova e presentes",
+    descricao: "Seleções temáticas prontas para facilitar a escolha sem perder tempo.",
     href: "/selecoes",
-    formato: "Seleções",
   },
 ]
 
-const FORMATOS_ESPECIAIS_HOME = [
-  {
-    rotulo: "Comparação Múltipla",
-    descricao: "3 a 5 modelos lado a lado com filtro de diferenças",
-    href: "/comparar",
-  },
-  {
-    rotulo: "Por Necessidade",
-    descricao: "Requisitos do ambiente antes da lista de modelos",
-    href: "/para",
-  },
-  {
-    rotulo: "Por Patamar Técnico",
-    descricao: "Entrada → Intermediário → Avançado sem preços falsos",
-    href: "/orcamento",
-  },
-  {
-    rotulo: "Alternativas",
-    descricao: "Delta objetivo contra modelos populares do mercado",
-    href: "/alternativas",
-  },
-  {
-    rotulo: "Análises Individuais",
-    descricao: "Dossiês técnicos baseados em fichas oficiais",
-    href: "/analises",
-  },
-  {
-    rotulo: "Seleções Sazonais",
-    descricao: "Kits temáticos com validade e revisão transparente",
-    href: "/selecoes",
-  },
-]
+function getCategoryStyle(slug: string) {
+  switch (slug) {
+    case "casa-e-cozinha":
+      return {
+        Icon: ChefHat,
+        bg: "bg-[#FFF1EE]",
+        text: "text-[#C2410C]",
+      }
+    case "eletrodomesticos":
+      return {
+        Icon: Home,
+        bg: "bg-[#FEFCE8]",
+        text: "text-[#854D0E]",
+      }
+    case "celulares":
+      return {
+        Icon: Smartphone,
+        bg: "bg-[#EFF6FF]",
+        text: "text-[#2563EB]",
+      }
+    case "informatica":
+      return {
+        Icon: Laptop,
+        bg: "bg-[#EFF6FF]",
+        text: "text-[#1D4ED8]",
+      }
+    case "tecnologia":
+      return {
+        Icon: Headphones,
+        bg: "bg-[#F0FDF4]",
+        text: "text-[#15803D]",
+      }
+    case "teclados":
+      return {
+        Icon: Keyboard,
+        bg: "bg-[#F0FDF4]",
+        text: "text-[#15803D]",
+      }
+    case "mouses":
+      return {
+        Icon: Mouse,
+        bg: "bg-[#FFF1EE]",
+        text: "text-[#C2410C]",
+      }
+    case "headsets":
+      return {
+        Icon: Gamepad2,
+        bg: "bg-[#EFF6FF]",
+        text: "text-[#2563EB]",
+      }
+    default:
+      return {
+        Icon: Cpu,
+        bg: "bg-slate-100",
+        text: "text-slate-700",
+      }
+  }
+}
 
 export default function HomePage() {
   const categorias = getCategoriasAtivas()
+  const departamentosAtivos = getDepartamentosAtivos()
+  const totalDepartamentos = getTodosDepartamentos().length
+  const totalProdutos = getTodosProdutos().length
   const rankingsPublicados = getRankingsPublicados()
   const rankingsDestaque = getRankingsDestaqueHome()
   const guias = getGuiasPublicados()
   const comparativos = getComparativosPublicados()
-
-  const capaRanking = rankingsDestaque[0] ?? rankingsPublicados[0]
-  const capaCategoria = capaRanking
-    ? getCategoriaBySlug(capaRanking.categoriaSlug)
-    : undefined
-  const capaTopItem = capaRanking
-    ? [...capaRanking.itens].sort((a, b) => a.posicao - b.posicao)[0]
-    : undefined
-  const capaTopProduto = capaTopItem
-    ? getProdutoById(capaTopItem.produtoId)
-    : undefined
-
-  const indiceEdicao = rankingsDestaque.slice(1, 5)
-  const segundoDestaque = rankingsDestaque[1] ?? rankingsPublicados[1]
-  const segundoTopItem = segundoDestaque
-    ? [...segundoDestaque.itens].sort((a, b) => a.posicao - b.posicao)[0]
-    : undefined
-  const segundoTopProduto = segundoTopItem
-    ? getProdutoById(segundoTopItem.produtoId)
-    : undefined
+  const comparacoesMultiplas = getComparacoesMultiplasPublicadas()
+  const orcamentos = getSelecoesOrcamentoPublicadas()
+  const selecoes = getSelecoesEditoriaisPublicadas()
 
   return (
     <>
       <JsonLd data={buildOrganizationJsonLd()} />
       <JsonLd data={buildWebSiteJsonLd()} />
 
-      {/* EXPEDIENTE EDITORIAL */}
-      <div className="border-b border-[#D6D1C7] bg-[#F7F5F0]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
-          <span className="rubric text-[#52504B]">
-            Edição Brasil · Curadoria baseada em especificações oficiais
-          </span>
-          <span className="rubric hidden text-[#52504B] sm:inline">
-            Sem preços ou avaliações inventadas
-          </span>
-        </div>
-      </div>
-
-      {/* BANDA 1: CAPA DE JORNAL ASSIMÉTRICA (8 / 4) */}
-      <section className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
-          {/* Coluna Principal — Matéria de Capa */}
-          {capaRanking && (
-            <div className="lg:col-span-8 lg:pr-10">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="rubric font-semibold text-[#A63429]">
-                  Ranking de capa
-                </span>
-                <span aria-hidden="true" className="text-[#B8B2A6]">
-                  /
-                </span>
-                <span className="rubric text-[#52504B]">
-                  {capaCategoria?.nome ?? capaRanking.categoriaSlug}
-                </span>
-                <span aria-hidden="true" className="text-[#B8B2A6]">
-                  /
-                </span>
-                <span className="font-mono-tech tabular-nums text-[11px] uppercase tracking-[0.08em] text-[#52504B]">
-                  Atualizado {formatarDataCurta(capaRanking.atualizadoEm)}
-                </span>
-              </div>
-
-              <h1 className="font-editorial mt-4 text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-[#111111] sm:text-5xl lg:text-[56px]">
-                <Link
-                  href={`/${capaRanking.categoriaSlug}/${capaRanking.slug}`}
-                  className="transition-colors hover:text-[#A63429]"
-                >
-                  {capaRanking.titulo}
-                </Link>
-              </h1>
-
-              <p className="mt-5 max-w-2xl text-base leading-[1.7] text-[#3A3936] sm:text-lg">
-                {capaRanking.subtitulo}
-              </p>
-
-              {/* Distinção Matéria vs. Objeto Recomendável (Direção B) */}
-              {capaTopProduto && (
-                <div className="mt-7 border border-[#D6D1C7] border-l-[3px] border-l-[#A63429] bg-white p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rubric font-semibold text-[#A63429]">
-                      #01 na seleção · {capaTopItem?.seloPerfil}
-                    </span>
-                    <span className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#52504B]">
-                      {capaTopProduto.marca}
-                    </span>
-                  </div>
-                  <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                    <div>
-                      <div className="font-editorial text-2xl font-medium text-[#111111]">
-                        {capaTopProduto.nome}
-                      </div>
-                      <div className="font-mono-tech mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#52504B] tabular-nums">
-                        {capaTopProduto.destaquesCurtos.map((d) => (
-                          <span key={d}>{d}</span>
-                        ))}
-                      </div>
-                    </div>
-                    <Link
-                      href={`/${capaRanking.categoriaSlug}/${capaRanking.slug}#produto-${capaTopProduto.id}`}
-                      className="font-mono-tech inline-flex min-h-[44px] shrink-0 items-center gap-1.5 border border-[#111111] bg-[#111111] px-4 text-xs uppercase tracking-[0.08em] text-[#F7F5F0] transition-colors hover:border-[#A63429] hover:bg-[#A63429]"
-                    >
-                      Ver ficha #01
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              )}
-
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Link
-                  href={`/${capaRanking.categoriaSlug}/${capaRanking.slug}`}
-                  className="inline-flex min-h-[44px] items-center gap-2 border-b-2 border-[#111111] pb-1 text-sm font-semibold text-[#111111] transition-colors hover:border-[#A63429] hover:text-[#A63429]"
-                >
-                  Ler o Top {capaRanking.itens.length} completo
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href={`/${capaRanking.categoriaSlug}/${capaRanking.slug}#comparativo`}
-                  className="font-mono-tech inline-flex min-h-[44px] items-center text-xs uppercase tracking-[0.08em] text-[#52504B] transition-colors hover:text-[#111111]"
-                >
-                  Ir direto à tabela comparativa →
-                </Link>
-              </div>
-            </div>
-          )}
-
-          {/* Coluna Direita — Índice da Edição (Filetes finos, zero caixas) */}
-          <aside className="border-t border-[#111111] pt-6 lg:col-span-4 lg:border-t-0 lg:border-l lg:border-[#D6D1C7] lg:pt-0 lg:pl-8">
-            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-2.5">
-              <h2 className="rubric font-semibold text-[#111111]">
-                Índice da edição
-              </h2>
-              <Link
-                href="/rankings"
-                className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#A63429] hover:underline underline-offset-4"
-              >
-                Todos ({rankingsPublicados.length})
-              </Link>
-            </div>
-
-            <ol className="divide-y divide-[#D6D1C7]">
-              {indiceEdicao.map((rank, index) => {
-                const cat = getCategoriaBySlug(rank.categoriaSlug)
-                return (
-                  <li key={rank.id} className="py-4">
-                    <Link
-                      href={`/${rank.categoriaSlug}/${rank.slug}`}
-                      className="group flex items-start gap-4"
-                    >
-                      <span className="font-editorial tabular-nums text-2xl leading-none text-[#8D877C] transition-colors group-hover:text-[#A63429]">
-                        0{index + 1}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
-                          {cat?.nome ?? rank.categoriaSlug} ·{" "}
-                          {rank.itens.length > 5
-                            ? `Top ${rank.itens.length}`
-                            : `Top ${rank.itens.length}`}
-                        </span>
-                        <div className="font-editorial mt-1 text-lg font-medium leading-snug text-[#111111] group-hover:text-[#A63429]">
-                          {rank.titulo}
-                        </div>
-                      </div>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ol>
-
-            <div className="mt-4 border-t border-[#D6D1C7] pt-4">
-              <Link
-                href="/buscar"
-                className="font-mono-tech inline-flex min-h-[40px] items-center justify-between gap-2 text-xs uppercase tracking-[0.08em] text-[#111111] transition-colors hover:text-[#A63429]"
-              >
-                <span>Pesquisar no catálogo completo</span>
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      {/* BANDA 2: ESCOLHA POR NECESSIDADE (Descoberta Direção B em Pedra #EDEAE2) */}
-      <section className="border-y border-[#D6D1C7] bg-[#EDEAE2]">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#111111] pb-4">
-            <div>
-              <span className="rubric text-[#A63429]">
-                Descoberta orientada ao uso
+      {/* 1. HERO AMIGÁVEL COM BUSCA EM DESTAQUE */}
+      <section className="border-b border-slate-200 bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFC] to-[#F8FAFC]">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1D4ED8] shadow-2xs">
+              <span
+                className="size-2 rounded-full bg-[#16A34A]"
+                aria-hidden="true"
+              />
+              <span>
+                {totalProdutos} produtos analisados · Fichas oficiais · Sem notas inventadas
               </span>
-              <h2 className="font-editorial mt-1 text-3xl font-medium tracking-tight text-[#111111] sm:text-4xl">
-                Comece pelo que você precisa resolver
-              </h2>
             </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <p className="max-w-sm text-sm text-[#52504B]">
-                Filtre por necessidade, tipo de produto, nível contextual e
-                especificações oficiais.
-              </p>
-              <Link
-                href="/explorar"
-                className="font-mono-tech inline-flex min-h-[44px] items-center border border-[#111111] bg-[#111111] px-4 text-xs uppercase tracking-[0.08em] text-[#F7F5F0] transition-colors hover:border-[#A63429] hover:bg-[#A63429]"
-              >
-                Abrir filtros dinâmicos →
-              </Link>
+
+            <h1 className="font-heading mt-5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-5xl sm:leading-[1.12]">
+              Descubra e compare o produto{" "}
+              <span className="text-[#2563EB]">certo para você</span>
+            </h1>
+
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Rankings claros, comparações lado a lado e filtros inteligentes
+              para ajudar você a escolher bem e conferir o melhor preço no
+              Mercado Livre, Shopee, Amazon e Magalu.
+            </p>
+
+            {/* Barra de busca grande */}
+            <div className="mx-auto mt-7 max-w-2xl">
+              <SearchForm
+                size="lg"
+                placeholder="Ex.: air fryer 5L, notebook para estudar, celular 5G, fone ANC..."
+                buttonLabel="Pesquisar"
+              />
+            </div>
+
+            {/* Sugestões clicáveis */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <span className="text-xs font-semibold text-slate-500">
+                Em alta:
+              </span>
+              {HERO_SUGGESTIONS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex min-h-[34px] items-center rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-[#D6D1C7] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
-            {NECESSIDADES_HOME.map((item, idx) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`group flex flex-col justify-between py-6 transition-colors hover:bg-[#F7F5F0]/70 sm:p-6 ${
-                  idx % 2 === 1 ? "sm:border-l sm:border-[#D6D1C7]" : ""
-                } ${
-                  idx % 3 !== 0 ? "lg:border-l lg:border-[#D6D1C7]" : "lg:border-l-0"
-                } ${
-                  idx >= 2 ? "sm:border-t sm:border-[#D6D1C7]" : ""
-                } ${
-                  idx >= 3 ? "lg:border-t lg:border-[#D6D1C7]" : "lg:border-t-0"
-                }`}
+          {/* Atalhos rápidos por Departamento Ativo */}
+          <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {departamentosAtivos.map((dept, index) => {
+              const colors = [
+                {
+                  border: "hover:border-[#2563EB]",
+                  badge: "bg-[#EFF6FF] text-[#1D4ED8]",
+                  Icon: Smartphone,
+                },
+                {
+                  border: "hover:border-[#F97360]",
+                  badge: "bg-[#FFF1EE] text-[#C2410C]",
+                  Icon: Home,
+                },
+                {
+                  border: "hover:border-[#16A34A]",
+                  badge: "bg-[#F0FDF4] text-[#15803D]",
+                  Icon: Gamepad2,
+                },
+              ][index % 3]
+              const DeptIcon = colors.Icon
+
+              return (
+                <Link
+                  key={dept.slug}
+                  href={`/departamentos/${dept.slug}`}
+                  className={`group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs transition-all hover:shadow-md ${colors.border}`}
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className={`inline-flex size-11 shrink-0 items-center justify-center rounded-xl ${colors.badge}`}
+                    >
+                      <DeptIcon className="size-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-heading truncate text-sm font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                        {dept.nome}
+                      </div>
+                      <div className="truncate text-xs text-slate-500">
+                        {dept.categoriasSlugs.length} categorias publicadas
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight
+                    className="size-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]"
+                    aria-hidden="true"
+                  />
+                </Link>
+              )
+            })}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
+            <Link
+              href="/explorar"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 text-white shadow-2xs transition-colors hover:bg-[#1D4ED8]"
+            >
+              <SlidersHorizontal className="size-3.5" aria-hidden="true" />
+              Abrir filtros inteligentes ({totalProdutos} produtos)
+            </Link>
+            <Link
+              href="/departamentos"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-slate-700 shadow-2xs transition-colors hover:border-[#2563EB] hover:text-[#1D4ED8]"
+            >
+              Ver todos os {totalDepartamentos} departamentos mapeados
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. CATEGORIAS POPULARES */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+              Categorias populares
+            </span>
+            <h2 className="font-heading mt-2 text-2xl font-extrabold tracking-tight text-[#1F2937] sm:text-3xl">
+              Explore por categoria
+            </h2>
+          </div>
+          <Link
+            href="/categorias"
+            className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline underline-offset-4"
+          >
+            Ver todas as categorias
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {categorias.map((cat) => {
+            const catRankings = getRankingsPorCategoria(cat.slug)
+            const principal = catRankings[0]
+            const totalConteudos =
+              catRankings.length +
+              getGuiasPorCategoria(cat.slug).length +
+              getComparativosPorCategoria(cat.slug).length
+            const style = getCategoryStyle(cat.slug)
+            const Icon = style.Icon
+
+            return (
+              <div
+                key={cat.slug}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB]/50 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-tech text-xs text-[#A63429] tabular-nums">
-                      {item.codigo}
+                    <span
+                      className={`inline-flex size-11 items-center justify-center rounded-xl ${style.bg} ${style.text}`}
+                    >
+                      <Icon className="size-5" aria-hidden="true" />
                     </span>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
-                      {item.formato}
+                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                      {totalConteudos}{" "}
+                      {totalConteudos === 1 ? "conteúdo" : "conteúdos"}
                     </span>
                   </div>
-                  <h3 className="font-editorial mt-3 text-2xl font-medium leading-snug text-[#111111] group-hover:text-[#A63429]">
-                    {item.titulo}
+
+                  <h3 className="font-heading mt-4 text-lg font-bold text-[#1F2937]">
+                    <Link
+                      href={`/${cat.slug}`}
+                      className="transition-colors hover:text-[#2563EB]"
+                    >
+                      {cat.nome}
+                    </Link>
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#52504B]">
-                    {item.criterio}
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    {cat.descricaoCurta}
                   </p>
                 </div>
-                <span className="font-mono-tech mt-5 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#111111] group-hover:text-[#A63429]">
+
+                {principal && (
+                  <Link
+                    href={`/${principal.categoriaSlug}/${principal.slug}`}
+                    className="mt-4 inline-flex items-center gap-1 border-t border-slate-100 pt-3 text-xs font-semibold text-[#2563EB] hover:underline underline-offset-4"
+                  >
+                    <span className="line-clamp-1">{principal.titulo}</span>
+                    <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* 3. DESCOBERTAS POR NECESSIDADE */}
+      <section className="border-y border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1EE] px-3 py-1 text-xs font-bold text-[#C2410C]">
+                <Sparkles className="size-3.5" aria-hidden="true" />
+                Comece pelo que você precisa
+              </span>
+              <h2 className="font-heading mt-2 text-2xl font-extrabold tracking-tight text-[#1F2937] sm:text-3xl">
+                O que você quer resolver hoje?
+              </h2>
+            </div>
+            <Link
+              href="/para"
+              className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline underline-offset-4"
+            >
+              Ver todas as descobertas
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {NECESSIDADES_HOME.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 transition-all hover:border-[#2563EB] hover:bg-white hover:shadow-md"
+              >
+                <div>
+                  <span
+                    className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${item.badgeClass}`}
+                  >
+                    {item.badge}
+                  </span>
+                  <h3 className="font-heading mt-3 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                    {item.titulo}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    {item.descricao}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB]">
                   Explorar seleção
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  <ArrowRight
+                    className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </span>
               </Link>
             ))}
@@ -353,405 +430,365 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* BANDA 3: ÍNDICE COMPARATIVO DOS RANKINGS (Assimetria + Direção C) */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#111111] pb-4">
+      {/* 4. RANKINGS E RECOMENDAÇÕES EM DESTAQUE */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="rubric text-[#A63429]">Curadoria principal</span>
-            <h2 className="font-editorial mt-1 text-3xl font-medium tracking-tight text-[#111111] sm:text-4xl">
-              Rankings e matrizes publicadas
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEFCE8] px-3 py-1 text-xs font-bold text-[#854D0E]">
+              <Award className="size-3.5" aria-hidden="true" />
+              Mais acessados
+            </span>
+            <h2 className="font-heading mt-2 text-2xl font-extrabold tracking-tight text-[#1F2937] sm:text-3xl">
+              Rankings e produtos recomendados
             </h2>
           </div>
           <Link
             href="/rankings"
-            className="font-mono-tech inline-flex min-h-[40px] items-center gap-1.5 text-xs uppercase tracking-[0.08em] text-[#111111] hover:text-[#A63429]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline underline-offset-4"
           >
-            Filtrar todos ({rankingsPublicados.length})
-            <ArrowRight className="size-3.5" aria-hidden="true" />
+            Ver todos os {rankingsPublicados.length} rankings
+            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
-          {/* Destaque lateral esquerdo (5 cols) */}
-          {segundoDestaque && (
-            <div className="lg:col-span-5 lg:border-r lg:border-[#D6D1C7] lg:pr-8">
-              <span className="rubric text-[#52504B]">
-                Em evidência · Top {segundoDestaque.itens.length}
-              </span>
-              <h3 className="font-editorial mt-2 text-3xl font-medium leading-tight text-[#111111]">
-                <Link
-                  href={`/${segundoDestaque.categoriaSlug}/${segundoDestaque.slug}`}
-                  className="hover:text-[#A63429]"
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {(rankingsDestaque.length > 0 ? rankingsDestaque : rankingsPublicados)
+            .slice(0, 6)
+            .map((rank, index) => {
+              const topItem = [...rank.itens].sort(
+                (a, b) => a.posicao - b.posicao
+              )[0]
+              const topProd = topItem
+                ? getProdutoById(topItem.produtoId)
+                : undefined
+
+              return (
+                <article
+                  key={rank.id}
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB]/60 hover:shadow-md"
                 >
-                  {segundoDestaque.titulo}
-                </Link>
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#3A3936]">
-                {segundoDestaque.subtitulo}
-              </p>
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          index === 0
+                            ? "bg-[#FACC15] text-[#1F2937]"
+                            : "bg-[#EFF6FF] text-[#1D4ED8]"
+                        }`}
+                      >
+                        Top {rank.itens.length}
+                      </span>
+                      <span className="text-xs font-medium text-slate-500">
+                        {rank.itens.length} modelos comparados
+                      </span>
+                    </div>
 
-              {segundoTopProduto && (
-                <div className="mt-5 border border-[#D6D1C7] bg-white p-4">
-                  <div className="rubric text-[#A63429]">
-                    #01 na matriz · {segundoTopItem?.seloPerfil}
-                  </div>
-                  <div className="font-editorial mt-1 text-xl font-medium text-[#111111]">
-                    {segundoTopProduto.nome}
-                  </div>
-                  <div className="font-mono-tech mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#52504B]">
-                    {segundoTopProduto.destaquesCurtos.map((d) => (
-                      <span key={d}>{d}</span>
-                    ))}
-                  </div>
-                </div>
-              )}
+                    <h3 className="font-heading mt-3 text-lg font-bold leading-snug text-[#1F2937]">
+                      <Link
+                        href={`/${rank.categoriaSlug}/${rank.slug}`}
+                        className="transition-colors hover:text-[#2563EB]"
+                      >
+                        {rank.titulo}
+                      </Link>
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-sm text-slate-600">
+                      {rank.subtitulo}
+                    </p>
 
-              <Link
-                href={`/${segundoDestaque.categoriaSlug}/${segundoDestaque.slug}`}
-                className="font-mono-tech mt-5 inline-flex min-h-[44px] items-center gap-2 text-xs font-medium uppercase tracking-[0.08em] text-[#111111] underline underline-offset-4 hover:text-[#A63429]"
-              >
-                Abrir comparativo completo
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          )}
+                    {topProd && (
+                      <div className="mt-4 rounded-xl border border-slate-100 bg-[#F8FAFC] p-3">
+                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#15803D]">
+                          <CheckCircle2 className="size-3.5" aria-hidden="true" />
+                          <span>#1 na seleção · {topItem?.seloPerfil}</span>
+                        </div>
+                        <div className="mt-1 text-sm font-bold text-[#1F2937]">
+                          {topProd.nome}
+                        </div>
+                        <div className="mt-1 flex flex-wrap gap-1.5">
+                          {topProd.destaquesCurtos.slice(0, 2).map((d) => (
+                            <span
+                              key={d}
+                              className="rounded-md bg-white px-2 py-0.5 text-[11px] text-slate-600 ring-1 ring-slate-200/80"
+                            >
+                              {d}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
 
-          {/* Lista tabular escaneável à direita (7 cols) */}
-          <div className="lg:col-span-7 lg:pl-8">
-            <div className="hidden grid-cols-[1fr_auto_auto] gap-4 border-b border-[#D6D1C7] pb-2 sm:grid">
-              <span className="rubric text-[#52504B]">Ranking & #1 atual</span>
-              <span className="rubric text-[#52504B]">Modelos</span>
-              <span className="rubric text-[#52504B]">Acesso</span>
-            </div>
-            <ul className="divide-y divide-[#D6D1C7]">
-              {rankingsPublicados.map((rank) => {
-                const topItem = [...rank.itens].sort(
-                  (a, b) => a.posicao - b.posicao
-                )[0]
-                const topProd = topItem
-                  ? getProdutoById(topItem.produtoId)
-                  : undefined
-                return (
-                  <li key={rank.id}>
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
                     <Link
                       href={`/${rank.categoriaSlug}/${rank.slug}`}
-                      className="group grid grid-cols-1 items-center gap-2 py-4 transition-colors hover:bg-white/70 sm:grid-cols-[1fr_auto_auto] sm:gap-4 sm:px-2"
+                      className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
                     >
-                      <div className="min-w-0">
-                        <div className="font-editorial text-lg font-medium leading-snug text-[#111111] group-hover:text-[#A63429]">
-                          {rank.titulo}
-                        </div>
-                        {topProd && (
-                          <div className="mt-0.5 text-xs text-[#52504B]">
-                            <span className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-[#A63429]">
-                              #1
-                            </span>{" "}
-                            {topProd.nome}
-                          </div>
-                        )}
-                      </div>
-                      <span className="font-mono-tech tabular-nums text-xs text-[#52504B]">
-                        {rank.itens.length} modelos
-                      </span>
-                      <span className="font-mono-tech inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#111111] group-hover:text-[#A63429]">
-                        Comparar
-                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                      </span>
+                      Ver ranking completo
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
                     </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
+                  </div>
+                </article>
+              )
+            })}
         </div>
 
         <AdBanner slotKey="home_mid" />
       </section>
 
-      {/* BANDA 4: COMPARAÇÕES A vs B & GUIAS DE COMPRA */}
-      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-0">
-          {/* Esquerda (7 cols): Comparativos diretos A × B */}
-          <div className="lg:col-span-7 lg:pr-10">
-            <div className="flex items-end justify-between border-b-2 border-[#111111] pb-3">
-              <div>
-                <span className="rubric text-[#A63429]">
-                  Decisões frente a frente
-                </span>
-                <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
-                  Comparações A vs B
-                </h2>
-              </div>
-              <Link
-                href="/comparativos"
-                className="font-mono-tech text-xs uppercase tracking-[0.08em] text-[#52504B] hover:text-[#111111]"
-              >
-                Ver todos →
-              </Link>
-            </div>
-
-            <div className="divide-y divide-[#D6D1C7]">
-              {comparativos.map((comp) => (
-                <article key={comp.slug} className="py-6">
-                  <div className="font-mono-tech flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.08em]">
-                    <span className="text-[#111111]">{comp.opcaoANome}</span>
-                    <span className="text-[#A63429]">×</span>
-                    <span className="text-[#111111]">{comp.opcaoBNome}</span>
-                  </div>
-                  <h3 className="font-editorial mt-2 text-2xl font-medium leading-snug text-[#111111]">
-                    <Link
-                      href={`/comparativos/${comp.slug}`}
-                      className="hover:text-[#A63429]"
-                    >
-                      {comp.titulo}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#52504B]">
-                    {comp.resumo}
-                  </p>
-                  <Link
-                    href={`/comparativos/${comp.slug}`}
-                    className="font-mono-tech mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#A63429] hover:underline underline-offset-4"
-                  >
-                    Ver matriz e veredito
-                    <ArrowRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          {/* Direita (5 cols): Guias de compra */}
-          <div className="lg:col-span-5 lg:border-l lg:border-[#D6D1C7] lg:pl-10">
-            <div className="flex items-end justify-between border-b-2 border-[#111111] pb-3">
-              <div>
-                <span className="rubric text-[#52504B]">Leitura prática</span>
-                <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
-                  Guias de compra
-                </h2>
-              </div>
-              <Link
-                href="/guias"
-                className="font-mono-tech text-xs uppercase tracking-[0.08em] text-[#52504B] hover:text-[#111111]"
-              >
-                Ver todos →
-              </Link>
-            </div>
-
-            <div className="divide-y divide-[#D6D1C7]">
-              {guias.map((guia) => (
-                <article key={guia.slug} className="py-4">
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B] tabular-nums">
-                    Leitura · {guia.tempoLeituraMin} min
-                  </div>
-                  <h3 className="font-editorial mt-1 text-xl font-medium leading-snug text-[#111111]">
-                    <Link
-                      href={`/guias/${guia.slug}`}
-                      className="hover:text-[#A63429]"
-                    >
-                      {guia.titulo}
-                    </Link>
-                  </h3>
-                  <p className="mt-1 line-clamp-2 text-sm text-[#52504B]">
-                    {guia.resumo}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* BANDA 4.5: ÍNDICE DE FORMATOS EDITORIAIS ESPECIALIZADOS */}
-      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
-        <div className="border-t-2 border-[#111111] pt-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 pb-4">
+      {/* 5. COMPARAÇÕES POPULARES (A vs B & MÚLTIPLAS) */}
+      <section className="border-y border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="rubric text-[#A63429]">
-                Leitura sob medida para sua dúvida
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F0FDF4] px-3 py-1 text-xs font-bold text-[#15803D]">
+                <Scale className="size-3.5" aria-hidden="true" />
+                Lado a lado
               </span>
-              <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
-                Outros formatos do acervo
+              <h2 className="font-heading mt-2 text-2xl font-extrabold tracking-tight text-[#1F2937] sm:text-3xl">
+                Comparações populares
               </h2>
             </div>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#52504B]">
-              10 formatos editoriais ativos
-            </span>
+            <div className="flex flex-wrap gap-4 text-sm font-semibold">
+              <Link
+                href="/comparativos"
+                className="text-[#2563EB] hover:underline underline-offset-4"
+              >
+                Todos A vs B →
+              </Link>
+              <Link
+                href="/comparar"
+                className="text-[#15803D] hover:underline underline-offset-4"
+              >
+                Comparações múltiplas →
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-[#D6D1C7] border-y border-[#D6D1C7] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
-            {FORMATOS_ESPECIAIS_HOME.map((item, idx) => (
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {comparativos.slice(0, 2).map((comp) => (
               <Link
-                key={item.href}
-                href={item.href}
-                className={`group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-[#F7F5F0] ${
-                  idx % 2 === 1 ? "sm:border-l sm:border-[#D6D1C7]" : ""
-                } ${
-                  idx % 3 !== 0 ? "lg:border-l lg:border-[#D6D1C7]" : "lg:border-l-0"
-                } ${
-                  idx >= 2 ? "sm:border-t sm:border-[#D6D1C7]" : ""
-                } ${
-                  idx >= 3 ? "lg:border-t lg:border-[#D6D1C7]" : "lg:border-t-0"
-                }`}
+                key={comp.slug}
+                href={`/comparativos/${comp.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 transition-all hover:border-[#2563EB] hover:bg-white hover:shadow-md"
               >
                 <div>
-                  <div className="font-editorial text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
-                    {item.rotulo}
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                    <span className="rounded-lg bg-white px-2.5 py-1 text-[#1F2937] ring-1 ring-slate-200">
+                      {comp.opcaoANome}
+                    </span>
+                    <span className="rounded-full bg-[#2563EB] px-2 py-0.5 text-[10px] text-white">
+                      VS
+                    </span>
+                    <span className="rounded-lg bg-white px-2.5 py-1 text-[#1F2937] ring-1 ring-slate-200">
+                      {comp.opcaoBNome}
+                    </span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#52504B]">
-                    {item.descricao}
-                  </p>
+                  <h3 className="font-heading mt-3 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                    {comp.titulo}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-slate-600">{comp.resumo}</p>
                 </div>
-                <ArrowUpRight
-                  className="size-4 shrink-0 text-[#52504B] group-hover:text-[#A63429]"
-                  aria-hidden="true"
-                />
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB]">
+                  Ver diferenças e veredito
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+
+            {comparacoesMultiplas.slice(0, 2).map((comp) => (
+              <Link
+                key={comp.slug}
+                href={`/comparar/${comp.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 transition-all hover:border-[#16A34A] hover:bg-white hover:shadow-md"
+              >
+                <div>
+                  <span className="inline-flex rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
+                    {comp.produtoIds.length} modelos lado a lado
+                  </span>
+                  <h3 className="font-heading mt-3 text-lg font-bold text-[#1F2937] group-hover:text-[#15803D]">
+                    {comp.titulo}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-slate-600">{comp.resumo}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D]">
+                  Abrir matriz interativa
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* BANDA 5: DIRETÓRIO EDITORIAL POR CATEGORIA (Branco limpo, filetes) */}
-      <section className="border-y border-[#D6D1C7] bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#111111] pb-4">
+      {/* 6. ORÇAMENTO, KITS E GUIAS DE COMPRA */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Esquerda: Por Orçamento & Kits */}
+          <div className="space-y-6 lg:col-span-6">
             <div>
-              <span className="rubric text-[#52504B]">Acervo organizado</span>
-              <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
-                Explorar por categoria
-              </h2>
+              <div className="flex items-center justify-between">
+                <h2 className="font-heading flex items-center gap-2 text-2xl font-extrabold text-[#1F2937]">
+                  <Wallet className="size-5 text-[#16A34A]" aria-hidden="true" />
+                  Escolha por orçamento
+                </h2>
+                <Link
+                  href="/orcamento"
+                  className="text-xs font-semibold text-[#2563EB] hover:underline"
+                >
+                  Ver todos →
+                </Link>
+              </div>
+              <div className="mt-4 space-y-3">
+                {orcamentos.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/orcamento/${item.slug}`}
+                    className="group block rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs transition-all hover:border-[#16A34A] hover:shadow-md"
+                  >
+                    <div className="text-xs font-bold text-[#15803D]">
+                      {item.patamares.length} faixas comparadas · Sem preços inventados
+                    </div>
+                    <div className="font-heading mt-1 text-base font-bold text-[#1F2937] group-hover:text-[#15803D]">
+                      {item.titulo}
+                    </div>
+                    <p className="mt-1 text-xs text-slate-600">{item.resumo}</p>
+                  </Link>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/departamentos"
-                className="font-mono-tech text-xs uppercase tracking-[0.08em] text-[#A63429] hover:underline underline-offset-4"
-              >
-                Departamentos (13 modelados) →
-              </Link>
-              <Link
-                href="/categorias"
-                className="font-mono-tech text-xs uppercase tracking-[0.08em] text-[#111111] hover:text-[#A63429]"
-              >
-                Diretório completo →
-              </Link>
+
+            <div>
+              <div className="flex items-center justify-between">
+                <h2 className="font-heading flex items-center gap-2 text-2xl font-extrabold text-[#1F2937]">
+                  <Gift className="size-5 text-[#C2410C]" aria-hidden="true" />
+                  Kits, presentes e datas
+                </h2>
+                <Link
+                  href="/selecoes"
+                  className="text-xs font-semibold text-[#2563EB] hover:underline"
+                >
+                  Ver todos →
+                </Link>
+              </div>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {selecoes.slice(0, 4).map((sel) => (
+                  <Link
+                    key={sel.slug}
+                    href={`/selecoes/${sel.slug}`}
+                    className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs transition-all hover:border-[#F97360] hover:shadow-md"
+                  >
+                    <span className="inline-flex rounded-full bg-[#FFF1EE] px-2 py-0.5 text-[11px] font-bold text-[#C2410C]">
+                      {sel.sazonalidade}
+                    </span>
+                    <div className="font-heading mt-2 text-sm font-bold text-[#1F2937] group-hover:text-[#C2410C]">
+                      {sel.titulo}
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-[#D6D1C7] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
-            {categorias.map((cat, idx) => {
-              const catRankings = getRankingsPorCategoria(cat.slug)
-              const principal = catRankings[0]
-              const totalConteudos =
-                catRankings.length +
-                getGuiasPorCategoria(cat.slug).length +
-                getComparativosPorCategoria(cat.slug).length
-
-              return (
-                <div
-                  key={cat.slug}
-                  className={`flex flex-col justify-between py-6 sm:p-5 ${
-                    idx % 2 === 1 ? "sm:border-l sm:border-[#D6D1C7]" : ""
-                  } ${
-                    idx % 4 !== 0
-                      ? "lg:border-l lg:border-[#D6D1C7]"
-                      : "lg:border-l-0"
-                  } ${
-                    idx >= 2 ? "sm:border-t sm:border-[#D6D1C7]" : ""
-                  } ${
-                    idx >= 4
-                      ? "lg:border-t lg:border-[#D6D1C7]"
-                      : "lg:border-t-0"
-                  }`}
+          {/* Direita: Guias práticos */}
+          <div className="lg:col-span-6">
+            <div className="flex items-center justify-between">
+              <h2 className="font-heading flex items-center gap-2 text-2xl font-extrabold text-[#1F2937]">
+                <BookOpen className="size-5 text-[#2563EB]" aria-hidden="true" />
+                Guias rápidos de compra
+              </h2>
+              <Link
+                href="/guias"
+                className="text-xs font-semibold text-[#2563EB] hover:underline"
+              >
+                Todos os guias →
+              </Link>
+            </div>
+            <div className="mt-4 space-y-3">
+              {guias.slice(0, 5).map((guia) => (
+                <Link
+                  key={guia.slug}
+                  href={`/guias/${guia.slug}`}
+                  className="group flex items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
                 >
-                  <div>
-                    <div className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B] tabular-nums">
-                      {totalConteudos} conteúdos
-                    </div>
-                    <h3 className="font-editorial mt-2 text-2xl font-medium text-[#111111]">
-                      <Link
-                        href={`/${cat.slug}`}
-                        className="hover:text-[#A63429]"
-                      >
-                        {cat.nome}
-                      </Link>
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-bold text-[#2563EB]">
+                      Leitura rápida · {guia.tempoLeituraMin} min
+                    </span>
+                    <h3 className="font-heading mt-1 text-base font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                      {guia.titulo}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#52504B]">
-                      {cat.descricaoCurta}
+                    <p className="mt-1 line-clamp-2 text-xs text-slate-600">
+                      {guia.resumo}
                     </p>
                   </div>
-
-                  {principal && (
-                    <Link
-                      href={`/${principal.categoriaSlug}/${principal.slug}`}
-                      className="mt-4 border-t border-[#EDEAE2] pt-3 text-xs font-medium text-[#111111] hover:text-[#A63429]"
-                    >
-                      {principal.titulo} →
-                    </Link>
-                  )}
-                </div>
-              )
-            })}
+                  <ArrowRight
+                    className="mt-1 size-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]"
+                    aria-hidden="true"
+                  />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
+
+        <AdBanner slotKey="home_feed" />
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <AdBanner slotKey="home_feed" />
-      </div>
-
-      {/* BANDA 6: MANIFESTO EDITORIAL (Tinta Profunda #141413) */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="border-t-2 border-[#A63429] bg-[#141413] px-6 py-10 text-[#F7F5F0] sm:px-10 sm:py-12">
-          <span className="rubric text-[#E6887D]">
-            Compromisso editorial e transparência
-          </span>
-          <h2 className="font-editorial mt-2 max-w-3xl text-3xl font-medium leading-tight sm:text-4xl">
-            Curadoria que trata especificações como fato —{" "}
-            <span className="italic text-[#D6D1C7]">
-              nunca como vitrine de promessas.
+      {/* 7. TRANSPARÊNCIA EM LINGUAGEM SIMPLES */}
+      <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+        <div className="rounded-3xl border border-blue-200 bg-[#EFF6FF] p-6 sm:p-10">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#1D4ED8] shadow-2xs">
+              <ShieldCheck className="size-3.5" aria-hidden="true" />
+              Transparência de verdade
             </span>
-          </h2>
-          <div className="mt-8 grid grid-cols-1 gap-8 border-t border-white/15 pt-8 text-sm leading-relaxed text-[#C9C4BA] md:grid-cols-3">
-            <div>
-              <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] text-[#F7F5F0]">
-                01 · Sem testes fictícios
+            <h2 className="font-heading mt-3 text-2xl font-extrabold text-[#1F2937] sm:text-3xl">
+              Como o Crivo Certo ajuda você a escolher melhor
+            </h2>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="rounded-2xl border border-blue-100 bg-white p-5">
+              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
+                <CheckCircle2 className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="font-heading mt-3 text-base font-bold text-[#1F2937]">
+                Dados reais dos fabricantes
               </h3>
-              <p className="mt-2">
-                Não afirmamos testar em laboratório produtos que não foram
-                avaliados fisicamente. Comparamos fichas oficiais, manuais,
-                compatibilidade e critérios práticos de uso.
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Comparamos manuais e fichas oficiais sem inventar testes físicos
+                ou avaliações falsas. Você vê o que cada modelo entrega na prática.
               </p>
             </div>
-            <div>
-              <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] text-[#F7F5F0]">
-                02 · Sem preços ou estrelas falsas
+
+            <div className="rounded-2xl border border-blue-100 bg-white p-5">
+              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#F0FDF4] text-[#15803D]">
+                <Store className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="font-heading mt-3 text-base font-bold text-[#1F2937]">
+                Preço real direto na loja
               </h3>
-              <p className="mt-2">
-                Valores e estoques variam a cada hora. Direcionamos você para
-                conferir o preço real diretamente no Mercado Livre, Shopee e
-                Amazon.
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Como preços mudam toda hora, levamos você direto para conferir o
+                valor atualizado no Mercado Livre, Shopee, Amazon e Magalu.
               </p>
             </div>
-            <div>
-              <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] text-[#F7F5F0]">
-                03 · Monetização transparente
+
+            <div className="rounded-2xl border border-blue-100 bg-white p-5">
+              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#FEFCE8] text-[#854D0E]">
+                <ShieldCheck className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="font-heading mt-3 text-base font-bold text-[#1F2937]">
+                Gratuito e transparente
               </h3>
-              <p className="mt-2">
-                Comissões de afiliados e Google AdSense (quando habilitado)
-                sustentam o portal sem custo extra. Leia nossa{" "}
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Ganhamos uma pequena comissão quando você compra pelos links
+                parceiros, sem pagar nada a mais.{" "}
                 <Link
                   href="/politica-editorial"
-                  className="text-[#F7F5F0] underline underline-offset-4 hover:text-[#E6887D]"
+                  className="font-semibold text-[#2563EB] hover:underline"
                 >
-                  Política Editorial
-                </Link>{" "}
-                e{" "}
-                <Link
-                  href="/divulgacao-de-afiliados"
-                  className="text-[#F7F5F0] underline underline-offset-4 hover:text-[#E6887D]"
-                >
-                  Divulgação de Afiliados
+                  Saiba como funciona
                 </Link>
                 .
               </p>

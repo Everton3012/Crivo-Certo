@@ -1,7 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  ListChecks,
+  Scale,
+} from "lucide-react"
 import { AdBanner } from "@/components/ads/AdBanner"
 import { AdInFeed } from "@/components/ads/AdInFeed"
 import { AffiliateButton } from "@/components/affiliates/AffiliateButton"
@@ -112,7 +119,7 @@ export default async function RankingPage({
     .filter((r) => r !== undefined)
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <JsonLd
         data={buildArticleJsonLd({
@@ -128,57 +135,54 @@ export default async function RankingPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      {/* CABEÇALHO EDITORIAL DO CADERNO */}
-      <header className="space-y-5">
-        <div className="font-mono-tech flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.08em] text-[#52504B]">
+      {/* CABEÇALHO DO RANKING */}
+      <header className="space-y-4">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           <Link
             href={`/${ranking.categoriaSlug}`}
-            className="font-semibold text-[#A63429] hover:underline underline-offset-4"
+            className="inline-flex rounded-full bg-[#EFF6FF] px-3 py-1 font-bold text-[#1D4ED8] hover:bg-[#DBEAFE]"
           >
             {categoria?.nome ?? ranking.categoriaSlug}
           </Link>
-          <span aria-hidden="true">/</span>
-          <span>
+          <span className="inline-flex rounded-full bg-[#FEFCE8] px-3 py-1 font-bold text-[#854D0E]">
             {isCompactTop5
-              ? `Seleção enxuta · ${itens.length} modelos`
+              ? `Seleção direta · Top ${itens.length}`
               : `Ranking completo · Top ${itens.length}`}
           </span>
-          <span aria-hidden="true">/</span>
-          <span className="tabular-nums">
+          <span className="text-slate-500 tabular-nums">
             Atualizado em {formatarDataPtBr(ranking.atualizadoEm)}
           </span>
         </div>
 
-        <h1 className="font-editorial text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-[#111111] sm:text-5xl">
+        <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
           {ranking.titulo}
         </h1>
 
-        <p className="max-w-3xl text-base leading-[1.7] text-[#3A3936] sm:text-lg">
+        <p className="max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
           {ranking.subtitulo}
         </p>
 
         <AffiliateDisclosureBanner />
       </header>
 
-      {/* ===================================================================== */}
-      {/* ABERTURA DISTINTA: TOP 5 (ÍNDICE COMPLETO) vs. TOP 10 (VEREDITO TOP 3) */}
-      {/* ===================================================================== */}
+      {/* ABERTURA DISTINTA: TOP 5 (LISTA RÁPIDA) vs. TOP 10 (DESTAQUE TOP 3) */}
       {isCompactTop5 ? (
         <section
           id="resumo"
-          className="mt-10 scroll-mt-24"
+          className="mt-8 scroll-mt-32"
           aria-label="Panorama rápido dos modelos selecionados"
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#111111] pb-2.5">
-            <h2 className="rubric font-semibold text-[#111111]">
-              Panorama imediato · Todos os {itens.length} selecionados
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-heading flex items-center gap-2 text-lg font-bold text-[#1F2937]">
+              <Award className="size-5 text-[#2563EB]" aria-hidden="true" />
+              Resumo rápido · Todos os {itens.length} selecionados
             </h2>
-            <span className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-[#52504B]">
-              Decisão rápida por perfil
+            <span className="text-xs font-medium text-slate-500">
+              Escolha direta por perfil de uso
             </span>
           </div>
 
-          <ol className="divide-y divide-[#D6D1C7] border-b border-[#D6D1C7] bg-white">
+          <ol className="space-y-3">
             {itens.map((entry) => {
               const ofertasAtivas = entry.produto.ofertas.filter(
                 (o) => o.statusLink !== "inativo"
@@ -190,51 +194,66 @@ export default async function RankingPage({
               return (
                 <li
                   key={entry.produto.id}
-                  className="grid grid-cols-1 items-center gap-3 px-4 py-4 md:grid-cols-[44px_1fr_auto_auto]"
+                  className={`flex flex-col justify-between gap-4 rounded-2xl border bg-white p-4 shadow-2xs sm:flex-row sm:items-center ${
+                    entry.posicao === 1
+                      ? "border-[#2563EB] ring-1 ring-[#2563EB]/20"
+                      : "border-slate-200"
+                  }`}
                 >
-                  <span
-                    className={`font-editorial tabular-nums text-2xl leading-none ${
-                      entry.posicao === 1 ? "text-[#A63429]" : "text-[#8D877C]"
-                    }`}
-                  >
-                    {String(entry.posicao).padStart(2, "0")}
-                  </span>
-
-                  <div className="min-w-0">
-                    <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.1em] text-[#A63429]">
-                      {entry.seloPerfil}
+                  <div className="flex items-start gap-3.5">
+                    <span
+                      className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold tabular-nums ${
+                        entry.posicao === 1
+                          ? "bg-[#FACC15] text-[#1F2937]"
+                          : "bg-[#EFF6FF] text-[#1D4ED8]"
+                      }`}
+                    >
+                      #{entry.posicao}
                     </span>
-                    <div className="font-editorial text-xl font-medium leading-snug text-[#111111]">
-                      <Link
-                        href={`#produto-${entry.produto.id}`}
-                        className="hover:text-[#A63429]"
-                      >
-                        {entry.produto.nome}
-                      </Link>
-                    </div>
-                    <div className="font-mono-tech mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-[#52504B] tabular-nums">
-                      {entry.produto.destaquesCurtos.map((d) => (
-                        <span key={d}>{d}</span>
-                      ))}
+
+                    <div className="min-w-0">
+                      <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                        {entry.seloPerfil}
+                      </span>
+                      <div className="font-heading mt-1 text-base font-bold leading-snug text-[#1F2937]">
+                        <Link
+                          href={`#produto-${entry.produto.id}`}
+                          className="hover:text-[#2563EB]"
+                        >
+                          {entry.produto.nome}
+                        </Link>
+                      </div>
+                      <div className="mt-1 flex flex-wrap gap-1.5 text-xs text-slate-500">
+                        {entry.produto.destaquesCurtos.map((d) => (
+                          <span
+                            key={d}
+                            className="rounded-md bg-[#F8FAFC] px-2 py-0.5 ring-1 ring-slate-200/70"
+                          >
+                            {d}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
-                  <Link
-                    href={`#produto-${entry.produto.id}`}
-                    className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#52504B] hover:text-[#111111] hover:underline underline-offset-4"
-                  >
-                    Ver ficha ↓
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+                    <Link
+                      href={`#produto-${entry.produto.id}`}
+                      className="inline-flex min-h-[40px] items-center rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700 hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                    >
+                      Ver ficha ↓
+                    </Link>
 
-                  {linkPrincipal && (
-                    <AffiliateButton
-                      oferta={linkPrincipal}
-                      produtoId={entry.produto.id}
-                      produtoNome={entry.produto.nome}
-                      contexto={`${ranking.slug}-top5-indice`}
-                      compact
-                    />
-                  )}
+                    {linkPrincipal && (
+                      <AffiliateButton
+                        oferta={linkPrincipal}
+                        produtoId={entry.produto.id}
+                        produtoNome={entry.produto.nome}
+                        contexto={`${ranking.slug}-top5-indice`}
+                        compact
+                      />
+                    )}
+                  </div>
                 </li>
               )
             })}
@@ -243,19 +262,20 @@ export default async function RankingPage({
       ) : (
         <section
           id="resumo"
-          className="mt-10 scroll-mt-24"
+          className="mt-8 scroll-mt-32"
           aria-label="Resumo das principais recomendações"
         >
-          <div className="flex items-baseline justify-between border-b-2 border-[#111111] pb-2.5">
-            <h2 className="rubric font-semibold text-[#111111]">
-              Resumo das 3 escolhas principais
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-heading flex items-center gap-2 text-lg font-bold text-[#1F2937]">
+              <Award className="size-5 text-[#2563EB]" aria-hidden="true" />
+              Top 3 escolhas em destaque
             </h2>
-            <span className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-[#52504B]">
-              Atalho acima da dobra
+            <span className="text-xs font-medium text-slate-500">
+              Atalho rápido antes da lista completa
             </span>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-[#D6D1C7] border-b border-[#D6D1C7] bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {top3.map((entry) => {
               const ofertasAtivas = entry.produto.ofertas.filter(
                 (o) => o.statusLink !== "inativo"
@@ -268,39 +288,47 @@ export default async function RankingPage({
               return (
                 <div
                   key={entry.produto.id}
-                  className={`flex flex-col justify-between p-5 ${
-                    entry.posicao === 1 ? "border-t-2 border-t-[#A63429] md:border-t-[3px]" : ""
+                  className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-2xs ${
+                    entry.posicao === 1
+                      ? "border-[#2563EB] ring-1 ring-[#2563EB]/20"
+                      : "border-slate-200"
                   }`}
                 >
                   <div>
-                    <div className="flex items-baseline justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`font-editorial tabular-nums text-3xl leading-none ${
+                        className={`inline-flex rounded-xl px-2.5 py-1 text-xs font-extrabold tabular-nums ${
                           entry.posicao === 1
-                            ? "text-[#A63429]"
-                            : "text-[#111111]"
+                            ? "bg-[#FACC15] text-[#1F2937]"
+                            : "bg-[#EFF6FF] text-[#1D4ED8]"
                         }`}
                       >
-                        0{entry.posicao}
+                        #{entry.posicao}
                       </span>
-                      <span className="font-mono-tech truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[#52504B]">
+                      <span className="truncate rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
                         {entry.seloPerfil}
                       </span>
                     </div>
 
-                    <h3 className="font-editorial mt-3 text-xl font-medium leading-snug text-[#111111]">
+                    <h3 className="font-heading mt-3 text-lg font-bold leading-snug text-[#1F2937]">
                       {entry.produto.nome}
                     </h3>
 
-                    <ul className="font-mono-tech mt-3 space-y-1 text-[11px] text-[#52504B] tabular-nums">
+                    <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
                       {entry.produto.destaquesCurtos.map((d) => (
-                        <li key={d}>— {d}</li>
+                        <li key={d} className="flex items-center gap-1.5">
+                          <CheckCircle2
+                            className="size-3.5 shrink-0 text-[#16A34A]"
+                            aria-hidden="true"
+                          />
+                          <span>{d}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
 
                   <div className="mt-5 flex flex-col gap-2">
-                    {linksDestaque.map((oferta) => (
+                    {linksDestaque.map((oferta, oIdx) => (
                       <AffiliateButton
                         key={oferta.lojaId}
                         oferta={oferta}
@@ -308,11 +336,12 @@ export default async function RankingPage({
                         produtoNome={entry.produto.nome}
                         contexto={`${ranking.slug}-resumo`}
                         compact
+                        emphasis={oIdx === 0 ? "primary" : "secondary"}
                       />
                     ))}
                     <Link
                       href={`#produto-${entry.produto.id}`}
-                      className="font-mono-tech inline-flex min-h-[36px] items-center justify-center text-[11px] uppercase tracking-[0.08em] text-[#52504B] hover:text-[#A63429] hover:underline underline-offset-4"
+                      className="inline-flex min-h-[36px] items-center justify-center text-xs font-bold text-[#2563EB] hover:underline underline-offset-4"
                     >
                       {totalLojas > 2
                         ? `Análise + todas as ${totalLojas} lojas ↓`
@@ -326,96 +355,84 @@ export default async function RankingPage({
         </section>
       )}
 
-      {/* NAVEGAÇÃO DE SEÇÕES EM FILETES */}
+      {/* ATALHOS DE SEÇÕES */}
       <nav
         aria-label="Seções deste ranking"
-        className="no-scrollbar mt-8 flex items-center gap-5 overflow-x-auto border-y border-[#D6D1C7] py-3 font-mono-tech text-[11px] uppercase tracking-[0.08em]"
+        className="no-scrollbar mt-7 flex items-center gap-2 overflow-x-auto pb-1"
       >
         {[
           { href: "#criterios", label: "Critérios" },
-          { href: "#comparativo", label: "Matriz comparativa" },
+          { href: "#comparativo", label: "Tabela comparativa" },
           { href: "#lista", label: `Análises (${itens.length})` },
           ...(guiaPrincipal
             ? [{ href: "#guia-rapido", label: "Guia rápido" }]
             : []),
-          { href: "#faq", label: "FAQ" },
+          { href: "#faq", label: "Dúvidas (FAQ)" },
           { href: "#conclusao", label: "Conclusão" },
         ].map((item) => (
           <a
             key={item.href}
             href={item.href}
-            className="inline-flex min-h-[36px] shrink-0 items-center text-[#52504B] transition-colors hover:text-[#A63429]"
+            className="inline-flex min-h-[38px] shrink-0 items-center rounded-full border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
           >
             {item.label}
           </a>
         ))}
       </nav>
 
-      {/* INTRODUÇÃO & CRITÉRIOS (Texto aberto sem caixa arredondada) */}
+      {/* INTRODUÇÃO & CRITÉRIOS */}
       <section
         id="criterios"
-        className={`mt-10 scroll-mt-24 ${
-          isCompactTop5
-            ? "border-y border-[#D6D1C7] bg-[#EDEAE2]/60 p-6"
-            : "grid grid-cols-1 gap-10 lg:grid-cols-12"
-        }`}
+        className="mt-8 scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-7"
       >
-        <div
-          className={
-            isCompactTop5
-              ? "max-w-[68ch] space-y-3 text-[15px] leading-[1.75] text-[#222220]"
-              : "space-y-3.5 text-[16px] leading-[1.75] text-[#222220] lg:col-span-7"
-          }
-        >
-          <span className="rubric text-[#A63429]">Contexto editorial</span>
-          {ranking.introducao.map((paragrafo) => (
-            <p key={paragrafo.slice(0, 32)}>{paragrafo}</p>
-          ))}
-        </div>
-
-        <div
-          className={
-            isCompactTop5
-              ? "mt-6 border-t border-[#D6D1C7] pt-5"
-              : "border-t border-[#D6D1C7] pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
-          }
-        >
-          <h2 className="rubric font-semibold text-[#111111]">
-            Critérios do crivo
-          </h2>
-          <ul
-            className={`mt-3 space-y-2 text-sm leading-relaxed text-[#222220] ${
-              isCompactTop5 ? "grid grid-cols-1 gap-2 sm:grid-cols-2 sm:space-y-0" : ""
-            }`}
-          >
-            {ranking.criteriosSelecao.map((criterio, idx) => (
-              <li key={criterio} className="flex items-start gap-2.5">
-                <span className="font-mono-tech text-[11px] font-semibold text-[#A63429] tabular-nums">
-                  0{idx + 1}
-                </span>
-                <span>{criterio}</span>
-              </li>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="space-y-3 text-sm leading-relaxed text-slate-700 sm:text-[15px] lg:col-span-7">
+            <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+              Como selecionamos
+            </span>
+            {ranking.introducao.map((paragrafo) => (
+              <p key={paragrafo.slice(0, 32)}>{paragrafo}</p>
             ))}
-          </ul>
+          </div>
 
-          <p className="mt-5 border-t border-[#D6D1C7] pt-3 text-xs leading-relaxed text-[#52504B]">
-            <strong className="text-[#111111]">Metodologia:</strong>{" "}
-            {ranking.notaMetodologia}
-          </p>
+          <div className="rounded-xl border border-slate-100 bg-[#F8FAFC] p-5 lg:col-span-5">
+            <h2 className="font-heading flex items-center gap-2 text-sm font-bold text-[#1F2937]">
+              <ListChecks className="size-4 text-[#16A34A]" aria-hidden="true" />
+              Critérios avaliados
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm text-slate-700">
+              {ranking.criteriosSelecao.map((criterio, idx) => (
+                <li key={criterio} className="flex items-start gap-2.5">
+                  <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[11px] font-bold text-[#1D4ED8] tabular-nums">
+                    {idx + 1}
+                  </span>
+                  <span>{criterio}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-4 border-t border-slate-200 pt-3 text-xs leading-relaxed text-slate-500">
+              <strong className="text-[#1F2937]">Metodologia:</strong>{" "}
+              {ranking.notaMetodologia}
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* MATRIZ COMPARATIVA INTERATIVA */}
-      <section id="comparativo" className="mt-12 scroll-mt-24">
+      {/* TABELA COMPARATIVA INTERATIVA */}
+      <section id="comparativo" className="mt-10 scroll-mt-32">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <span className="rubric text-[#A63429]">Dados lado a lado</span>
-            <h2 className="font-editorial mt-1 text-3xl font-medium tracking-tight text-[#111111]">
-              Matriz comparativa de especificações
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-xs font-bold text-[#15803D]">
+              <Scale className="size-3.5" aria-hidden="true" />
+              Compare lado a lado
+            </span>
+            <h2 className="font-heading mt-1.5 text-2xl font-extrabold tracking-tight text-[#1F2937]">
+              Tabela comparativa de especificações
             </h2>
           </div>
-          <p className="text-xs text-[#52504B]">
-            Use o filtro para isolar diferenças ou selecione até 4 finalistas.
+          <p className="text-xs text-slate-500">
+            Filtre apenas diferenças ou selecione até 4 modelos favoritos.
           </p>
         </div>
         <ComparisonTable colunas={ranking.colunasComparativo} itens={itens} />
@@ -423,16 +440,18 @@ export default async function RankingPage({
 
       <AdBanner slotKey="ranking_top" />
 
-      {/* ANÁLISES DETALHADAS DOS MODELOS */}
+      {/* ANÁLISES DETALHADAS */}
       <section
         id="lista"
-        className="mt-12 scroll-mt-24 space-y-12"
+        className="mt-10 scroll-mt-32 space-y-6"
         aria-label="Produtos selecionados"
       >
-        <div className="border-b border-[#D6D1C7] pb-3">
-          <span className="rubric text-[#52504B]">Dossiê individual</span>
-          <h2 className="font-editorial mt-1 text-3xl font-medium tracking-tight text-[#111111]">
-            Análise técnica dos {itens.length} modelos
+        <div>
+          <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+            Análise individual
+          </span>
+          <h2 className="font-heading mt-1.5 text-2xl font-extrabold tracking-tight text-[#1F2937]">
+            Os {itens.length} modelos em detalhes
           </h2>
         </div>
 
@@ -455,52 +474,61 @@ export default async function RankingPage({
       {guiaPrincipal && (
         <section
           id="guia-rapido"
-          className="mt-14 scroll-mt-24 border-y border-[#D6D1C7] bg-[#EDEAE2] p-6 sm:p-8"
+          className="mt-12 scroll-mt-32 rounded-2xl border border-blue-200 bg-[#EFF6FF]/70 p-6 sm:p-8"
         >
-          <span className="rubric text-[#A63429]">Leitura complementar</span>
-          <h2 className="font-editorial mt-1 text-2xl font-medium text-[#111111] sm:text-3xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+            <BookOpen className="size-3.5" aria-hidden="true" />
+            Guia prático
+          </span>
+          <h2 className="font-heading mt-3 text-2xl font-extrabold text-[#1F2937]">
             {guiaPrincipal.titulo}
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#3A3936]">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700">
             {guiaPrincipal.resumo}
           </p>
-          <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm text-[#222220] sm:grid-cols-2">
+          <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm text-slate-700 sm:grid-cols-2">
             {guiaPrincipal.checklist.map((item) => (
-              <li key={item} className="flex items-start gap-2">
-                <span aria-hidden="true" className="font-mono-tech text-[#A63429]">
-                  —
-                </span>
+              <li
+                key={item}
+                className="flex items-start gap-2 rounded-xl bg-white p-3 shadow-2xs"
+              >
+                <CheckCircle2
+                  aria-hidden="true"
+                  className="mt-0.5 size-4 shrink-0 text-[#16A34A]"
+                />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
           <Link
             href={`/guias/${guiaPrincipal.slug}`}
-            className="font-mono-tech mt-6 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium uppercase tracking-[0.08em] text-[#111111] underline underline-offset-4 hover:text-[#A63429]"
+            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#2563EB] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
           >
             Ler guia completo ({guiaPrincipal.tempoLeituraMin} min)
-            <ArrowRight className="size-3.5" aria-hidden="true" />
+            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </section>
       )}
 
       <AdBanner slotKey="ranking_bottom" />
 
-      {/* FAQ EM FILETES */}
-      <section id="faq" className="mt-14 scroll-mt-24">
+      {/* FAQ */}
+      <section id="faq" className="mt-12 scroll-mt-32">
         <FaqAccordion items={ranking.faq} />
       </section>
 
-      {/* CONCLUSÃO EDITORIAL */}
+      {/* CONCLUSÃO */}
       <section
         id="conclusao"
-        className="mt-14 scroll-mt-24 border-t-2 border-[#A63429] bg-white p-6 sm:p-8"
+        className="mt-12 scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8"
       >
-        <span className="rubric text-[#A63429]">Síntese final</span>
-        <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
+        <span className="inline-flex rounded-full bg-[#F0FDF4] px-3 py-1 text-xs font-bold text-[#15803D]">
+          Resumo final
+        </span>
+        <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
           Conclusão
         </h2>
-        <div className="mt-4 max-w-[65ch] space-y-3 text-[15px] leading-[1.75] text-[#222220]">
+        <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
           {ranking.conclusao.map((paragrafo) => (
             <p key={paragrafo.slice(0, 32)}>{paragrafo}</p>
           ))}
@@ -511,60 +539,69 @@ export default async function RankingPage({
       {(guiasRelacionados.length > 0 ||
         comparativosRelacionados.length > 0 ||
         rankingsRelacionados.length > 0) && (
-        <section className="mt-14 border-t-2 border-[#111111] pt-6">
-          <h2 className="rubric font-semibold text-[#111111]">
-            Continue pesquisando no mesmo cluster
+        <section className="mt-12">
+          <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+            Continue pesquisando
           </h2>
-          <div className="mt-5 grid grid-cols-1 divide-y divide-[#D6D1C7] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {guiasRelacionados.map((guia) => (
               <Link
                 key={guia.slug}
                 href={`/guias/${guia.slug}`}
-                className="group flex flex-col justify-between py-4 transition-colors hover:text-[#A63429] sm:pr-6"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
               >
                 <div>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
+                  <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
                     Guia de compra
                   </span>
-                  <div className="font-editorial mt-1 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                  <div className="font-heading mt-2 text-base font-bold text-[#1F2937] group-hover:text-[#2563EB]">
                     {guia.titulo}
                   </div>
                 </div>
-                <ArrowUpRight className="mt-3 size-4 text-[#52504B]" aria-hidden="true" />
+                <ArrowRight
+                  className="mt-3 size-4 text-slate-400 group-hover:text-[#2563EB]"
+                  aria-hidden="true"
+                />
               </Link>
             ))}
             {comparativosRelacionados.map((comp) => (
               <Link
                 key={comp.slug}
                 href={`/comparativos/${comp.slug}`}
-                className="group flex flex-col justify-between py-4 transition-colors hover:text-[#A63429] sm:pr-6"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#16A34A] hover:shadow-md"
               >
                 <div>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#A63429]">
-                    Comparativo A × B
+                  <span className="inline-flex rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
+                    Comparativo A vs B
                   </span>
-                  <div className="font-editorial mt-1 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                  <div className="font-heading mt-2 text-base font-bold text-[#1F2937] group-hover:text-[#15803D]">
                     {comp.titulo}
                   </div>
                 </div>
-                <ArrowUpRight className="mt-3 size-4 text-[#52504B]" aria-hidden="true" />
+                <ArrowRight
+                  className="mt-3 size-4 text-slate-400 group-hover:text-[#15803D]"
+                  aria-hidden="true"
+                />
               </Link>
             ))}
             {rankingsRelacionados.map((rel) => (
               <Link
                 key={rel.id}
                 href={`/${rel.categoriaSlug}/${rel.slug}`}
-                className="group flex flex-col justify-between py-4 transition-colors hover:text-[#A63429] sm:pr-6"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
               >
                 <div>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
+                  <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
                     Outro ranking
                   </span>
-                  <div className="font-editorial mt-1 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                  <div className="font-heading mt-2 text-base font-bold text-[#1F2937] group-hover:text-[#2563EB]">
                     {rel.titulo}
                   </div>
                 </div>
-                <ArrowUpRight className="mt-3 size-4 text-[#52504B]" aria-hidden="true" />
+                <ArrowRight
+                  className="mt-3 size-4 text-slate-400 group-hover:text-[#2563EB]"
+                  aria-hidden="true"
+                />
               </Link>
             ))}
           </div>

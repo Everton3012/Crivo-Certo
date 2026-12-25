@@ -43,6 +43,7 @@ try {
     "/comparar/air-fryers-cesto-mondial-electrolux-oster-philips",
     "/para",
     "/para/apartamento-pequeno-cozinha-e-limpeza",
+    "/para/top-3-essenciais-para-rotina-diaria",
     "/orcamento",
     "/orcamento/air-fryers-entrada-intermediaria-e-oven",
     "/alternativas",
@@ -51,6 +52,7 @@ try {
     "/analises/mondial-afn-50-bi-ficha-tecnica",
     "/selecoes",
     "/selecoes/volta-as-aulas-e-faculdade",
+    "/selecoes/presentes-uteis-para-casa-e-tecnologia",
     "/buscar?q=air+fryer",
     "/sobre",
     "/contato",
@@ -129,6 +131,7 @@ try {
   $routes404 = @(
     "/casa-e-cozinha/melhores-smartwatches-custo-beneficio",
     "/departamentos/automotivo",
+    "/departamentos/casa-decoracao-e-moveis",
     "/departamentos/slug-inexistente-404",
     "/comparar/slug-inexistente-404",
     "/para/slug-inexistente-404",

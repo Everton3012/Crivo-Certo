@@ -1,6 +1,7 @@
 import type {
   Departamento,
   FaixaMercado,
+  IntensidadeUso,
   JornadaNecessidade,
   NivelTecnico,
   PosicionamentoProduto,
@@ -18,11 +19,18 @@ export const RESERVED_DISCOVERY_PREFIXES = [
 ] as const
 
 export const FAIXA_MERCADO_LABELS: Record<FaixaMercado, string> = {
-  entrada: "Patamar de Entrada",
-  intermediario: "Patamar Intermediário",
+  entrada: "Econômico",
+  intermediario: "Acessível / Intermediário",
   intermediario_avancado: "Intermediário Avançado",
-  superior: "Patamar Superior",
-  luxo: "Patamar Luxo",
+  superior: "Alto investimento",
+  luxo: "Luxo",
+}
+
+export const INTENSIDADE_USO_LABELS: Record<IntensidadeUso, string> = {
+  ocasional: "Uso ocasional",
+  frequente: "Uso diário / frequente",
+  intensivo: "Uso intensivo",
+  profissional: "Uso profissional",
 }
 
 export const NIVEL_TECNICO_LABELS: Record<NivelTecnico, string> = {
@@ -46,7 +54,7 @@ export const POSICIONAMENTO_LABELS: Record<PosicionamentoProduto, string> = {
 }
 
 // =============================================================================
-// 13 DEPARTAMENTOS UNIVERSALMENTE MODELADOS (BRASIL)
+// 18 DEPARTAMENTOS UNIVERSALMENTE MODELADOS (BRASIL — 50 GRUPOS CONSOLIDADOS)
 // Apenas departamentos com status "ativo" geram páginas indexáveis e sitemap.
 // Departamentos "em_expansao" estão prontos na arquitetura para receber produtos
 // via data/ ou CSV/DB sem refatoração de código — nunca geram páginas vazias.
@@ -56,31 +64,27 @@ export const departamentos: Departamento[] = [
     slug: "tecnologia-e-eletronicos",
     nome: "Tecnologia e Eletrônicos",
     descricaoCurta:
-      "Smartphones, notebooks, áudio sem fio e dispositivos digitais comparados por fichas técnicas reais.",
+      "Smartphones, notebooks, áudio sem fio, computadores, monitores e acessórios digitais.",
     descricaoSeo:
-      "Hub de Tecnologia e Eletrônicos do Crivo Certo: compare smartphones 5G, notebooks para estudar, fones Bluetooth com ANC e eletrônicos por atributos objetivos.",
+      "Hub de Tecnologia e Eletrônicos do Crivo Certo: compare smartphones 5G, notebooks para estudar, fones Bluetooth com ANC e eletrônicos por fichas oficiais.",
     status: "ativo",
     ordem: 1,
     categoriasSlugs: ["celulares", "informatica", "tecnologia"],
     subcategoriasPlanejadas: [
-      "Smartphones",
-      "Notebooks",
-      "Áudio e Fones Bluetooth",
-      "Tablets",
-      "Computadores",
-      "Monitores",
-      "Impressoras",
-      "Redes e Wi-Fi",
-      "Armazenamento",
+      "Smartphones e Acessórios",
+      "Notebooks e Computadores",
+      "Áudio, Fones e Vídeo",
+      "Tablets e Leitores",
+      "Monitores e Impressoras",
+      "Roteadores, Redes e Armazenamento",
       "Smartwatches",
-      "Casa Inteligente",
     ],
   },
   {
     slug: "casa-e-cozinha",
     nome: "Casa e Cozinha",
     descricaoCurta:
-      "Eletroportáteis, cafeteiras, limpeza automatizada e equipamentos práticos para a rotina doméstica.",
+      "Eletroportáteis, cozinha, cafeteiras, eletrodomésticos, organização e limpeza prática.",
     descricaoSeo:
       "Hub de Casa e Cozinha: compare air fryers de cesto e Oven, cafeteiras, aspiradores robôs e eletrodomésticos por capacidade, potência e medidas reais.",
     status: "ativo",
@@ -90,20 +94,16 @@ export const departamentos: Departamento[] = [
       "Eletroportáteis de Cozinha",
       "Cafeteiras e Preparo de Café",
       "Limpeza e Aspiradores Robôs",
-      "Eletrodomésticos",
-      "Utensílios",
-      "Organização",
-      "Climatização",
-      "Iluminação",
-      "Móveis e Decoração",
-      "Cama, Mesa e Banho",
+      "Eletrodomésticos de Linha Branca",
+      "Utensílios e Panelas",
+      "Organização e Lavanderia",
     ],
   },
   {
     slug: "games-e-entretenimento",
     nome: "Games e Entretenimento",
     descricaoCurta:
-      "Periféricos competitivos — teclados mecânicos, mouses FPS e headsets — avaliados por sensores, peso e switches.",
+      "Teclados mecânicos, mouses FPS, headsets, consoles, controles e setup para streaming.",
     descricaoSeo:
       "Hub de Games e Entretenimento: compare teclados mecânicos ABNT2, mouses leves para FPS e headsets gamer por especificações técnicas verificáveis.",
     status: "ativo",
@@ -114,73 +114,71 @@ export const departamentos: Departamento[] = [
       "Mouses para FPS",
       "Headsets Gamer",
       "Consoles e Controles",
-      "Monitores Gamer",
-      "Cadeiras Gamer",
+      "Monitores e Cadeiras Gamer",
       "Streaming e Microfones",
     ],
   },
   {
-    slug: "escritorio-e-estudos",
-    nome: "Escritório e Estudos",
+    slug: "casa-decoracao-e-moveis",
+    nome: "Móveis, Decoração e Clima",
     descricaoCurta:
-      "Cadeiras ergonômicas, mesas, iluminação de bancada e equipamentos para produtividade e ergonomia.",
+      "Móveis, colchões, decoração, iluminação, cama/mesa/banho e climatização residencial.",
     descricaoSeo:
-      "Departamento em expansão dedicado a ergonomia, cadeiras, mesas reguláveis, papelaria e equipamentos para home office e estudos no Brasil.",
+      "Departamento em expansão para móveis, colchões, decoração, iluminação, cama, mesa, banho e climatização para casa no Brasil.",
     status: "em_expansao",
     ordem: 4,
     categoriasSlugs: [],
     subcategoriasPlanejadas: [
-      "Cadeiras Ergonômicas",
-      "Mesas e Estações de Trabalho",
-      "Suportes e Acessórios Ergonômicos",
-      "Papelaria e Organização",
-      "Iluminação de Escritório",
+      "Móveis e Estantes",
+      "Colchões e Camas",
+      "Decoração e Iluminação",
+      "Cama, Mesa e Banho",
+      "Climatização e Ventilação",
     ],
   },
   {
-    slug: "ferramentas-e-construcao",
-    nome: "Ferramentas e Construção",
+    slug: "casa-inteligente-e-seguranca",
+    nome: "Casa Inteligente e Segurança",
     descricaoCurta:
-      "Ferramentas elétricas e manuais classificadas de uso ocasional doméstico até aplicação industrial.",
+      "Câmeras Wi-Fi, fechaduras digitais, lâmpadas e tomadas inteligentes e segurança residencial.",
     descricaoSeo:
-      "Departamento em expansão para furadeiras, parafusadeiras, medição, jardinagem e organização de oficina no Brasil.",
+      "Departamento em expansão para automação residencial, câmeras de segurança, fechaduras eletrônicas e dispositivos compatíveis com Alexa e Google Home.",
     status: "em_expansao",
     ordem: 5,
     categoriasSlugs: [],
     subcategoriasPlanejadas: [
-      "Ferramentas Elétricas",
-      "Ferramentas Manuais",
-      "Medição e Nivelamento",
-      "Jardinagem",
-      "Pintura e Acabamento",
-      "Organização de Oficina",
+      "Câmeras de Segurança Wi-Fi",
+      "Fechaduras Digitais",
+      "Iluminação e Tomadas Smart",
+      "Assistentes de Voz e Hubs",
+      "Sensores e Alarmes Residenciais",
     ],
   },
   {
-    slug: "esporte-e-lazer",
-    nome: "Esporte e Lazer",
+    slug: "escritorio-e-estudos",
+    nome: "Escritório, Estudos e Livros",
     descricaoCurta:
-      "Equipamentos para corrida, musculação, ciclismo, trilhas e camping avaliados por aplicação real.",
+      "Cadeiras ergonômicas, mesas, papelaria, livros e acessórios para produtividade diária.",
     descricaoSeo:
-      "Departamento em expansão para calçados de corrida, fitness doméstico, ciclismo, camping e acessórios esportivos.",
+      "Departamento em expansão dedicado a cadeiras ergonômicas, mesas reguláveis, papelaria, livros e equipamentos para home office e estudos.",
     status: "em_expansao",
     ordem: 6,
     categoriasSlugs: [],
     subcategoriasPlanejadas: [
-      "Corrida e Caminhada",
-      "Fitness e Musculação",
-      "Ciclismo",
-      "Camping e Trilhas",
-      "Esportes Coletivos",
+      "Cadeiras Ergonômicas",
+      "Mesas e Estações de Trabalho",
+      "Suportes e Ergonomia",
+      "Papelaria e Organização",
+      "Livros e Leitura",
     ],
   },
   {
     slug: "beleza-e-cuidados-pessoais",
     nome: "Beleza e Cuidados Pessoais",
     descricaoCurta:
-      "Equipamentos de cabelo, barbear, cuidados com a pele e higiene analisados por especificações e segurança.",
+      "Cabelo, pele, maquiagem, barbear, perfumes e aparelhos de higiene e estética pessoal.",
     descricaoSeo:
-      "Departamento em expansão para secadores, modeladores, aparadores, skincare e equipamentos de cuidados pessoais.",
+      "Departamento em expansão para secadores, modeladores, aparadores de barba, skincare, maquiagem, perfumes e higiene pessoal.",
     status: "em_expansao",
     ordem: 7,
     categoriasSlugs: [],
@@ -188,37 +186,107 @@ export const departamentos: Departamento[] = [
       "Cuidados com Cabelo",
       "Barbear e Aparadores",
       "Cuidados com a Pele",
+      "Maquiagem e Perfumes",
       "Higiene Oral e Corporal",
-      "Perfumes e Maquiagem",
     ],
   },
   {
-    slug: "automotivo",
-    nome: "Automotivo",
+    slug: "saude-bem-estar-e-acessibilidade",
+    nome: "Saúde, Bem-Estar e Acessibilidade",
     descricaoCurta:
-      "Eletrônicos veiculares, limpeza automotiva, segurança e ferramentas práticas para carros e motos.",
+      "Medidores domésticos, massagem, produtos para idosos, conforto ergonômico e acessibilidade.",
     descricaoSeo:
-      "Departamento em expansão para câmeras veiculares, compressores portáteis, limpeza automotiva e organização veicular.",
+      "Departamento em expansão para saúde doméstica, bem-estar, produtos para idosos e soluções práticas de acessibilidade.",
     status: "em_expansao",
     ordem: 8,
     categoriasSlugs: [],
     subcategoriasPlanejadas: [
-      "Eletrônicos Automotivos",
+      "Monitoramento e Saúde Doméstica",
+      "Bem-Estar e Relaxamento",
+      "Produtos para Idosos",
+      "Acessibilidade e Mobilidade Assistida",
+    ],
+  },
+  {
+    slug: "moda-e-acessorios",
+    nome: "Moda, Calçados e Acessórios",
+    descricaoCurta:
+      "Roupas, calçados, bolsas, relógios, moda esportiva e acessórios funcionais.",
+    descricaoSeo:
+      "Departamento em expansão para roupas funcionais, calçados confortáveis, bolsas, relógios, joias e moda esportiva.",
+    status: "em_expansao",
+    ordem: 9,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Roupas e Moda Esportiva",
+      "Calçados Casuais e Esportivos",
+      "Bolsas, Carteiras e Acessórios",
+      "Joias e Relógios",
+    ],
+  },
+  {
+    slug: "esporte-e-lazer",
+    nome: "Esportes, Fitness e Aventura",
+    descricaoCurta:
+      "Corrida, musculação, bicicletas, mobilidade urbana, camping e atividades ao ar livre.",
+    descricaoSeo:
+      "Departamento em expansão para tênis de corrida, equipamentos fitness, bicicletas, patinetes, camping e aventura.",
+    status: "em_expansao",
+    ordem: 10,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Corrida e Caminhada",
+      "Fitness e Musculação em Casa",
+      "Bicicletas e Mobilidade Urbana",
+      "Camping, Trilhas e Aventura",
+      "Esportes Coletivos",
+    ],
+  },
+  {
+    slug: "automotivo",
+    nome: "Automotivo e Motos",
+    descricaoCurta:
+      "Acessórios para carros e motos, limpeza automotiva, eletrônicos, ferramentas e segurança.",
+    descricaoSeo:
+      "Departamento em expansão para câmeras veiculares, compressores portáteis, acessórios para motos, limpeza e segurança veicular.",
+    status: "em_expansao",
+    ordem: 11,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Acessórios para Carros",
+      "Motos, Capacetes e Acessórios",
       "Limpeza e Estética Automotiva",
-      "Ferramentas e Emergência",
-      "Segurança Veicular",
-      "Organização e Acessórios",
+      "Eletrônicos e Segurança Veicular",
+      "Ferramentas de Emergência",
+    ],
+  },
+  {
+    slug: "ferramentas-e-construcao",
+    nome: "Ferramentas, Reforma e Jardim",
+    descricaoCurta:
+      "Ferramentas elétricas e manuais, construção, pintura, jardim, piscina e agro.",
+    descricaoSeo:
+      "Departamento em expansão para furadeiras, parafusadeiras, reforma, jardinagem, piscina, agro e organização de oficina.",
+    status: "em_expansao",
+    ordem: 12,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Ferramentas Elétricas e a Bateria",
+      "Ferramentas Manuais e Medição",
+      "Construção, Reforma e Pintura",
+      "Jardim, Piscina e Agro",
+      "Organização de Oficina",
     ],
   },
   {
     slug: "pets",
     nome: "Pets",
     descricaoCurta:
-      "Alimentação, bebedouros, higiene, transporte e acessórios selecionados por material e porte do animal.",
+      "Alimentação, bebedouros, higiene, camas, brinquedos e transporte para cães, gatos e outros pets.",
     descricaoSeo:
-      "Departamento em expansão para comedouros automáticos, fontes de água, caixas de transporte, camas e higiene pet.",
+      "Departamento em expansão para comedouros, fontes de água, caixas de transporte, camas e higiene pet selecionados por porte e material.",
     status: "em_expansao",
-    ordem: 9,
+    ordem: 13,
     categoriasSlugs: [],
     subcategoriasPlanejadas: [
       "Alimentação e Hidratação",
@@ -230,72 +298,88 @@ export const departamentos: Departamento[] = [
   },
   {
     slug: "bebes-e-criancas",
-    nome: "Bebês e Crianças",
+    nome: "Bebês, Crianças e Brinquedos",
     descricaoCurta:
-      "Carrinhos, cadeirinhas certificadas, berços, alimentação infantil e segurança doméstica.",
+      "Carrinhos, cadeirinhas certificadas, berços, alimentação infantil e brinquedos educativos.",
     descricaoSeo:
-      "Departamento em expansão com foco em segurança certificada (Inmetro), ergonomia e durabilidade para bebês e crianças.",
+      "Departamento em expansão com foco em segurança certificada (Inmetro), carrinhos, cadeirinhas, berços e brinquedos para bebês e crianças.",
     status: "em_expansao",
-    ordem: 10,
+    ordem: 14,
     categoriasSlugs: [],
     subcategoriasPlanejadas: [
-      "Carrinhos e Mobilidade",
-      "Cadeirinhas e Segurança",
-      "Berços e Quarto",
+      "Carrinhos e Passeio",
+      "Cadeirinhas e Segurança (Inmetro)",
+      "Berços e Quarto Infantil",
       "Alimentação Infantil",
-      "Brinquedos Educativos",
+      "Brinquedos e Jogos Infantis",
     ],
   },
   {
     slug: "viagem-e-mobilidade",
-    nome: "Viagem e Mobilidade",
+    nome: "Viagem, Malas e Mochilas",
     descricaoCurta:
-      "Malas de bordo e despacho, mochilas técnicas, organizadores e equipamentos portáteis.",
+      "Malas padrão bordo ANAC, malas de despacho, mochilas para notebook e organizadores.",
     descricaoSeo:
-      "Departamento em expansão para malas padronizadas ANAC, mochilas de notebook, adaptadores e acessórios de viagem.",
+      "Departamento em expansão para malas padronizadas ANAC, mochilas resistentes, organizadores e acessórios portáteis de viagem.",
     status: "em_expansao",
-    ordem: 11,
+    ordem: 15,
     categoriasSlugs: [],
     subcategoriasPlanejadas: [
-      "Malas de Bordo e Despacho",
+      "Malas de Bordo (ANAC) e Despacho",
       "Mochilas de Viagem e Notebook",
       "Organizadores e Nécessaires",
-      "Acessórios Portáteis e Energia",
-    ],
-  },
-  {
-    slug: "moda-e-acessorios",
-    nome: "Moda e Acessórios",
-    descricaoCurta:
-      "Calçados, bolsas, mochilas, relógios e moda esportiva avaliados por materiais e construção.",
-    descricaoSeo:
-      "Departamento em expansão para calçados funcionais, mochilas, relógios e peças utilitárias do dia a dia.",
-    status: "em_expansao",
-    ordem: 12,
-    categoriasSlugs: [],
-    subcategoriasPlanejadas: [
-      "Calçados",
-      "Mochilas e Bolsas",
-      "Relógios",
-      "Moda Esportiva",
-      "Acessórios Funcionais",
+      "Adaptadores e Acessórios Portáteis",
     ],
   },
   {
     slug: "hobbies-e-criatividade",
-    nome: "Hobbies e Criatividade",
+    nome: "Hobbies, Música e Fotografia",
     descricaoCurta:
-      "Fotografia, áudio musical, instrumentos, mesas digitalizadoras e equipamentos criativos.",
+      "Fotografia, música, instrumentos, desenho, artesanato e equipamentos criativos.",
     descricaoSeo:
-      "Departamento em expansão para câmeras, microfones, instrumentos musicais, desenho digital e artesanato.",
+      "Departamento em expansão para câmeras, áudio musical, instrumentos, mesas digitalizadoras, artesanato e projetos criativos.",
     status: "em_expansao",
-    ordem: 13,
+    ordem: 16,
     categoriasSlugs: [],
     subcategoriasPlanejadas: [
       "Fotografia e Vídeo",
       "Música e Instrumentos",
-      "Desenho e Ilustração Digital",
-      "Artesanato e Maker",
+      "Desenho e Ilustração",
+      "Artesanato e Hobbies",
+    ],
+  },
+  {
+    slug: "alimentos-bebidas-e-festas",
+    nome: "Alimentos, Festas e Sustentáveis",
+    descricaoCurta:
+      "Cafés especiais, alimentos e bebidas selecionados, festas, eventos e produtos sustentáveis.",
+    descricaoSeo:
+      "Departamento em expansão para cafés, bebidas, itens para festas e eventos e alternativas sustentáveis para o dia a dia.",
+    status: "em_expansao",
+    ordem: 17,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Cafés Especiais e Bebidas",
+      "Alimentos Funcionais e Despensa",
+      "Festas e Eventos",
+      "Produtos Sustentáveis e Reutilizáveis",
+    ],
+  },
+  {
+    slug: "profissional-industria-e-presentes",
+    nome: "Profissional, Indústria e Presentes",
+    descricaoCurta:
+      "Equipamentos profissionais, comércio, kits para presentear e seleções sazonais.",
+    descricaoSeo:
+      "Departamento em expansão para equipamentos profissionais, comércio, kits de presentes e curadorias sazonais.",
+    status: "em_expansao",
+    ordem: 18,
+    categoriasSlugs: [],
+    subcategoriasPlanejadas: [
+      "Equipamentos Profissionais",
+      "Indústria e Comércio",
+      "Ideias de Presentes",
+      "Seleções Sazonais",
     ],
   },
 ]
@@ -1317,6 +1401,153 @@ export const tiposProduto: TipoProduto[] = [
       "Conformidade com medidas de bordo ANAC",
       "Resistência do material do casco",
       "Qualidade de rodinhas e segurança TSA",
+    ],
+  },
+  {
+    slug: "roupa-esportiva",
+    nome: "Roupa Esportiva",
+    nomePlural: "Roupas Esportivas",
+    departamentoSlug: "moda-e-acessorios",
+    descricao:
+      "Camisetas, bermudas e peças esportivas avaliadas por tecido respirável, proteção UV e caimento.",
+    status: "em_expansao",
+    escalaNiveis: [
+      { slug: "basico", rotulo: "Básico para Treino", descricao: "Peças leves de poliéster para caminhadas e academia.", ordem: 1, criterioVerificavel: "Tecido sintético de secagem rápida e modelagem regular." },
+      { slug: "intermediario", rotulo: "Performance Diária", descricao: "Poliamida respirável com costuras planas e proteção UV50+.", ordem: 2, criterioVerificavel: "Poliamida com elastano, costuras antiatrito e UV50+." },
+      { slug: "especializado", rotulo: "Especializado / Compressão", descricao: "Compressão graduada, recortes a laser e bolsos funcionais.", ordem: 3, criterioVerificavel: "Compressão declarada ou tecido técnico ultraleve para provas." },
+    ],
+    atributosDefinidos: [
+      { codigo: "tecido_principal", rotulo: "Tecido principal", tipo: "enum", opcoesPermitidas: ["Poliéster", "Poliamida", "Algodão tecnológico"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "protecao_uv", rotulo: "Proteção UV50+", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "secagem_rapida", rotulo: "Secagem rápida", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Tipo de tecido e conforto térmico",
+      "Proteção UV e acabamento de costuras",
+      "Durabilidade nas lavagens",
+    ],
+  },
+  {
+    slug: "colchao",
+    nome: "Colchão",
+    nomePlural: "Colchões",
+    departamentoSlug: "casa-decoracao-e-moveis",
+    descricao:
+      "Colchões de espuma certificada e molas ensacadas avaliados por densidade, suporte de peso e conforto.",
+    status: "em_expansao",
+    escalaNiveis: [
+      { slug: "economico", rotulo: "Econômico (Espuma D28/D33)", descricao: "Espuma selada Inmetro para quartos de apoio ou uso leve.", ordem: 1, criterioVerificavel: "Espuma certificada D28/D33 com suporte até 90–100 kg." },
+      { slug: "funcional", rotulo: "Conforto Diário (D33/Molas)", descricao: "Molas ensacadas individualmente ou espuma D33/D45 para uso diário.", ordem: 2, criterioVerificavel: "Molas ensacadas ou D33/D45 com suporte ≥ 110 kg por lado." },
+      { slug: "design_premium", rotulo: "Premium (Pillow Top / Visco)", descricao: "Camada viscoelástica, tecido malha respirável e garantia estendida.", ordem: 3, criterioVerificavel: "Pillow top em espuma viscoelástica/látex e suporte ≥ 120 kg." },
+      { slug: "luxo", rotulo: "Alto Luxo / Hoteleiro", descricao: "Construção multicamadas híbrida de alto padrão.", ordem: 4, criterioVerificavel: "Altura ≥ 32 cm, molas de alta contagem e látex natural." },
+    ],
+    atributosDefinidos: [
+      { codigo: "estrutura_colchao", rotulo: "Estrutura", tipo: "enum", opcoesPermitidas: ["Espuma D33", "Espuma D45", "Molas Ensacadas", "Híbrido"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "suporte_peso_kg", rotulo: "Suporte por pessoa (kg)", tipo: "numero", unidade: "kg", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "altura_cm", rotulo: "Altura (cm)", tipo: "numero", unidade: "cm", filtravel: false, comparavel: true, ordemComparacao: 3 },
+      { codigo: "selo_inmetro", rotulo: "Certificação Inmetro", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 4 },
+    ],
+    criteriosComparacao: [
+      "Tipo de estrutura e firmeza declarada",
+      "Peso suportado por lado e certificação Inmetro",
+      "Ventilação do revestimento e garantia",
+    ],
+  },
+  {
+    slug: "bicicleta",
+    nome: "Bicicleta",
+    nomePlural: "Bicicletas",
+    departamentoSlug: "esporte-e-lazer",
+    descricao:
+      "Bicicletas urbanas, mountain bike e dobráveis avaliadas por aro, material do quadro, marchas e freios.",
+    status: "em_expansao",
+    escalaNiveis: [
+      { slug: "passeio", rotulo: "Passeio / Entrada", descricao: "Pedais leves em ciclovias e parques com manutenção simples.", ordem: 1, criterioVerificavel: "Quadro aço ou alumínio de entrada e freio V-Brake/disco mecânico." },
+      { slug: "intermediario", rotulo: "Urbana / Trilha Leve", descricao: "Quadro alumínio, freios a disco hidráulicos e grupo Shimano.", ordem: 2, criterioVerificavel: "Alumínio 6061, 21–24 marchas e freio a disco hidráulico." },
+      { slug: "avancado", rotulo: "Esportiva / Performance", descricao: "Transmissão 1x11/1x12, suspensão com trava e peso reduzido.", ordem: 3, criterioVerificavel: "Grupo 1x11 ou superior, suspensão a ar/trava no guidão." },
+    ],
+    atributosDefinidos: [
+      { codigo: "aro_pol", rotulo: "Aro", tipo: "numero", unidade: "pol", filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "material_quadro", rotulo: "Quadro", tipo: "enum", opcoesPermitidas: ["Alumínio", "Aço", "Carbono"], filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "tipo_freio", rotulo: "Freio", tipo: "enum", opcoesPermitidas: ["V-Brake", "Disco mecânico", "Disco hidráulico"], filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Material do quadro e tamanho adequado à altura",
+      "Sistema de marchas e tipo de freio",
+      "Uso urbano vs. trilha leve",
+    ],
+  },
+  {
+    slug: "acessorio-pet",
+    nome: "Acessório Pet",
+    nomePlural: "Acessórios para Pets",
+    departamentoSlug: "pets",
+    descricao:
+      "Fontes bebedouro, comedouros, camas e caixas de transporte avaliados por material, porte e higiene.",
+    status: "em_expansao",
+    escalaNiveis: [
+      { slug: "essencial", rotulo: "Essencial Diário", descricao: "Itens práticos, seguros e fáceis de higienizar.", ordem: 1, criterioVerificavel: "Material atóxico (PP livre de BPA ou aço inox) e lavagem simples." },
+      { slug: "intermediario", rotulo: "Conforto / Filtragem", descricao: "Fontes silenciosas com filtro de carvão ou camas laváveis.", ordem: 2, criterioVerificavel: "Filtragem multicamada ou capa removível com zíper." },
+      { slug: "avancado", rotulo: "Automação / Viagem Aérea", descricao: "Comedouros programáveis Wi-Fi ou caixas padrão IATA.", ordem: 3, criterioVerificavel: "Controle por app com backup a pilha ou norma aérea IATA." },
+    ],
+    atributosDefinidos: [
+      { codigo: "porte_pet", rotulo: "Porte indicado", tipo: "enum", opcoesPermitidas: ["Gatos / Pequeno", "Médio", "Grande", "Universal"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "material_seguro", rotulo: "Material", tipo: "enum", opcoesPermitidas: ["Aço Inox", "Plástico livre de BPA", "Tecido impermeável"], filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "facil_lavagem", rotulo: "Desmontável / lavável", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Segurança do material e ausência de BPA",
+      "Adequação ao porte do animal",
+      "Facilidade de limpeza e reposição de filtros",
+    ],
+  },
+  {
+    slug: "cadeirinha-bebe",
+    nome: "Cadeirinha de Carro",
+    nomePlural: "Cadeirinhas de Carro",
+    departamentoSlug: "bebes-e-criancas",
+    descricao:
+      "Dispositivos de retenção infantil avaliados por certificação Inmetro, grupos de peso e fixação ISOFIX.",
+    status: "em_expansao",
+    escalaNiveis: [
+      { slug: "essencial", rotulo: "Essencial (Cinto 3 Pontos)", descricao: "Fixação universal por cinto com selo Inmetro obrigatório.", ordem: 1, criterioVerificavel: "Registro Inmetro válido e cinto de 5 pontos para a criança." },
+      { slug: "intermediario", rotulo: "Multigrupos (0 a 36 kg)", descricao: "Acompanha o crescimento com múltiplos reclínios e redutores.", ordem: 2, criterioVerificavel: "Cobertura de grupos 0+/1/2/3 e ajuste de altura de cabeça." },
+      { slug: "avancado", rotulo: "ISOFIX + Rotação 360°", descricao: "Instalação rígida ISOFIX com giro lateral para colocar o bebê.", ordem: 3, criterioVerificavel: "Ancoragem ISOFIX + Top Tether e base giratória 360°." },
+    ],
+    atributosDefinidos: [
+      { codigo: "grupos_peso", rotulo: "Grupos de peso", tipo: "enum", opcoesPermitidas: ["0+ (até 13 kg)", "0+ a 3 (até 36 kg)", "1 a 3 (9 a 36 kg)"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "tem_isofix", rotulo: "Fixação ISOFIX", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "rotacao_360", rotulo: "Rotação 360°", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+      { codigo: "registro_inmetro", rotulo: "Registro Inmetro", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 4 },
+    ],
+    criteriosComparacao: [
+      "Registro obrigatório no Inmetro e grupos de peso",
+      "Compatibilidade ISOFIX vs. cinto de 3 pontos do carro",
+      "Níveis de reclínio e lavagem do tecido",
+    ],
+  },
+  {
+    slug: "camera-seguranca-smart",
+    nome: "Câmera de Segurança Wi-Fi",
+    nomePlural: "Câmeras de Segurança Wi-Fi",
+    departamentoSlug: "casa-inteligente-e-seguranca",
+    descricao:
+      "Câmeras internas e externas conectadas avaliadas por resolução, visão noturna, proteção IP e microSD.",
+    status: "em_expansao",
+    escalaNiveis: [
+      { slug: "essencial", rotulo: "Interna Fixa / 360°", descricao: "Monitoramento residencial Full HD com áudio bidirecional.", ordem: 1, criterioVerificavel: "Resolução Full HD 1080p, visão noturna IR e cartão microSD." },
+      { slug: "intermediario", rotulo: "Externa Resistente (IP65/IP66)", descricao: "Proteção contra chuva e sol com detecção de movimento.", ordem: 2, criterioVerificavel: "Certificação IP65/IP66 e visão noturna colorida ou IR longo." },
+      { slug: "avancado", rotulo: "2K/4K + Detecção Inteligente", descricao: "Alta definição 2K+, detecção de pessoas/veículos e Wi-Fi Dual Band.", ordem: 3, criterioVerificavel: "Resolução ≥ 2K, detecção inteligente local e criptografia." },
+    ],
+    atributosDefinidos: [
+      { codigo: "resolucao_video", rotulo: "Resolução", tipo: "enum", opcoesPermitidas: ["Full HD 1080p", "2K QHD", "4K UHD"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "uso_externo_ip", rotulo: "Uso externo (IP65+)", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "suporta_microsd", rotulo: "Gravação local microSD", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Uso interno vs. proteção contra chuva (IP65/IP66)",
+      "Armazenamento local microSD vs. nuvem paga",
+      "Resolução real e compatibilidade de aplicativo",
     ],
   },
 ]

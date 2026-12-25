@@ -38,7 +38,7 @@ Priorize sempre nesta ordem:
 - **Framework**: Next.js `16.5.3` (App Router, Turbopack, Server Components, SSG/ISR, Route Handlers, `proxy.ts`)
 - **UI**: React `19.2.4`, TypeScript `5`, Tailwind CSS `v4`, shadcn/ui (`radix-nova`, `radix-ui`), Lucide React `1.11.0`
 - **Validação e Formulários**: Zod `4.6.7`, React Hook Form `7.73.1`
-- **Qualidade**: ESLint `9` (`eslint-config-next@16.5.3`), TypeScript strict, Node built-in test runner (`node --test`, 50 testes em 12 suítes)
+- **Qualidade**: ESLint `9` (`eslint-config-next@16.5.3`), TypeScript strict, Node built-in test runner (`node --test`, 51 testes em 12 suítes)
 - **Persistência no MVP**: Módulos TypeScript versionados no Git em `data/`, validados em tempo de execução/testes por schemas Zod (`lib/validators/`). **Não** use filesystem local da Vercel para gravar dados em produção (armazenamento serverless é efêmero/somente leitura). Blueprint PostgreSQL futuro em `db/schema.sql`.
 
 > Nota de compatibilidade Zod v4: use `z.record(z.string(), z.string())` (sempre 2 argumentos).
@@ -86,12 +86,12 @@ components/
   ads/                      # AdSenseScript, AdSlot, AdBanner, AdInFeed, AdInArticle, AdSidebar
   affiliates/               # AffiliateButton, AffiliateDisclosureBanner
   analytics/                # GoogleAnalytics (Consent Mode v2)
-  brand/                    # BrandLogo SVG (5 variantes: primary, horizontal, compact, mono, icon)
-  layout/                   # SiteHeader (2 camadas + gaveta tablet), SiteFooter (grafite)
+  brand/                    # BrandLogo SVG (5 variantes: primary, horizontal, compact, mono, icon — Crivo Certo 5.0)
+  layout/                   # SiteHeader (busca sempre visível com autocomplete + dropdown Departamentos), SiteFooter (marinho #0F172A)
   privacy/                  # CookieConsentManager (compacto mobile), CookiePreferencesButton
-  products/                 # ProductVisual (next/image ou 5 temas técnicos por categoria)
+  products/                 # ProductVisual (next/image ou 5 temas pastel por categoria)
   rankings/                 # ProductRankingCard, ComparisonTable, RankingCard
-  search/                   # SearchForm (empilhamento 320px)
+  search/                   # SearchForm (empilhamento 320px), SearchOverlay (Ctrl+K)
   seo/                      # JsonLd, Breadcrumbs, FaqAccordion (unificado)
   ui/                       # Componentes base shadcn/ui (ex: button.tsx)
 data/                       # Fonte de verdade do MVP (validada por Zod)
@@ -122,7 +122,7 @@ lib/
   validators/               # Schemas Zod (`produto.ts`, `catalogo.ts`, `taxonomia.ts`)
 db/schema.sql               # Blueprint PostgreSQL opcional (P2)
 public/                     # Assets estáticos (limpo de SVGs padrão não usados)
-tests/                      # 9 suítes automatizadas (34 testes) com `node --test`
+tests/                      # 12 suítes automatizadas (51 testes) com `node --test`
 proxy.ts                    # Proxy Next.js 16 (X-Robots-Tag noindex em /admin e /api)
 vercel.json                 # Vercel Cron diário (/api/cron/check-catalog)
 PROJECT_STATE.md            # Estado atual, problemas conhecidos e evidências de teste

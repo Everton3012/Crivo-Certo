@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ArrowRight, SlidersHorizontal } from "lucide-react"
 import { AffiliateDisclosureBanner } from "@/components/affiliates/AffiliateDisclosureBanner"
 import { CatalogExplorer } from "@/components/discovery/CatalogExplorer"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
@@ -14,6 +15,7 @@ import { SITE_NAME } from "@/lib/seo/site"
 import type { LojaId } from "@/lib/validators/catalogo"
 import type {
   FaixaMercado,
+  IntensidadeUso,
   NivelTecnico,
   PosicionamentoProduto,
 } from "@/lib/validators/taxonomia"
@@ -26,6 +28,7 @@ type SearchParams = {
   nivel?: string
   faixa?: string
   tecnico?: string
+  intensidade?: string
   posicionamento?: string
   finalidade?: string
   marca?: string
@@ -43,10 +46,9 @@ export async function generateMetadata({
   )
 
   return {
-    title: "Explorar Catálogo com Filtros Contextuais",
-    description: `Pesquise, filtre por atributos reais e compare modelos do mesmo tipo no ${SITE_NAME} por departamento, nível contextual, finalidade, marca e loja.`,
+    title: "Explorar Catálogo com Filtros Inteligentes",
+    description: `Pesquise, filtre por atributos reais e compare modelos do mesmo tipo no ${SITE_NAME} por departamento, faixa, intensidade de uso, finalidade, marca e loja.`,
     alternates: { canonical: "/explorar" },
-    // Proteção SEO: combinações arbitrárias de filtros nunca são indexadas como páginas duplicadas
     robots: hasFilters
       ? { index: false, follow: true }
       : { index: true, follow: true },
@@ -67,6 +69,7 @@ export default async function ExplorarPage({
     nivelContextual: sp.nivel?.trim() || undefined,
     faixaMercado: sp.faixa as FaixaMercado | undefined,
     nivelTecnico: sp.tecnico as NivelTecnico | undefined,
+    intensidadeUso: sp.intensidade as IntensidadeUso | undefined,
     posicionamento: sp.posicionamento as PosicionamentoProduto | undefined,
     finalidade: sp.finalidade?.trim() || undefined,
     marca: sp.marca?.trim() || undefined,
@@ -82,39 +85,40 @@ export default async function ExplorarPage({
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="flex flex-col justify-between gap-4 border-b-2 border-[#111111] pb-6 md:flex-row md:items-end">
+      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs md:flex-row md:items-end">
         <div className="max-w-3xl">
-          <span className="rubric text-[#A63429]">
-            Plataforma de descoberta · Filtros dinâmicos
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+            <SlidersHorizontal className="size-3.5" aria-hidden="true" />
+            Filtros inteligentes
           </span>
-          <h1 className="font-editorial mt-2 text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
-            Explorar & Comparar Produtos
+          <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
+            Explorar e Comparar Produtos
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[#52504B]">
-            Filtre por necessidade real, tipo de produto, nível contextual e
-            especificações oficiais. Ao selecionar um tipo de produto, apenas os
-            atributos relevantes daquela categoria são exibidos — sem filtros
-            vazios e sem preços inventados.
+          <p className="mt-2.5 text-base leading-relaxed text-slate-600">
+            Filtre por necessidade, tipo de produto, faixa de investimento,
+            intensidade de uso e especificações oficiais. Ao escolher um tipo de
+            produto, aparecem apenas os filtros que realmente fazem sentido.
           </p>
         </div>
 
         <Link
           href="/departamentos"
-          className="font-mono-tech inline-flex min-h-[44px] shrink-0 items-center border border-[#111111] bg-white px-4 text-xs uppercase tracking-[0.08em] text-[#111111] hover:bg-[#111111] hover:text-[#F7F5F0]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 text-sm font-semibold text-[#1F2937] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
         >
-          Ver departamentos →
+          Ver departamentos
+          <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </header>
 
-      <div className="mt-6">
+      <div className="mt-5">
         <AffiliateDisclosureBanner />
       </div>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <CatalogExplorer
           produtosEnriquecidos={produtosEnriquecidos}
           jornadasAtivas={jornadasAtivas}

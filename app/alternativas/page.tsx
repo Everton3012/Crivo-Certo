@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, RefreshCw } from "lucide-react"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import {
@@ -11,9 +11,9 @@ import {
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
 
 export const metadata: Metadata = {
-  title: "Alternativas a Produtos Populares (Comparativo Delta)",
+  title: "Alternativas a Produtos Populares",
   description:
-    "Encontre substitutos técnicos para modelos famosos e esgotados — vendo claramente o que cada alternativa iguala e o que muda na ficha oficial.",
+    "Encontre substitutos reais para modelos famosos — vendo claramente o que cada alternativa mantém e o que muda na ficha oficial.",
   alternates: { canonical: "/alternativas" },
 }
 
@@ -25,23 +25,25 @@ export default function AlternativasPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="max-w-3xl border-b-2 border-[#111111] pb-6">
-        <span className="rubric text-[#A63429]">Substitutos técnicos</span>
-        <h1 className="font-editorial mt-2 text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
+      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEFCE8] px-3 py-1 text-xs font-bold text-[#854D0E]">
+          <RefreshCw className="size-3.5" aria-hidden="true" />
+          Opções equivalentes
+        </span>
+        <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
           Alternativas a Produtos Populares
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#52504B]">
-          Quando um modelo famoso sobe de preço, fica sem estoque ou tem um
-          detalhe que não serve para você, mostramos substitutos reais com delta
-          técnico transparente.
+        <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-600">
+          Quando um modelo famoso está caro, sem estoque ou não encaixa no seu
+          uso, mostramos substitutos reais destacando o que iguala e o que muda.
         </p>
       </header>
 
-      <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
         {itens.map((item) => {
           const cat = getCategoriaBySlug(item.categoriaSlug)
           const refProd = getProdutoById(item.produtoReferenciaId)
@@ -49,45 +51,45 @@ export default function AlternativasPage() {
           return (
             <article
               key={item.slug}
-              className="group flex flex-col justify-between border-t-2 border-[#111111] pt-5"
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rubric text-[#52504B]">
+                  <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">
                     {cat?.nome ?? item.categoriaSlug}
                   </span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.08em] text-[#A63429] tabular-nums">
+                  <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8] tabular-nums">
                     {item.alternativas.length} alternativas
                   </span>
                 </div>
 
                 {refProd && (
-                  <div className="mt-3 border border-[#D6D1C7] bg-white px-3.5 py-2.5 text-xs">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
-                      Modelo de referência
+                  <div className="mt-3 rounded-xl border border-slate-100 bg-[#F8FAFC] px-3.5 py-2.5 text-xs">
+                    <span className="font-semibold text-slate-500">
+                      Modelo de referência:
                     </span>
-                    <div className="font-editorial mt-0.5 text-lg font-medium text-[#111111]">
+                    <div className="font-heading mt-0.5 text-base font-bold text-[#1F2937]">
                       {refProd.nome}
                     </div>
                   </div>
                 )}
 
-                <h2 className="font-editorial mt-4 text-2xl font-medium leading-snug text-[#111111] group-hover:text-[#A63429]">
+                <h2 className="font-heading mt-4 text-xl font-extrabold leading-snug text-[#1F2937] group-hover:text-[#2563EB]">
                   <Link href={`/alternativas/${item.slug}`}>{item.titulo}</Link>
                 </h2>
 
-                <p className="mt-2 text-sm leading-relaxed text-[#52504B]">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {item.resumo}
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-[#D6D1C7] pt-3">
+              <div className="mt-5 border-t border-slate-100 pt-3.5">
                 <Link
                   href={`/alternativas/${item.slug}`}
-                  className="font-mono-tech inline-flex min-h-[44px] items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#111111] group-hover:text-[#A63429]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:underline"
                 >
-                  Ver tabela delta de substitutos
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  Comparar alternativas
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </article>

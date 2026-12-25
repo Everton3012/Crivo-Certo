@@ -22,14 +22,15 @@ export default function PoliticaCookiesPage() {
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-        Política de Cookies
-      </h1>
-      <p className="mt-2 text-xs text-slate-500">
-        Última atualização: 24/12/2026
-      </p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#1F2937]">
+          Política de Cookies
+        </h1>
+        <p className="mt-2 text-xs text-slate-500">
+          Última atualização: 24/12/2026
+        </p>
 
-      <div className="editorial-prose mt-6 space-y-4">
+        <div className="guide-prose mt-6 space-y-4">
         <p>
           Cookies são pequenos arquivos armazenados no navegador para manter
           preferências e apoiar métricas ou exibição de anúncios. No{" "}
@@ -77,6 +78,7 @@ export default function PoliticaCookiesPage() {
           pode fazer com que o aviso de preferências volte a aparecer em novas
           visitas.
         </p>
+      </div>
       </div>
     </article>
   )

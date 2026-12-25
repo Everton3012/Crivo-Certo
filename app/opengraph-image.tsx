@@ -21,11 +21,11 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px",
-          background: BRAND_COLORS.paper,
-          color: BRAND_COLORS.ink,
-          fontFamily: "serif",
-          borderTop: `10px solid ${BRAND_COLORS.seal}`,
+          padding: "56px 64px",
+          background: BRAND_COLORS.background,
+          color: BRAND_COLORS.text,
+          fontFamily: "sans-serif",
+          borderTop: `12px solid ${BRAND_COLORS.blue}`,
         }}
       >
         <div
@@ -33,82 +33,74 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderBottom: `2px solid ${BRAND_COLORS.ink}`,
-            paddingBottom: "24px",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
             <div
               style={{
-                width: "54px",
-                height: "54px",
-                background: BRAND_COLORS.ink,
-                color: BRAND_COLORS.paper,
+                width: "60px",
+                height: "60px",
+                borderRadius: "16px",
+                background: BRAND_COLORS.blue,
+                color: "#FFFFFF",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontFamily: "sans-serif",
-                fontWeight: 700,
-                fontSize: "24px",
-                borderBottom: `4px solid ${BRAND_COLORS.seal}`,
+                fontWeight: 800,
+                fontSize: "26px",
               }}
             >
               {monogram}
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-              <span style={{ fontSize: "36px", fontWeight: 700, letterSpacing: "-0.02em" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+              <span style={{ fontSize: "38px", fontWeight: 800, letterSpacing: "-0.02em" }}>
                 {SITE_NAME}
               </span>
-              <span
-                style={{
-                  fontSize: "15px",
-                  fontFamily: "sans-serif",
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: BRAND_COLORS.graphite,
-                }}
-              >
+              <span style={{ fontSize: "18px", color: BRAND_COLORS.muted }}>
                 {SITE_TAGLINE}
               </span>
             </div>
           </div>
-          <span
+
+          <div
             style={{
-              fontFamily: "sans-serif",
-              fontSize: "14px",
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: BRAND_COLORS.seal,
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+              borderRadius: "999px",
+              background: BRAND_COLORS.yellow,
+              color: BRAND_COLORS.text,
+              padding: "10px 20px",
+              fontSize: "16px",
               fontWeight: 700,
             }}
           >
-            EDIÇÃO BRASIL · PT-BR
-          </span>
+            Brasil · Compra inteligente
+          </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "62px",
-              fontWeight: 600,
-              lineHeight: 1.06,
+              fontSize: "58px",
+              fontWeight: 800,
+              lineHeight: 1.08,
               letterSpacing: "-0.03em",
-              maxWidth: "980px",
-              color: BRAND_COLORS.ink,
+              maxWidth: "960px",
+              color: BRAND_COLORS.text,
             }}
           >
-            Rankings, comparativos e guias de compra independentes
+            Descubra, filtre e compare produtos de um jeito simples
           </div>
           <div
             style={{
               fontSize: "24px",
-              fontFamily: "sans-serif",
-              color: BRAND_COLORS.graphite,
+              color: BRAND_COLORS.muted,
               maxWidth: "880px",
               lineHeight: 1.4,
             }}
           >
-            Curadoria baseada em especificações oficiais · Mercado Livre · Shopee · Amazon
+            Rankings claros, comparativos objetivos e guias práticos com links para Mercado Livre, Shopee e Amazon.
           </div>
         </div>
 
@@ -117,17 +109,18 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            fontFamily: "sans-serif",
-            fontSize: "16px",
-            letterSpacing: "0.06em",
-            textTransform: "uppercase",
-            color: BRAND_COLORS.graphite,
-            borderTop: `1px solid ${BRAND_COLORS.rule}`,
+            borderTop: `2px solid ${BRAND_COLORS.border}`,
             paddingTop: "20px",
+            fontSize: "18px",
+            color: BRAND_COLORS.muted,
           }}
         >
-          <span>Escolhas transparentes · Sem preços ou avaliações inventadas</span>
-          <span style={{ color: BRAND_COLORS.ink, fontWeight: 700 }}>CADERNO TÉCNICO</span>
+          <span>Fichas oficiais · Sem preços inventados · Sem complicação</span>
+          <div style={{ display: "flex", gap: "12px" }}>
+            <span style={{ color: BRAND_COLORS.blue, fontWeight: 700 }}>Mercado Livre</span>
+            <span style={{ color: BRAND_COLORS.coralDark, fontWeight: 700 }}>Shopee</span>
+            <span style={{ color: BRAND_COLORS.greenDark, fontWeight: 700 }}>Amazon</span>
+          </div>
         </div>
       </div>
     ),

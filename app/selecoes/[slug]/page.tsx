@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, Gift } from "lucide-react"
 import { AdInArticle } from "@/components/ads/AdInArticle"
 import { AdSidebar } from "@/components/ads/AdSidebar"
 import { AffiliateButton } from "@/components/affiliates/AffiliateButton"
@@ -76,7 +76,7 @@ export default async function SelecaoEditorialDetailPage({
   const path = `/selecoes/${selecao.slug}`
   const breadcrumbs = [
     { name: "Início", path: "/" },
-    { name: "Seleções Editoriais", path: "/selecoes" },
+    { name: "Kits e Seleções", path: "/selecoes" },
     { name: selecao.titulo, path },
   ]
 
@@ -88,7 +88,7 @@ export default async function SelecaoEditorialDetailPage({
     .filter((g) => g !== undefined)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <JsonLd
         data={buildArticleJsonLd({
@@ -110,40 +110,39 @@ export default async function SelecaoEditorialDetailPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="border-b-2 border-[#111111] pb-6">
-        <div className="font-mono-tech flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.1em] text-[#52504B]">
-          <span className="font-semibold text-[#A63429]">
+      <header className="rounded-2xl border border-orange-200 bg-gradient-to-br from-[#FFF1EE] via-white to-[#FEFCE8] p-6 shadow-2xs sm:p-8">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-bold text-[#C2410C] shadow-2xs">
+            <Gift className="size-3.5" aria-hidden="true" />
             {selecao.sazonalidade}
           </span>
-          <span aria-hidden="true">/</span>
-          <span className="tabular-nums">
-            Revisão programada:{" "}
+          <span className="text-slate-600 tabular-nums">
+            Próxima revisão:{" "}
             {selecao.proximaRevisao.split("-").reverse().join("/")}
           </span>
-          <span aria-hidden="true">/</span>
-          <span className="tabular-nums">
-            Validade editorial:{" "}
+          <span className="text-slate-400">·</span>
+          <span className="text-slate-600 tabular-nums">
+            Validade:{" "}
             {selecao.validadeEditorial.split("-").reverse().join("/")}
           </span>
         </div>
 
-        <h1 className="font-editorial mt-3 max-w-4xl text-3xl font-medium leading-[1.08] tracking-[-0.02em] text-[#111111] sm:text-5xl">
+        <h1 className="font-heading mt-3.5 max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
           {selecao.titulo}
         </h1>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#3A3936]">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
           {selecao.resumo}
         </p>
 
-        {/* Navegação rápida entre blocos temáticos */}
         <nav
           aria-label="Blocos desta seleção"
-          className="mt-6 flex flex-wrap gap-2"
+          className="mt-5 flex flex-wrap gap-2"
         >
           {selecao.grupos.map((g) => (
             <a
               key={g.id}
               href={`#grupo-${g.id}`}
-              className="font-mono-tech inline-flex min-h-[40px] items-center border border-[#111111] bg-white px-3.5 text-[11px] text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#F7F5F0]"
+              className="inline-flex min-h-[38px] items-center rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-[#1F2937] shadow-2xs transition-colors hover:border-[#2563EB] hover:text-[#1D4ED8]"
             >
               {g.titulo}
             </a>
@@ -151,20 +150,19 @@ export default async function SelecaoEditorialDetailPage({
         </nav>
       </header>
 
-      <div className="mt-6">
+      <div className="mt-5">
         <AffiliateDisclosureBanner />
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_280px]">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0">
-          <div className="editorial-prose space-y-4">
+          <div className="guide-prose space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
             {selecao.introducao.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}
           </div>
 
-          {/* VITRINE EDITORIAL ORGANIZADA POR GRUPOS TEMÁTICOS */}
-          <div className="mt-10 space-y-12">
+          <div className="mt-8 space-y-8">
             {selecao.grupos.map((grupo) => {
               const prods = grupo.produtoIds
                 .map((id) => getProdutoById(id))
@@ -174,16 +172,16 @@ export default async function SelecaoEditorialDetailPage({
                 <section
                   key={grupo.id}
                   id={`grupo-${grupo.id}`}
-                  className="scroll-mt-20 border-t-2 border-[#111111] pt-6"
+                  className="scroll-mt-32"
                 >
-                  <h2 className="font-editorial text-2xl font-medium text-[#111111] sm:text-3xl">
+                  <h2 className="font-heading text-2xl font-extrabold text-[#1F2937]">
                     {grupo.titulo}
                   </h2>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#52504B]">
+                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
                     {grupo.descricao}
                   </p>
 
-                  <div className="mt-6 divide-y divide-[#D6D1C7] border-y border-[#D6D1C7] bg-white">
+                  <div className="mt-4 space-y-3">
                     {prods.map((produto) => {
                       const ofertas = produto.ofertas
                         .filter(
@@ -197,28 +195,28 @@ export default async function SelecaoEditorialDetailPage({
                         <div
                           key={produto.id}
                           id={`produto-${produto.id}`}
-                          className="scroll-mt-24 p-5"
+                          className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
                         >
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <div>
-                              <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.1em] text-[#A63429]">
+                              <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
                                 {produto.marca}
                               </span>
-                              <h3 className="font-editorial text-xl font-medium text-[#111111]">
+                              <h3 className="font-heading mt-1.5 text-lg font-extrabold text-[#1F2937]">
                                 {produto.nome}
                               </h3>
                             </div>
-                            <span className="font-mono-tech text-[11px] text-[#52504B]">
+                            <span className="text-xs font-semibold text-slate-500">
                               {produto.destaquesCurtos.join(" · ")}
                             </span>
                           </div>
 
-                          <p className="mt-2 text-sm leading-relaxed text-[#3A3936]">
+                          <p className="mt-2 text-sm leading-relaxed text-slate-600">
                             {produto.resumo}
                           </p>
-                          <p className="mt-1.5 text-xs text-[#52504B]">
-                            <strong className="font-semibold text-[#111111]">
-                              Perfil indicado:
+                          <p className="mt-1.5 text-xs text-slate-500">
+                            <strong className="font-bold text-[#1F2937]">
+                              Ideal para:
                             </strong>{" "}
                             {produto.idealPara}
                           </p>
@@ -247,17 +245,21 @@ export default async function SelecaoEditorialDetailPage({
 
           <AdInArticle />
 
-          {/* Checklist prático de compra (prazo, voltagem, troca) */}
-          <section className="mt-12 border-t-2 border-[#A63429] bg-[#EDEAE2] p-6 sm:p-8">
-            <span className="rubric text-[#A63429]">Conferência rápida</span>
-            <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
-              Checklist antes de finalizar o pedido
+          <section className="mt-10 rounded-2xl border border-blue-200 bg-[#EFF6FF]/70 p-6 sm:p-7">
+            <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+              Antes de comprar
+            </span>
+            <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
+              Checklist rápido
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#222220]">
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700">
               {selecao.checklistCompra.map((item, i) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="font-mono-tech text-xs font-semibold text-[#A63429] tabular-nums">
-                    0{i + 1}
+                <li
+                  key={item}
+                  className="flex items-start gap-3 rounded-xl bg-white p-3.5 shadow-2xs"
+                >
+                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-xs font-bold text-white tabular-nums">
+                    {i + 1}
                   </span>
                   <span>{item}</span>
                 </li>
@@ -265,48 +267,54 @@ export default async function SelecaoEditorialDetailPage({
             </ul>
           </section>
 
-          <section className="mt-14">
+          <section className="mt-10">
             <FaqAccordion items={selecao.faq} />
           </section>
 
           {(rankingsRel.length > 0 || guiasRel.length > 0) && (
-            <section className="mt-14 border-t-2 border-[#111111] pt-6">
-              <h2 className="rubric font-semibold text-[#111111]">
-                Rankings e guias permanentes (evergreen)
+            <section className="mt-10">
+              <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+                Rankings e guias completos
               </h2>
-              <div className="mt-4 divide-y divide-[#D6D1C7]">
+              <div className="mt-4 space-y-3">
                 {rankingsRel.map((r) => (
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="group flex items-center justify-between gap-4 py-4"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
                   >
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#A63429]">
-                        Ranking evergreen
+                      <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
+                        Ranking completo
                       </span>
-                      <div className="font-editorial mt-0.5 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
                         {r.titulo}
                       </div>
                     </div>
-                    <ArrowUpRight className="size-4 shrink-0 text-[#52504B]" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      aria-hidden="true"
+                    />
                   </Link>
                 ))}
                 {guiasRel.map((g) => (
                   <Link
                     key={g.slug}
                     href={`/guias/${g.slug}`}
-                    className="group flex items-center justify-between gap-4 py-4"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
                   >
                     <div>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
+                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
                         Guia permanente
                       </span>
-                      <div className="font-editorial mt-0.5 text-xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
                         {g.titulo}
                       </div>
                     </div>
-                    <ArrowUpRight className="size-4 shrink-0 text-[#52504B]" aria-hidden="true" />
+                    <ArrowRight
+                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      aria-hidden="true"
+                    />
                   </Link>
                 ))}
               </div>
@@ -314,7 +322,7 @@ export default async function SelecaoEditorialDetailPage({
           )}
         </article>
 
-        <aside className="space-y-6 lg:border-l lg:border-[#D6D1C7] lg:pl-8">
+        <aside className="space-y-6">
           <AdSidebar />
         </aside>
       </div>

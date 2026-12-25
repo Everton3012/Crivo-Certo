@@ -103,6 +103,17 @@ export const NivelTecnicoSchema = z.enum([
 export type NivelTecnico = z.infer<typeof NivelTecnicoSchema>
 
 /**
+ * Intensidade de uso recomendada — separa frequência/carga real de preço ou luxo.
+ */
+export const IntensidadeUsoSchema = z.enum([
+  "ocasional",
+  "frequente",
+  "intensivo",
+  "profissional",
+])
+export type IntensidadeUso = z.infer<typeof IntensidadeUsoSchema>
+
+/**
  * Posicionamento editorial — custo-benefício não é sinônimo de "mais barato".
  */
 export const PosicionamentoProdutoSchema = z.enum([
@@ -143,6 +154,7 @@ export const ClassificacaoProdutoSchema = z.object({
   nivelContextualSlug: z.string().regex(/^[a-z0-9_-]+$/),
   faixaMercado: FaixaMercadoSchema,
   nivelTecnico: NivelTecnicoSchema,
+  intensidadeUso: IntensidadeUsoSchema,
   posicionamento: PosicionamentoProdutoSchema,
   perfisUso: z.array(z.string().min(2)).min(1),
   finalidades: z.array(z.string().min(2)).min(1),

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, CheckCircle2, Clock, SlidersHorizontal } from "lucide-react"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { getCategoriaBySlug } from "@/lib/catalogo"
@@ -14,8 +14,8 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld"
 import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
-  title: "Departamentos e Arquitetura do Catálogo",
-  description: `Navegue pelos departamentos ativos do ${SITE_NAME} e acompanhe a expansão estruturada da plataforma de descoberta de produtos no Brasil.`,
+  title: "Departamentos e Mapa do Catálogo",
+  description: `Navegue pelos departamentos ativos do ${SITE_NAME} e acompanhe os 18 grandes grupos planejados na plataforma de descoberta de produtos no Brasil.`,
   alternates: { canonical: "/departamentos" },
 }
 
@@ -30,45 +30,48 @@ export default function DepartamentosPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="flex flex-col justify-between gap-4 border-b-2 border-[#111111] pb-6 md:flex-row md:items-end">
+      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs md:flex-row md:items-end">
         <div className="max-w-3xl">
-          <span className="rubric text-[#A63429]">Taxonomia universal</span>
-          <h1 className="font-editorial mt-2 text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
-            Departamentos do Acervo
+          <span className="inline-flex rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+            {ativos.length + emExpansao.length} departamentos mapeados
+          </span>
+          <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
+            Departamentos do {SITE_NAME}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[#52504B]">
-            Nossa arquitetura organiza o catálogo em departamentos, categorias,
-            tipos de produto, níveis contextuais e atributos específicos. Apenas
-            departamentos com produtos e curadoria verificados geram páginas
-            publicadas — zero páginas vazias.
+          <p className="mt-2.5 text-base leading-relaxed text-slate-600">
+            Organizamos o catálogo em grandes departamentos, categorias, tipos de
+            produto e filtros específicos. Só abrimos páginas públicas quando há
+            produtos reais e fichas conferidas — zero páginas vazias.
           </p>
         </div>
 
         <Link
           href="/explorar"
-          className="font-mono-tech inline-flex min-h-[44px] shrink-0 items-center border border-[#111111] bg-[#111111] px-4 text-xs uppercase tracking-[0.08em] text-[#F7F5F0] hover:border-[#A63429] hover:bg-[#A63429]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-[#2563EB] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
         >
-          Abrir explorador com filtros →
+          <SlidersHorizontal className="size-4" aria-hidden="true" />
+          Abrir filtros inteligentes
         </Link>
       </header>
 
-      {/* DEPARTAMENTOS ATIVOS COM CONTEÚDO VERIFICADO */}
+      {/* DEPARTAMENTOS ATIVOS */}
       <section className="mt-10">
-        <div className="flex items-end justify-between border-b border-[#D6D1C7] pb-3">
-          <h2 className="font-editorial text-2xl font-medium text-[#111111]">
-            Departamentos publicados ({ativos.length})
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 className="font-heading flex items-center gap-2 text-2xl font-extrabold text-[#1F2937]">
+            <CheckCircle2 className="size-5 text-[#16A34A]" aria-hidden="true" />
+            Departamentos ativos ({ativos.length})
           </h2>
-          <span className="font-mono-tech text-xs text-[#52504B] tabular-nums">
-            {enriquecidos.length} produtos classificados
+          <span className="rounded-full bg-[#F0FDF4] px-3 py-1 text-xs font-bold text-[#15803D] tabular-nums">
+            {enriquecidos.length} produtos disponíveis agora
           </span>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
-          {ativos.map((dept, idx) => {
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {ativos.map((dept) => {
             const tipos = getTiposProdutoPorDepartamento(dept.slug).filter(
               (t) => t.status === "ativo"
             )
@@ -79,64 +82,63 @@ export default function DepartamentosPage() {
             return (
               <article
                 key={dept.slug}
-                className="flex flex-col justify-between border-t-2 border-[#111111] bg-white p-6"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-tech text-xs font-semibold text-[#A63429] tabular-nums">
-                      0{idx + 1} · ATIVO
+                    <span className="inline-flex rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
+                      Publicado
                     </span>
-                    <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.08em] text-[#52504B] tabular-nums">
+                    <span className="text-xs font-semibold text-slate-500 tabular-nums">
                       {totalProds} modelos · {tipos.length} tipos
                     </span>
                   </div>
 
-                  <h3 className="font-editorial mt-3 text-3xl font-medium text-[#111111]">
+                  <h3 className="font-heading mt-3 text-xl font-extrabold text-[#1F2937]">
                     <Link
                       href={`/departamentos/${dept.slug}`}
-                      className="hover:text-[#A63429]"
+                      className="hover:text-[#2563EB]"
                     >
                       {dept.nome}
                     </Link>
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-[#52504B]">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {dept.descricaoCurta}
                   </p>
 
-                  <div className="mt-5 border-t border-[#EDEAE2] pt-4">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
-                      Categorias e tipos ativos
+                  <div className="mt-4 border-t border-slate-100 pt-3.5">
+                    <span className="text-xs font-bold text-slate-500">
+                      Categorias publicadas:
                     </span>
-                    <ul className="mt-2 space-y-1.5 text-sm">
+                    <div className="mt-2 flex flex-wrap gap-1.5">
                       {dept.categoriasSlugs.map((cSlug) => {
                         const cat = getCategoriaBySlug(cSlug)
                         return (
-                          <li key={cSlug}>
-                            <Link
-                              href={`/${cSlug}`}
-                              className="text-[#111111] hover:text-[#A63429] hover:underline underline-offset-4"
-                            >
-                              {cat?.nome ?? cSlug}
-                            </Link>
-                          </li>
+                          <Link
+                            key={cSlug}
+                            href={`/${cSlug}`}
+                            className="inline-flex min-h-[32px] items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-3 text-xs font-semibold text-slate-700 hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                          >
+                            {cat?.nome ?? cSlug}
+                          </Link>
                         )
                       })}
-                    </ul>
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#D6D1C7] pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
                   <Link
                     href={`/departamentos/${dept.slug}`}
-                    className="font-mono-tech inline-flex min-h-[40px] items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#111111] hover:text-[#A63429]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
                   >
                     Abrir departamento
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
                   </Link>
                   <Link
                     href={`/explorar?departamento=${dept.slug}`}
-                    className="font-mono-tech text-[10.5px] uppercase tracking-[0.08em] text-[#52504B] hover:text-[#111111]"
+                    className="text-xs font-bold text-[#2563EB] hover:underline"
                   >
                     Filtrar ({totalProds})
                   </Link>
@@ -147,20 +149,20 @@ export default function DepartamentosPage() {
         </div>
       </section>
 
-      {/* ROADMAP TRANSPARENTE DE EXPANSÃO (NÃO GERA PÁGINAS VAZIAS INDEXÁVEIS) */}
-      <section className="mt-16 border-t-2 border-[#111111] bg-[#EDEAE2] p-6 sm:p-8">
+      {/* EXPANSÃO PROGRAMADA (NÃO GERA PÁGINAS VAZIAS INDEXÁVEIS) */}
+      <section className="mt-14 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
         <div className="max-w-3xl">
-          <span className="rubric text-[#A63429]">
-            Arquitetura preparada para expansão ({emExpansao.length} departamentos)
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEFCE8] px-3 py-1 text-xs font-bold text-[#854D0E]">
+            <Clock className="size-3.5" aria-hidden="true" />
+            Prontos para expansão ({emExpansao.length} departamentos)
           </span>
-          <h2 className="font-editorial mt-1 text-3xl font-medium text-[#111111]">
-            Próximos departamentos modelados
+          <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-[#1F2937]">
+            Próximos departamentos no mapa
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#52504B]">
-            Estes departamentos já possuem taxonomia, níveis contextuais e
-            esquemas de atributos prontos na plataforma, mas permanecem fora do
-            índice público até receberem fichas técnicas oficiais revisadas —
-            evitando páginas vazias.
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Todos estes departamentos já têm estrutura de subcategorias, níveis
+            contextuais e atributos configurados na plataforma. Eles só entram no
+            índice público quando recebem produtos reais verificados.
           </p>
         </div>
 
@@ -170,25 +172,25 @@ export default function DepartamentosPage() {
             return (
               <div
                 key={dept.slug}
-                className="border border-[#D6D1C7] bg-[#F7F5F0] p-4"
+                className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-editorial text-xl font-medium text-[#111111]">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="font-heading text-base font-bold text-[#1F2937]">
                     {dept.nome}
                   </span>
-                  <span className="font-mono-tech text-[9.5px] uppercase tracking-[0.1em] text-[#52504B]">
-                    Em expansão
+                  <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200">
+                    Em breve
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#52504B]">
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                   {dept.descricaoCurta}
                 </p>
-                <div className="font-mono-tech mt-3 border-t border-[#D6D1C7] pt-2 text-[10px] text-[#52504B]">
+                <div className="mt-3 border-t border-slate-200/80 pt-2.5 text-[11px] text-slate-500">
                   {dept.subcategoriasPlanejadas.slice(0, 4).join(" · ")}
                 </div>
                 {blueprints.length > 0 && (
-                  <div className="font-mono-tech mt-1.5 text-[10px] font-medium text-[#A63429]">
-                    Schema pronto:{" "}
+                  <div className="mt-2 inline-flex rounded-lg bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-semibold text-[#1D4ED8]">
+                    Filtros prontos:{" "}
                     {blueprints.map((b) => b.nomePlural).join(", ")}
                   </div>
                 )}

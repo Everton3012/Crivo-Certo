@@ -111,7 +111,7 @@
 
 ### D-014 — Direção Visual Aprovada (NS-002): Síntese *Caderno Técnico* + Descoberta + Comparação Objetiva
 - **Data**: 2026-12-24
-- **Status**: Aceita
+- **Status**: Substituída por D-017
 - **Contexto**: Após análise das 3 propostas em `PREMIUM_DESIGN_DIRECTIONS.md`, o usuário aprovou a **Opção 4 (Síntese Recomendada)** para romper definitivamente com a aparência genérica de IA, excesso de cards aninhados e navegação em duas faixas congestionadas.
 - **Decisão**:
   - **Base visual (Direção A — *Caderno Técnico*)**: tipografia **`Newsreader` + `IBM Plex Sans` + `IBM Plex Mono`**, paleta **Papel Algodão `#F7F5F0`**, **Nanquim `#111111`**, **Pedra `#EDEAE2`**, **Filetes `#D6D1C7`** e **Vermelho-Lacre `#A63429`** como acento único; cantos vivos (`0–2px`), zero gradientes decorativos, zero sombras desnecessárias e abolição de cards aninhados.
@@ -149,3 +149,16 @@
   - Estender `db/schema.sql`, `lib/storage/types.ts`, `lib/affiliates/csv-importer.ts`, `/api/cron/check-catalog` e `/admin` (nova aba *Taxonomia & Expansão* + `POST /api/admin/taxonomy-blueprint` sem escrita em disco).
 - **Consequências**: Preserva 100% das rotas legadas e dos 47 produtos reais, garante zero colisão com `[categoria]`, protege crawl budget contra explosão de facetas e prepara a arquitetura para escalar de 100 até 50.000+ produtos (com caminho claro para PostgreSQL na Fase P2).
 - **Alternativas consideradas**: Criar centenas de categorias vazias no sitemap (descartado por thin content/SEO); formulário único com dezenas de colunas fixas (descartado por rigidez); filtros por preço fictício em R$ (descartado por violar tolerância zero a fabricação).
+
+### D-017 — Rebranding Completo 5.0: Plataforma Popular, Amigável, Colorida e Universal (Substitui D-014)
+- **Data**: 2026-12-25
+- **Status**: Aceita (substitui formalmente `D-014` *Caderno Técnico* e expande `D-016`)
+- **Contexto**: O proprietário rejeitou formalmente a direção *Caderno Técnico* (`D-014`) por parecer uma revista premium elitizada, monocromática, excessivamente séria e pouco intuitiva para o público geral brasileiro. O Crivo Certo precisa acolher consumidores de todas as idades, rendas e níveis de conhecimento com simplicidade, cor equilibrada e alcance multicategoria.
+- **Decisão**:
+  - **Nova identidade visual (WCAG AA)**: fundo `#F8FAFC`, cards brancos `#FFFFFF` com bordas suaves `#E2E8F0` e raios amigáveis (`rounded-2xl` / `rounded-xl` / chips `rounded-full`); texto `#1F2937` / `#475569`; papéis semânticos com **Azul `#2563EB`** (ação primária e identidade), **Verde `#16A34A` / `#15803D`** (positivo, prós e conferência), **Amarelo `#FACC15`** com texto escuro (selo `#1` e destaque acolhedor) e **Coral `#F97360` / `#C2410C`** (acento de necessidade e descoberta).
+  - **Nova tipografia amigável**: **`Plus Jakarta Sans`** (títulos e destaque) + **`Nunito Sans`** (corpo e interface) via `next/font/google`, eliminando `Newsreader`, `IBM Plex Sans` e `IBM Plex Mono` da interface pública.
+  - **Nova navegação simples e intuitiva**: barra de busca **sempre visível no header** (desktop, tablet e mobile, com sugestões instantâneas por intenção), seletor limpo de **Departamentos** (sem mega-menus confusos) e 4 links diretos (`Explorar`, `Rankings`, `Comparar`, `Guias`).
+  - **Taxonomia consolidada em 18 departamentos (cobrindo os 50 domínios candidatos sem duplicação)** e ampliação da classificação multidimensional com **`intensidadeUso`** (`ocasional` / `frequente` / `intensivo` / `profissional`) + novos blueprints de tipos (Roupas, Móveis/Colchões, Bicicletas, Pets, Bebês, Casa Inteligente) + novos formatos de descoberta (Top 3, Kits, Presentes, Ambientes/Atividades) sem inventar produtos, preços ou avaliações.
+  - **Preservação técnica**: mantidas 100% das rotas legadas, 47 produtos reais, links afiliados (`data/links-afiliados.ts`), regras AdSense/LGPD, SEO anti-páginas vazias (`em_expansao` → 404, `/explorar` filtrado → `noindex, follow`) e segurança fail-closed.
+- **Consequências**: Substitui integralmente o design system, logotipo, header, footer, Home e todos os templates públicos para a nova linguagem popular e acessível; requer revalidação visual em navegador real (`320/390/768/1023/1440px`).
+- **Alternativas consideradas**: Apenas ajustar cores sobre o layout de jornal `D-014` (descartado por não resolver linguagem visual, navegação nem proximidade com o público geral).

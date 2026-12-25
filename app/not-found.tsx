@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button"
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
-      <p className="text-sm font-bold uppercase tracking-widest text-teal-700">
+      <span className="inline-flex rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
         Erro 404
-      </p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      </span>
+      <h1 className="font-heading mt-3 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
         Página não encontrada
       </h1>
       <p className="mt-3 text-base text-slate-600">
@@ -25,10 +25,10 @@ export default function NotFound() {
           <Link href="/">Voltar para a Home</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href="/rankings">Explorar Rankings</Link>
+          <Link href="/explorar">Explorar Catálogo</Link>
         </Button>
         <Button asChild variant="ghost">
-          <Link href="/categorias">Ver Categorias</Link>
+          <Link href="/rankings">Ver Rankings</Link>
         </Button>
       </div>
     </div>

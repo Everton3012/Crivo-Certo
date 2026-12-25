@@ -23,14 +23,15 @@ export default function PoliticaPrivacidadePage() {
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-        Política de Privacidade
-      </h1>
-      <p className="mt-2 text-xs text-slate-500">
-        Última atualização: 24/12/2026
-      </p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#1F2937]">
+          Política de Privacidade
+        </h1>
+        <p className="mt-2 text-xs text-slate-500">
+          Última atualização: 24/12/2026
+        </p>
 
-      <div className="editorial-prose mt-6 space-y-4">
+        <div className="guide-prose mt-6 space-y-4">
         <p>
           Esta Política de Privacidade descreve como o{" "}
           <strong>{SITE_NAME}</strong> lida com informações relacionadas à
@@ -55,7 +56,7 @@ export default function PoliticaPrivacidadePage() {
           negado até sua autorização. Saiba mais em{" "}
           <Link
             href="/politica-de-cookies"
-            className="font-medium text-teal-800 underline underline-offset-2"
+            className="font-semibold text-[#2563EB] underline underline-offset-2"
           >
             Política de Cookies
           </Link>
@@ -87,7 +88,7 @@ export default function PoliticaPrivacidadePage() {
           cookies) e pedir esclarecimentos pelos canais informados em{" "}
           <Link
             href="/contato"
-            className="font-medium text-teal-800 underline underline-offset-2"
+            className="font-semibold text-[#2563EB] underline underline-offset-2"
           >
             Contato
           </Link>
@@ -100,6 +101,7 @@ export default function PoliticaPrivacidadePage() {
           novas integrações ou exigências legais. A data da revisão mais recente
           permanecerá indicada no topo da página.
         </p>
+      </div>
       </div>
     </article>
   )

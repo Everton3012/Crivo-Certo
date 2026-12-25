@@ -15,7 +15,7 @@
 ## Como Trabalhar Neste Repositório
 
 1. **Audite antes de alterar**: verifique os arquivos existentes (`app/`, `components/`, `data/`, `lib/`, `tests/`), o `package.json` e o estado do Git. Não recrie recursos que já funcionam.
-2. **Consulte a documentação local do Next.js 16.2.4**: antes de alterar APIs do framework (`proxy.ts`, `generateMetadata`, `sitemap.ts`, `robots.ts`, Route Handlers, `next/image`, `next/script`), leia o guia correspondente em `node_modules/next/dist/docs/`.
+2. **Consulte a documentação local do Next.js 16.5.3**: antes de alterar APIs do framework (`proxy.ts`, `generateMetadata`, `sitemap.ts`, `robots.ts`, Route Handlers, `next/image`, `next/script`), leia o guia correspondente em `node_modules/next/dist/docs/`.
 3. **Preserve a arquitetura**:
    - Não existe diretório `src/`.
    - Use Server Components por padrão e `"use client"` apenas quando necessário.

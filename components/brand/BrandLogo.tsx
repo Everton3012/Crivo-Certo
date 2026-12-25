@@ -28,38 +28,28 @@ function EmblemSvg({
   const isMono = variant === "mono"
   const isDark = tone === "dark"
 
-  const bgFill = isDark ? "#F7F5F0" : "#111111"
-  const strokeInk = isDark ? "#111111" : "#F7F5F0"
-  const sealFill = isMono ? (isDark ? "#111111" : "#F7F5F0") : "#A63429"
+  const bgFill = isMono ? (isDark ? "#FFFFFF" : "#1F2937") : "#2563EB"
+  const checkStroke = isMono ? (isDark ? "#0F172A" : "#FFFFFF") : "#FFFFFF"
+  const sparkFill = isMono ? (isDark ? "#2563EB" : "#FFFFFF") : "#FACC15"
 
   return (
     <svg
-      viewBox="0 0 36 36"
+      viewBox="0 0 40 40"
       fill="none"
       aria-hidden="true"
       className={cn("shrink-0", sizeClass)}
     >
-      <rect width="36" height="36" rx="2" fill={bgFill} />
-      {/* Precision architectural inner frame */}
-      <rect
-        x="4.5"
-        y="4.5"
-        width="27"
-        height="27"
-        stroke={strokeInk}
-        strokeWidth="1"
-        strokeOpacity="0.28"
-      />
-      {/* Sharp editorial check rule */}
+      <rect width="40" height="40" rx="12" fill={bgFill} />
+      {/* Check amigável arredondado */}
       <path
-        d="M10.5 18.5L15.4 23.4L25.5 12.6"
-        stroke={strokeInk}
-        strokeWidth="2.4"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
+        d="M11.5 20.8L17.2 26.2L28.5 14.5"
+        stroke={checkStroke}
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      {/* Vermelho-Lacre precision square */}
-      <rect x="24.5" y="23.5" width="4.5" height="4.5" fill={sealFill} />
+      {/* Ponto de destaque amarelo acolhedor */}
+      <circle cx="29.5" cy="27.5" r="3.6" fill={sparkFill} />
     </svg>
   )
 }
@@ -79,14 +69,14 @@ export function BrandLogo({
       <EmblemSvg
         variant="icon"
         tone={tone}
-        sizeClass={cn("size-8", className)}
+        sizeClass={cn("size-9", className)}
       />
     )
   }
 
-  const sizeClass = variant === "compact" ? "size-7" : "size-8"
-  const titleColor = isDark ? "text-[#F7F5F0]" : "text-[#111111]"
-  const subtitleColor = isDark ? "text-[#B5B0A6]" : "text-[#52504B]"
+  const sizeClass = variant === "compact" ? "size-8" : "size-9"
+  const titleColor = isDark ? "text-white" : "text-[#1F2937]"
+  const subtitleColor = isDark ? "text-slate-300" : "text-[#475569]"
 
   return (
     <span className={cn("inline-flex shrink-0 items-center gap-2.5", className)}>
@@ -94,8 +84,8 @@ export function BrandLogo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-editorial font-semibold tracking-[-0.02em]",
-            variant === "compact" ? "text-[18px]" : "text-[20px]",
+            "font-heading font-extrabold tracking-tight",
+            variant === "compact" ? "text-lg" : "text-xl",
             titleColor
           )}
         >
@@ -104,7 +94,7 @@ export function BrandLogo({
         {variant === "primary" && (
           <span
             className={cn(
-              "font-mono-tech mt-0.5 hidden text-[9.5px] uppercase tracking-[0.12em] sm:block",
+              "mt-0.5 hidden text-[11px] font-medium sm:block",
               subtitleColor
             )}
           >

@@ -24,26 +24,27 @@ export default function ContatoPage() {
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-        Contato
-      </h1>
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#1F2937]">
+          Contato
+        </h1>
 
-      <div className="editorial-prose mt-6 space-y-4">
+        <div className="guide-prose mt-6 space-y-4">
         <p>
           Valorizamos correções técnicas, sugestões de produtos para novos
           rankings e solicitações de privacidade relacionadas à LGPD.
         </p>
 
         {emailContato ? (
-          <div className="not-prose rounded-2xl border border-teal-200 bg-teal-50/50 p-6">
-            <div className="flex items-center gap-2 text-sm font-bold text-teal-900">
+          <div className="not-prose rounded-2xl border border-blue-200 bg-[#EFF6FF] p-6">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#1D4ED8]">
               <Mail className="size-4" aria-hidden="true" />
               E-mail editorial
             </div>
-            <p className="mt-2 text-base font-semibold text-slate-900">
+            <p className="mt-2 text-base font-semibold text-[#1F2937]">
               <a
                 href={`mailto:${emailContato}`}
-                className="text-teal-800 underline underline-offset-2"
+                className="text-[#2563EB] underline underline-offset-2"
               >
                 {emailContato}
               </a>
@@ -54,7 +55,7 @@ export default function ContatoPage() {
             </p>
           </div>
         ) : (
-          <div className="not-prose rounded-2xl border border-amber-200 bg-amber-50/60 p-6 text-sm text-amber-950">
+          <div className="not-prose rounded-2xl border border-yellow-200 bg-[#FEFCE8] p-6 text-sm text-[#1F2937]">
             <p className="font-semibold">
               Canal de e-mail pendente de configuração
             </p>
@@ -82,12 +83,13 @@ export default function ContatoPage() {
           acesse nossa{" "}
           <Link
             href="/politica-de-privacidade"
-            className="font-medium text-teal-800 underline underline-offset-2"
+            className="font-semibold text-[#2563EB] underline underline-offset-2"
           >
             Política de Privacidade
           </Link>
           .
         </p>
+      </div>
       </div>
     </article>
   )

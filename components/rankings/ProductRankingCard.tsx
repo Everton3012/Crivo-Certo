@@ -1,3 +1,10 @@
+import {
+  AlertCircle,
+  CheckCircle2,
+  Info,
+  Store,
+  ThumbsUp,
+} from "lucide-react"
 import { AffiliateButton } from "@/components/affiliates/AffiliateButton"
 import { ProductVisual } from "@/components/products/ProductVisual"
 import { resolverLinkOferta } from "@/lib/affiliates"
@@ -46,124 +53,128 @@ export function ProductRankingCard({
 
   const isTopPick = posicao === 1
   const checklistTip = getPreClickChecklist(produto.categoriaSlug)
-  const numero = String(posicao).padStart(2, "0")
 
   return (
     <article
       id={`produto-${produto.id}`}
-      className={`scroll-mt-24 border-t-2 pt-7 pb-4 ${
-        isTopPick ? "border-[#A63429]" : "border-[#111111]"
+      className={`scroll-mt-32 overflow-hidden rounded-2xl border bg-white p-5 shadow-2xs transition-shadow hover:shadow-md sm:p-6 ${
+        isTopPick
+          ? "border-[#2563EB] ring-1 ring-[#2563EB]/20"
+          : "border-slate-200"
       }`}
     >
-      {/* Cabeçalho de capítulo editorial */}
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <div className="flex flex-wrap items-baseline gap-3">
+      {/* Cabeçalho do produto */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div className="flex flex-wrap items-center gap-2.5">
           <span
-            className={`font-editorial tabular-nums text-4xl font-medium leading-none sm:text-5xl ${
-              isTopPick ? "text-[#A63429]" : "text-[#111111]"
+            className={`inline-flex items-center justify-center rounded-xl px-3 py-1 text-sm font-extrabold tabular-nums ${
+              isTopPick
+                ? "bg-[#FACC15] text-[#1F2937]"
+                : "bg-[#EFF6FF] text-[#1D4ED8]"
             }`}
           >
-            {numero}
+            #{posicao}
           </span>
-          <span className="rubric font-semibold text-[#A63429]">
+          <span
+            className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${
+              isTopPick
+                ? "bg-[#EFF6FF] text-[#1D4ED8]"
+                : "bg-slate-100 text-slate-700"
+            }`}
+          >
             {seloPerfil}
           </span>
         </div>
-        <span className="font-mono-tech text-[11px] text-[#52504B]">
+        <span className="text-xs text-slate-500">
           Fonte: {produto.fonteEspecificacoes}
         </span>
       </div>
 
-      {/* Corpo aberto sem caixas aninhadas */}
+      {/* Corpo principal */}
       <div
-        className={`mt-6 grid grid-cols-1 gap-8 ${
+        className={`mt-5 grid grid-cols-1 gap-6 ${
           variant === "compact"
             ? "md:grid-cols-[224px_1fr]"
             : "md:grid-cols-[256px_1fr]"
         }`}
       >
-        {/* Coluna do Objeto (Distinção visual Matéria vs Objeto) */}
-        <div className="flex flex-col gap-5">
+        {/* Coluna visual e indicação */}
+        <div className="flex flex-col gap-4">
           <ProductVisual produto={produto} posicao={posicao} />
 
-          <div className="border-l-2 border-[#111111] pl-3.5 text-xs leading-relaxed text-[#3A3936]">
-            <span className="rubric block font-semibold text-[#111111]">
-              Para quem faz sentido
+          <div className="rounded-xl border border-blue-100 bg-[#EFF6FF]/60 p-3.5 text-xs leading-relaxed text-slate-700">
+            <span className="font-bold text-[#1D4ED8]">
+              Ideal para quem:
             </span>
             <p className="mt-1">{produto.idealPara}</p>
           </div>
         </div>
 
-        {/* Coluna Editorial & Ficha */}
-        <div className="flex flex-col justify-between gap-6">
+        {/* Coluna de informações, ficha técnica e botões */}
+        <div className="flex flex-col justify-between gap-5">
           <div>
-            <h3 className="font-editorial text-2xl font-medium leading-tight tracking-tight text-[#111111] sm:text-[32px]">
+            <h3 className="font-heading text-xl font-extrabold leading-tight text-[#1F2937] sm:text-2xl">
               {produto.nome}
             </h3>
 
-            <p className="mt-3 max-w-[65ch] text-[15px] leading-[1.7] text-[#222220]">
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
               {produto.resumo}
             </p>
 
-            <blockquote className="font-editorial mt-4 max-w-[62ch] border-l-2 border-[#A63429] pl-4 text-lg italic leading-relaxed text-[#222220]">
+            <div className="mt-3.5 rounded-xl border-l-4 border-[#2563EB] bg-[#F8FAFC] px-4 py-3 text-sm leading-relaxed text-[#1F2937]">
+              <span className="font-bold text-[#2563EB]">Por que entrou na lista: </span>
               {notaEditorial}
-            </blockquote>
+            </div>
 
-            {/* Ficha técnica em linhas finas (zero caixinhas individuais) */}
-            <dl className="mt-6 grid grid-cols-1 border-y border-[#D6D1C7] sm:grid-cols-2">
-              {produto.especificacoes.map((spec, idx) => (
+            {/* Ficha técnica em grade clara */}
+            <dl className="mt-5 grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:grid-cols-2">
+              {produto.especificacoes.map((spec) => (
                 <div
                   key={spec.chave}
-                  className={`flex flex-col justify-between py-2.5 sm:px-3 ${
-                    idx > 0 ? "border-t border-[#EDEAE2]" : ""
-                  } ${
-                    idx === 1 ? "sm:border-t-0" : ""
-                  } ${idx % 2 === 1 ? "sm:border-l sm:border-[#EDEAE2]" : "sm:pl-0"}`}
+                  className="rounded-lg bg-white px-3 py-2 ring-1 ring-slate-100"
                 >
-                  <dt className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#52504B]">
+                  <dt className="text-[11px] font-semibold text-slate-500">
                     {spec.chave}
                   </dt>
-                  <dd className="tabular-nums mt-0.5 text-sm font-medium text-[#111111]">
+                  <dd className="tabular-nums mt-0.5 text-sm font-bold text-[#1F2937]">
                     {spec.valor}
                   </dd>
                 </div>
               ))}
             </dl>
 
-            {/* Prós e Pontos de atenção em duas colunas limpas */}
-            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-0">
-              <div className="sm:pr-6">
-                <h4 className="rubric font-semibold text-[#1B5E43]">
-                  + Pontos fortes
+            {/* Pontos positivos e pontos de atenção */}
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-green-200/80 bg-[#F0FDF4]/70 p-4">
+                <h4 className="flex items-center gap-1.5 text-xs font-bold text-[#15803D]">
+                  <ThumbsUp className="size-3.5" aria-hidden="true" />
+                  Pontos positivos
                 </h4>
-                <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-[#222220]">
+                <ul className="mt-2.5 space-y-1.5 text-sm text-slate-700">
                   {produto.pros.map((pro) => (
                     <li key={pro} className="flex items-start gap-2">
-                      <span
+                      <CheckCircle2
                         aria-hidden="true"
-                        className="font-mono-tech mt-0.5 font-semibold text-[#1B5E43]"
-                      >
-                        +
-                      </span>
+                        className="mt-0.5 size-4 shrink-0 text-[#16A34A]"
+                      />
                       <span>{pro}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="border-t border-[#D6D1C7] pt-5 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
-                <h4 className="rubric font-semibold text-[#A63429]">
-                  — Pontos de atenção
+              <div className="rounded-xl border border-orange-200/80 bg-[#FFF1EE]/70 p-4">
+                <h4 className="flex items-center gap-1.5 text-xs font-bold text-[#C2410C]">
+                  <AlertCircle className="size-3.5" aria-hidden="true" />
+                  Pontos de atenção
                 </h4>
-                <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-[#222220]">
+                <ul className="mt-2.5 space-y-1.5 text-sm text-slate-700">
                   {produto.contras.map((contra) => (
                     <li key={contra} className="flex items-start gap-2">
                       <span
                         aria-hidden="true"
-                        className="font-mono-tech mt-0.5 font-semibold text-[#A63429]"
-                      >
-                        —
-                      </span>
+                        className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#F97360]"
+                      />
                       <span>{contra}</span>
                     </li>
                   ))}
@@ -171,32 +182,37 @@ export function ProductRankingCard({
               </div>
             </div>
 
-            <p className="mt-5 text-xs leading-relaxed text-[#52504B]">
-              <strong className="font-mono-tech uppercase tracking-[0.06em] text-[#111111]">
-                O que conferir antes de comprar:
-              </strong>{" "}
-              {checklistTip}
-            </p>
+            <div className="mt-4 flex items-start gap-2 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+              <Info className="mt-0.5 size-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
+              <p>
+                <strong className="font-bold text-[#1F2937]">
+                  Antes de comprar:
+                </strong>{" "}
+                {checklistTip}
+              </p>
+            </div>
           </div>
 
-          {/* Faixa limpa de lojas parceiras */}
-          <div className="border-t border-[#D6D1C7] pt-4">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <span className="rubric font-semibold text-[#111111]">
-                Onde conferir ({linksResolvidos.length} lojas)
+          {/* Botões de lojas parceiras */}
+          <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1F2937]">
+                <Store className="size-4 text-[#2563EB]" aria-hidden="true" />
+                Onde conferir preço e estoque ({linksResolvidos.length} lojas)
               </span>
-              <span className="text-xs text-[#52504B]">
-                Preços e estoques atualizados na loja parceira
+              <span className="text-[11px] text-slate-500">
+                Valores atualizados diretamente na loja
               </span>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              {linksResolvidos.map((oferta) => (
+              {linksResolvidos.map((oferta, idx) => (
                 <AffiliateButton
                   key={oferta.lojaId}
                   oferta={oferta}
                   produtoId={produto.id}
                   produtoNome={produto.nome}
                   contexto={rankingSlug}
+                  emphasis={idx === 0 ? "primary" : "secondary"}
                 />
               ))}
             </div>

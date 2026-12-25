@@ -120,6 +120,7 @@ CREATE TABLE IF NOT EXISTS produtos (
   nivel_contextual_slug TEXT,
   faixa_mercado TEXT CHECK (faixa_mercado IN ('entrada', 'intermediario', 'intermediario_avancado', 'superior', 'luxo')),
   nivel_tecnico TEXT CHECK (nivel_tecnico IN ('basico', 'funcional', 'intermediario', 'avancado', 'profissional', 'especializado')),
+  intensidade_uso TEXT CHECK (intensidade_uso IN ('ocasional', 'frequente', 'intensivo', 'profissional')),
   posicionamento TEXT CHECK (posicionamento IN ('economico', 'essencial', 'custo_beneficio', 'equilibrado', 'design_premium', 'especializado', 'profissional', 'luxo')),
   perfis_uso TEXT[] NOT NULL DEFAULT '{}',
   finalidades TEXT[] NOT NULL DEFAULT '{}',

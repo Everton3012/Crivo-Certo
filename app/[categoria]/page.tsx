@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, BookOpen, Scale, SlidersHorizontal } from "lucide-react"
 import { AdBanner } from "@/components/ads/AdBanner"
 import { RankingCard } from "@/components/rankings/RankingCard"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
@@ -69,31 +69,43 @@ export default async function CategoriaPage({
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="border-b-2 border-[#111111] pb-6">
-        <span className="rubric text-[#A63429]">Caderno temático</span>
-        <h1 className="font-editorial mt-2 text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
-          {categoria.nome}
-        </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#52504B] sm:text-lg">
-          {categoria.descricaoSeo}
-        </p>
+      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs md:flex-row md:items-end">
+        <div className="max-w-3xl">
+          <span className="inline-flex rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+            Categoria
+          </span>
+          <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
+            {categoria.nome}
+          </h1>
+          <p className="mt-2.5 text-base leading-relaxed text-slate-600">
+            {categoria.descricaoSeo}
+          </p>
+        </div>
+
+        <Link
+          href={`/explorar?categoria=${categoria.slug}`}
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-[#2563EB] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+        >
+          <SlidersHorizontal className="size-4" aria-hidden="true" />
+          Filtrar em {categoria.nome}
+        </Link>
       </header>
 
       {rankings.length > 0 && (
         <section className="mt-10">
-          <div className="flex items-end justify-between border-b border-[#D6D1C7] pb-3">
-            <h2 className="font-editorial text-2xl font-medium text-[#111111]">
+          <div className="flex items-end justify-between gap-2">
+            <h2 className="font-heading text-2xl font-extrabold text-[#1F2937]">
               Rankings em {categoria.nome}
             </h2>
-            <span className="font-mono-tech text-xs text-[#52504B] tabular-nums">
+            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 tabular-nums">
               {rankings.length} selecionado{rankings.length === 1 ? "" : "s"}
             </span>
           </div>
-          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {rankings.map((ranking) => (
               <RankingCard key={ranking.id} ranking={ranking} />
             ))}
@@ -104,32 +116,36 @@ export default async function CategoriaPage({
       <AdBanner slotKey="category_mid" />
 
       {(guias.length > 0 || comparativos.length > 0) && (
-        <section className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2">
+        <section className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
           {guias.length > 0 && (
             <div>
-              <h2 className="rubric border-b-2 border-[#111111] pb-2.5 text-[#111111]">
+              <h2 className="font-heading flex items-center gap-2 text-xl font-extrabold text-[#1F2937]">
+                <BookOpen className="size-5 text-[#2563EB]" aria-hidden="true" />
                 Guias de compra
               </h2>
-              <div className="divide-y divide-[#D6D1C7]">
+              <div className="mt-4 space-y-3">
                 {guias.map((guia) => (
-                  <article key={guia.slug} className="py-5">
-                    <h3 className="font-editorial text-2xl font-medium text-[#111111]">
+                  <article
+                    key={guia.slug}
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                  >
+                    <h3 className="font-heading text-lg font-bold text-[#1F2937]">
                       <Link
                         href={`/guias/${guia.slug}`}
-                        className="hover:text-[#A63429]"
+                        className="hover:text-[#2563EB]"
                       >
                         {guia.titulo}
                       </Link>
                     </h3>
-                    <p className="mt-1.5 text-sm text-[#52504B]">
+                    <p className="mt-1.5 text-sm text-slate-600">
                       {guia.resumo}
                     </p>
                     <Link
                       href={`/guias/${guia.slug}`}
-                      className="font-mono-tech mt-3 inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.08em] text-[#A63429]"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:underline"
                     >
                       Ler guia ({guia.tempoLeituraMin} min)
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
                     </Link>
                   </article>
                 ))}
@@ -139,24 +155,30 @@ export default async function CategoriaPage({
 
           {comparativos.length > 0 && (
             <div>
-              <h2 className="rubric border-b-2 border-[#111111] pb-2.5 text-[#111111]">
+              <h2 className="font-heading flex items-center gap-2 text-xl font-extrabold text-[#1F2937]">
+                <Scale className="size-5 text-[#16A34A]" aria-hidden="true" />
                 Comparativos diretos
               </h2>
-              <div className="divide-y divide-[#D6D1C7]">
+              <div className="mt-4 space-y-3">
                 {comparativos.map((comp) => (
-                  <article key={comp.slug} className="py-5">
-                    <div className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#52504B]">
-                      {comp.opcaoANome} × {comp.opcaoBNome}
+                  <article
+                    key={comp.slug}
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#16A34A] hover:shadow-md"
+                  >
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#15803D]">
+                      <span>{comp.opcaoANome}</span>
+                      <span>vs</span>
+                      <span>{comp.opcaoBNome}</span>
                     </div>
-                    <h3 className="font-editorial mt-1 text-2xl font-medium text-[#111111]">
+                    <h3 className="font-heading mt-1.5 text-lg font-bold text-[#1F2937]">
                       <Link
                         href={`/comparativos/${comp.slug}`}
-                        className="hover:text-[#A63429]"
+                        className="hover:text-[#15803D]"
                       >
                         {comp.titulo}
                       </Link>
                     </h3>
-                    <p className="mt-1.5 text-sm text-[#52504B]">
+                    <p className="mt-1.5 text-sm text-slate-600">
                       {comp.resumo}
                     </p>
                   </article>

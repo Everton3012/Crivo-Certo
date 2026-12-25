@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export type FaqItem = {
@@ -26,31 +26,31 @@ export function FaqAccordion({
   return (
     <div className={cn(className)}>
       {title && (
-        <div className="border-t-2 border-[#111111] pt-4">
-          <span className="rubric text-[#A63429]">Dúvidas comuns</span>
-          <Heading className="font-editorial mt-1 text-2xl font-medium tracking-tight text-[#111111] sm:text-3xl">
+        <div className="mb-5">
+          <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+            Tire suas dúvidas
+          </span>
+          <Heading className="font-heading mt-2 text-2xl font-extrabold tracking-tight text-[#1F2937] sm:text-3xl">
             {title}
           </Heading>
         </div>
       )}
-      <div
-        className={cn(
-          title ? "mt-6" : "",
-          "divide-y divide-[#D6D1C7] border-y border-[#D6D1C7]"
-        )}
-      >
+      <div className="space-y-3">
         {items.map((item) => (
-          <details key={item.pergunta} className="group">
-            <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium leading-snug text-[#111111] transition-colors marker:content-none hover:text-[#A63429] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A63429]">
+          <details
+            key={item.pergunta}
+            className="group rounded-2xl border border-slate-200 bg-white shadow-2xs transition-colors open:border-blue-200 open:bg-blue-50/25"
+          >
+            <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-base font-bold leading-snug text-[#1F2937] transition-colors marker:content-none hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]">
               <span>{item.pergunta}</span>
               <span
-                className="flex size-7 shrink-0 items-center justify-center text-[#111111] transition-transform duration-200 group-open:rotate-45 group-open:text-[#A63429]"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[#475569] transition-all duration-200 group-open:rotate-180 group-open:bg-[#2563EB] group-open:text-white"
                 aria-hidden="true"
               >
-                <Plus className="size-4" />
+                <ChevronDown className="size-4" />
               </span>
             </summary>
-            <div className="max-w-[65ch] pb-5 text-[15px] leading-7 text-[#3A3936]">
+            <div className="max-w-[68ch] px-5 pb-5 text-[15px] leading-relaxed text-[#475569]">
               {item.resposta}
             </div>
           </details>

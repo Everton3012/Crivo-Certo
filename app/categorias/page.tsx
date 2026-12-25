@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, LayoutGrid } from "lucide-react"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
 import {
@@ -26,23 +26,36 @@ export default function CategoriasPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="max-w-3xl border-b-2 border-[#111111] pb-6">
-        <span className="rubric text-[#A63429]">Diretório temático</span>
-        <h1 className="font-editorial mt-2 text-4xl font-medium tracking-tight text-[#111111] sm:text-5xl">
-          Categorias
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#52504B]">
-          Publicamos somente categorias com rankings, guias ou comparativos
-          verificados — zero páginas vazias.
-        </p>
+      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:flex-row sm:items-end">
+        <div className="max-w-3xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+            <LayoutGrid className="size-3.5" aria-hidden="true" />
+            Categorias ativas
+          </span>
+          <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
+            Categorias de Produtos
+          </h1>
+          <p className="mt-2 text-base leading-relaxed text-slate-600">
+            Todas as categorias listadas aqui já contam com rankings, guias ou
+            comparativos publicados — zero páginas vazias.
+          </p>
+        </div>
+
+        <Link
+          href="/departamentos"
+          className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 text-xs font-bold text-[#1F2937] hover:border-[#2563EB] hover:text-[#1D4ED8]"
+        >
+          Ver mapa de departamentos
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
       </header>
 
-      <div className="mt-10 grid grid-cols-1 divide-y divide-[#D6D1C7] border-b border-[#D6D1C7] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
-        {categorias.map((cat, idx) => {
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {categorias.map((cat) => {
           const nRank = getRankingsPorCategoria(cat.slug).length
           const nGuia = getGuiasPorCategoria(cat.slug).length
           const nComp = getComparativosPorCategoria(cat.slug).length
@@ -51,38 +64,25 @@ export default function CategoriasPage() {
             <Link
               key={cat.slug}
               href={`/${cat.slug}`}
-              className={`group flex flex-col justify-between py-6 transition-colors hover:bg-white sm:p-6 ${
-                idx % 2 === 1 ? "sm:border-l sm:border-[#D6D1C7]" : ""
-              } ${
-                idx % 3 !== 0
-                  ? "lg:border-l lg:border-[#D6D1C7]"
-                  : "lg:border-l-0"
-              } ${
-                idx >= 2 ? "sm:border-t sm:border-[#D6D1C7]" : ""
-              } ${
-                idx >= 3 ? "lg:border-t lg:border-[#D6D1C7]" : "lg:border-t-0"
-              }`}
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
             >
               <div>
-                <span className="font-mono-tech text-xs text-[#A63429] tabular-nums">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <h2 className="font-editorial mt-2 text-2xl font-medium text-[#111111] group-hover:text-[#A63429]">
+                <h2 className="font-heading text-xl font-extrabold text-[#1F2937] group-hover:text-[#2563EB]">
                   {cat.nome}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#52504B]">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {cat.descricaoCurta}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-[#EDEAE2] pt-3 font-mono-tech text-[11px] uppercase tracking-[0.06em] text-[#52504B]">
+              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs font-semibold text-slate-500">
                 <span>
                   {nRank} ranking{nRank === 1 ? "" : "s"}
                   {nGuia > 0 ? ` · ${nGuia} guia${nGuia === 1 ? "" : "s"}` : ""}
                   {nComp > 0 ? ` · ${nComp} comp.` : ""}
                 </span>
-                <ArrowUpRight
-                  className="size-3.5 text-[#111111] group-hover:text-[#A63429]"
+                <ArrowRight
+                  className="size-4 text-[#2563EB] transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </div>
