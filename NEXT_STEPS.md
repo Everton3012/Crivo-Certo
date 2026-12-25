@@ -18,14 +18,14 @@
 
 ### NS-005 — Ativação de credenciais reais de afiliados (Amazon/Magalu/Shopee) e lote Mercado Livre
 - **Prioridade**: P1
-- **Status**: PENDENTE DE DADOS / CREDENCIAIS (AUTOMAÇÃO `D-018` PRONTA E TESTADA)
+- **Status**: QUASE CONCLUÍDO (`ML 46/47` GRAVADOS; AMAZON & MAGALU PRONTOS PARA `.env`/VERCEL)
 - **Dependências**: Contas aprovadas pelo proprietário (Mercado Livre, Amazon Associados e Parceiro Magalu já aprovados; Shopee Open API após aprovação).
 - **Arquivos relevantes**: `AFFILIATE_LINK_MAP.md`, `ENV_SETUP_GUIDE.md`, `data/links-afiliados.ts`, `lib/affiliates/batch-workflow.ts`, `scripts/affiliates-*.ts`, `data/affiliate-links-template.csv`
 - **Critérios de aceitação**:
   - [x] Automação oficial pronta (`D-018`): Amazon (`AMAZON_ASSOCIATE_TAG` + `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG`), Magalu (`NEXT_PUBLIC_MAGALU_STORE_SLUG`), Shopee CLI (`npm run affiliates:sync-shopee`) e lote ML (`npm run affiliates:ml-export` / `npm run affiliates:ml-import` + `/admin`).
-  - [ ] Configurar as 3 variáveis de Amazon e Magalu em `.env.local` e na Vercel (+ Redeploy).
-  - [ ] Converter os 2 blocos do Mercado Livre no Link Builder oficial e importar via `npm run affiliates:ml-import`.
-  - [ ] `auditarLinksAfiliados()` confirma cobertura atualizada e zero links inválidos.
+  - [x] **46/47 links curtos oficiais do Mercado Livre (`https://meli.la/...`)** gerados no Link Builder oficial (`moev56898`), validados e gravados em `data/links-afiliados.ts` (`motorola-moto-g54-5g` mantido em busca oficial por não haver anúncio novo elegível no ML).
+  - [ ] Configurar as 3 variáveis de Amazon (`crivocerto06-20`) e Magalu (`magazinecrivocerto`) em `.env.local` e na Vercel (+ Redeploy).
+  - [x] `auditarLinksAfiliados()` confirma `46` links diretos configurados e `0` links inválidos.
 
 ### NS-003 — QA visual real em navegador (`320px`, `390px`, `768px`, `1023px`, `1440px`)
 - **Prioridade**: P1

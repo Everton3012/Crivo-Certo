@@ -7,10 +7,12 @@ import {
   gerarLotePendentesLoja,
   processarRetornoLoteLinks,
 } from "../lib/affiliates/batch-workflow"
+import { validarUrlLoja } from "../lib/affiliates"
 import {
   getMagaluStoreSlug,
   MagaluProvider,
 } from "../lib/affiliates/providers/magalu"
+import { produtos } from "../data/produtos"
 
 test("MagaluProvider gera busca e links oficiais na vitrine Magazine Você quando slug está configurada", async () => {
   assert.equal(getMagaluStoreSlug({}), null)
@@ -42,17 +44,45 @@ test("MagaluProvider gera busca e links oficiais na vitrine Magazine Você quand
   )
 })
 
-test("gerarLotePendentesLoja divide os 47 produtos do Mercado Livre em blocos de 25", () => {
-  const lote = gerarLotePendentesLoja("mercadolivre", 25)
-  assert.equal(lote.totalPendentes, 47)
-  assert.equal(lote.blocos.length, 2)
-  assert.equal(lote.blocos[0].itens.length, 25)
-  assert.equal(lote.blocos[1].itens.length, 22)
-  assert.ok(
-    lote.blocos[0].itens[0].urlOficial.startsWith(
-      "https://lista.mercadolivre.com.br/"
-    )
+test("gerarLotePendentesLoja lista apenas pendentes e divide corretamente em blocos", () => {
+  const ofertasMl = produtos
+    .flatMap((p) => p.ofertas)
+    .filter((o) => o.lojaId === "mercadolivre")
+  const configuradosMl = ofertasMl.filter(
+    (o) => o.statusLink === "afiliado_configurado" && o.urlAfiliado
   )
+  const pendentesMl = ofertasMl.filter(
+    (o) => o.statusLink !== "afiliado_configurado" || !o.urlAfiliado
+  )
+
+  for (const oferta of configuradosMl) {
+    assert.equal(
+      validarUrlLoja(oferta.urlAfiliado!, "mercadolivre").valido,
+      true,
+      `Link ML inválido: ${oferta.urlAfiliado}`
+    )
+  }
+
+  const loteMl = gerarLotePendentesLoja("mercadolivre", 25)
+  assert.equal(loteMl.totalPendentes, pendentesMl.length)
+  assert.equal(loteMl.blocos.length, Math.ceil(pendentesMl.length / 25))
+  if (loteMl.blocos[0]?.itens[0]) {
+    assert.ok(
+      loteMl.blocos[0].itens[0].urlOficial.startsWith(
+        "https://lista.mercadolivre.com.br/"
+      )
+    )
+  }
+
+  // Testa divisão multi-bloco com tamanho 20 sobre os pendentes de Shopee (ou qualquer loja)
+  const loteShopee = gerarLotePendentesLoja("shopee", 20)
+  assert.equal(
+    loteShopee.blocos.length,
+    Math.ceil(loteShopee.totalPendentes / 20)
+  )
+  for (const bloco of loteShopee.blocos) {
+    assert.ok(bloco.itens.length > 0 && bloco.itens.length <= 20)
+  }
 })
 
 test("processarRetornoLoteLinks valida modo posicional, modo explícito e rejeita domínio de outra loja", () => {

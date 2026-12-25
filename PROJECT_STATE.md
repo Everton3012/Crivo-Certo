@@ -1,6 +1,6 @@
 # PROJECT_STATE.md — Estado Atual do Crivo Certo
 
-> **Última atualização**: 2026-12-25 (sessão: **Automação Oficial Multilojas de Afiliados `D-018`** — Amazon tag automática, Magalu vitrine automática por slug, CLI Shopee Open API, lote Mercado Livre + `/admin`, inlining client-side e validação completa)  
+> **Última atualização**: 2026-12-25 (sessão: **46/47 Links Oficiais do Mercado Livre Importados (`NS-005`)** — links curtos `https://meli.la/...` gerados no Link Builder oficial com etiqueta `moev56898`, validados e gravados em `data/links-afiliados.ts`)  
 > **Nota**: este arquivo resume o estado conhecido, mas **não substitui** a verificação real no código, no Git e nos testes. Em caso de divergência, o código e os testes vencem.
 
 ---
@@ -36,7 +36,7 @@
 
 | Área | Status | Detalhe |
 | :--- | :--- | :--- |
-| Links reais de afiliados (`data/links-afiliados.ts`) | `PENDENTE DE DADOS` | `0/141` ofertas com `urlAfiliado` real; colar URLs reais seguindo `AFFILIATE_LINK_MAP.md` (`NS-005`) |
+| Links reais de afiliados (`data/links-afiliados.ts`) | `EM ANDAMENTO (ML 46/47)` | **Mercado Livre**: `46/47` (`98%`) com `https://meli.la/...` oficiais ativos (apenas `motorola-moto-g54-5g` em busca oficial por ausência de anúncio novo elegível no ML). **Amazon** (`crivocerto06-20`) e **Magalu** (`magazinecrivocerto`): 100% automáticos via `.env.local`/Vercel. **Shopee**: aguarda credenciais Open API (`NS-005`). |
 | Shopee Affiliate Open API / Amazon Creators API | `PENDENTE DE CREDENCIAIS` | Adaptadores prontos em `lib/affiliates/providers/`; aguardam credenciais reais |
 | Google AdSense (8 slots + `/ads.txt`) | `PENDENTE DE APROVAÇÃO` | Travado em produção sem `NEXT_PUBLIC_ADSENSE_ENABLED=true` e IDs reais (`ca-pub-*` + slots) |
 | QA visual em navegador real (`NS-003`) | `BLOQUEADO` | `DevToolsActivePort` ausente (`False`); validar visualmente em `npm run dev` ou Preview Deploy |
@@ -47,7 +47,7 @@
 
 ## 4. Últimas Evidências de Testes e Validação
 
-### Evidências atuais — Automação Oficial de Afiliados (`D-018`, `2026-12-25`)
+### Evidências atuais — 46/47 Links Oficiais Mercado Livre (`NS-005`, `2026-12-25`)
 | Verificação | Comando | Resultado | Data |
 | :--- | :--- | :--- | :--- |
 | TypeScript | `npx tsc --noEmit` | **`EXIT 0`** | `2026-12-25` |
@@ -55,11 +55,15 @@
 | Testes automatizados (13 suítes) | `npm test` | **`55/55` pass (`0` fail)** | `2026-12-25` |
 | Build produção (`Next.js 16.5.3`) | `npm run build` | **`EXIT 0` (`83/83` páginas estáticas/SSG)** | `2026-12-25` |
 | Smoke test produção | `.agents/skills/quality-assurance/scripts/smoke-test.ps1 -Port 3015` | **`FAILURES COUNT: 0` (`47×200`, `11×404`, Cron `503`)** | `2026-12-25` |
-| QA visual em navegador real | `Test-Path "...DevToolsActivePort"` | **`BLOQUEADO` (`False`)** | `2026-12-25` |
+| QA visual em navegador real | `Chrome remote debugging` | **`PENDENTE` (próximo passo em `NS-003`)** | `2026-12-25` |
 
 ---
 
 ## 5. Registro de Sessões Recentes
+
+### 2026-12-25 — Importação de 46/47 Links Oficiais Mercado Livre (`NS-005`)
+- **Escopo**: gerados 46 links curtos oficiais (`https://meli.la/...`) diretamente pelo Link Builder oficial autenticado (`moev56898`, páginas de catálogo `/p/MLB...` de produtos novos elegíveis), importados via `npm run affiliates:ml-import` em `data/links-afiliados.ts` e validados por `tests/batch-affiliates.test.ts` (atualizado para validar dinamicamente pendentes + allowlist de links configurados). Apenas `motorola-moto-g54-5g` permaneceu em busca oficial por não haver anúncio novo elegível no programa ML; `samsung-galaxy-buds-fe` aponta para o sucessor oficial *Galaxy Buds3 FE (SM-R420)* e `mondial-c-08` para a *Coffee Cream C-08*.
+- **Testes / evidências**: `tsc EXIT 0`, `lint EXIT 0`, `npm test 55/55 pass`, `npm run build EXIT 0 (83/83)`, `smoke-test.ps1 FAILURES COUNT: 0 (47×200, 11×404, Cron 503)` (`2026-12-25`).
 
 ### 2026-12-25 — Automação Oficial Multilojas de Afiliados (`D-018`)
 - **Escopo**: automatizar Amazon (`AMAZON_ASSOCIATE_TAG` + `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG` com inlining client-side e divulgação obrigatória Amazon Brasil em `/divulgacao-de-afiliados`), automatizar Magalu (`NEXT_PUBLIC_MAGALU_STORE_SLUG` ativando `magalu` em `data/lojas.ts` e `data/produtos.ts` + vitrine `magazinevoce.com.br/<slug>/busca/...` + allowlist `maga.lu`), adicionar CLI oficial Shopee GraphQL (`npm run affiliates:sync-shopee`), adicionar fluxo oficial em lote para o Link Builder do Mercado Livre (`lib/affiliates/batch-workflow.ts`, `npm run affiliates:ml-export`, `npm run affiliates:ml-import`, `POST /api/admin/providers/batch-ml` e assistente no `/admin`), atualizar `.env.example`, `.gitignore`, `ENV_SETUP_GUIDE.md`, `AFFILIATE_LINK_MAP.md`, `DECISIONS.md` (`D-018`) e `NEXT_STEPS.md`, e adicionar `tests/batch-affiliates.test.ts` (4 novos testes).
