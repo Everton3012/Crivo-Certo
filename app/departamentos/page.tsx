@@ -34,15 +34,15 @@ export default function DepartamentosPage() {
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs md:flex-row md:items-end">
+      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-6 shadow-2xs md:flex-row md:items-end">
         <div className="max-w-3xl">
-          <span className="inline-flex rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+          <span className="inline-flex rounded-full bg-accent px-3 py-1 text-xs font-bold text-primary">
             {ativos.length + emExpansao.length} departamentos mapeados
           </span>
-          <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
+          <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Departamentos do {SITE_NAME}
           </h1>
-          <p className="mt-2.5 text-base leading-relaxed text-slate-600">
+          <p className="mt-2.5 text-base leading-relaxed text-muted-foreground">
             Organizamos o catálogo em grandes departamentos, categorias, tipos de
             produto e filtros específicos. Só abrimos páginas públicas quando há
             produtos reais e fichas conferidas — zero páginas vazias.
@@ -51,7 +51,7 @@ export default function DepartamentosPage() {
 
         <Link
           href="/explorar"
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-[#2563EB] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
         >
           <SlidersHorizontal className="size-4" aria-hidden="true" />
           Abrir filtros inteligentes
@@ -61,11 +61,11 @@ export default function DepartamentosPage() {
       {/* DEPARTAMENTOS ATIVOS */}
       <section className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="font-heading flex items-center gap-2 text-2xl font-extrabold text-[#1F2937]">
-            <CheckCircle2 className="size-5 text-[#16A34A]" aria-hidden="true" />
+          <h2 className="font-heading flex items-center gap-2 text-2xl font-extrabold text-foreground">
+            <CheckCircle2 className="size-5 text-positive" aria-hidden="true" />
             Departamentos ativos ({ativos.length})
           </h2>
-          <span className="rounded-full bg-[#F0FDF4] px-3 py-1 text-xs font-bold text-[#15803D] tabular-nums">
+          <span className="rounded-full bg-positive-soft px-3 py-1 text-xs font-bold text-positive tabular-nums">
             {enriquecidos.length} produtos disponíveis agora
           </span>
         </div>
@@ -82,33 +82,33 @@ export default function DepartamentosPage() {
             return (
               <article
                 key={dept.slug}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-2xs transition-all hover:border-primary hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
+                    <span className="inline-flex rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-bold text-positive">
                       Publicado
                     </span>
-                    <span className="text-xs font-semibold text-slate-500 tabular-nums">
+                    <span className="text-xs font-semibold text-muted-foreground tabular-nums">
                       {totalProds} modelos · {tipos.length} tipos
                     </span>
                   </div>
 
-                  <h3 className="font-heading mt-3 text-xl font-extrabold text-[#1F2937]">
+                  <h3 className="font-heading mt-3 text-xl font-extrabold text-foreground">
                     <Link
                       href={`/departamentos/${dept.slug}`}
-                      className="hover:text-[#2563EB]"
+                      className="hover:text-primary"
                     >
                       {dept.nome}
                     </Link>
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {dept.descricaoCurta}
                   </p>
 
-                  <div className="mt-4 border-t border-slate-100 pt-3.5">
-                    <span className="text-xs font-bold text-slate-500">
+                  <div className="mt-4 border-t border-border/70 pt-3.5">
+                    <span className="text-xs font-bold text-muted-foreground">
                       Categorias publicadas:
                     </span>
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -118,7 +118,7 @@ export default function DepartamentosPage() {
                           <Link
                             key={cSlug}
                             href={`/${cSlug}`}
-                            className="inline-flex min-h-[32px] items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-3 text-xs font-semibold text-slate-700 hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                            className="inline-flex min-h-[32px] items-center rounded-full border border-border bg-surface-subtle px-3 text-xs font-semibold text-foreground/90 hover:border-primary hover:text-primary"
                           >
                             {cat?.nome ?? cSlug}
                           </Link>
@@ -128,17 +128,17 @@ export default function DepartamentosPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-4">
                   <Link
                     href={`/departamentos/${dept.slug}`}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
                   >
                     Abrir departamento
                     <ArrowRight className="size-3.5" aria-hidden="true" />
                   </Link>
                   <Link
                     href={`/explorar?departamento=${dept.slug}`}
-                    className="text-xs font-bold text-[#2563EB] hover:underline"
+                    className="text-xs font-bold text-primary hover:underline"
                   >
                     Filtrar ({totalProds})
                   </Link>
@@ -150,16 +150,16 @@ export default function DepartamentosPage() {
       </section>
 
       {/* EXPANSÃO PROGRAMADA (NÃO GERA PÁGINAS VAZIAS INDEXÁVEIS) */}
-      <section className="mt-14 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+      <section className="mt-14 rounded-3xl border border-border bg-card p-6 shadow-2xs sm:p-8">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEFCE8] px-3 py-1 text-xs font-bold text-[#854D0E]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-3 py-1 text-xs font-bold text-warning">
             <Clock className="size-3.5" aria-hidden="true" />
             Prontos para expansão ({emExpansao.length} departamentos)
           </span>
-          <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-[#1F2937]">
+          <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-foreground">
             Próximos departamentos no mapa
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Todos estes departamentos já têm estrutura de subcategorias, níveis
             contextuais e atributos configurados na plataforma. Eles só entram no
             índice público quando recebem produtos reais verificados.
@@ -172,24 +172,24 @@ export default function DepartamentosPage() {
             return (
               <div
                 key={dept.slug}
-                className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4"
+                className="rounded-2xl border border-border bg-surface-subtle p-4"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="font-heading text-base font-bold text-[#1F2937]">
+                  <span className="font-heading text-base font-bold text-foreground">
                     {dept.nome}
                   </span>
-                  <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200">
+                  <span className="shrink-0 rounded-full bg-card px-2 py-0.5 text-[10px] font-bold text-muted-foreground ring-1 ring-border">
                     Em breve
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                   {dept.descricaoCurta}
                 </p>
-                <div className="mt-3 border-t border-slate-200/80 pt-2.5 text-[11px] text-slate-500">
+                <div className="mt-3 border-t border-border pt-2.5 text-[11px] text-muted-foreground">
                   {dept.subcategoriasPlanejadas.slice(0, 4).join(" · ")}
                 </div>
                 {blueprints.length > 0 && (
-                  <div className="mt-2 inline-flex rounded-lg bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-semibold text-[#1D4ED8]">
+                  <div className="mt-2 inline-flex rounded-lg bg-accent px-2.5 py-1 text-[11px] font-semibold text-primary">
                     Filtros prontos:{" "}
                     {blueprints.map((b) => b.nomePlural).join(", ")}
                   </div>

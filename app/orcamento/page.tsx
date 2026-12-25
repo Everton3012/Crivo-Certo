@@ -28,15 +28,15 @@ export default function PorOrcamentoPage() {
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F0FDF4] px-3 py-1 text-xs font-bold text-[#15803D]">
+      <header className="rounded-2xl border border-border bg-card p-6 shadow-2xs">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-positive-soft px-3 py-1 text-xs font-bold text-positive">
           <Wallet className="size-3.5" aria-hidden="true" />
           Faixas de escolha
         </span>
-        <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
+        <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           Escolha por Orçamento e Patamar
         </h1>
-        <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">
           Como os preços mudam toda semana nas lojas, organizamos cada categoria
           em degraus claros — <strong>Econômico → Intermediário → Avançado</strong>{" "}
           — mostrando o que realmente vale investir a mais.
@@ -49,33 +49,33 @@ export default function PorOrcamentoPage() {
           return (
             <article
               key={item.slug}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:border-[#16A34A] hover:shadow-md"
+              className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/70"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">
+                  <span className="inline-flex rounded-full bg-surface-elevated px-2.5 py-0.5 text-[11px] font-bold text-muted-foreground">
                     {cat?.nome ?? item.categoriaSlug}
                   </span>
-                  <span className="inline-flex rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D] tabular-nums">
+                  <span className="inline-flex rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-bold text-positive tabular-nums">
                     {item.patamares.length} faixas
                   </span>
                 </div>
 
-                <h2 className="font-heading mt-3 text-xl font-extrabold leading-snug text-[#1F2937] group-hover:text-[#15803D]">
+                <h2 className="font-heading mt-3 text-xl font-extrabold leading-snug text-foreground group-hover:text-positive">
                   <Link href={`/orcamento/${item.slug}`}>{item.titulo}</Link>
                 </h2>
 
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {item.resumo}
                 </p>
 
-                <ol className="mt-4 space-y-2 rounded-xl border border-slate-100 bg-[#F8FAFC] p-3.5 text-xs">
+                <ol className="mt-4 space-y-2 rounded-xl border border-border/70 bg-surface-subtle p-3.5 text-xs">
                   {item.patamares.map((p, idx) => (
                     <li key={p.nivel} className="flex items-baseline gap-2">
-                      <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px] font-extrabold text-[#1D4ED8] tabular-nums">
+                      <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-[10px] font-extrabold text-primary tabular-nums">
                         {idx + 1}
                       </span>
-                      <span className="font-semibold text-[#1F2937]">
+                      <span className="font-semibold text-foreground">
                         {p.rotulo}
                       </span>
                     </li>
@@ -86,7 +86,7 @@ export default function PorOrcamentoPage() {
               <div className="mt-5 pt-2">
                 <Link
                   href={`/orcamento/${item.slug}`}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-[#15803D] hover:underline"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-positive hover:underline"
                 >
                   Comparar faixas de investimento
                   <ArrowRight className="size-3.5" aria-hidden="true" />

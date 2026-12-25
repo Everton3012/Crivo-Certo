@@ -41,23 +41,26 @@ export function AdminLoginForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+      className="mx-auto max-w-md rounded-2xl border border-border bg-card p-6"
     >
-      <div className="flex items-center gap-2 text-teal-800">
+      <div className="flex items-center gap-2 text-primary">
         <Lock className="size-5" aria-hidden="true" />
-        <h1 className="text-xl font-bold text-slate-900">
+        <h1 className="font-heading text-xl font-bold text-foreground">
           Acesso Administrativo
         </h1>
       </div>
-      <p className="mt-2 text-sm text-slate-600">
-        Informe a senha configurada na variável <code>ADMIN_PASSWORD</code> para
-        visualizar o painel editorial.
+      <p className="mt-2 text-sm text-muted-foreground">
+        Informe a senha configurada na variável{" "}
+        <code className="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-foreground">
+          ADMIN_PASSWORD
+        </code>{" "}
+        para visualizar o painel editorial.
       </p>
 
       <div className="mt-5">
         <label
           htmlFor="admin-password"
-          className="block text-sm font-medium text-slate-800"
+          className="block text-sm font-medium text-foreground"
         >
           Senha administrativa
         </label>
@@ -68,12 +71,12 @@ export function AdminLoginForm() {
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+          className="mt-1.5 h-10 w-full rounded-xl border border-input bg-surface-subtle px-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
         />
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 text-sm font-medium text-red-700">
+        <p role="alert" className="mt-3 text-sm font-medium text-destructive">
           {error}
         </p>
       )}

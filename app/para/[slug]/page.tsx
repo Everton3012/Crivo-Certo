@@ -111,30 +111,30 @@ export default async function PorNecessidadeDetailPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+      <header className="rounded-2xl border border-border bg-card p-6 shadow-2xs sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1EE] px-3 py-1 font-bold text-[#C2410C]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-attention-soft px-3 py-1 font-bold text-attention">
             <Sparkles className="size-3.5" aria-hidden="true" />
             {selecao.cenario}
           </span>
           {categoria && (
             <Link
               href={`/${categoria.slug}`}
-              className="inline-flex rounded-full bg-slate-100 px-3 py-1 font-semibold text-slate-700 hover:text-[#2563EB]"
+              className="inline-flex rounded-full bg-surface-elevated px-3 py-1 font-semibold text-foreground/90 hover:text-primary"
             >
               {categoria.nome}
             </Link>
           )}
-          <span className="text-slate-500 tabular-nums">
+          <span className="text-muted-foreground tabular-nums">
             Atualizado em {selecao.atualizadoEm.split("-").reverse().join("/")}
           </span>
         </div>
 
-        <h1 className="font-heading mt-3.5 text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
+        <h1 className="font-heading mt-3.5 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-5xl">
           {selecao.titulo}
         </h1>
 
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
           {selecao.resumo}
         </p>
       </header>
@@ -148,17 +148,17 @@ export default async function PorNecessidadeDetailPage({
         aria-label="Requisitos do cenário"
         className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
       >
-        <div className="rounded-2xl border border-green-200 bg-[#F0FDF4] p-6">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D]">
+        <div className="rounded-2xl border border-positive-border bg-positive-soft p-6">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-positive">
             <CheckCircle2 className="size-4" aria-hidden="true" />
             O que é obrigatório aqui
           </span>
-          <ul className="mt-3.5 space-y-2.5 text-sm leading-relaxed text-slate-700">
+          <ul className="mt-3.5 space-y-2.5 text-sm leading-relaxed text-foreground/90">
             {selecao.requisitosObrigatorios.map((req) => (
               <li key={req} className="flex items-start gap-2.5">
                 <CheckCircle2
                   aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-[#16A34A]"
+                  className="mt-0.5 size-4 shrink-0 text-positive"
                 />
                 <span>{req}</span>
               </li>
@@ -166,17 +166,17 @@ export default async function PorNecessidadeDetailPage({
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-orange-200 bg-[#FFF1EE] p-6">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C]">
+        <div className="rounded-2xl border border-attention-border bg-attention-soft p-6">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-attention">
             <AlertCircle className="size-4" aria-hidden="true" />
             O que evitar neste cenário
           </span>
-          <ul className="mt-3.5 space-y-2.5 text-sm leading-relaxed text-slate-700">
+          <ul className="mt-3.5 space-y-2.5 text-sm leading-relaxed text-foreground/90">
             {selecao.oQueDesqualifica.map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#F97360]"
+                  className="mt-1.5 size-1.5 shrink-0 rounded-full bg-attention"
                 />
                 <span>{item}</span>
               </li>
@@ -187,7 +187,7 @@ export default async function PorNecessidadeDetailPage({
 
       <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0">
-          <div className="guide-prose space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+          <div className="guide-prose space-y-4 rounded-2xl border border-border bg-card p-6 shadow-2xs">
             {selecao.introducao.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}
@@ -195,10 +195,10 @@ export default async function PorNecessidadeDetailPage({
 
           <section className="mt-8 space-y-5">
             <div>
-              <span className="inline-flex rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+              <span className="inline-flex rounded-full bg-accent px-3 py-1 text-xs font-bold text-primary">
                 Seleção recomendada ({itensResolvidos.length} modelos)
               </span>
-              <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
+              <h2 className="font-heading mt-2 text-2xl font-extrabold text-foreground">
                 Produtos que resolvem este cenário
               </h2>
             </div>
@@ -215,42 +215,42 @@ export default async function PorNecessidadeDetailPage({
                 <section
                   key={produto.id}
                   id={`produto-${produto.id}`}
-                  className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6"
+                  className="scroll-mt-32 rounded-2xl border border-border bg-card p-5 shadow-2xs sm:p-6"
                 >
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-[210px_1fr]">
                     <ProductVisual produto={produto} posicao={idx + 1} />
 
                     <div className="min-w-0">
-                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                      <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-primary">
                         {entry.papelNoCenario} · {produto.marca}
                       </span>
-                      <h3 className="font-heading mt-2 text-xl font-extrabold text-[#1F2937] sm:text-2xl">
+                      <h3 className="font-heading mt-2 text-xl font-extrabold text-foreground sm:text-2xl">
                         {produto.nome}
                       </h3>
 
                       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div className="rounded-xl border border-green-200 bg-[#F0FDF4]/70 p-3.5 text-sm leading-relaxed text-slate-700">
-                          <div className="text-xs font-bold text-[#15803D]">
+                        <div className="rounded-xl border border-positive-border bg-positive-soft p-3.5 text-sm leading-relaxed text-foreground/90">
+                          <div className="text-xs font-bold text-positive">
                             Por que atende bem
                           </div>
                           <p className="mt-1">{entry.porQueAtende}</p>
                         </div>
 
-                        <div className="rounded-xl border border-orange-200 bg-[#FFF1EE]/70 p-3.5 text-sm leading-relaxed text-slate-700">
-                          <div className="text-xs font-bold text-[#C2410C]">
+                        <div className="rounded-xl border border-attention-border bg-attention-soft p-3.5 text-sm leading-relaxed text-foreground/90">
+                          <div className="text-xs font-bold text-attention">
                             Quando NÃO serve
                           </div>
                           <p className="mt-1">{entry.quandoNaoServe}</p>
                         </div>
                       </div>
 
-                      <dl className="mt-4 flex flex-wrap gap-3 rounded-xl bg-[#F8FAFC] p-3 text-xs">
+                      <dl className="mt-4 flex flex-wrap gap-3 rounded-xl bg-surface-subtle p-3 text-xs">
                         {produto.especificacoes.slice(0, 3).map((spec) => (
                           <div key={spec.chave} className="min-w-[120px]">
-                            <dt className="text-[11px] text-slate-500">
+                            <dt className="text-[11px] text-muted-foreground">
                               {spec.chave}
                             </dt>
-                            <dd className="font-bold text-[#1F2937]">
+                            <dd className="font-bold text-foreground">
                               {spec.valor}
                             </dd>
                           </div>
@@ -279,20 +279,20 @@ export default async function PorNecessidadeDetailPage({
 
           <AdInArticle />
 
-          <section className="mt-8 rounded-2xl border border-blue-200 bg-[#EFF6FF]/70 p-6 sm:p-7">
-            <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+          <section className="mt-8 rounded-2xl border border-border bg-accent p-6 sm:p-7">
+            <span className="inline-flex rounded-full bg-card px-3 py-1 text-xs font-bold text-primary">
               Antes de comprar
             </span>
-            <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
+            <h2 className="font-heading mt-2 text-2xl font-extrabold text-foreground">
               Checklist de ambiente e compatibilidade
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700">
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-foreground/90">
               {selecao.checklistAmbiente.map((item, i) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-xl bg-white p-3.5 shadow-2xs"
+                  className="flex items-start gap-3 rounded-xl bg-card p-3.5 shadow-2xs"
                 >
-                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-xs font-bold text-white tabular-nums">
+                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground tabular-nums">
                     {i + 1}
                   </span>
                   <span>{item}</span>
@@ -307,7 +307,7 @@ export default async function PorNecessidadeDetailPage({
 
           {(rankingsRel.length > 0 || guiasRel.length > 0) && (
             <section className="mt-10">
-              <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+              <h2 className="font-heading text-xl font-extrabold text-foreground">
                 Rankings e guias completos
               </h2>
               <div className="mt-4 space-y-3">
@@ -315,18 +315,18 @@ export default async function PorNecessidadeDetailPage({
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
+                      <span className="inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-bold text-warning">
                         Ranking completo
                       </span>
-                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-foreground group-hover:text-primary">
                         {r.titulo}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </Link>
@@ -335,18 +335,18 @@ export default async function PorNecessidadeDetailPage({
                   <Link
                     key={g.slug}
                     href={`/guias/${g.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                      <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-primary">
                         Guia de compra
                       </span>
-                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-foreground group-hover:text-primary">
                         {g.titulo}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </Link>

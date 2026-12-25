@@ -44,15 +44,15 @@ export default async function RankingsPage({
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEFCE8] px-3 py-1 text-xs font-bold text-[#854D0E]">
+      <header className="rounded-2xl border border-border bg-card p-6 shadow-2xs">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-3 py-1 text-xs font-bold text-warning">
           <Award className="size-3.5" aria-hidden="true" />
           Curadoria por categoria
         </span>
-        <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
+        <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           Rankings de Produtos
         </h1>
-        <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">
           Listas claras ordenadas por perfil de uso e fichas técnicas oficiais —
           sem preços congelados ou notas inventadas.
         </p>
@@ -67,8 +67,8 @@ export default async function RankingsPage({
           className={cn(
             "inline-flex min-h-[40px] items-center rounded-full border px-4 text-xs font-semibold transition-colors",
             !filtroValido
-              ? "border-[#2563EB] bg-[#2563EB] text-white shadow-2xs"
-              : "border-slate-200 bg-white text-slate-700 hover:border-[#2563EB] hover:text-[#1D4ED8]"
+              ? "border-primary bg-primary text-primary-foreground shadow-2xs"
+              : "border-border bg-card text-foreground/90 hover:border-primary hover:text-primary"
           )}
         >
           Todas ({getRankingsPublicados().length})
@@ -84,8 +84,8 @@ export default async function RankingsPage({
               className={cn(
                 "inline-flex min-h-[40px] items-center rounded-full border px-4 text-xs font-semibold transition-colors",
                 ativo
-                  ? "border-[#2563EB] bg-[#2563EB] text-white shadow-2xs"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                  ? "border-primary bg-primary text-primary-foreground shadow-2xs"
+                  : "border-border bg-card text-foreground/90 hover:border-primary hover:text-primary"
               )}
             >
               {cat.nome} ({count})

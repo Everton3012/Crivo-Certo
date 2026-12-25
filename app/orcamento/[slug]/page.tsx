@@ -35,15 +35,15 @@ const NIVEL_BADGE: Record<
 > = {
   entrada: {
     label: "Degrau 1 · Econômico",
-    style: "bg-[#F0FDF4] text-[#15803D]",
+    style: "bg-positive-soft text-positive",
   },
   intermediario: {
     label: "Degrau 2 · Intermediário",
-    style: "bg-[#EFF6FF] text-[#1D4ED8]",
+    style: "bg-accent text-primary",
   },
   premium: {
     label: "Degrau 3 · Avançado",
-    style: "bg-[#FEFCE8] text-[#854D0E]",
+    style: "bg-warning-soft text-warning",
   },
 }
 
@@ -130,30 +130,30 @@ export default async function PorOrcamentoDetailPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+      <header className="rounded-2xl border border-border bg-card p-6 shadow-2xs sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F0FDF4] px-3 py-1 font-bold text-[#15803D]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-positive-soft px-3 py-1 font-bold text-positive">
             <Wallet className="size-3.5" aria-hidden="true" />
             Escolha por orçamento
           </span>
           {categoria && (
             <Link
               href={`/${categoria.slug}`}
-              className="inline-flex rounded-full bg-slate-100 px-3 py-1 font-semibold text-slate-700 hover:text-[#2563EB]"
+              className="inline-flex rounded-full bg-surface-elevated px-3 py-1 font-semibold text-foreground/90 hover:text-primary"
             >
               {categoria.nome}
             </Link>
           )}
-          <span className="text-slate-500 tabular-nums">
+          <span className="text-muted-foreground tabular-nums">
             Atualizado em {selecao.atualizadoEm.split("-").reverse().join("/")}
           </span>
         </div>
 
-        <h1 className="font-heading mt-3.5 text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
+        <h1 className="font-heading mt-3.5 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-5xl">
           {selecao.titulo}
         </h1>
 
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
           {selecao.resumo}
         </p>
 
@@ -165,7 +165,7 @@ export default async function PorOrcamentoDetailPage({
             <a
               key={p.nivel}
               href={`#patamar-${p.nivel}`}
-              className="inline-flex min-h-[40px] items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-4 text-xs font-bold text-[#1F2937] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
+              className="inline-flex min-h-[40px] items-center rounded-full border border-border bg-surface-subtle px-4 text-xs font-bold text-foreground transition-colors hover:border-primary hover:bg-accent hover:text-primary"
             >
               {NIVEL_BADGE[p.nivel].label}
             </a>
@@ -175,11 +175,11 @@ export default async function PorOrcamentoDetailPage({
 
       <div
         role="note"
-        className="mt-5 flex items-start gap-2.5 rounded-2xl border border-yellow-200 bg-[#FEFCE8] p-4 text-xs leading-relaxed text-slate-700"
+        className="mt-5 flex items-start gap-2.5 rounded-2xl border border-warning-border bg-warning-soft p-4 text-xs leading-relaxed text-foreground/90"
       >
-        <Info className="mt-0.5 size-4 shrink-0 text-[#854D0E]" aria-hidden="true" />
+        <Info className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
         <div>
-          <strong className="font-bold text-[#1F2937]">
+          <strong className="font-bold text-foreground">
             Sem preços congelados:{" "}
           </strong>
           {selecao.avisoVolatilidade}
@@ -192,7 +192,7 @@ export default async function PorOrcamentoDetailPage({
 
       <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0">
-          <div className="guide-prose space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+          <div className="guide-prose space-y-4 rounded-2xl border border-border bg-card p-6 shadow-2xs">
             {selecao.introducao.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}
@@ -209,34 +209,34 @@ export default async function PorOrcamentoDetailPage({
                 <section
                   key={patamar.nivel}
                   id={`patamar-${patamar.nivel}`}
-                  className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-7"
+                  className="scroll-mt-32 rounded-2xl border border-border bg-card p-6 shadow-2xs sm:p-7"
                 >
                   <span
                     className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${badge.style}`}
                   >
                     {badge.label}
                   </span>
-                  <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-[#1F2937]">
+                  <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-foreground">
                     {patamar.rotulo}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {patamar.resumoTecnico}
                   </p>
 
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl border border-green-200 bg-[#F0FDF4]/70 p-4">
-                      <div className="text-xs font-bold text-[#15803D]">
+                    <div className="rounded-xl border border-positive-border bg-positive-soft p-4">
+                      <div className="text-xs font-bold text-positive">
                         O que você ganha nesta faixa
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-700">
+                      <p className="mt-1 text-xs leading-relaxed text-foreground/90">
                         {patamar.oQueGanhaAoSubir}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
-                      <div className="text-xs font-bold text-slate-600">
+                    <div className="rounded-xl border border-border bg-surface-subtle p-4">
+                      <div className="text-xs font-bold text-muted-foreground">
                         O que fica de fora
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                         {patamar.compromissos}
                       </p>
                     </div>
@@ -256,17 +256,17 @@ export default async function PorOrcamentoDetailPage({
                         <div
                           key={produto.id}
                           id={`produto-${produto.id}`}
-                          className="scroll-mt-32 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4"
+                          className="scroll-mt-32 rounded-xl border border-border bg-surface-subtle p-4"
                         >
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <h3 className="font-heading text-lg font-extrabold text-[#1F2937]">
+                            <h3 className="font-heading text-lg font-extrabold text-foreground">
                               {produto.nome}
                             </h3>
-                            <span className="text-xs font-semibold text-[#2563EB]">
+                            <span className="text-xs font-semibold text-primary">
                               {produto.destaquesCurtos.join(" · ")}
                             </span>
                           </div>
-                          <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                             {produto.resumo}
                           </p>
                           <div className="mt-3.5 flex flex-wrap gap-2">
@@ -294,25 +294,25 @@ export default async function PorOrcamentoDetailPage({
           <AdInArticle />
 
           <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-blue-200 bg-[#EFF6FF]/70 p-6">
-              <span className="inline-flex rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+            <div className="rounded-2xl border border-border bg-accent p-6">
+              <span className="inline-flex rounded-full bg-card px-2.5 py-0.5 text-xs font-bold text-primary">
                 Investir mais
               </span>
-              <h2 className="font-heading mt-2 text-xl font-extrabold text-[#1F2937]">
+              <h2 className="font-heading mt-2 text-xl font-extrabold text-foreground">
                 Quando vale subir de faixa
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              <p className="mt-2 text-sm leading-relaxed text-foreground/90">
                 {selecao.quandoInvestirMais}
               </p>
             </div>
-            <div className="rounded-2xl border border-green-200 bg-[#F0FDF4]/80 p-6">
-              <span className="inline-flex rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[#15803D]">
+            <div className="rounded-2xl border border-positive-border bg-positive-soft p-6">
+              <span className="inline-flex rounded-full bg-card px-2.5 py-0.5 text-xs font-bold text-positive">
                 Economizar bem
               </span>
-              <h2 className="font-heading mt-2 text-xl font-extrabold text-[#1F2937]">
+              <h2 className="font-heading mt-2 text-xl font-extrabold text-foreground">
                 Quando economizar sem arrependimento
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              <p className="mt-2 text-sm leading-relaxed text-foreground/90">
                 {selecao.quandoEconomizar}
               </p>
             </div>
@@ -324,7 +324,7 @@ export default async function PorOrcamentoDetailPage({
 
           {(rankingsRel.length > 0 || guiasRel.length > 0) && (
             <section className="mt-10">
-              <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+              <h2 className="font-heading text-xl font-extrabold text-foreground">
                 Continue pesquisando
               </h2>
               <div className="mt-4 space-y-3">
@@ -332,18 +332,18 @@ export default async function PorOrcamentoDetailPage({
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
+                      <span className="inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-bold text-warning">
                         Ranking completo
                       </span>
-                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-foreground group-hover:text-primary">
                         {r.titulo}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </Link>
@@ -352,18 +352,18 @@ export default async function PorOrcamentoDetailPage({
                   <Link
                     key={g.slug}
                     href={`/guias/${g.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                      <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-primary">
                         Guia de compra
                       </span>
-                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-foreground group-hover:text-primary">
                         {g.titulo}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </Link>

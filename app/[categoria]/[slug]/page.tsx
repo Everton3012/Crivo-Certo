@@ -141,25 +141,25 @@ export default async function RankingPage({
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Link
             href={`/${ranking.categoriaSlug}`}
-            className="inline-flex rounded-full bg-[#EFF6FF] px-3 py-1 font-bold text-[#1D4ED8] hover:bg-[#DBEAFE]"
+            className="inline-flex rounded-full bg-accent px-3 py-1 font-bold text-primary hover:bg-surface-elevated"
           >
             {categoria?.nome ?? ranking.categoriaSlug}
           </Link>
-          <span className="inline-flex rounded-full bg-[#FEFCE8] px-3 py-1 font-bold text-[#854D0E]">
+          <span className="inline-flex rounded-full bg-warning-soft px-3 py-1 font-bold text-warning">
             {isCompactTop5
               ? `Seleção direta · Top ${itens.length}`
               : `Ranking completo · Top ${itens.length}`}
           </span>
-          <span className="text-slate-500 tabular-nums">
+          <span className="text-muted-foreground tabular-nums">
             Atualizado em {formatarDataPtBr(ranking.atualizadoEm)}
           </span>
         </div>
 
-        <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
+        <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-5xl">
           {ranking.titulo}
         </h1>
 
-        <p className="max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
+        <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           {ranking.subtitulo}
         </p>
 
@@ -174,11 +174,11 @@ export default async function RankingPage({
           aria-label="Panorama rápido dos modelos selecionados"
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-heading flex items-center gap-2 text-lg font-bold text-[#1F2937]">
-              <Award className="size-5 text-[#2563EB]" aria-hidden="true" />
+            <h2 className="font-heading flex items-center gap-2 text-lg font-bold text-foreground">
+              <Award className="size-5 text-primary" aria-hidden="true" />
               Resumo rápido · Todos os {itens.length} selecionados
             </h2>
-            <span className="text-xs font-medium text-slate-500">
+            <span className="text-xs font-medium text-muted-foreground">
               Escolha direta por perfil de uso
             </span>
           </div>
@@ -195,40 +195,40 @@ export default async function RankingPage({
               return (
                 <li
                   key={entry.produto.id}
-                  className={`flex flex-col justify-between gap-4 rounded-2xl border bg-white p-4 shadow-2xs sm:flex-row sm:items-center ${
+                  className={`flex flex-col justify-between gap-4 rounded-2xl border bg-card p-4 shadow-2xs sm:flex-row sm:items-center ${
                     entry.posicao === 1
-                      ? "border-[#2563EB] ring-1 ring-[#2563EB]/20"
-                      : "border-slate-200"
+                      ? "border-primary ring-1 ring-primary/25"
+                      : "border-border"
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
                     <span
                       className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold tabular-nums ${
                         entry.posicao === 1
-                          ? "bg-[#FACC15] text-[#1F2937]"
-                          : "bg-[#EFF6FF] text-[#1D4ED8]"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-accent text-primary"
                       }`}
                     >
                       #{entry.posicao}
                     </span>
 
                     <div className="min-w-0">
-                      <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                      <span className="inline-flex rounded-full bg-surface-elevated px-2.5 py-0.5 text-[11px] font-bold text-foreground/90">
                         {entry.seloPerfil}
                       </span>
-                      <div className="font-heading mt-1 text-base font-bold leading-snug text-[#1F2937]">
+                      <div className="font-heading mt-1 text-base font-bold leading-snug text-foreground">
                         <Link
                           href={`#produto-${entry.produto.id}`}
-                          className="hover:text-[#2563EB]"
+                          className="hover:text-primary"
                         >
                           {entry.produto.nome}
                         </Link>
                       </div>
-                      <div className="mt-1 flex flex-wrap gap-1.5 text-xs text-slate-500">
+                      <div className="mt-1 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
                         {entry.produto.destaquesCurtos.map((d) => (
                           <span
                             key={d}
-                            className="rounded-md bg-[#F8FAFC] px-2 py-0.5 ring-1 ring-slate-200/70"
+                            className="rounded-md bg-surface-subtle px-2 py-0.5 ring-1 ring-border"
                           >
                             {d}
                           </span>
@@ -240,7 +240,7 @@ export default async function RankingPage({
                   <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
                     <Link
                       href={`#produto-${entry.produto.id}`}
-                      className="inline-flex min-h-[40px] items-center rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700 hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                      className="inline-flex min-h-[40px] items-center rounded-xl border border-border px-3 text-xs font-semibold text-foreground/90 hover:border-primary hover:text-primary"
                     >
                       Ver ficha ↓
                     </Link>
@@ -267,11 +267,11 @@ export default async function RankingPage({
           aria-label="Resumo das principais recomendações"
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-heading flex items-center gap-2 text-lg font-bold text-[#1F2937]">
-              <Award className="size-5 text-[#2563EB]" aria-hidden="true" />
+            <h2 className="font-heading flex items-center gap-2 text-lg font-bold text-foreground">
+              <Award className="size-5 text-primary" aria-hidden="true" />
               Top 3 escolhas em destaque
             </h2>
-            <span className="text-xs font-medium text-slate-500">
+            <span className="text-xs font-medium text-muted-foreground">
               Atalho rápido antes da lista completa
             </span>
           </div>
@@ -289,10 +289,10 @@ export default async function RankingPage({
               return (
                 <div
                   key={entry.produto.id}
-                  className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-2xs ${
+                  className={`flex flex-col justify-between rounded-2xl border bg-card p-5 shadow-2xs ${
                     entry.posicao === 1
-                      ? "border-[#2563EB] ring-1 ring-[#2563EB]/20"
-                      : "border-slate-200"
+                      ? "border-primary ring-1 ring-primary/25"
+                      : "border-border"
                   }`}
                 >
                   <div>
@@ -300,26 +300,26 @@ export default async function RankingPage({
                       <span
                         className={`inline-flex rounded-xl px-2.5 py-1 text-xs font-extrabold tabular-nums ${
                           entry.posicao === 1
-                            ? "bg-[#FACC15] text-[#1F2937]"
-                            : "bg-[#EFF6FF] text-[#1D4ED8]"
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-accent text-primary"
                         }`}
                       >
                         #{entry.posicao}
                       </span>
-                      <span className="truncate rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                      <span className="truncate rounded-full bg-surface-elevated px-2.5 py-0.5 text-[11px] font-bold text-foreground/90">
                         {entry.seloPerfil}
                       </span>
                     </div>
 
-                    <h3 className="font-heading mt-3 text-lg font-bold leading-snug text-[#1F2937]">
+                    <h3 className="font-heading mt-3 text-lg font-bold leading-snug text-foreground">
                       {entry.produto.nome}
                     </h3>
 
-                    <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
+                    <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
                       {entry.produto.destaquesCurtos.map((d) => (
                         <li key={d} className="flex items-center gap-1.5">
                           <CheckCircle2
-                            className="size-3.5 shrink-0 text-[#16A34A]"
+                            className="size-3.5 shrink-0 text-positive"
                             aria-hidden="true"
                           />
                           <span>{d}</span>
@@ -342,7 +342,7 @@ export default async function RankingPage({
                     ))}
                     <Link
                       href={`#produto-${entry.produto.id}`}
-                      className="inline-flex min-h-[36px] items-center justify-center text-xs font-bold text-[#2563EB] hover:underline underline-offset-4"
+                      className="inline-flex min-h-[36px] items-center justify-center text-xs font-bold text-primary hover:underline underline-offset-4"
                     >
                       {totalLojas > 2
                         ? `Análise + todas as ${totalLojas} lojas ↓`
@@ -374,7 +374,7 @@ export default async function RankingPage({
           <a
             key={item.href}
             href={item.href}
-            className="inline-flex min-h-[38px] shrink-0 items-center rounded-full border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
+            className="inline-flex min-h-[38px] shrink-0 items-center rounded-full border border-border bg-card px-3.5 text-xs font-semibold text-foreground/90 shadow-2xs transition-colors hover:border-primary hover:bg-accent hover:text-primary"
           >
             {item.label}
           </a>
@@ -384,11 +384,11 @@ export default async function RankingPage({
       {/* INTRODUÇÃO & CRITÉRIOS */}
       <section
         id="criterios"
-        className="mt-8 scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-7"
+        className="mt-8 scroll-mt-32 rounded-2xl border border-border bg-card p-6 shadow-2xs sm:p-7"
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="space-y-3 text-sm leading-relaxed text-slate-700 sm:text-[15px] lg:col-span-7">
-            <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+          <div className="space-y-3 text-sm leading-relaxed text-foreground/90 sm:text-[15px] lg:col-span-7">
+            <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-primary">
               Como selecionamos
             </span>
             {ranking.introducao.map((paragrafo) => (
@@ -396,15 +396,15 @@ export default async function RankingPage({
             ))}
           </div>
 
-          <div className="rounded-xl border border-slate-100 bg-[#F8FAFC] p-5 lg:col-span-5">
-            <h2 className="font-heading flex items-center gap-2 text-sm font-bold text-[#1F2937]">
-              <ListChecks className="size-4 text-[#16A34A]" aria-hidden="true" />
+          <div className="rounded-xl border border-border/70 bg-surface-subtle p-5 lg:col-span-5">
+            <h2 className="font-heading flex items-center gap-2 text-sm font-bold text-foreground">
+              <ListChecks className="size-4 text-positive" aria-hidden="true" />
               Critérios avaliados
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-slate-700">
+            <ul className="mt-3 space-y-2 text-sm text-foreground/90">
               {ranking.criteriosSelecao.map((criterio, idx) => (
                 <li key={criterio} className="flex items-start gap-2.5">
-                  <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-[11px] font-bold text-[#1D4ED8] tabular-nums">
+                  <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-primary tabular-nums">
                     {idx + 1}
                   </span>
                   <span>{criterio}</span>
@@ -412,8 +412,8 @@ export default async function RankingPage({
               ))}
             </ul>
 
-            <p className="mt-4 border-t border-slate-200 pt-3 text-xs leading-relaxed text-slate-500">
-              <strong className="text-[#1F2937]">Metodologia:</strong>{" "}
+            <p className="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
+              <strong className="text-foreground">Metodologia:</strong>{" "}
               {ranking.notaMetodologia}
             </p>
           </div>
@@ -424,15 +424,15 @@ export default async function RankingPage({
       <section id="comparativo" className="mt-10 scroll-mt-32">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-xs font-bold text-[#15803D]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-positive-soft px-2.5 py-0.5 text-xs font-bold text-positive">
               <Scale className="size-3.5" aria-hidden="true" />
               Compare lado a lado
             </span>
-            <h2 className="font-heading mt-1.5 text-2xl font-extrabold tracking-tight text-[#1F2937]">
+            <h2 className="font-heading mt-1.5 text-2xl font-extrabold tracking-tight text-foreground">
               Tabela comparativa de especificações
             </h2>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted-foreground">
             Filtre apenas diferenças ou selecione até 4 modelos favoritos.
           </p>
         </div>
@@ -448,10 +448,10 @@ export default async function RankingPage({
         aria-label="Produtos selecionados"
       >
         <div>
-          <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+          <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-primary">
             Análise individual
           </span>
-          <h2 className="font-heading mt-1.5 text-2xl font-extrabold tracking-tight text-[#1F2937]">
+          <h2 className="font-heading mt-1.5 text-2xl font-extrabold tracking-tight text-foreground">
             Os {itens.length} modelos em detalhes
           </h2>
         </div>
@@ -475,27 +475,27 @@ export default async function RankingPage({
       {guiaPrincipal && (
         <section
           id="guia-rapido"
-          className="mt-12 scroll-mt-32 rounded-2xl border border-blue-200 bg-[#EFF6FF]/70 p-6 sm:p-8"
+          className="mt-12 scroll-mt-32 rounded-2xl border border-border bg-accent p-6 sm:p-8"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-xs font-bold text-primary">
             <BookOpen className="size-3.5" aria-hidden="true" />
             Guia prático
           </span>
-          <h2 className="font-heading mt-3 text-2xl font-extrabold text-[#1F2937]">
+          <h2 className="font-heading mt-3 text-2xl font-extrabold text-foreground">
             {guiaPrincipal.titulo}
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/90">
             {guiaPrincipal.resumo}
           </p>
-          <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm text-slate-700 sm:grid-cols-2">
+          <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm text-foreground/90 sm:grid-cols-2">
             {guiaPrincipal.checklist.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2 rounded-xl bg-white p-3 shadow-2xs"
+                className="flex items-start gap-2 rounded-xl bg-card p-3 shadow-2xs"
               >
                 <CheckCircle2
                   aria-hidden="true"
-                  className="mt-0.5 size-4 shrink-0 text-[#16A34A]"
+                  className="mt-0.5 size-4 shrink-0 text-positive"
                 />
                 <span>{item}</span>
               </li>
@@ -503,7 +503,7 @@ export default async function RankingPage({
           </ul>
           <Link
             href={`/guias/${guiaPrincipal.slug}`}
-            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#2563EB] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             Ler guia completo ({guiaPrincipal.tempoLeituraMin} min)
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -521,15 +521,15 @@ export default async function RankingPage({
       {/* CONCLUSÃO */}
       <section
         id="conclusao"
-        className="mt-12 scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8"
+        className="mt-12 scroll-mt-32 rounded-2xl border border-border bg-card p-6 shadow-2xs sm:p-8"
       >
-        <span className="inline-flex rounded-full bg-[#F0FDF4] px-3 py-1 text-xs font-bold text-[#15803D]">
+        <span className="inline-flex rounded-full bg-positive-soft px-3 py-1 text-xs font-bold text-positive">
           Resumo final
         </span>
-        <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
+        <h2 className="font-heading mt-2 text-2xl font-extrabold text-foreground">
           Conclusão
         </h2>
-        <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+        <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-foreground/90 sm:text-[15px]">
           {ranking.conclusao.map((paragrafo) => (
             <p key={paragrafo.slice(0, 32)}>{paragrafo}</p>
           ))}
@@ -541,7 +541,7 @@ export default async function RankingPage({
         comparativosRelacionados.length > 0 ||
         rankingsRelacionados.length > 0) && (
         <section className="mt-12">
-          <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+          <h2 className="font-heading text-xl font-extrabold text-foreground">
             Continue pesquisando
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -549,18 +549,18 @@ export default async function RankingPage({
               <Link
                 key={guia.slug}
                 href={`/guias/${guia.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
               >
                 <div>
-                  <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                  <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-primary">
                     Guia de compra
                   </span>
-                  <div className="font-heading mt-2 text-base font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                  <div className="font-heading mt-2 text-base font-bold text-foreground group-hover:text-primary">
                     {guia.titulo}
                   </div>
                 </div>
                 <ArrowRight
-                  className="mt-3 size-4 text-slate-400 group-hover:text-[#2563EB]"
+                  className="mt-3 size-4 text-muted-foreground group-hover:text-primary"
                   aria-hidden="true"
                 />
               </Link>
@@ -569,18 +569,18 @@ export default async function RankingPage({
               <Link
                 key={comp.slug}
                 href={`/comparativos/${comp.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#16A34A] hover:shadow-md"
+                className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/70"
               >
                 <div>
-                  <span className="inline-flex rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
+                  <span className="inline-flex rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-bold text-positive">
                     Comparativo A vs B
                   </span>
-                  <div className="font-heading mt-2 text-base font-bold text-[#1F2937] group-hover:text-[#15803D]">
+                  <div className="font-heading mt-2 text-base font-bold text-foreground group-hover:text-positive">
                     {comp.titulo}
                   </div>
                 </div>
                 <ArrowRight
-                  className="mt-3 size-4 text-slate-400 group-hover:text-[#15803D]"
+                  className="mt-3 size-4 text-muted-foreground group-hover:text-positive"
                   aria-hidden="true"
                 />
               </Link>
@@ -589,18 +589,18 @@ export default async function RankingPage({
               <Link
                 key={rel.id}
                 href={`/${rel.categoriaSlug}/${rel.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
               >
                 <div>
-                  <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
+                  <span className="inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-bold text-warning">
                     Outro ranking
                   </span>
-                  <div className="font-heading mt-2 text-base font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                  <div className="font-heading mt-2 text-base font-bold text-foreground group-hover:text-primary">
                     {rel.titulo}
                   </div>
                 </div>
                 <ArrowRight
-                  className="mt-3 size-4 text-slate-400 group-hover:text-[#2563EB]"
+                  className="mt-3 size-4 text-muted-foreground group-hover:text-primary"
                   aria-hidden="true"
                 />
               </Link>

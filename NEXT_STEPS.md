@@ -27,14 +27,14 @@
   - [ ] Configurar as 3 variáveis de Amazon (`crivocerto06-20`) e Magalu (`magazinecrivocerto`) em `.env.local` e na Vercel (+ Redeploy).
   - [x] `auditarLinksAfiliados()` confirma `46` links diretos configurados e `0` links inválidos.
 
-### NS-003 — QA visual real em navegador (`320px`, `390px`, `768px`, `1023px`, `1440px`)
+### NS-003 — QA visual real em navegador (`320px`, `390px`, `768px`, `1023px`, `1440px` — Dark + Light)
 - **Prioridade**: P1
-- **Status**: BLOQUEADO (aguardando navegador real / Preview Deploy)
-- **Dependências**: Abrir `npm run dev` no navegador ou habilitar `chrome://inspect/#remote-debugging` (`DevToolsActivePort`), ou validar no Preview Deploy da Vercel.
-- **Arquivos relevantes**: `VISUAL_QA_REPORT.md`
+- **Status**: PENDENTE (aguardando conferência no navegador / Preview Deploy)
+- **Dependências**: Abrir `npm run dev` no navegador ou Preview Deploy da Vercel.
+- **Arquivos relevantes**: `VISUAL_QA_REPORT.md`, `REDESIGN_REPORT.md`
 - **Critérios de aceitação**:
-  - [ ] Conferência visual real da nova identidade **Crivo Certo 5.0** nas 5 resoluções (Home, Ranking, Explorar, Departamentos, Comparativos, Guias, `/sobre`).
-  - [ ] Confirmação visual de `scrollWidth <= innerWidth`, header mobile com busca persistente, dropdown de departamentos e separação AdSense/CTA.
+  - [ ] Conferência visual real da nova identidade **Revista Noturna (`D-019`)** em **Modo Escuro (padrão)** e **Modo Claro (via botão `ThemeToggle`)** nas 5 resoluções (Home, Ranking, Explorar, Departamentos, Comparativos, Guias, `/sobre`).
+  - [ ] Confirmação visual de `scrollWidth <= innerWidth`, header mobile com busca persistente + `ThemeToggle`, dropdown de departamentos e separação AdSense/CTA.
 
 ### NS-007 — Verificação oficial da marca no INPI e domínio no Registro.br
 - **Prioridade**: P1

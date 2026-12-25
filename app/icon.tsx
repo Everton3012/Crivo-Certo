@@ -17,19 +17,27 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          borderRadius: "10px",
-          background: BRAND_COLORS.blue,
+          borderRadius: "8px",
+          background: BRAND_COLORS.canvas,
+          border: `1.5px solid ${BRAND_COLORS.border}`,
         }}
       >
         <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
           <path
-            d="M10.5 21L17 27L29.5 13.5"
-            stroke="#FFFFFF"
-            strokeWidth="4.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            d="M9.5 21.5L16.5 28L30.5 12.5"
+            stroke={BRAND_COLORS.coral}
+            strokeWidth="4.4"
+            strokeLinecap="square"
+            strokeLinejoin="miter"
           />
-          <circle cx="30" cy="28" r="4.2" fill={BRAND_COLORS.yellow} />
+          <rect
+            x="26.5"
+            y="25.5"
+            width="6"
+            height="6"
+            rx="1.5"
+            fill={BRAND_COLORS.gold}
+          />
         </svg>
       </div>
     ),

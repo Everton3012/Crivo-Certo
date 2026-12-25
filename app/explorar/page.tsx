@@ -89,16 +89,16 @@ export default async function ExplorarPage({
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs md:flex-row md:items-end">
+      <header className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-6 shadow-2xs md:flex-row md:items-end">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-bold text-primary">
             <SlidersHorizontal className="size-3.5" aria-hidden="true" />
             Filtros inteligentes
           </span>
-          <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
+          <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Explorar e Comparar Produtos
           </h1>
-          <p className="mt-2.5 text-base leading-relaxed text-slate-600">
+          <p className="mt-2.5 text-base leading-relaxed text-muted-foreground">
             Filtre por necessidade, tipo de produto, faixa de investimento,
             intensidade de uso e especificações oficiais. Ao escolher um tipo de
             produto, aparecem apenas os filtros que realmente fazem sentido.
@@ -107,7 +107,7 @@ export default async function ExplorarPage({
 
         <Link
           href="/departamentos"
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 text-sm font-semibold text-[#1F2937] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-border bg-surface-subtle px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:bg-accent hover:text-primary"
         >
           Ver departamentos
           <ArrowRight className="size-4" aria-hidden="true" />

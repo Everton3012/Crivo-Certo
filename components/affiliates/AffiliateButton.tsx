@@ -7,10 +7,10 @@ import type { LojaId } from "@/lib/validators/catalogo"
 import { cn } from "@/lib/utils"
 
 const STORE_DOT_COLOR: Record<LojaId, string> = {
-  mercadolivre: "bg-[#FACC15] ring-1 ring-amber-500/40",
-  shopee: "bg-[#F97360]",
-  amazon: "bg-[#16A34A]",
-  magalu: "bg-[#2563EB]",
+  mercadolivre: "bg-[#FBBF24]",
+  shopee: "bg-[#FB923C]",
+  amazon: "bg-[#4ADE80]",
+  magalu: "bg-[#38BDF8]",
 }
 
 type AffiliateButtonProps = {
@@ -48,12 +48,12 @@ export function AffiliateButton({
       onClick={handleClick}
       aria-label={`${oferta.ctaLabel}: ${produtoNome} (abre em nova aba)`}
       className={cn(
-        "group inline-flex items-center justify-between gap-2.5 rounded-xl border font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2",
+        "group inline-flex items-center justify-between gap-2.5 rounded-xl border font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         compact
           ? "min-h-[44px] px-3.5 py-2 text-xs sm:min-h-[40px]"
           : "min-h-[44px] px-4 py-2.5 text-sm",
         emphasis === "primary"
-          ? "border-[#2563EB] bg-[#2563EB] text-white shadow-xs hover:border-[#1D4ED8] hover:bg-[#1D4ED8]"
+          ? "border-primary bg-primary text-primary-foreground hover:border-primary-hover hover:bg-primary-hover"
           : oferta.corBotao
       )}
     >
@@ -61,7 +61,9 @@ export function AffiliateButton({
         <span
           className={cn(
             "size-2 shrink-0 rounded-full",
-            emphasis === "primary" ? "bg-[#FACC15]" : STORE_DOT_COLOR[oferta.lojaId]
+            emphasis === "primary"
+              ? "bg-primary-foreground/80"
+              : STORE_DOT_COLOR[oferta.lojaId]
           )}
           aria-hidden="true"
         />

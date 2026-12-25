@@ -102,17 +102,17 @@ type AdminDashboardProps = {
 }
 
 const STATUS_BADGE: Record<StatusConteudo, string> = {
-  publicado: "bg-emerald-100 text-emerald-900",
-  rascunho: "bg-amber-100 text-amber-900",
+  publicado: "bg-positive-soft text-positive",
+  rascunho: "bg-warning-soft text-warning",
   em_revisao: "bg-sky-100 text-sky-900",
-  arquivado: "bg-slate-200 text-slate-700",
+  arquivado: "bg-surface-elevated text-foreground/90",
 }
 
 const PROVIDER_STATUS_BADGE: Record<ProviderConfigStatus["status"], string> = {
-  ativo_api: "bg-emerald-100 text-emerald-900",
+  ativo_api: "bg-positive-soft text-positive",
   ativo_tag_manual: "bg-sky-100 text-sky-900",
-  manual_only: "bg-slate-200 text-slate-800",
-  pending_credentials: "bg-amber-100 text-amber-900",
+  manual_only: "bg-surface-elevated text-foreground",
+  pending_credentials: "bg-warning-soft text-warning",
 }
 
 const PROVIDER_STATUS_LABEL: Record<ProviderConfigStatus["status"], string> = {
@@ -123,11 +123,11 @@ const PROVIDER_STATUS_LABEL: Record<ProviderConfigStatus["status"], string> = {
 }
 
 const INTEGRATION_STATE_BADGE: Record<IntegrationStatusItem["status"], string> = {
-  ativo: "bg-emerald-100 text-emerald-900",
+  ativo: "bg-positive-soft text-positive",
   ativo_parcial: "bg-sky-100 text-sky-900",
-  manual_only: "bg-slate-200 text-slate-800",
-  pending_credentials: "bg-amber-100 text-amber-900",
-  desativado: "bg-slate-100 text-slate-700",
+  manual_only: "bg-surface-elevated text-foreground",
+  pending_credentials: "bg-warning-soft text-warning",
+  desativado: "bg-surface-elevated text-foreground/90",
 }
 
 const INTEGRATION_STATE_LABEL: Record<IntegrationStatusItem["status"], string> = {
@@ -504,14 +504,14 @@ export function AdminDashboard({
     <div className="space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-800">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
             <ShieldCheck className="size-4" aria-hidden="true" />
             Área autenticada · noindex
           </div>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-950">
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-foreground">
             Painel Administrativo
           </h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+          <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
             Na Vercel (filesystem serverless efêmero), o catálogo oficial é
             versionado via Git em <code>data/</code>. Use as ferramentas abaixo
             para auditar provedores, validar/gerar links, importar CSVs e criar
@@ -548,7 +548,7 @@ export function AdminDashboard({
       {revalidateMsg && (
         <div
           role="status"
-          className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-2.5 text-xs font-semibold text-teal-900"
+          className="rounded-xl border border-border bg-accent px-4 py-2.5 text-xs font-semibold text-foreground"
         >
           {revalidateMsg}
         </div>
@@ -556,41 +556,41 @@ export function AdminDashboard({
 
       {/* KPIs */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-xs font-semibold text-slate-500">
+        <div className="rounded-xl border border-border bg-card p-4">
+          <div className="text-xs font-semibold text-muted-foreground">
             Rankings publicados
           </div>
-          <div className="tabular-nums mt-1 text-2xl font-extrabold text-slate-900">
+          <div className="tabular-nums mt-1 text-2xl font-extrabold text-foreground">
             {stats.rankingsPublicados}
-            <span className="ml-1.5 text-xs font-medium text-amber-700">
+            <span className="ml-1.5 text-xs font-medium text-warning">
               +{stats.rankingsRascunho} rascunho
             </span>
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-xs font-semibold text-slate-500">
+        <div className="rounded-xl border border-border bg-card p-4">
+          <div className="text-xs font-semibold text-muted-foreground">
             Produtos catalogados
           </div>
-          <div className="tabular-nums mt-1 text-2xl font-extrabold text-slate-900">
+          <div className="tabular-nums mt-1 text-2xl font-extrabold text-foreground">
             {stats.produtosTotal}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-xs font-semibold text-slate-500">
+        <div className="rounded-xl border border-border bg-card p-4">
+          <div className="text-xs font-semibold text-muted-foreground">
             Cobertura de afiliados
           </div>
-          <div className="tabular-nums mt-1 text-2xl font-extrabold text-slate-900">
+          <div className="tabular-nums mt-1 text-2xl font-extrabold text-foreground">
             {auditoriaLinks.percentualGeral}%
-            <span className="ml-1.5 text-xs font-medium text-slate-500">
+            <span className="ml-1.5 text-xs font-medium text-muted-foreground">
               ({auditoriaLinks.totalConfigurados}/{auditoriaLinks.totalOfertas})
             </span>
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-xs font-semibold text-slate-500">
+        <div className="rounded-xl border border-border bg-card p-4">
+          <div className="text-xs font-semibold text-muted-foreground">
             Google AdSense
           </div>
-          <div className="mt-1 text-2xl font-extrabold text-slate-900">
+          <div className="mt-1 text-2xl font-extrabold text-foreground">
             {envStatus.adsenseEnabled && envStatus.adsensePublisherValid
               ? "Ativo"
               : "Inativo"}
@@ -601,7 +601,7 @@ export function AdminDashboard({
       {/* Tabs */}
       <nav
         aria-label="Seções do painel administrativo"
-        className="no-scrollbar flex items-center gap-2 overflow-x-auto border-b border-slate-200 pb-3"
+        className="no-scrollbar flex items-center gap-2 overflow-x-auto border-b border-border pb-3"
       >
         {TABS.map((t) => (
           <button
@@ -610,8 +610,8 @@ export function AdminDashboard({
             onClick={() => setTab(t.id)}
             className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
               tab === t.id
-                ? "bg-teal-700 text-white"
-                : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                ? "bg-primary text-primary-foreground"
+                : "border border-border bg-card text-foreground/90 hover:bg-surface-elevated"
             }`}
           >
             {t.label}
@@ -626,10 +626,10 @@ export function AdminDashboard({
             {providersStatus.map((p) => (
               <div
                 key={p.lojaId}
-                className="rounded-2xl border border-slate-200 bg-white p-5"
+                className="rounded-2xl border border-border bg-card p-5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-foreground">
                     {p.nome}
                   </h2>
                   <span
@@ -638,22 +638,22 @@ export function AdminDashboard({
                     {PROVIDER_STATUS_LABEL[p.status]}
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                   {p.documentationNote}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                  <span className="rounded bg-surface-elevated px-2 py-0.5 font-medium text-foreground/90">
                     API afiliados: {p.capabilities.officialAffiliateApi ? "Sim" : "Não"}
                   </span>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                  <span className="rounded bg-surface-elevated px-2 py-0.5 font-medium text-foreground/90">
                     CSV: {p.capabilities.supportsCsvImport ? "Sim" : "Não"}
                   </span>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                  <span className="rounded bg-surface-elevated px-2 py-0.5 font-medium text-foreground/90">
                     Gerar link: {p.capabilities.canGenerateAffiliateLink ? "Auto/Tag" : "Portal oficial"}
                   </span>
                 </div>
                 {p.envVarsMissing.length > 0 && (
-                  <p className="mt-2 font-mono text-[11px] text-amber-800">
+                  <p className="mt-2 font-mono text-[11px] text-warning">
                     Pendentes: {p.envVarsMissing.join(", ")}
                   </p>
                 )}
@@ -661,23 +661,23 @@ export function AdminDashboard({
             ))}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="text-base font-bold text-slate-900">
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-base font-bold text-foreground">
               Cobertura de links por loja
             </h2>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {auditoriaLinks.porLoja.map((l) => (
                 <div
                   key={l.lojaId}
-                  className="rounded-xl border border-slate-100 bg-slate-50 p-3.5"
+                  className="rounded-xl border border-border/70 bg-surface-subtle p-3.5"
                 >
-                  <div className="text-xs font-bold text-slate-800">
+                  <div className="text-xs font-bold text-foreground">
                     {l.lojaNome}
                   </div>
-                  <div className="tabular-nums mt-1 text-xl font-extrabold text-slate-950">
+                  <div className="tabular-nums mt-1 text-xl font-extrabold text-foreground">
                     {l.percentualCobertura}%
                   </div>
-                  <div className="text-xs text-slate-600">
+                  <div className="text-xs text-muted-foreground">
                     {l.configurados} configurados · {l.pendentes} pendentes
                     {l.invalidos > 0 ? ` · ${l.invalidos} inválidos` : ""}
                   </div>
@@ -686,18 +686,18 @@ export function AdminDashboard({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="text-base font-bold text-slate-900">
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-base font-bold text-foreground">
               Integrações e APIs oficiais
             </h2>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-muted-foreground">
               Matriz consolidada de afiliados, Google AdSense, SEO/Analytics e
               mídia editorial opcional (sem serviços pagos contratados).
             </p>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full min-w-[680px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 font-bold uppercase tracking-wide text-slate-600">
+                  <tr className="border-b border-border bg-surface-subtle font-bold uppercase tracking-wide text-muted-foreground">
                     <th className="px-3 py-2.5">Integração</th>
                     <th className="px-3 py-2.5">Prioridade</th>
                     <th className="px-3 py-2.5">Status</th>
@@ -705,13 +705,13 @@ export function AdminDashboard({
                     <th className="px-3 py-2.5">Autenticação</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-border/70">
                   {integrationsStatus.map((item) => (
                     <tr key={item.id}>
-                      <td className="px-3 py-2.5 font-semibold text-slate-900">
+                      <td className="px-3 py-2.5 font-semibold text-foreground">
                         {item.nome}
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-[11px] text-slate-700">
+                      <td className="px-3 py-2.5 font-mono text-[11px] text-foreground/90">
                         {item.prioridade}
                       </td>
                       <td className="px-3 py-2.5">
@@ -721,10 +721,10 @@ export function AdminDashboard({
                           {INTEGRATION_STATE_LABEL[item.status]}
                         </span>
                       </td>
-                      <td className="px-3 py-2.5 text-slate-600">
+                      <td className="px-3 py-2.5 text-muted-foreground">
                         {item.custo}
                       </td>
-                      <td className="px-3 py-2.5 text-slate-600">
+                      <td className="px-3 py-2.5 text-muted-foreground">
                         {item.autenticacao}
                       </td>
                     </tr>
@@ -741,12 +741,12 @@ export function AdminDashboard({
         <div className="space-y-6">
           <form
             onSubmit={handleGenerateLink}
-            className="rounded-2xl border border-slate-200 bg-white p-5"
+            className="rounded-2xl border border-border bg-card p-5"
           >
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-foreground">
               Testar / Gerar Link via Adaptador Oficial
             </h2>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-muted-foreground">
               Shopee usa Open API GraphQL (se credenciais existirem), Amazon
               aplica tag oficial por ASIN (se configurada) e Mercado Livre
               indica o portal oficial.
@@ -755,7 +755,7 @@ export function AdminDashboard({
               <select
                 value={genLoja}
                 onChange={(e) => setGenLoja(e.target.value as LojaId)}
-                className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                className="h-9 rounded-lg border border-input bg-card px-3 text-sm"
               >
                 {lojas.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -769,7 +769,7 @@ export function AdminDashboard({
                 value={genUrl}
                 onChange={(e) => setGenUrl(e.target.value)}
                 placeholder="https://www.amazon.com.br/dp/B000000000 ou URL da loja"
-                className="h-9 rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 rounded-lg border border-input px-3 text-sm"
               />
               <Button type="submit" disabled={genLoading}>
                 {genLoading ? "Processando..." : "Processar"}
@@ -780,8 +780,8 @@ export function AdminDashboard({
               <div
                 className={`mt-4 rounded-xl border p-3.5 text-xs ${
                   genMsg.status === "ok"
-                    ? "border-emerald-200 bg-emerald-50 text-emerald-950"
-                    : "border-amber-200 bg-amber-50 text-amber-950"
+                    ? "border-positive-border bg-positive-soft text-emerald-950"
+                    : "border-warning-border bg-warning-soft text-amber-950"
                 }`}
               >
                 <p className="font-semibold">{genMsg.message}</p>
@@ -806,20 +806,20 @@ export function AdminDashboard({
 
           {/* Conversor Rápido em Lote — Mercado Livre Link Builder */}
           {mlLotePendentes.totalPendentes > 0 && (
-            <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-6">
+            <div className="rounded-2xl border border-border bg-accent p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-foreground">
                     Conversão Rápida em Lote — Mercado Livre (
                     {mlLotePendentes.totalPendentes} pendentes)
                   </h2>
-                  <p className="mt-1 text-xs text-slate-600">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     1) Copie as URLs de um bloco abaixo e cole no{" "}
                     <a
                       href="https://www.mercadolivre.com.br/afiliados"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-blue-700 underline"
+                      className="font-semibold text-primary underline"
                     >
                       Link Builder oficial do Mercado Livre
                     </a>
@@ -860,19 +860,19 @@ export function AdminDashboard({
 
               <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div>
-                  <div className="mb-1 text-xs font-semibold text-slate-700">
+                  <div className="mb-1 text-xs font-semibold text-foreground/90">
                     URLs oficiais deste bloco (copiar → Link Builder ML)
                   </div>
                   <textarea
                     readOnly
                     rows={7}
                     value={mlLotePendentes.blocos[mlBlocoIdx]?.urlsTexto ?? ""}
-                    className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-[11px] text-slate-700"
+                    className="w-full rounded-xl border border-input bg-card p-3 font-mono text-[11px] text-foreground/90"
                   />
                 </div>
 
                 <form onSubmit={handleValidateMlBatch}>
-                  <div className="mb-1 text-xs font-semibold text-slate-700">
+                  <div className="mb-1 text-xs font-semibold text-foreground/90">
                     Cole aqui os links curtos gerados pelo ML (1 por linha)
                   </div>
                   <textarea
@@ -880,7 +880,7 @@ export function AdminDashboard({
                     value={mlBatchText}
                     onChange={(e) => setMlBatchText(e.target.value)}
                     placeholder={"https://meli.la/...\nhttps://mercadolivre.com/sec/..."}
-                    className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-[11px] text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="w-full rounded-xl border border-input bg-card p-3 font-mono text-[11px] text-foreground focus:border-blue-600 focus:outline-none"
                   />
                   <Button
                     type="submit"
@@ -896,23 +896,23 @@ export function AdminDashboard({
               </div>
 
               {mlBatchResult && (
-                <div className="mt-4 space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-xs">
+                <div className="mt-4 space-y-2 rounded-xl border border-border bg-card p-4 text-xs">
                   <div className="flex flex-wrap gap-3 font-semibold">
                     <span>Modo: {mlBatchResult.modoDetectado}</span>
-                    <span className="text-emerald-700">
+                    <span className="text-positive">
                       Válidos: {mlBatchResult.validas}
                     </span>
-                    <span className="text-red-700">
+                    <span className="text-destructive">
                       Inválidos: {mlBatchResult.invalidas}
                     </span>
                   </div>
                   {mlBatchResult.erros.map((err) => (
-                    <div key={err} className="text-red-700">
+                    <div key={err} className="text-destructive">
                       • {err}
                     </div>
                   ))}
                   {mlBatchResult.snippetTs && (
-                    <pre className="max-h-56 overflow-auto rounded-lg bg-slate-900 p-3 text-[11px] text-slate-100">
+                    <pre className="max-h-56 overflow-auto rounded-lg border border-border bg-surface-subtle p-3 font-mono text-[11px] text-foreground">
                       {mlBatchResult.snippetTs}
                     </pre>
                   )}
@@ -927,7 +927,7 @@ export function AdminDashboard({
               onChange={(e) =>
                 setFiltroLojaLink(e.target.value as LojaId | "todas")
               }
-              className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-xs"
+              className="h-9 rounded-lg border border-input bg-card px-3 text-xs"
             >
               <option value="todas">Todas as lojas</option>
               {lojas.map((l) => (
@@ -941,13 +941,13 @@ export function AdminDashboard({
               value={filtroBuscaLink}
               onChange={(e) => setFiltroBuscaLink(e.target.value)}
               placeholder="Filtrar por produto ou marca..."
-              className="h-9 w-full max-w-xs rounded-lg border border-slate-300 px-3 text-xs"
+              className="h-9 w-full max-w-xs rounded-lg border border-input px-3 text-xs"
             />
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-border bg-card">
             <table className="w-full min-w-[700px] text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50 uppercase text-slate-600">
+              <thead className="border-b border-border bg-surface-subtle uppercase text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Produto</th>
                   <th className="px-4 py-3">Loja</th>
@@ -956,14 +956,14 @@ export function AdminDashboard({
                   <th className="px-4 py-3">Verificado</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border/70">
                 {linksFiltrados.slice(0, 60).map((reg) => (
                   <tr key={`${reg.produtoId}-${reg.lojaId}`}>
-                    <td className="px-4 py-2.5 font-semibold text-slate-900">
+                    <td className="px-4 py-2.5 font-semibold text-foreground">
                       {reg.rankingUrl ? (
                         <Link
                           href={reg.rankingUrl}
-                          className="text-teal-800 hover:underline"
+                          className="text-primary hover:underline"
                         >
                           {reg.produtoNome}
                         </Link>
@@ -971,24 +971,24 @@ export function AdminDashboard({
                         reg.produtoNome
                       )}
                     </td>
-                    <td className="px-4 py-2.5 text-slate-700">
+                    <td className="px-4 py-2.5 text-foreground/90">
                       {reg.lojaNome}
                     </td>
                     <td className="px-4 py-2.5">
                       <span
                         className={`rounded-full px-2 py-0.5 font-semibold ${
                           reg.tipoLinkResolvido === "afiliado_direto"
-                            ? "bg-emerald-100 text-emerald-900"
-                            : "bg-amber-100 text-amber-900"
+                            ? "bg-positive-soft text-positive"
+                            : "bg-warning-soft text-warning"
                         }`}
                       >
                         {reg.tipoLinkResolvido}
                       </span>
                     </td>
-                    <td className="max-w-[260px] truncate px-4 py-2.5 font-mono text-[11px] text-slate-500">
+                    <td className="max-w-[260px] truncate px-4 py-2.5 font-mono text-[11px] text-muted-foreground">
                       {reg.urlResolvida}
                     </td>
-                    <td className="px-4 py-2.5 tabular-nums text-slate-600">
+                    <td className="px-4 py-2.5 tabular-nums text-muted-foreground">
                       {reg.verificadoEm}
                     </td>
                   </tr>
@@ -1004,14 +1004,14 @@ export function AdminDashboard({
         <div className="space-y-4">
           <form
             onSubmit={handleImportCsv}
-            className="rounded-2xl border border-slate-200 bg-white p-6"
+            className="rounded-2xl border border-border bg-card p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-bold text-foreground">
                   Importador e Validador CSV de Afiliados
                 </h2>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Aceita separador <code>;</code> ou <code>,</code>, detecta
                   duplicações e valida cada URL na allowlist oficial. Nenhum
                   item é publicado automaticamente.
@@ -1032,7 +1032,7 @@ export function AdminDashboard({
               rows={7}
               value={csvText}
               onChange={(e) => setCsvText(e.target.value)}
-              className="mt-4 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs focus:border-teal-600 focus:outline-none"
+              className="mt-4 w-full rounded-xl border border-input bg-surface-subtle p-3 font-mono text-xs focus:border-teal-600 focus:outline-none"
             />
 
             <Button type="submit" disabled={csvLoading} className="mt-3">
@@ -1041,23 +1041,23 @@ export function AdminDashboard({
             </Button>
 
             {csvError && (
-              <p className="mt-3 text-sm font-medium text-red-700">
+              <p className="mt-3 text-sm font-medium text-destructive">
                 {csvError}
               </p>
             )}
           </form>
 
           {csvResult && (
-            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
               <div className="flex flex-wrap gap-3 text-xs font-semibold">
                 <span>Delimitador: {csvResult.delimitadorDetectado}</span>
-                <span className="text-emerald-800">
+                <span className="text-positive">
                   Válidas: {csvResult.validas}
                 </span>
-                <span className="text-red-700">
+                <span className="text-destructive">
                   Inválidas: {csvResult.invalidas}
                 </span>
-                <span className="text-amber-800">
+                <span className="text-warning">
                   Duplicadas: {csvResult.duplicadas}
                 </span>
               </div>
@@ -1068,8 +1068,8 @@ export function AdminDashboard({
                     key={`${item.linha}-${item.produtoId}`}
                     className={`rounded-lg border p-3 ${
                       item.valido
-                        ? "border-emerald-200 bg-emerald-50/50"
-                        : "border-red-200 bg-red-50/50"
+                        ? "border-positive-border bg-positive-soft/50"
+                        : "border-destructive/35 bg-destructive/10/50"
                     }`}
                   >
                     <strong>
@@ -1077,12 +1077,12 @@ export function AdminDashboard({
                       {item.acao}
                     </strong>
                     {item.erros.map((err) => (
-                      <div key={err} className="text-red-700">
+                      <div key={err} className="text-destructive">
                         • {err}
                       </div>
                     ))}
                     {item.avisos.map((av) => (
-                      <div key={av} className="text-amber-800">
+                      <div key={av} className="text-warning">
                         ! {av}
                       </div>
                     ))}
@@ -1091,7 +1091,7 @@ export function AdminDashboard({
               </div>
 
               {csvResult.validas > 0 && (
-                <pre className="max-h-72 overflow-auto rounded-xl bg-slate-900 p-4 text-xs text-slate-100">
+                <pre className="max-h-72 overflow-auto rounded-xl border border-border bg-surface-subtle p-4 font-mono text-xs text-foreground">
                   {csvResult.snippetJson}
                 </pre>
               )}
@@ -1105,14 +1105,14 @@ export function AdminDashboard({
         <div className="space-y-4">
           <form
             onSubmit={handleBuildDraft}
-            className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6"
+            className="space-y-4 rounded-2xl border border-border bg-card p-6"
           >
             <div>
-              <h2 className="inline-flex items-center gap-1.5 text-base font-bold text-slate-900">
-                <Sparkles className="size-4 text-teal-700" aria-hidden="true" />
+              <h2 className="inline-flex items-center gap-1.5 text-base font-bold text-foreground">
+                <Sparkles className="size-4 text-primary" aria-hidden="true" />
                 Construtor Semiautomático de Ranking (Rascunho + SEO)
               </h2>
-              <p className="mt-1 text-xs text-slate-600">
+              <p className="mt-1 text-xs text-muted-foreground">
                 Gera uma estrutura Zod válida em <code>status: rascunho</code>{" "}
                 com nota metodológica honesta — zero preços, testes ou
                 avaliações inventadas.
@@ -1125,19 +1125,19 @@ export function AdminDashboard({
                 value={draftTitulo}
                 onChange={(e) => setDraftTitulo(e.target.value)}
                 placeholder="Título (ex.: Top 5 Melhores Air Fryers para Casal)"
-                className="h-9 rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 rounded-lg border border-input px-3 text-sm"
               />
               <input
                 required
                 value={draftSlug}
                 onChange={(e) => setDraftSlug(e.target.value)}
                 placeholder="Slug (ex.: melhores-air-fryers-casal)"
-                className="h-9 rounded-lg border border-slate-300 px-3 text-sm font-mono"
+                className="h-9 rounded-lg border border-input px-3 text-sm font-mono"
               />
               <select
                 value={draftCategoria}
                 onChange={(e) => setDraftCategoria(e.target.value)}
-                className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                className="h-9 rounded-lg border border-input bg-card px-3 text-sm"
               >
                 {categorias.map((c) => (
                   <option key={c.slug} value={c.slug}>
@@ -1150,32 +1150,32 @@ export function AdminDashboard({
                 value={draftKeyword}
                 onChange={(e) => setDraftKeyword(e.target.value)}
                 placeholder="Palavra-chave principal (ex.: air fryer casal)"
-                className="h-9 rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 rounded-lg border border-input px-3 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-foreground/90">
                 Critérios de seleção (um por linha, mín. 3)
               </label>
               <textarea
                 rows={3}
                 value={draftCriterios}
                 onChange={(e) => setDraftCriterios(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-xs"
+                className="mt-1 w-full rounded-lg border border-input p-2.5 text-xs"
               />
             </div>
 
             <div>
-              <div className="text-xs font-semibold text-slate-700">
+              <div className="text-xs font-semibold text-foreground/90">
                 Selecione produtos do catálogo ({draftProdutos.length}{" "}
                 selecionados):
               </div>
-              <div className="mt-2 grid max-h-48 grid-cols-1 gap-1.5 overflow-y-auto rounded-xl border border-slate-200 p-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-2 grid max-h-48 grid-cols-1 gap-1.5 overflow-y-auto rounded-xl border border-border p-3 sm:grid-cols-2 lg:grid-cols-3">
                 {produtos.map((p) => (
                   <label
                     key={p.id}
-                    className="flex cursor-pointer items-center gap-2 text-xs text-slate-700"
+                    className="flex cursor-pointer items-center gap-2 text-xs text-foreground/90"
                   >
                     <input
                       type="checkbox"
@@ -1195,9 +1195,9 @@ export function AdminDashboard({
           </form>
 
           {draftResult && (
-            <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
               {!draftResult.valido ? (
-                <div className="text-sm text-red-700">
+                <div className="text-sm text-destructive">
                   {draftResult.erros.map((e) => (
                     <p key={e}>• {e}</p>
                   ))}
@@ -1205,11 +1205,11 @@ export function AdminDashboard({
               ) : (
                 <>
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-900">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-positive">
                       <CheckCircle2 className="size-4" aria-hidden="true" />
                       Rascunho válido para revisão editorial
                     </span>
-                    <span className="tabular-nums rounded-full bg-teal-100 px-3 py-1 text-xs font-bold text-teal-900">
+                    <span className="tabular-nums rounded-full bg-teal-100 px-3 py-1 text-xs font-bold text-foreground">
                       Checklist SEO: {draftResult.seoScore}%
                     </span>
                   </div>
@@ -1219,15 +1219,15 @@ export function AdminDashboard({
                         key={c.item}
                         className={`rounded-lg border px-3 py-2 ${
                           c.ok
-                            ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                            : "border-amber-200 bg-amber-50 text-amber-900"
+                            ? "border-positive-border bg-positive-soft text-positive"
+                            : "border-warning-border bg-warning-soft text-warning"
                         }`}
                       >
                         <strong>{c.ok ? "✓" : "!"} {c.item}</strong> — {c.detalhe}
                       </li>
                     ))}
                   </ul>
-                  <pre className="max-h-72 overflow-auto rounded-xl bg-slate-900 p-4 text-xs text-slate-100">
+                  <pre className="max-h-72 overflow-auto rounded-xl border border-border bg-surface-subtle p-4 font-mono text-xs text-foreground">
                     {draftResult.snippetJson}
                   </pre>
                 </>
@@ -1250,8 +1250,8 @@ export function AdminDashboard({
                 onClick={() => setFiltroStatus(status)}
                 className={`rounded-full border px-3 py-1 font-medium ${
                   filtroStatus === status
-                    ? "border-slate-900 bg-slate-900 text-white"
-                    : "border-slate-200 bg-white text-slate-700"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-foreground/90"
                 }`}
               >
                 {status}
@@ -1259,9 +1259,9 @@ export function AdminDashboard({
             ))}
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-border bg-card">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
+              <thead className="border-b border-border bg-surface-subtle text-xs uppercase text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Título</th>
                   <th className="px-4 py-3">Categoria</th>
@@ -1270,14 +1270,14 @@ export function AdminDashboard({
                   <th className="px-4 py-3">Atualizado</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border/70">
                 {rankingsFiltrados.map((r) => (
                   <tr key={r.id}>
-                    <td className="px-4 py-3 font-medium text-slate-900">
+                    <td className="px-4 py-3 font-medium text-foreground">
                       {r.status === "publicado" ? (
                         <Link
                           href={`/${r.categoriaSlug}/${r.slug}`}
-                          className="text-teal-800 hover:underline"
+                          className="text-primary hover:underline"
                         >
                           {r.titulo}
                         </Link>
@@ -1285,7 +1285,7 @@ export function AdminDashboard({
                         r.titulo
                       )}
                     </td>
-                    <td className="px-4 py-3 text-slate-600">
+                    <td className="px-4 py-3 text-muted-foreground">
                       {r.categoriaSlug}
                     </td>
                     <td className="px-4 py-3">
@@ -1295,10 +1295,10 @@ export function AdminDashboard({
                         {r.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 tabular-nums text-slate-600">
+                    <td className="px-4 py-3 tabular-nums text-muted-foreground">
                       {r.itens.length}
                     </td>
-                    <td className="px-4 py-3 tabular-nums text-slate-600">
+                    <td className="px-4 py-3 tabular-nums text-muted-foreground">
                       {r.atualizadoEm}
                     </td>
                   </tr>
@@ -1308,8 +1308,8 @@ export function AdminDashboard({
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
-              <h3 className="font-bold text-slate-900">
+            <div className="rounded-xl border border-border bg-card p-4 text-sm">
+              <h3 className="font-bold text-foreground">
                 Guias ({guias.length})
               </h3>
               <ul className="mt-2 space-y-1 text-xs">
@@ -1317,7 +1317,7 @@ export function AdminDashboard({
                   <li key={g.slug}>
                     <Link
                       href={`/guias/${g.slug}`}
-                      className="text-teal-800 hover:underline"
+                      className="text-primary hover:underline"
                     >
                       {g.titulo}
                     </Link>
@@ -1325,8 +1325,8 @@ export function AdminDashboard({
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
-              <h3 className="font-bold text-slate-900">
+            <div className="rounded-xl border border-border bg-card p-4 text-sm">
+              <h3 className="font-bold text-foreground">
                 Comparativos ({comparativos.length})
               </h3>
               <ul className="mt-2 space-y-1 text-xs">
@@ -1334,7 +1334,7 @@ export function AdminDashboard({
                   <li key={c.slug}>
                     <Link
                       href={`/comparativos/${c.slug}`}
-                      className="text-teal-800 hover:underline"
+                      className="text-primary hover:underline"
                     >
                       {c.titulo}
                     </Link>
@@ -1348,9 +1348,9 @@ export function AdminDashboard({
 
       {/* PRODUTOS */}
       {tab === "produtos" && (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
+            <thead className="border-b border-border bg-surface-subtle text-xs uppercase text-muted-foreground">
               <tr>
                 <th className="px-4 py-3">Produto</th>
                 <th className="px-4 py-3">Marca</th>
@@ -1359,7 +1359,7 @@ export function AdminDashboard({
                 <th className="px-4 py-3">Fonte</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border/70">
               {produtos.map((p) => {
                 const configurados = p.ofertas.filter(
                   (o) =>
@@ -1368,17 +1368,17 @@ export function AdminDashboard({
                 ).length
                 return (
                   <tr key={p.id}>
-                    <td className="px-4 py-3 font-medium text-slate-900">
+                    <td className="px-4 py-3 font-medium text-foreground">
                       {p.nome}
                     </td>
-                    <td className="px-4 py-3 text-slate-600">{p.marca}</td>
-                    <td className="px-4 py-3 text-slate-600">
+                    <td className="px-4 py-3 text-muted-foreground">{p.marca}</td>
+                    <td className="px-4 py-3 text-muted-foreground">
                       {p.categoriaSlug}
                     </td>
-                    <td className="px-4 py-3 text-xs tabular-nums text-slate-700">
+                    <td className="px-4 py-3 text-xs tabular-nums text-foreground/90">
                       {configurados}/{p.ofertas.length} ativos
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-500">
+                    <td className="px-4 py-3 text-xs text-muted-foreground">
                       {p.fonteEspecificacoes}
                     </td>
                   </tr>
@@ -1392,13 +1392,13 @@ export function AdminDashboard({
       {/* ADSENSE */}
       {tab === "adsense" && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 text-sm">
+          <div className="rounded-xl border border-border bg-card p-5 text-sm">
             <p>
               <strong>Estratégia recomendada:</strong> híbrida (blocos manuais
               responsivos com <code>min-h</code> fixo + Âncora/Vinheta após
               aprovação; desative anúncios automáticos dentro do conteúdo).
             </p>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-muted-foreground">
               Flag <code>NEXT_PUBLIC_ADSENSE_ENABLED</code>:{" "}
               <strong>{envStatus.adsenseEnabled ? "true" : "false"}</strong> ·
               Publisher ID válido:{" "}
@@ -1407,9 +1407,9 @@ export function AdminDashboard({
               </strong>
             </p>
           </div>
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-border bg-card">
             <table className="w-full min-w-[540px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
+              <thead className="border-b border-border bg-surface-subtle text-xs uppercase text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Slot</th>
                   <th className="px-4 py-3">Localização</th>
@@ -1417,14 +1417,14 @@ export function AdminDashboard({
                   <th className="px-4 py-3">Configurado</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border/70">
                 {(Object.keys(AD_SLOT_LABELS) as AdSlotKey[]).map((key) => (
                   <tr key={key}>
                     <td className="px-4 py-3 font-mono text-xs">{key}</td>
-                    <td className="px-4 py-3 text-slate-700">
+                    <td className="px-4 py-3 text-foreground/90">
                       {AD_SLOT_LABELS[key].onde}
                     </td>
-                    <td className="px-4 py-3 text-slate-600">
+                    <td className="px-4 py-3 text-muted-foreground">
                       {AD_SLOT_LABELS[key].formato}
                     </td>
                     <td className="px-4 py-3 text-xs font-semibold">
@@ -1444,50 +1444,50 @@ export function AdminDashboard({
       {tab === "taxonomia" && (
         <div className="space-y-8">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="text-xs font-semibold uppercase text-slate-500">
+            <div className="rounded-xl border border-border bg-card p-4">
+              <div className="text-xs font-semibold uppercase text-muted-foreground">
                 Departamentos modelados
               </div>
-              <div className="mt-1 text-2xl font-bold text-slate-950">
+              <div className="mt-1 text-2xl font-bold text-foreground">
                 {departamentos.length}
               </div>
-              <div className="mt-1 text-xs text-slate-600">
+              <div className="mt-1 text-xs text-muted-foreground">
                 {departamentos.filter((d) => d.status === "ativo").length}{" "}
                 ativos ·{" "}
                 {departamentos.filter((d) => d.status === "em_expansao").length}{" "}
                 em expansão
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="text-xs font-semibold uppercase text-slate-500">
+            <div className="rounded-xl border border-border bg-card p-4">
+              <div className="text-xs font-semibold uppercase text-muted-foreground">
                 Tipos de produto (schemas)
               </div>
-              <div className="mt-1 text-2xl font-bold text-slate-950">
+              <div className="mt-1 text-2xl font-bold text-foreground">
                 {tiposProduto.length}
               </div>
-              <div className="mt-1 text-xs text-slate-600">
+              <div className="mt-1 text-xs text-muted-foreground">
                 {tiposProduto.filter((t) => t.status === "ativo").length} ativos
                 · {tiposProduto.filter((t) => t.status === "em_expansao").length}{" "}
                 blueprints prontos
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="text-xs font-semibold uppercase text-slate-500">
+            <div className="rounded-xl border border-border bg-card p-4">
+              <div className="text-xs font-semibold uppercase text-muted-foreground">
                 Jornadas por necessidade
               </div>
-              <div className="mt-1 text-2xl font-bold text-slate-950">
+              <div className="mt-1 text-2xl font-bold text-foreground">
                 {jornadasNecessidade.length}
               </div>
-              <div className="mt-1 text-xs text-slate-600">
+              <div className="mt-1 text-xs text-muted-foreground">
                 {jornadasNecessidade.filter((j) => j.status === "ativo").length}{" "}
                 ativas no explorador
               </div>
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-border bg-card">
             <table className="w-full min-w-[720px] text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50 uppercase text-slate-600">
+              <thead className="border-b border-border bg-surface-subtle uppercase text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Tipo de Produto</th>
                   <th className="px-4 py-3">Departamento</th>
@@ -1496,33 +1496,33 @@ export function AdminDashboard({
                   <th className="px-4 py-3">Atributos Dinâmicos</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border/70">
                 {tiposProduto.map((t) => (
                   <tr key={t.slug}>
-                    <td className="px-4 py-3 font-semibold text-slate-900">
+                    <td className="px-4 py-3 font-semibold text-foreground">
                       {t.nomePlural}
-                      <div className="font-mono text-[10px] font-normal text-slate-500">
+                      <div className="font-mono text-[10px] font-normal text-muted-foreground">
                         {t.slug}
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-slate-700">
+                    <td className="px-4 py-3 text-foreground/90">
                       {t.departamentoSlug}
                     </td>
                     <td className="px-4 py-3">
                       <span
                         className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                           t.status === "ativo"
-                            ? "bg-emerald-100 text-emerald-900"
-                            : "bg-amber-100 text-amber-900"
+                            ? "bg-positive-soft text-positive"
+                            : "bg-warning-soft text-warning"
                         }`}
                       >
                         {t.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-slate-600">
+                    <td className="px-4 py-3 text-muted-foreground">
                       {t.escalaNiveis.map((n) => n.rotulo).join(" → ")}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[11px] text-slate-600">
+                    <td className="px-4 py-3 font-mono text-[11px] text-muted-foreground">
                       {t.atributosDefinidos.map((a) => a.codigo).join(", ")}
                     </td>
                   </tr>
@@ -1534,13 +1534,13 @@ export function AdminDashboard({
           {/* Gerador de Blueprint para Novo Tipo de Produto */}
           <form
             onSubmit={handleGenerateBlueprint}
-            className="space-y-4 rounded-xl border border-slate-200 bg-white p-6"
+            className="space-y-4 rounded-xl border border-border bg-card p-6"
           >
             <div>
-              <h2 className="text-lg font-bold text-slate-950">
+              <h2 className="text-lg font-bold text-foreground">
                 Gerar Blueprint de Expansão (Novo Tipo de Produto)
               </h2>
-              <p className="mt-1 text-xs text-slate-600">
+              <p className="mt-1 text-xs text-muted-foreground">
                 Define departamento, escala contextual própria e atributos
                 dinâmicos sem gravar no disco da Vercel. O JSON validado por Zod
                 nasce em <code>status: &quot;em_expansao&quot;</code> pronto para colar em{" "}
@@ -1549,39 +1549,39 @@ export function AdminDashboard({
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-foreground/90">
                 Slug (ex.: monitor-gamer)
                 <input
                   value={bpSlug}
                   onChange={(e) => setBpSlug(e.target.value)}
                   required
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs"
+                  className="mt-1 w-full rounded-lg border border-input px-3 py-2 font-mono text-xs"
                 />
               </label>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-foreground/90">
                 Nome singular
                 <input
                   value={bpNome}
                   onChange={(e) => setBpNome(e.target.value)}
                   required
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-xs"
                 />
               </label>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-foreground/90">
                 Nome plural
                 <input
                   value={bpNomePlural}
                   onChange={(e) => setBpNomePlural(e.target.value)}
                   required
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-xs"
                 />
               </label>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-foreground/90">
                 Departamento
                 <select
                   value={bpDepartamento}
                   onChange={(e) => setBpDepartamento(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-xs"
                 >
                   {departamentos.map((d) => (
                     <option key={d.slug} value={d.slug}>
@@ -1592,34 +1592,34 @@ export function AdminDashboard({
               </label>
             </div>
 
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-foreground/90">
               Descrição editorial do tipo
               <input
                 value={bpDescricao}
                 onChange={(e) => setBpDescricao(e.target.value)}
                 required
                 placeholder="Ex.: Monitores para trabalho e jogos avaliados por painel IPS/OLED, resolução e taxa de atualização."
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="mt-1 w-full rounded-lg border border-input px-3 py-2 text-xs"
               />
             </label>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-foreground/90">
                 Escala contextual de níveis (1 por linha)
                 <textarea
                   rows={4}
                   value={bpNiveis}
                   onChange={(e) => setBpNiveis(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 font-mono text-xs"
+                  className="mt-1 w-full rounded-lg border border-input p-2.5 font-mono text-xs"
                 />
               </label>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-foreground/90">
                 Atributos dinâmicos (codigo|Rótulo|numero/enum/booleano|unidade)
                 <textarea
                   rows={4}
                   value={bpAtributos}
                   onChange={(e) => setBpAtributos(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 font-mono text-xs"
+                  className="mt-1 w-full rounded-lg border border-input p-2.5 font-mono text-xs"
                 />
               </label>
             </div>
@@ -1629,16 +1629,16 @@ export function AdminDashboard({
             </Button>
 
             {bpResult && (
-              <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+              <div className="space-y-3 rounded-lg border border-border bg-surface-subtle p-4">
                 {bpResult.erros.length > 0 && (
-                  <ul className="list-disc space-y-1 pl-5 text-xs text-rose-800">
+                  <ul className="list-disc space-y-1 pl-5 text-xs text-destructive">
                     {bpResult.erros.map((err) => (
                       <li key={err}>{err}</li>
                     ))}
                   </ul>
                 )}
                 {bpResult.checklistExpansao.length > 0 && (
-                  <ul className="space-y-1 text-xs text-slate-700">
+                  <ul className="space-y-1 text-xs text-foreground/90">
                     {bpResult.checklistExpansao.map((c) => (
                       <li key={c.etapa}>
                         {c.concluido ? "✓" : "○"} {c.etapa}
@@ -1647,7 +1647,7 @@ export function AdminDashboard({
                   </ul>
                 )}
                 {bpResult.snippetTs && (
-                  <pre className="max-h-72 overflow-auto rounded-lg bg-slate-900 p-3 font-mono text-[11px] text-slate-100">
+                  <pre className="max-h-72 overflow-auto rounded-lg border border-border bg-surface-subtle p-3 font-mono text-[11px] text-foreground">
                     {bpResult.snippetTs}
                   </pre>
                 )}
@@ -1689,16 +1689,16 @@ export function AdminDashboard({
           ].map((item) => (
             <div
               key={item.label}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm"
+              className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm"
             >
-              <span className="font-mono text-xs text-slate-800">
+              <span className="font-mono text-xs text-foreground">
                 {item.label}
               </span>
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                   item.ok
-                    ? "bg-emerald-100 text-emerald-900"
-                    : "bg-amber-100 text-amber-900"
+                    ? "bg-positive-soft text-positive"
+                    : "bg-warning-soft text-warning"
                 }`}
               >
                 {item.ok ? "Configurada" : "Pendente"}

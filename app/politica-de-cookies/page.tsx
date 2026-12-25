@@ -22,11 +22,11 @@ export default function PoliticaCookiesPage() {
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
-        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#1F2937]">
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-2xs sm:p-8">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-foreground">
           Política de Cookies
         </h1>
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-muted-foreground">
           Última atualização: 24/12/2026
         </p>
 

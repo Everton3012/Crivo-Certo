@@ -5,21 +5,21 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-xl border border-transparent bg-clip-padding text-sm font-semibold whitespace-nowrap transition-all outline-none select-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-xl border border-transparent bg-clip-padding text-sm font-bold whitespace-nowrap transition-all outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-[#2563EB] text-white shadow-xs hover:bg-[#1D4ED8] active:scale-[0.99]",
+          "bg-primary text-primary-foreground hover:bg-primary-hover active:scale-[0.99]",
         outline:
-          "border-slate-300 bg-white text-[#1F2937] hover:border-[#2563EB] hover:bg-blue-50/60 hover:text-[#1D4ED8]",
+          "border-border bg-card text-foreground hover:border-primary/70 hover:bg-surface-elevated",
         secondary:
-          "border-blue-100 bg-[#EFF6FF] text-[#1D4ED8] hover:bg-blue-100",
+          "border-border bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground",
         ghost:
-          "text-[#1F2937] hover:bg-slate-100",
+          "text-foreground hover:bg-surface-elevated",
         destructive:
-          "border-red-200 bg-red-50 text-red-700 hover:bg-red-600 hover:text-white",
-        link: "text-[#2563EB] underline-offset-4 hover:text-[#1D4ED8] hover:underline",
+          "border-destructive/40 bg-destructive/15 text-destructive hover:bg-destructive hover:text-white",
+        link: "text-primary underline-offset-4 hover:text-primary-hover hover:underline",
       },
       size: {
         default: "h-10 gap-1.5 px-4",

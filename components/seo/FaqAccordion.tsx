@@ -27,10 +27,10 @@ export function FaqAccordion({
     <div className={cn(className)}>
       {title && (
         <div className="mb-5">
-          <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+          <span className="inline-flex rounded-full bg-accent px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-foreground">
             Tire suas dúvidas
           </span>
-          <Heading className="font-heading mt-2 text-2xl font-extrabold tracking-tight text-[#1F2937] sm:text-3xl">
+          <Heading className="font-heading mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {title}
           </Heading>
         </div>
@@ -39,18 +39,18 @@ export function FaqAccordion({
         {items.map((item) => (
           <details
             key={item.pergunta}
-            className="group rounded-2xl border border-slate-200 bg-white shadow-2xs transition-colors open:border-blue-200 open:bg-blue-50/25"
+            className="group rounded-2xl border border-border bg-card transition-colors open:border-primary/50 open:bg-surface-subtle"
           >
-            <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-base font-bold leading-snug text-[#1F2937] transition-colors marker:content-none hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]">
+            <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-base font-bold leading-snug text-foreground transition-colors marker:content-none hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <span>{item.pergunta}</span>
               <span
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[#475569] transition-all duration-200 group-open:rotate-180 group-open:bg-[#2563EB] group-open:text-white"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface-elevated text-muted-foreground transition-all duration-200 group-open:rotate-180 group-open:border-primary group-open:bg-primary group-open:text-primary-foreground"
                 aria-hidden="true"
               >
                 <ChevronDown className="size-4" />
               </span>
             </summary>
-            <div className="max-w-[68ch] px-5 pb-5 text-[15px] leading-relaxed text-[#475569]">
+            <div className="max-w-[68ch] px-5 pb-5 text-[15px] leading-relaxed text-muted-foreground">
               {item.resposta}
             </div>
           </details>

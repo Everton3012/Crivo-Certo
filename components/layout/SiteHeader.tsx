@@ -21,6 +21,7 @@ import {
   SearchOverlay,
   type SearchIndexItem,
 } from "@/components/search/SearchOverlay"
+import { ThemeToggle } from "@/components/theme/ThemeToggle"
 import { cn } from "@/lib/utils"
 
 const PRIMARY_LINKS = [
@@ -34,7 +35,7 @@ const ACTIVE_DEPARTMENTS = [
   {
     slug: "tecnologia-e-eletronicos",
     nome: "Tecnologia e Eletrônicos",
-    corIcone: "bg-[#EFF6FF] text-[#2563EB]",
+    corIcone: "bg-accent text-accent-foreground",
     Icon: Smartphone,
     categorias: [
       { href: "/celulares", label: "Celulares 5G" },
@@ -45,7 +46,7 @@ const ACTIVE_DEPARTMENTS = [
   {
     slug: "casa-e-cozinha",
     nome: "Casa e Cozinha",
-    corIcone: "bg-[#FFF1EE] text-[#C2410C]",
+    corIcone: "bg-warning-soft text-warning",
     Icon: Home,
     categorias: [
       { href: "/casa-e-cozinha", label: "Air Fryers e Cafeteiras" },
@@ -55,7 +56,7 @@ const ACTIVE_DEPARTMENTS = [
   {
     slug: "games-e-entretenimento",
     nome: "Games e Periféricos",
-    corIcone: "bg-[#F0FDF4] text-[#15803D]",
+    corIcone: "bg-positive-soft text-positive",
     Icon: Gamepad2,
     categorias: [
       { href: "/teclados", label: "Teclados Mecânicos" },
@@ -156,11 +157,11 @@ function HeaderSearchInput({
           submitSearch(query)
         }}
         className={cn(
-          "flex w-full items-center rounded-xl border border-slate-200 bg-[#F8FAFC] transition-all focus-within:border-[#2563EB] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#2563EB]/20",
+          "flex w-full items-center rounded-xl border border-border bg-surface-subtle transition-all focus-within:border-primary focus-within:bg-card focus-within:ring-2 focus-within:ring-primary/20",
           compact ? "h-11 pl-3 pr-1.5" : "h-10 pl-3.5 pr-1.5"
         )}
       >
-        <Search className="size-4 shrink-0 text-slate-400" aria-hidden="true" />
+        <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <input
           type="search"
           value={query}
@@ -171,26 +172,26 @@ function HeaderSearchInput({
           }}
           placeholder="Buscar produto, marca ou categoria..."
           aria-label="Buscar produtos, rankings e guias"
-          className="h-full w-full min-w-0 bg-transparent px-2.5 text-sm text-[#1F2937] placeholder:text-slate-400 focus:outline-none"
+          className="h-full w-full min-w-0 bg-transparent px-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
         />
         <button
           type="submit"
           aria-label="Pesquisar"
-          className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+          className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg bg-primary px-3 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Buscar
         </button>
       </form>
 
       {open && (
-        <div className="absolute right-0 left-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
+        <div className="absolute right-0 left-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-border bg-popover shadow-2xl">
           {!query.trim() ? (
             <div className="p-3.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                <Sparkles className="size-3.5 text-[#2563EB]" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
                 Buscas populares
               </div>
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {SUGGESTION_CHIPS.map((chip) => (
                   <button
                     key={chip.label}
@@ -199,20 +200,20 @@ function HeaderSearchInput({
                       setQuery(chip.query)
                       submitSearch(chip.query)
                     }}
-                    className="inline-flex min-h-[34px] items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
+                    className="inline-flex min-h-[34px] items-center rounded-full border border-border bg-surface-subtle px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground"
                   >
                     {chip.label}
                   </button>
                 ))}
               </div>
-              <div className="mt-3 border-t border-slate-100 pt-2.5">
+              <div className="mt-3 border-t border-border pt-2.5">
                 <Link
                   href="/explorar"
                   onClick={() => {
                     setOpen(false)
                     onNavigate?.()
                   }}
-                  className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs font-semibold text-[#2563EB] hover:bg-[#EFF6FF]"
+                  className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs font-semibold text-primary hover:bg-accent"
                 >
                   <span>Abrir catálogo completo com filtros inteligentes</span>
                   <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -222,7 +223,7 @@ function HeaderSearchInput({
           ) : (
             <div className="p-2">
               {matches.length > 0 ? (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-border/70">
                   {matches.map((item) => (
                     <li key={`${item.tipo}-${item.href}-${item.titulo}`}>
                       <Link
@@ -231,21 +232,21 @@ function HeaderSearchInput({
                           setOpen(false)
                           onNavigate?.()
                         }}
-                        className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition-colors hover:bg-[#F8FAFC]"
+                        className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition-colors hover:bg-surface-elevated"
                       >
                         <div className="min-w-0">
-                          <span className="text-[11px] font-semibold text-[#2563EB]">
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">
                             {item.tipo}
                           </span>
-                          <div className="truncate text-sm font-semibold text-[#1F2937]">
+                          <div className="truncate text-sm font-semibold text-foreground">
                             {item.titulo}
                           </div>
-                          <div className="truncate text-xs text-slate-500">
+                          <div className="truncate text-xs text-muted-foreground">
                             {item.detalhe}
                           </div>
                         </div>
                         <ArrowRight
-                          className="size-3.5 shrink-0 text-slate-400"
+                          className="size-3.5 shrink-0 text-muted-foreground"
                           aria-hidden="true"
                         />
                       </Link>
@@ -253,7 +254,7 @@ function HeaderSearchInput({
                   ))}
                 </ul>
               ) : (
-                <p className="px-3 py-2 text-xs text-slate-500">
+                <p className="px-3 py-2 text-xs text-muted-foreground">
                   Pressione Enter para buscar &ldquo;{query.trim()}&rdquo; nas
                   especificações completas.
                 </p>
@@ -261,7 +262,7 @@ function HeaderSearchInput({
               <button
                 type="button"
                 onClick={() => submitSearch(query)}
-                className="mt-1 flex w-full items-center justify-between rounded-xl bg-[#EFF6FF] px-3 py-2.5 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-[#DBEAFE]"
+                className="mt-1 flex w-full items-center justify-between rounded-xl bg-accent px-3 py-2.5 text-xs font-semibold text-accent-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
               >
                 <span className="truncate">
                   Ver todos os resultados para &ldquo;{query.trim()}&rdquo;
@@ -309,7 +310,7 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 shadow-2xs backdrop-blur-xs">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-md">
         {/* Linha principal (Desktop, Tablet e topo do Mobile) */}
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
           {/* Logo */}
@@ -317,16 +318,14 @@ export function SiteHeader({
             href="/"
             onClick={closeAll}
             aria-current={pathname === "/" ? "page" : undefined}
-            className="shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+            className="shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <BrandLogo
               variant="horizontal"
-              tone="light"
               className="hidden lg:inline-flex"
             />
             <BrandLogo
               variant="compact"
-              tone="light"
               className="lg:hidden"
             />
           </Link>
@@ -347,13 +346,13 @@ export function SiteHeader({
               aria-expanded={deptsOpen}
               aria-controls="dropdown-departamentos"
               className={cn(
-                "inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]",
+                "inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 deptsOpen
-                  ? "bg-[#EFF6FF] text-[#1D4ED8]"
-                  : "text-slate-700 hover:bg-slate-100 hover:text-[#1F2937]"
+                  ? "bg-accent text-accent-foreground"
+                  : "text-foreground/85 hover:bg-surface-elevated hover:text-foreground"
               )}
             >
-              <LayoutGrid className="size-4 text-[#2563EB]" aria-hidden="true" />
+              <LayoutGrid className="size-4 text-primary" aria-hidden="true" />
               <span>Departamentos</span>
               <ChevronDown
                 className={cn(
@@ -373,17 +372,19 @@ export function SiteHeader({
                   onClick={closeAll}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-[40px] items-center rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]",
+                    "inline-flex min-h-[40px] items-center rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     link.showAt === "lg" ? "hidden lg:inline-flex" : "",
                     active
-                      ? "bg-[#EFF6FF] text-[#1D4ED8]"
-                      : "text-slate-700 hover:bg-slate-100 hover:text-[#1F2937]"
+                      ? "bg-accent text-accent-foreground"
+                      : "text-foreground/85 hover:bg-surface-elevated hover:text-foreground"
                   )}
                 >
                   {link.label}
                 </Link>
               )
             })}
+
+            <ThemeToggle className="ml-1" />
           </nav>
 
           {/* Ações mobile/tablet (< lg) */}
@@ -391,11 +392,12 @@ export function SiteHeader({
             <Link
               href="/explorar"
               onClick={closeAll}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F8FAFC] px-2.5 text-xs font-semibold text-[#1F2937] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] md:hidden"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:bg-surface-elevated md:hidden"
             >
-              <SlidersHorizontal className="size-3.5 text-[#2563EB]" aria-hidden="true" />
+              <SlidersHorizontal className="size-3.5 text-primary" aria-hidden="true" />
               <span>Filtros</span>
             </Link>
+            <ThemeToggle className="md:hidden" />
             <button
               type="button"
               onClick={() => {
@@ -405,7 +407,7 @@ export function SiteHeader({
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu-panel"
               aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
-              className="inline-flex size-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:border-primary/60 hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {mobileMenuOpen ? (
                 <X className="size-5" aria-hidden="true" />
@@ -417,7 +419,7 @@ export function SiteHeader({
         </div>
 
         {/* Busca SEMPRE VISÍVEL no Mobile (< md, 320px–767px) */}
-        <div className="border-t border-slate-100 bg-white px-4 py-2 md:hidden">
+        <div className="border-t border-border/70 bg-background px-4 py-2 md:hidden">
           <HeaderSearchInput
             searchItems={searchItems}
             compact
@@ -429,20 +431,20 @@ export function SiteHeader({
         {deptsOpen && (
           <div
             id="dropdown-departamentos"
-            className="hidden border-t border-slate-200 bg-white shadow-xl md:block"
+            className="hidden border-t border-border bg-card shadow-2xl md:block"
           >
             <div className="mx-auto max-w-6xl px-6 py-6">
               <div className="grid grid-cols-12 gap-6">
                 {/* Departamentos Ativos */}
                 <div className="col-span-8">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                       Departamentos ativos com catálogo publicado
                     </span>
                     <Link
                       href="/departamentos"
                       onClick={closeAll}
-                      className="text-xs font-semibold text-[#2563EB] hover:underline underline-offset-4"
+                      className="text-xs font-semibold text-primary hover:underline underline-offset-4"
                     >
                       Ver mapa dos 18 departamentos →
                     </Link>
@@ -454,7 +456,7 @@ export function SiteHeader({
                       return (
                         <div
                           key={dept.slug}
-                          className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4"
+                          className="rounded-2xl border border-border bg-surface-subtle p-4"
                         >
                           <Link
                             href={`/departamentos/${dept.slug}`}
@@ -466,18 +468,18 @@ export function SiteHeader({
                             >
                               <DeptIcon className="size-4" aria-hidden="true" />
                             </span>
-                            <span className="font-heading text-sm font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                            <span className="font-heading text-sm font-bold text-foreground group-hover:text-primary">
                               {dept.nome}
                             </span>
                           </Link>
 
-                          <ul className="mt-3 space-y-1.5 border-t border-slate-200/80 pt-3">
+                          <ul className="mt-3 space-y-1.5 border-t border-border pt-3">
                             {dept.categorias.map((cat) => (
                               <li key={cat.href}>
                                 <Link
                                   href={cat.href}
                                   onClick={closeAll}
-                                  className="block rounded-lg px-2 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-white hover:text-[#2563EB]"
+                                  className="block rounded-lg px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-elevated hover:text-foreground"
                                 >
                                   {cat.label}
                                 </Link>
@@ -491,8 +493,8 @@ export function SiteHeader({
                 </div>
 
                 {/* Descubra por objetivo */}
-                <div className="col-span-4 border-l border-slate-200 pl-6">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <div className="col-span-4 border-l border-border pl-6">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     Escolha do seu jeito
                   </span>
                   <ul className="mt-3 space-y-1">
@@ -501,18 +503,18 @@ export function SiteHeader({
                         <Link
                           href={item.href}
                           onClick={closeAll}
-                          className="group flex items-center justify-between rounded-xl px-2.5 py-2 transition-colors hover:bg-[#F8FAFC]"
+                          className="group flex items-center justify-between rounded-xl px-2.5 py-2 transition-colors hover:bg-surface-elevated"
                         >
                           <div>
-                            <div className="text-sm font-semibold text-[#1F2937] group-hover:text-[#2563EB]">
+                            <div className="text-sm font-semibold text-foreground group-hover:text-primary">
                               {item.label}
                             </div>
-                            <div className="text-xs text-slate-500">
+                            <div className="text-xs text-muted-foreground">
                               {item.desc}
                             </div>
                           </div>
                           <ArrowRight
-                            className="size-3.5 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                            className="size-3.5 shrink-0 text-muted-foreground group-hover:text-primary"
                             aria-hidden="true"
                           />
                         </Link>
@@ -529,12 +531,12 @@ export function SiteHeader({
         {mobileMenuOpen && (
           <div
             id="mobile-menu-panel"
-            className="max-h-[75vh] overflow-y-auto border-t border-slate-200 bg-white px-4 py-5 shadow-xl lg:hidden"
+            className="max-h-[75vh] overflow-y-auto border-t border-border bg-card px-4 py-5 shadow-2xl lg:hidden"
           >
             <div className="space-y-6">
               {/* Atalhos Principais */}
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Navegação rápida
                 </div>
                 <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -555,8 +557,8 @@ export function SiteHeader({
                       className={cn(
                         "flex min-h-[44px] items-center justify-center rounded-xl border px-3 text-center text-sm font-semibold transition-colors",
                         isActivePath(pathname, item.href)
-                          ? "border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8]"
-                          : "border-slate-200 bg-[#F8FAFC] text-[#1F2937] hover:border-[#2563EB]"
+                          ? "border-primary bg-accent text-accent-foreground"
+                          : "border-border bg-surface-subtle text-foreground hover:border-primary/60"
                       )}
                     >
                       {item.label}
@@ -567,7 +569,7 @@ export function SiteHeader({
 
               {/* Departamentos Ativos */}
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Departamentos ativos
                 </div>
                 <div className="mt-2.5 space-y-3">
@@ -576,7 +578,7 @@ export function SiteHeader({
                     return (
                       <div
                         key={dept.slug}
-                        className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5"
+                        className="rounded-2xl border border-border bg-surface-subtle p-3.5"
                       >
                         <Link
                           href={`/departamentos/${dept.slug}`}
@@ -588,7 +590,7 @@ export function SiteHeader({
                           >
                             <DeptIcon className="size-4" aria-hidden="true" />
                           </span>
-                          <span className="font-heading text-sm font-bold text-[#1F2937]">
+                          <span className="font-heading text-sm font-bold text-foreground">
                             {dept.nome}
                           </span>
                         </Link>
@@ -598,7 +600,7 @@ export function SiteHeader({
                               key={cat.href}
                               href={cat.href}
                               onClick={closeAll}
-                              className="inline-flex min-h-[36px] items-center rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                              className="inline-flex min-h-[36px] items-center rounded-full border border-border bg-card px-3 text-xs font-semibold text-foreground/85 hover:border-primary hover:text-primary"
                             >
                               {cat.label}
                             </Link>

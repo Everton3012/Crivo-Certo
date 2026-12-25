@@ -109,30 +109,30 @@ export default async function ComparacaoMultiplaDetailPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="rounded-3xl border border-green-200 bg-gradient-to-br from-[#F0FDF4] via-white to-[#EFF6FF] p-6 shadow-2xs sm:p-8">
+      <header className="rounded-2xl border border-border bg-card p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-bold text-[#15803D] shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 font-bold text-positive shadow-2xs">
             <Scale className="size-3.5" aria-hidden="true" />
             Comparação múltipla ({produtos.length} modelos)
           </span>
           {categoria && (
             <Link
               href={`/${categoria.slug}`}
-              className="inline-flex rounded-full bg-white px-3 py-1 font-semibold text-slate-700 shadow-2xs hover:text-[#2563EB]"
+              className="inline-flex rounded-full bg-card px-3 py-1 font-semibold text-foreground/90 shadow-2xs hover:text-primary"
             >
               {categoria.nome}
             </Link>
           )}
-          <span className="text-slate-500 tabular-nums">
+          <span className="text-muted-foreground tabular-nums">
             Atualizado em {comp.atualizadoEm.split("-").reverse().join("/")}
           </span>
         </div>
 
-        <h1 className="font-heading mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
+        <h1 className="font-heading mt-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-5xl">
           {comp.titulo}
         </h1>
 
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
           {comp.resumo}
         </p>
 
@@ -141,15 +141,15 @@ export default async function ComparacaoMultiplaDetailPage({
             <a
               key={prod.id}
               href={`#produto-${prod.id}`}
-              className="group rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+              className="group rounded-2xl border border-border bg-card p-3.5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
             >
-              <span className="inline-flex rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-bold text-[#1D4ED8] tabular-nums">
+              <span className="inline-flex rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-primary tabular-nums">
                 #{idx + 1} · {prod.marca}
               </span>
-              <div className="font-heading mt-1.5 text-sm font-bold leading-snug text-[#1F2937] group-hover:text-[#2563EB]">
+              <div className="font-heading mt-1.5 text-sm font-bold leading-snug text-foreground group-hover:text-primary">
                 {prod.modelo}
               </div>
-              <div className="mt-1 text-[11px] text-slate-500">
+              <div className="mt-1 text-[11px] text-muted-foreground">
                 {prod.destaquesCurtos.join(" · ")}
               </div>
             </a>
@@ -163,10 +163,10 @@ export default async function ComparacaoMultiplaDetailPage({
 
       <section id="matriz-multipla" className="mt-8 scroll-mt-32">
         <div className="mb-4">
-          <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+          <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-primary">
             Lado a lado
           </span>
-          <h2 className="font-heading mt-1.5 text-2xl font-extrabold text-[#1F2937]">
+          <h2 className="font-heading mt-1.5 text-2xl font-extrabold text-foreground">
             Tabela de especificações oficiais
           </h2>
         </div>
@@ -178,7 +178,7 @@ export default async function ComparacaoMultiplaDetailPage({
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0">
-          <div className="guide-prose space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+          <div className="guide-prose space-y-4 rounded-2xl border border-border bg-card p-6 shadow-2xs">
             {comp.introducao.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}
@@ -186,11 +186,11 @@ export default async function ComparacaoMultiplaDetailPage({
 
           {/* Destaques por critério */}
           <section className="mt-8">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEFCE8] px-3 py-1 text-xs font-bold text-[#854D0E]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-3 py-1 text-xs font-bold text-warning">
               <Award className="size-3.5" aria-hidden="true" />
               Destaque por atributo
             </span>
-            <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
+            <h2 className="font-heading mt-2 text-2xl font-extrabold text-foreground">
               Onde cada modelo se destaca
             </h2>
             <div className="mt-4 space-y-3">
@@ -199,22 +199,22 @@ export default async function ComparacaoMultiplaDetailPage({
                 return (
                   <div
                     key={item.criterio}
-                    className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:grid-cols-[210px_1fr]"
+                    className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-card p-5 shadow-2xs sm:grid-cols-[210px_1fr]"
                   >
                     <div>
-                      <div className="text-xs font-bold text-[#2563EB]">
+                      <div className="text-xs font-bold text-primary">
                         {item.criterio}
                       </div>
                       {prod && (
                         <a
                           href={`#produto-${prod.id}`}
-                          className="font-heading mt-1 block text-base font-extrabold text-[#1F2937] hover:text-[#2563EB]"
+                          className="font-heading mt-1 block text-base font-extrabold text-foreground hover:text-primary"
                         >
                           {prod.nome}
                         </a>
                       )}
                     </div>
-                    <p className="text-sm leading-relaxed text-slate-600">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
                       {item.justificativa}
                     </p>
                   </div>
@@ -228,10 +228,10 @@ export default async function ComparacaoMultiplaDetailPage({
           {/* Fichas e botões */}
           <section className="mt-10 space-y-5">
             <div>
-              <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+              <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-primary">
                 Onde conferir
               </span>
-              <h2 className="font-heading mt-1.5 text-2xl font-extrabold text-[#1F2937]">
+              <h2 className="font-heading mt-1.5 text-2xl font-extrabold text-foreground">
                 Os {produtos.length} modelos desta comparação
               </h2>
             </div>
@@ -247,22 +247,22 @@ export default async function ComparacaoMultiplaDetailPage({
                 <section
                   key={produto.id}
                   id={`produto-${produto.id}`}
-                  className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6"
+                  className="scroll-mt-32 rounded-2xl border border-border bg-card p-5 shadow-2xs sm:p-6"
                 >
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-[200px_1fr]">
                     <ProductVisual produto={produto} posicao={idx + 1} />
                     <div className="min-w-0">
-                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                      <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-primary">
                         #{idx + 1} · {produto.marca}
                       </span>
-                      <h3 className="font-heading mt-2 text-xl font-extrabold text-[#1F2937]">
+                      <h3 className="font-heading mt-2 text-xl font-extrabold text-foreground">
                         {produto.nome}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         {produto.resumo}
                       </p>
-                      <p className="mt-2 text-xs text-slate-500">
-                        <strong className="font-bold text-[#1F2937]">
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        <strong className="font-bold text-foreground">
                           Ideal para:
                         </strong>{" "}
                         {produto.idealPara}
@@ -289,11 +289,11 @@ export default async function ComparacaoMultiplaDetailPage({
           </section>
 
           {/* Veredito por perfil */}
-          <section className="mt-10 rounded-2xl border border-green-200 bg-[#F0FDF4] p-6 sm:p-8">
-            <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-bold text-[#15803D]">
+          <section className="mt-10 rounded-2xl border border-positive-border bg-positive-soft p-6 sm:p-8">
+            <span className="inline-flex rounded-full bg-card px-3 py-1 text-xs font-bold text-positive">
               Resumo por perfil
             </span>
-            <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
+            <h2 className="font-heading mt-2 text-2xl font-extrabold text-foreground">
               Qual escolher conforme o seu uso
             </h2>
             <ul className="mt-4 space-y-3">
@@ -302,17 +302,17 @@ export default async function ComparacaoMultiplaDetailPage({
                 return (
                   <li
                     key={veredito.perfil}
-                    className="rounded-xl bg-white p-4 shadow-2xs"
+                    className="rounded-xl bg-card p-4 shadow-2xs"
                   >
-                    <div className="text-xs font-bold text-slate-500">
+                    <div className="text-xs font-bold text-muted-foreground">
                       {veredito.perfil}
                     </div>
                     {prod && (
-                      <div className="font-heading mt-0.5 text-lg font-extrabold text-[#15803D]">
+                      <div className="font-heading mt-0.5 text-lg font-extrabold text-positive">
                         → {prod.nome}
                       </div>
                     )}
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                       {veredito.motivo}
                     </p>
                   </li>
@@ -327,7 +327,7 @@ export default async function ComparacaoMultiplaDetailPage({
 
           {(rankingsRel.length > 0 || guiasRel.length > 0) && (
             <section className="mt-10">
-              <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+              <h2 className="font-heading text-xl font-extrabold text-foreground">
                 Continue pesquisando
               </h2>
               <div className="mt-4 space-y-3">
@@ -335,18 +335,18 @@ export default async function ComparacaoMultiplaDetailPage({
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
+                      <span className="inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-bold text-warning">
                         Ranking completo
                       </span>
-                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-foreground group-hover:text-primary">
                         {r.titulo}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </Link>
@@ -355,18 +355,18 @@ export default async function ComparacaoMultiplaDetailPage({
                   <Link
                     key={g.slug}
                     href={`/guias/${g.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                      <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-primary">
                         Guia de compra
                       </span>
-                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-foreground group-hover:text-primary">
                         {g.titulo}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </Link>

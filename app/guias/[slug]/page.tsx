@@ -90,35 +90,35 @@ export default async function GuiaDetailPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+      <header className="rounded-2xl border border-border bg-card p-6 shadow-2xs sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1 font-bold text-[#1D4ED8]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-bold text-primary">
             <BookOpen className="size-3.5" aria-hidden="true" />
             Guia de compra
           </span>
           {categoria && (
             <Link
               href={`/${categoria.slug}`}
-              className="inline-flex rounded-full bg-slate-100 px-3 py-1 font-semibold text-slate-700 hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
+              className="inline-flex rounded-full bg-surface-elevated px-3 py-1 font-semibold text-foreground/90 hover:bg-accent hover:text-primary"
             >
               {categoria.nome}
             </Link>
           )}
-          <span className="inline-flex items-center gap-1 text-slate-500">
+          <span className="inline-flex items-center gap-1 text-muted-foreground">
             <Clock className="size-3.5" aria-hidden="true" />
             {guia.tempoLeituraMin} min de leitura
           </span>
-          <span className="text-slate-400">·</span>
-          <span className="text-slate-500 tabular-nums">
+          <span className="text-muted-foreground">·</span>
+          <span className="text-muted-foreground tabular-nums">
             Atualizado em {guia.atualizadoEm.split("-").reverse().join("/")}
           </span>
         </div>
 
-        <h1 className="font-heading mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
+        <h1 className="font-heading mt-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-5xl">
           {guia.titulo}
         </h1>
 
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           {guia.resumo}
         </p>
       </header>
@@ -128,9 +128,9 @@ export default async function GuiaDetailPage({
           {/* Sumário mobile (<lg) */}
           <nav
             aria-label="Neste guia"
-            className="mb-6 rounded-2xl border border-blue-100 bg-[#EFF6FF]/60 p-5 lg:hidden"
+            className="mb-6 rounded-2xl border border-border bg-accent p-5 lg:hidden"
           >
-            <div className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
+            <div className="text-xs font-bold uppercase tracking-wider text-primary">
               Neste guia
             </div>
             <ol className="mt-3 space-y-2 text-sm">
@@ -138,9 +138,9 @@ export default async function GuiaDetailPage({
                 <li key={secao.id}>
                   <a
                     href={`#${secao.id}`}
-                    className="inline-flex items-baseline gap-2.5 font-semibold text-[#1F2937] hover:text-[#2563EB]"
+                    className="inline-flex items-baseline gap-2.5 font-semibold text-foreground hover:text-primary"
                   >
-                    <span className="text-xs font-bold text-[#2563EB] tabular-nums">
+                    <span className="text-xs font-bold text-primary tabular-nums">
                       {idx + 1}.
                     </span>
                     <span>{secao.titulo}</span>
@@ -151,7 +151,7 @@ export default async function GuiaDetailPage({
           </nav>
 
           {/* Corpo do guia */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-2xs sm:p-8">
             <div className="guide-prose space-y-5">
               {guia.introducao.map((p) => (
                 <p key={p.slice(0, 32)}>{p}</p>
@@ -181,21 +181,21 @@ export default async function GuiaDetailPage({
           </div>
 
           {/* Checklist prático */}
-          <section className="mt-8 rounded-2xl border border-green-200 bg-[#F0FDF4]/80 p-6 sm:p-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#15803D]">
+          <section className="mt-8 rounded-2xl border border-positive-border bg-positive-soft p-6 sm:p-7">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-xs font-bold text-positive">
               <CheckCircle2 className="size-3.5" aria-hidden="true" />
               Checklist rápido
             </span>
-            <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-[#1F2937]">
+            <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-foreground">
               O que conferir antes de comprar
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700">
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-foreground/90">
               {guia.checklist.map((item, idx) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-xl bg-white p-3.5 shadow-2xs"
+                  className="flex items-start gap-3 rounded-xl bg-card p-3.5 shadow-2xs"
                 >
-                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-xs font-bold text-white tabular-nums">
+                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-positive-border bg-positive-soft font-mono text-xs font-bold text-positive tabular-nums">
                     {idx + 1}
                   </span>
                   <span>{item}</span>
@@ -210,7 +210,7 @@ export default async function GuiaDetailPage({
 
           {(rankingsRel.length > 0 || comparativosRel.length > 0) && (
             <section className="mt-10">
-              <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+              <h2 className="font-heading text-xl font-extrabold text-foreground">
                 Próximas leituras recomendadas
               </h2>
               <div className="mt-4 space-y-3">
@@ -218,18 +218,18 @@ export default async function GuiaDetailPage({
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
+                      <span className="inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-bold text-warning">
                         Ranking completo
                       </span>
-                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-foreground group-hover:text-primary">
                         {r.titulo}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </Link>
@@ -238,18 +238,18 @@ export default async function GuiaDetailPage({
                   <Link
                     key={c.slug}
                     href={`/comparativos/${c.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#16A34A] hover:shadow-md"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/70"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-[#F0FDF4] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
+                      <span className="inline-flex rounded-full bg-positive-soft px-2.5 py-0.5 text-[11px] font-bold text-positive">
                         Comparativo A vs B
                       </span>
-                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#15803D]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-foreground group-hover:text-positive">
                         {c.titulo}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#15803D]"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-positive"
                       aria-hidden="true"
                     />
                   </Link>
@@ -263,9 +263,9 @@ export default async function GuiaDetailPage({
         <aside className="space-y-6">
           <nav
             aria-label="Sumário do guia"
-            className="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:block"
+            className="hidden rounded-2xl border border-border bg-card p-5 shadow-2xs lg:block"
           >
-            <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+            <div className="text-xs font-bold uppercase tracking-wider text-primary">
               Neste guia
             </div>
             <ol className="mt-3 space-y-2.5 text-sm">
@@ -273,9 +273,9 @@ export default async function GuiaDetailPage({
                 <li key={secao.id}>
                   <a
                     href={`#${secao.id}`}
-                    className="flex items-baseline gap-2.5 text-slate-600 transition-colors hover:text-[#2563EB]"
+                    className="flex items-baseline gap-2.5 text-muted-foreground transition-colors hover:text-primary"
                   >
-                    <span className="text-xs font-bold text-[#2563EB] tabular-nums">
+                    <span className="text-xs font-bold text-primary tabular-nums">
                       {idx + 1}.
                     </span>
                     <span className="leading-snug font-medium">
@@ -288,16 +288,16 @@ export default async function GuiaDetailPage({
           </nav>
 
           {rankingsRel.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#15803D]">
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-2xs">
+              <div className="text-xs font-bold uppercase tracking-wider text-positive">
                 Modelos selecionados
               </div>
-              <ul className="mt-3 divide-y divide-slate-100">
+              <ul className="mt-3 divide-y divide-border/70">
                 {rankingsRel.map((r) => (
                   <li key={r.id} className="py-2.5 first:pt-0 last:pb-0">
                     <Link
                       href={`/${r.categoriaSlug}/${r.slug}`}
-                      className="font-heading text-sm font-bold leading-snug text-[#1F2937] hover:text-[#2563EB]"
+                      className="font-heading text-sm font-bold leading-snug text-foreground hover:text-primary"
                     >
                       {r.titulo}
                     </Link>

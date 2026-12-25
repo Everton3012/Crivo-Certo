@@ -1,48 +1,39 @@
-# DESIGN_SYSTEM.md — Design System Crivo Certo 5.0 (`D-017`)
+# DESIGN_SYSTEM.md — Sistema de Design Crivo Certo (Revista Noturna · D-019)
 
-> **Status**: Implementado e validado em gates técnicos (`2026-12-25`) — substitui integralmente o antigo sistema *Caderno Técnico* (`D-014`).  
-> **Tokens CSS**: [`app/globals.css`](file:///c:/repositorios/afiliado-ml/app/globals.css) · **Cores JS**: [`lib/brand.ts`](file:///c:/repositorios/afiliado-ml/lib/brand.ts)
-
----
-
-## 1. Tipografia (`next/font/google` em `app/layout.tsx`)
-
-Apenas **2 famílias tipográficas** (fontes variáveis sem array manual de pesos, garantindo compatibilidade total com Turbopack no Next.js `16.5.3`):
-
-1. **Plus Jakarta Sans** (`--font-display`, classe `.font-heading`): títulos, logotipo, subtítulos de cards e destaques.
-2. **Nunito Sans** (`--font-sans-ui`, padrão do `body`): corpo de texto, botões, formulários, tabelas, filtros e rodapé.
+> **Fonte de verdade em runtime**: [`app/globals.css`](file:///c:/repositorios/afiliado-ml/app/globals.css) (`@custom-variant dark` + variáveis CSS semânticas `.dark` e `:root`).  
+> **Tema padrão**: **Modo Escuro** (`<html class="dark" suppressHydrationWarning>` + script síncrono zero-FOUC no `<head>` lendo `localStorage("crivo-theme")`), com alternador acessível [`ThemeToggle`](file:///c:/repositorios/afiliado-ml/components/theme/ThemeToggle.tsx) no cabeçalho.
 
 ---
 
-## 2. Cores Semânticas e Contraste WCAG AA
+## 1. Arquitetura de Temas (Dark-First + Light Toggle)
 
-| Token / Uso | Cor | Contraste e Regra |
-| :--- | :--- | :--- |
-| Fundo (`--background`) | `#F8FAFC` | Canvas leve que destaca cards brancos |
-| Superfície (`--card`) | `#FFFFFF` | Bordas `border-slate-200` (`#E2E8F0`), `shadow-2xs` |
-| Texto principal (`--foreground`) | `#1F2937` | Contraste > 13:1 em `#FFFFFF` e `#F8FAFC` |
-| Texto secundário (`--muted-foreground`) | `#475569` | Contraste > 7:1 em `#FFFFFF` |
-| Primária (`--primary`) | `#2563EB` (`hover #1D4ED8`) | Texto branco `#FFFFFF` (> 4.5:1) |
-| Sucesso / Positivo | `#16A34A` (texto `#15803D` em `#F0FDF4`) | Evitar texto verde claro sobre branco |
-| Destaque / Selo `#1` | `#FACC15` (texto `#1F2937` ou `#854D0E` em `#FEFCE8`) | **Nunca** usar texto branco sobre amarelo |
-| Acento / Atenção / Kits | `#F97360` (texto `#C2410C` em `#FFF1EE`) | Contraste AA garantido com `#C2410C` |
-| Rodapé | `#0F172A` | Texto `#FFFFFF` / `slate-300` + destaques `#FACC15` |
+1. **Zero flash branco (FOUC)**: o HTML inicial sai do servidor/SSG já com `class="dark"`, e o script inline mínimo em [`app/layout.tsx`](file:///c:/repositorios/afiliado-ml/app/layout.tsx) remove `.dark` apenas se o visitante tiver escolhido `"light"` no `localStorage("crivo-theme")`.
+2. **Tokens semânticos obrigatórios**: componentes nunca devem usar cores claras fixas (`bg-white`, `text-slate-900`, `border-slate-200`, `#2563EB`); use sempre os tokens semânticos:
+   - Superfícies: `bg-background`, `bg-surface-subtle`, `bg-card`, `bg-surface-elevated`, `bg-popover`
+   - Textos: `text-foreground`, `text-muted-foreground`, `text-primary`, `text-primary-foreground`, `text-accent-foreground`
+   - Bordas & Foco: `border-border`, `border-input`, `ring-ring`
+   - Estados semânticos: `bg-accent`, `bg-positive-soft` / `text-positive` / `border-positive-border`, `bg-warning-soft` / `text-warning` / `border-warning-border`, `bg-attention-soft` / `text-attention` / `border-attention-border`, `text-destructive`
+3. **Elevação por tom + borda `1px`**: no modo escuro, hierarquia vem da progressão `#111113` → `#16161A` → `#19191D` → `#232329` combinada com bordas `#2E2E36`, evitando sombras pesadas que desaparecem em fundos escuros.
 
 ---
 
-## 3. Raios, Elevação e Espaçamento
+## 2. Contraste WCAG AA+ Verificado
 
-- **Cards e contêineres**: `rounded-2xl` (`16px`) ou `rounded-3xl` em banners hero/destaque, com borda leve `border-slate-200` e sombra discreta `shadow-2xs` (`hover:shadow-md`).
-- **Botões e inputs**: `rounded-xl` (`12px`), altura mínima de toque `min-h-[44px]` em ações principais e mobile.
-- **Pílulas e chips de filtro**: `rounded-full` com `min-h-[34px]`–`min-h-[40px]`.
-- **Prose editorial**: classe `.guide-prose` em `app/globals.css` para guias e páginas institucionais (legibilidade `1.75` line-height, links em `#2563EB`).
-- **Âncoras sob header sticky**: `scroll-mt-32` em todos os `#produto-*`, `#criterios`, `#comparativo`, `#faq`, `#patamar-*` e `#grupo-*` (acomoda com folga o header mobile com busca sempre visível).
+- **Corpo de texto**: `#F4F4F5` sobre `#111113` (~17:1) e `#18181B` sobre `#FAF9F7` (~17:1).
+- **Texto secundário**: `#A1A1AA` sobre `#19191D` (~6,5:1) e `#52525B` sobre `#FFFFFF` (~7,6:1) — sempre acima do mínimo WCAG AA `4,5:1`.
+- **Botão primário (`bg-primary text-primary-foreground`)**:
+  - Dark: `#111113` sobre `#FF6B4A` (~6,9:1).
+  - Light: `#FFFFFF` sobre `#D9482B` (~4,85:1).
+- **Foco visível**: `focus-visible:ring-2 focus-visible:ring-ring` em todos os controles interativos.
+- **Alvos de toque mobile**: `min-h-[44px]` nos controles principais (`ThemeToggle` `size-10`/`size-11`, botões de menu, busca, `AffiliateButton` e cookies).
 
 ---
 
-## 4. Primitivas e Separação Monetária
+## 3. Componentes Primitivos Unificados
 
-- **Botões de Afiliados** (`components/affiliates/AffiliateButton.tsx`): `rounded-xl`, `min-h-[44px]`, ênfase primária azul (`#2563EB`) ou secundária branca com indicador de cor da loja (Mercado Livre, Shopee, Amazon, Magalu), sempre com `rel="noopener noreferrer nofollow sponsored"` e ícone externo.
-- **Blocos Google AdSense** (`components/ads/AdSlot.tsx`): fundo neutro `slate-100`, borda pontilhada `border-slate-300`, rótulo explícito *"Publicidade"* e altura mínima reservada para proteger CLS ≤ 0,1 — visualmente inconfundível frente aos botões de afiliados. Retorna `null` em produção sem env válida.
-- **Cartão Visual de Produto** (`components/products/ProductVisual.tsx`): 5 temas pastel por categoria, ícone ilustrativo, selo `#1` amarelo e legenda honesta *"Resumo da ficha oficial"* quando não há foto autorizada.
-- **Zero resíduos do sistema anterior**: auditoria estática confirmou `LEFTOVER_COUNT: 0` para tokens antigos (`#F7F5F0`, `#EDEAE2`, `#A63429`, `#141413`, `font-editorial`, `rubric`, `font-mono-tech`, `editorial-prose`) em `app/` e `components/`.
+- **Botões base**: [`components/ui/button.tsx`](file:///c:/repositorios/afiliado-ml/components/ui/button.tsx) (`default`, `outline`, `secondary`, `ghost`, `destructive`, `link`).
+- **Botões de afiliados**: [`components/affiliates/AffiliateButton.tsx`](file:///c:/repositorios/afiliado-ml/components/affiliates/AffiliateButton.tsx) + [`data/lojas.ts`](file:///c:/repositorios/afiliado-ml/data/lojas.ts) com `rel="noopener noreferrer nofollow sponsored"` e indicador colorido por loja (Mercado Livre, Amazon, Magalu; Shopee em stand-by).
+- **Visual sem foto (`ProductVisual`)**: [`components/products/ProductVisual.tsx`](file:///c:/repositorios/afiliado-ml/components/products/ProductVisual.tsx) — moldura editorial em `bg-surface-subtle` com filete superior de cor por categoria (`h-1`), marca, posição `#01` e destaques oficiais em fonte mono (e fundo matte limpo `bg-white/95` apenas quando há fotografia oficial externa).
+- **Publicidade (AdSense)**: [`components/ads/AdSlot.tsx`](file:///c:/repositorios/afiliado-ml/components/ads/AdSlot.tsx) — superfície neutra `bg-surface-subtle/80`, rótulo `"Publicidade"` em mono uppercase e separação clara dos CTAs em Coral Brasa.
+- **FAQ & Breadcrumbs**: [`FaqAccordion.tsx`](file:///c:/repositorios/afiliado-ml/components/seo/FaqAccordion.tsx) e [`Breadcrumbs.tsx`](file:///c:/repositorios/afiliado-ml/components/seo/Breadcrumbs.tsx).
+- **Tabelas comparativas**: [`ComparisonTable.tsx`](file:///c:/repositorios/afiliado-ml/components/rankings/ComparisonTable.tsx), [`ComparisonMatrixAB.tsx`](file:///c:/repositorios/afiliado-ml/components/comparativos/ComparisonMatrixAB.tsx) e [`MultiComparisonMatrix.tsx`](file:///c:/repositorios/afiliado-ml/components/comparativos/MultiComparisonMatrix.tsx) com coluna fixa `bg-card` + borda `border-r border-border` e toggle *"Mostrar somente diferenças"*.

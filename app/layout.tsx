@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Nunito_Sans, Plus_Jakarta_Sans } from "next/font/google"
+import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google"
 import { AdSenseScript } from "@/components/ads/AdSenseScript"
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics"
 import { SiteFooter } from "@/components/layout/SiteFooter"
@@ -28,17 +28,26 @@ import {
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo/site"
 import "./globals.css"
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 })
 
-const nunitoSans = Nunito_Sans({
+const dmSans = DM_Sans({
   variable: "--font-sans-ui",
   subsets: ["latin"],
 })
 
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono-tech",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+})
+
 const googleVerification = getGoogleSiteVerification()
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("crivo-theme");if(t==="light"){document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light";}else{document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}}catch(e){}})();`
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -184,12 +193,16 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${plusJakartaSans.variable} ${nunitoSans.variable} h-full antialiased`}
+      className={`dark ${spaceGrotesk.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-background text-foreground transition-colors duration-200">
         <a
           href="#conteudo-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[#2563EB] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm font-semibold focus:text-primary-foreground focus:shadow-lg"
         >
           Ir para o conteúdo principal
         </a>

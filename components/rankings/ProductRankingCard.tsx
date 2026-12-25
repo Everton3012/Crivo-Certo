@@ -58,35 +58,35 @@ export function ProductRankingCard({
   return (
     <article
       id={`produto-${produto.id}`}
-      className={`scroll-mt-32 overflow-hidden rounded-2xl border bg-white p-5 shadow-2xs transition-shadow hover:shadow-md sm:p-6 ${
+      className={`scroll-mt-32 overflow-hidden rounded-2xl border bg-card p-5 transition-colors sm:p-6 ${
         isTopPick
-          ? "border-[#2563EB] ring-1 ring-[#2563EB]/20"
-          : "border-slate-200"
+          ? "border-primary/70 ring-1 ring-primary/25"
+          : "border-border"
       }`}
     >
       {/* Cabeçalho do produto */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
         <div className="flex flex-wrap items-center gap-2.5">
           <span
-            className={`inline-flex items-center justify-center rounded-xl px-3 py-1 text-sm font-extrabold tabular-nums ${
+            className={`inline-flex items-center justify-center rounded-xl px-3 py-1 font-mono text-sm font-bold tabular-nums ${
               isTopPick
-                ? "bg-[#FACC15] text-[#1F2937]"
-                : "bg-[#EFF6FF] text-[#1D4ED8]"
+                ? "bg-primary text-primary-foreground"
+                : "bg-surface-elevated text-foreground"
             }`}
           >
-            #{posicao}
+            #{String(posicao).padStart(2, "0")}
           </span>
           <span
             className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${
               isTopPick
-                ? "bg-[#EFF6FF] text-[#1D4ED8]"
-                : "bg-slate-100 text-slate-700"
+                ? "bg-warning-soft text-warning"
+                : "bg-accent text-accent-foreground"
             }`}
           >
             {seloPerfil}
           </span>
         </div>
-        <span className="text-xs text-slate-500">
+        <span className="font-mono text-[11px] text-muted-foreground">
           Fonte: {produto.fonteEspecificacoes}
         </span>
       </div>
@@ -103,41 +103,43 @@ export function ProductRankingCard({
         <div className="flex flex-col gap-4">
           <ProductVisual produto={produto} posicao={posicao} />
 
-          <div className="rounded-xl border border-blue-100 bg-[#EFF6FF]/60 p-3.5 text-xs leading-relaxed text-slate-700">
-            <span className="font-bold text-[#1D4ED8]">
+          <div className="rounded-xl border border-border bg-surface-subtle p-3.5 text-xs leading-relaxed text-muted-foreground">
+            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-primary">
               Ideal para quem:
             </span>
-            <p className="mt-1">{produto.idealPara}</p>
+            <p className="mt-1 text-foreground/90">{produto.idealPara}</p>
           </div>
         </div>
 
         {/* Coluna de informações, ficha técnica e botões */}
         <div className="flex flex-col justify-between gap-5">
           <div>
-            <h3 className="font-heading text-xl font-extrabold leading-tight text-[#1F2937] sm:text-2xl">
+            <h3 className="font-heading text-xl font-bold leading-tight tracking-tight text-foreground sm:text-2xl">
               {produto.nome}
             </h3>
 
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
               {produto.resumo}
             </p>
 
-            <div className="mt-3.5 rounded-xl border-l-4 border-[#2563EB] bg-[#F8FAFC] px-4 py-3 text-sm leading-relaxed text-[#1F2937]">
-              <span className="font-bold text-[#2563EB]">Por que entrou na lista: </span>
+            <div className="mt-3.5 rounded-xl border-l-4 border-primary bg-surface-subtle px-4 py-3 text-sm leading-relaxed text-foreground">
+              <span className="font-bold text-primary">
+                Por que entrou na lista:{" "}
+              </span>
               {notaEditorial}
             </div>
 
             {/* Ficha técnica em grade clara */}
-            <dl className="mt-5 grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:grid-cols-2">
+            <dl className="mt-5 grid grid-cols-1 gap-2 rounded-xl border border-border bg-surface-subtle p-3.5 sm:grid-cols-2">
               {produto.especificacoes.map((spec) => (
                 <div
                   key={spec.chave}
-                  className="rounded-lg bg-white px-3 py-2 ring-1 ring-slate-100"
+                  className="rounded-lg border border-border/70 bg-card px-3 py-2"
                 >
-                  <dt className="text-[11px] font-semibold text-slate-500">
+                  <dt className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-muted-foreground">
                     {spec.chave}
                   </dt>
-                  <dd className="tabular-nums mt-0.5 text-sm font-bold text-[#1F2937]">
+                  <dd className="mt-0.5 font-mono text-xs font-semibold text-foreground tabular-nums sm:text-sm">
                     {spec.valor}
                   </dd>
                 </div>
@@ -146,17 +148,17 @@ export function ProductRankingCard({
 
             {/* Pontos positivos e pontos de atenção */}
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-green-200/80 bg-[#F0FDF4]/70 p-4">
-                <h4 className="flex items-center gap-1.5 text-xs font-bold text-[#15803D]">
+              <div className="rounded-xl border border-positive-border bg-positive-soft p-4">
+                <h4 className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-positive">
                   <ThumbsUp className="size-3.5" aria-hidden="true" />
                   Pontos positivos
                 </h4>
-                <ul className="mt-2.5 space-y-1.5 text-sm text-slate-700">
+                <ul className="mt-2.5 space-y-1.5 text-sm text-foreground/90">
                   {produto.pros.map((pro) => (
                     <li key={pro} className="flex items-start gap-2">
                       <CheckCircle2
                         aria-hidden="true"
-                        className="mt-0.5 size-4 shrink-0 text-[#16A34A]"
+                        className="mt-0.5 size-4 shrink-0 text-positive"
                       />
                       <span>{pro}</span>
                     </li>
@@ -164,17 +166,17 @@ export function ProductRankingCard({
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-orange-200/80 bg-[#FFF1EE]/70 p-4">
-                <h4 className="flex items-center gap-1.5 text-xs font-bold text-[#C2410C]">
+              <div className="rounded-xl border border-attention-border bg-attention-soft p-4">
+                <h4 className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-attention">
                   <AlertCircle className="size-3.5" aria-hidden="true" />
                   Pontos de atenção
                 </h4>
-                <ul className="mt-2.5 space-y-1.5 text-sm text-slate-700">
+                <ul className="mt-2.5 space-y-1.5 text-sm text-foreground/90">
                   {produto.contras.map((contra) => (
                     <li key={contra} className="flex items-start gap-2">
                       <span
                         aria-hidden="true"
-                        className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#F97360]"
+                        className="mt-1.5 size-1.5 shrink-0 rounded-full bg-attention"
                       />
                       <span>{contra}</span>
                     </li>
@@ -183,10 +185,13 @@ export function ProductRankingCard({
               </div>
             </div>
 
-            <div className="mt-4 flex items-start gap-2 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
-              <Info className="mt-0.5 size-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-border/80 bg-surface-subtle px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+              <Info
+                className="mt-0.5 size-4 shrink-0 text-primary"
+                aria-hidden="true"
+              />
               <p>
-                <strong className="font-bold text-[#1F2937]">
+                <strong className="font-bold text-foreground">
                   Antes de comprar:
                 </strong>{" "}
                 {checklistTip}
@@ -195,13 +200,14 @@ export function ProductRankingCard({
           </div>
 
           {/* Botões de lojas parceiras */}
-          <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4">
+          <div className="rounded-2xl border border-border bg-surface-subtle p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1F2937]">
-                <Store className="size-4 text-[#2563EB]" aria-hidden="true" />
-                Onde conferir preço e estoque ({linksResolvidos.length} lojas)
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground">
+                <Store className="size-4 text-primary" aria-hidden="true" />
+                Onde conferir preço e estoque ({linksResolvidos.length}{" "}
+                {linksResolvidos.length === 1 ? "loja" : "lojas"})
               </span>
-              <span className="text-[11px] text-slate-500">
+              <span className="font-mono text-[11px] text-muted-foreground">
                 Valores atualizados diretamente na loja
               </span>
             </div>

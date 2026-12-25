@@ -28,15 +28,15 @@ export default function PorNecessidadePage() {
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1EE] px-3 py-1 text-xs font-bold text-[#C2410C]">
+      <header className="rounded-2xl border border-border bg-card p-6 shadow-2xs">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-attention-soft px-3 py-1 text-xs font-bold text-attention">
           <Sparkles className="size-3.5" aria-hidden="true" />
           Descoberta por necessidade
         </span>
-        <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl">
+        <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           Produtos por Necessidade Real
         </h1>
-        <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-600">
+        <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">
           Comece pelo que você quer resolver em casa, nos estudos ou no trabalho:
           mostramos o que é indispensável, o que evitar e os modelos ideais.
         </p>
@@ -48,37 +48,37 @@ export default function PorNecessidadePage() {
           return (
             <article
               key={item.slug}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+              className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-2xs transition-all hover:border-primary hover:shadow-md"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex rounded-full bg-[#FFF1EE] px-2.5 py-0.5 text-[11px] font-bold text-[#C2410C]">
+                  <span className="inline-flex rounded-full bg-attention-soft px-2.5 py-0.5 text-[11px] font-bold text-attention">
                     {item.cenario}
                   </span>
-                  <span className="text-xs font-semibold text-slate-500">
+                  <span className="text-xs font-semibold text-muted-foreground">
                     {cat?.nome ?? item.categoriaSlug} · {item.itens.length}{" "}
                     escolhas
                   </span>
                 </div>
-                <h2 className="font-heading mt-3 text-xl font-extrabold leading-snug text-[#1F2937] group-hover:text-[#2563EB]">
+                <h2 className="font-heading mt-3 text-xl font-extrabold leading-snug text-foreground group-hover:text-primary">
                   <Link href={`/para/${item.slug}`}>{item.titulo}</Link>
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {item.resumo}
                 </p>
 
-                <div className="mt-4 rounded-xl border border-blue-100 bg-[#EFF6FF]/60 p-3.5 text-xs text-slate-700">
-                  <strong className="font-bold text-[#1D4ED8]">
+                <div className="mt-4 rounded-xl border border-border bg-accent p-3.5 text-xs text-foreground/90">
+                  <strong className="font-bold text-primary">
                     Critério principal:
                   </strong>{" "}
                   {item.requisitosObrigatorios[0]}
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-slate-100 pt-3.5">
+              <div className="mt-5 border-t border-border/70 pt-3.5">
                 <Link
                   href={`/para/${item.slug}`}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:underline"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-primary hover:underline"
                 >
                   Ver requisitos e seleção
                   <ArrowRight className="size-3.5" aria-hidden="true" />

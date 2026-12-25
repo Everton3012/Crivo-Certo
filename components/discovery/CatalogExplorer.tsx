@@ -56,14 +56,14 @@ function FilterGroup({
   if (options.length === 0) return null
 
   return (
-    <div className="border-t border-slate-100 py-3.5 first:border-t-0 first:pt-0">
+    <div className="border-t border-border/70 py-3.5 first:border-t-0 first:pt-0">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-bold text-slate-700">{title}</span>
+        <span className="text-xs font-bold text-foreground/90">{title}</span>
         {selectedValue && (
           <button
             type="button"
             onClick={() => onSelect(undefined)}
-            className="text-[11px] font-semibold text-[#2563EB] hover:underline"
+            className="text-[11px] font-semibold text-primary hover:underline"
           >
             Limpar
           </button>
@@ -80,10 +80,10 @@ function FilterGroup({
                 onClick={() => onSelect(active ? undefined : opt.valor)}
                 aria-pressed={active}
                 className={cn(
-                  "flex min-h-[38px] w-full items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]",
+                  "flex min-h-[38px] w-full items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   active
-                    ? "bg-[#2563EB] font-semibold text-white shadow-2xs"
-                    : "text-slate-700 hover:bg-slate-100"
+                    ? "bg-primary font-semibold text-primary-foreground shadow-2xs"
+                    : "text-foreground/90 hover:bg-surface-elevated"
                 )}
               >
                 <span className="truncate">{opt.rotulo}</span>
@@ -91,8 +91,8 @@ function FilterGroup({
                   className={cn(
                     "shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums",
                     active
-                      ? "bg-white/20 text-white"
-                      : "bg-slate-100 text-slate-500"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "bg-surface-elevated text-muted-foreground"
                   )}
                 >
                   {opt.contagem}
@@ -302,8 +302,8 @@ export function CatalogExplorer({
       {/* Nível contextual específico do tipo ativo */}
       {resultado.facetas.tipoProdutoAtivo &&
         resultado.facetas.niveisContextuais.length > 0 && (
-          <div className="rounded-xl border border-blue-200 bg-[#EFF6FF]/60 p-3">
-            <span className="block text-[11px] font-bold text-[#1D4ED8]">
+          <div className="rounded-xl border border-border bg-accent p-3">
+            <span className="block text-[11px] font-bold text-primary">
               Níveis em {resultado.facetas.tipoProdutoAtivo.nomePlural}
             </span>
             <FilterGroup
@@ -317,8 +317,8 @@ export function CatalogExplorer({
 
       {/* Atributos dinâmicos específicos do tipo ativo */}
       {resultado.facetas.atributosDinamicos.length > 0 && (
-        <div className="rounded-xl border border-green-200 bg-[#F0FDF4]/60 p-3">
-          <span className="block text-[11px] font-bold text-[#15803D]">
+        <div className="rounded-xl border border-positive-border bg-positive-soft p-3">
+          <span className="block text-[11px] font-bold text-positive">
             Características técnicas
           </span>
           {resultado.facetas.atributosDinamicos.map((attr) => (
@@ -399,10 +399,10 @@ export function CatalogExplorer({
       {/* ATALHOS POR NECESSIDADE */}
       <section
         aria-label="Atalhos por necessidade"
-        className="rounded-2xl border border-blue-100 bg-[#EFF6FF]/70 p-4 sm:p-5"
+        className="rounded-2xl border border-border bg-accent p-4 sm:p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary">
             <Sparkles className="size-3.5" aria-hidden="true" />
             Atalhos rápidos por necessidade
           </span>
@@ -410,7 +410,7 @@ export function CatalogExplorer({
             <button
               type="button"
               onClick={clearAllFilters}
-              className="text-xs font-bold text-[#2563EB] hover:underline"
+              className="text-xs font-bold text-primary hover:underline"
             >
               Limpar tudo ({activeFilterCount})
             </button>
@@ -431,10 +431,10 @@ export function CatalogExplorer({
                 }
                 aria-pressed={active}
                 className={cn(
-                  "inline-flex min-h-[40px] items-center rounded-full border px-3.5 py-1.5 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]",
+                  "inline-flex min-h-[40px] items-center rounded-full border px-3.5 py-1.5 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   active
-                    ? "border-[#2563EB] bg-[#2563EB] text-white shadow-2xs"
-                    : "border-slate-200 bg-white text-[#1F2937] hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                    ? "border-primary bg-primary text-primary-foreground shadow-2xs"
+                    : "border-border bg-card text-foreground hover:border-primary hover:text-primary"
                 )}
               >
                 {j.titulo}
@@ -451,7 +451,7 @@ export function CatalogExplorer({
             Filtrar catálogo por texto
           </label>
           <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <input
@@ -462,7 +462,7 @@ export function CatalogExplorer({
               updateFilter({ busca: e.target.value || undefined })
             }
             placeholder="Filtrar por modelo, marca ou recurso (ex.: 5000 Pa, OIS, ABNT2, 5L)..."
-            className="min-h-[46px] w-full rounded-xl border border-slate-200 bg-white pr-4 pl-10 text-sm text-[#1F2937] shadow-2xs placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+            className="min-h-[46px] w-full rounded-xl border border-border bg-card pr-4 pl-10 text-sm text-foreground shadow-2xs placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
           />
         </div>
 
@@ -470,9 +470,9 @@ export function CatalogExplorer({
           type="button"
           onClick={() => setMobileFiltersOpen((prev) => !prev)}
           aria-expanded={mobileFiltersOpen}
-          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-[#1F2937] shadow-2xs transition-colors hover:border-[#2563EB] lg:hidden"
+          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-semibold text-foreground shadow-2xs transition-colors hover:border-primary lg:hidden"
         >
-          <SlidersHorizontal className="size-4 text-[#2563EB]" aria-hidden="true" />
+          <SlidersHorizontal className="size-4 text-primary" aria-hidden="true" />
           <span>
             Filtros {activeFilterCount > 0 ? `(${activeFilterCount})` : ""}
           </span>
@@ -490,7 +490,7 @@ export function CatalogExplorer({
               key={chip.key}
               type="button"
               onClick={chip.onRemove}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-blue-200 bg-[#EFF6FF] px-3 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-[#DBEAFE]"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-border bg-accent px-3 text-xs font-semibold text-primary transition-colors hover:bg-surface-elevated"
             >
               <span>{chip.label}</span>
               <X className="size-3.5" aria-hidden="true" />
@@ -499,7 +499,7 @@ export function CatalogExplorer({
           <button
             type="button"
             onClick={clearAllFilters}
-            className="inline-flex min-h-[34px] items-center rounded-full px-2.5 text-xs font-bold text-slate-500 hover:text-[#1F2937]"
+            className="inline-flex min-h-[34px] items-center rounded-full px-2.5 text-xs font-bold text-muted-foreground hover:text-foreground"
           >
             Limpar tudo
           </button>
@@ -508,16 +508,16 @@ export function CatalogExplorer({
 
       {/* DRAWER DE FILTROS NO MOBILE (< lg) */}
       {mobileFiltersOpen && (
-        <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg lg:hidden">
-          <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3">
-            <span className="font-heading text-sm font-bold text-[#1F2937]">
+        <div className="mt-4 rounded-2xl border border-border bg-card p-4 shadow-lg lg:hidden">
+          <div className="mb-3 flex items-center justify-between border-b border-border/70 pb-3">
+            <span className="font-heading text-sm font-bold text-foreground">
               Filtros inteligentes
             </span>
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(false)}
               aria-label="Fechar filtros"
-              className="inline-flex size-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600"
+              className="inline-flex size-9 items-center justify-center rounded-xl border border-border text-muted-foreground"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -530,15 +530,15 @@ export function CatalogExplorer({
       {compareIds.length > 0 && (
         <section
           aria-label="Comparação contextual selecionada"
-          className="mt-6 overflow-hidden rounded-2xl border-2 border-[#2563EB] bg-white p-5 shadow-md"
+          className="mt-6 overflow-hidden rounded-2xl border-2 border-primary bg-card p-5 shadow-md"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-bold text-[#1D4ED8]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-primary">
                 <ArrowRightLeft className="size-3.5" aria-hidden="true" />
                 Comparador inteligente ({compareIds.length}/4)
               </span>
-              <p className="mt-1 text-xs text-slate-600">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {compareIds.length < 2
                   ? "Marque mais 1 modelo do mesmo tipo para comparar lado a lado."
                   : comparacao?.compativel
@@ -556,8 +556,8 @@ export function CatalogExplorer({
                   className={cn(
                     "inline-flex min-h-[38px] items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors",
                     onlyDifferences
-                      ? "border-[#2563EB] bg-[#2563EB] text-white"
-                      : "border-slate-200 bg-white text-[#1F2937]"
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-card text-foreground"
                   )}
                 >
                   Somente diferenças
@@ -566,7 +566,7 @@ export function CatalogExplorer({
               <button
                 type="button"
                 onClick={() => setCompareIds([])}
-                className="inline-flex min-h-[38px] items-center rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="inline-flex min-h-[38px] items-center rounded-xl border border-border px-3 text-xs font-semibold text-muted-foreground hover:bg-surface-subtle"
               >
                 Limpar seleção
               </button>
@@ -576,7 +576,7 @@ export function CatalogExplorer({
           {comparacao && !comparacao.compativel && (
             <div
               role="alert"
-              className="mt-4 rounded-xl border border-orange-200 bg-[#FFF1EE] px-4 py-3 text-xs leading-relaxed text-[#C2410C]"
+              className="mt-4 rounded-xl border border-attention-border bg-attention-soft px-4 py-3 text-xs leading-relaxed text-attention"
             >
               <strong>Tipos diferentes marcados:</strong>{" "}
               {comparacao.tiposEncontrados.join(" × ")}. {comparacao.motivo}
@@ -584,29 +584,29 @@ export function CatalogExplorer({
           )}
 
           {comparacao?.compativel && (
-            <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+            <div className="mt-4 overflow-x-auto rounded-xl border border-border">
               <table className="w-full min-w-[580px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50">
-                    <th className="sticky left-0 z-10 w-[165px] bg-slate-50 px-3 py-2.5 font-bold text-slate-600">
+                  <tr className="border-b border-border bg-surface-subtle">
+                    <th className="sticky left-0 z-10 w-[165px] bg-surface-subtle px-3 py-2.5 font-bold text-muted-foreground">
                       Atributo
                     </th>
                     {comparacao.itens.map((entry) => (
                       <th
                         key={entry.produto.id}
-                        className="border-l border-slate-200 px-3 py-2.5 font-heading text-sm font-bold text-[#1F2937]"
+                        className="border-l border-border px-3 py-2.5 font-heading text-sm font-bold text-foreground"
                       >
                         {entry.produto.nome}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-border/70">
                   {comparacao.linhas
                     .filter((l) => (!onlyDifferences ? true : l.differs))
                     .map((linha) => (
                       <tr key={linha.codigo}>
-                        <th className="sticky left-0 z-10 bg-white px-3 py-2.5 font-bold text-[#1F2937]">
+                        <th className="sticky left-0 z-10 bg-card px-3 py-2.5 font-bold text-foreground">
                           {linha.rotulo}
                         </th>
                         {linha.valores.map((val, idx) => {
@@ -614,22 +614,22 @@ export function CatalogExplorer({
                           return (
                             <td
                               key={`${linha.codigo}-${idx}`}
-                              className="border-l border-slate-100 px-3 py-2.5 text-slate-700"
+                              className="border-l border-border/70 px-3 py-2.5 text-foreground/90"
                             >
-                              <div className="tabular-nums font-semibold text-[#1F2937]">
+                              <div className="tabular-nums font-semibold text-foreground">
                                 {val}
                               </div>
                               {scale && (
                                 <div
                                   aria-hidden="true"
-                                  className="mt-1 h-1.5 w-full max-w-[110px] overflow-hidden rounded-full bg-slate-100"
+                                  className="mt-1 h-1.5 w-full max-w-[110px] overflow-hidden rounded-full bg-surface-elevated"
                                 >
                                   <div
                                     className={cn(
                                       "h-full rounded-full",
                                       scale.percent === 100
-                                        ? "bg-[#16A34A]"
-                                        : "bg-[#2563EB]"
+                                        ? "bg-positive"
+                                        : "bg-primary"
                                     )}
                                     style={{ width: `${scale.percent}%` }}
                                   />
@@ -651,17 +651,17 @@ export function CatalogExplorer({
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[276px_1fr]">
         <aside
           aria-label="Filtros do catálogo"
-          className="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:block lg:self-start"
+          className="hidden rounded-2xl border border-border bg-card p-5 shadow-2xs lg:block lg:self-start"
         >
-          <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3">
-            <span className="font-heading text-sm font-bold text-[#1F2937]">
+          <div className="mb-3 flex items-center justify-between border-b border-border/70 pb-3">
+            <span className="font-heading text-sm font-bold text-foreground">
               Filtros inteligentes
             </span>
             {activeFilterCount > 0 && (
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="text-xs font-semibold text-[#2563EB] hover:underline"
+                className="text-xs font-semibold text-primary hover:underline"
               >
                 Limpar
               </button>
@@ -672,32 +672,32 @@ export function CatalogExplorer({
 
         <div className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
-            <span className="text-sm font-bold text-[#1F2937] tabular-nums">
+            <span className="text-sm font-bold text-foreground tabular-nums">
               {resultado.total} produto{resultado.total === 1 ? "" : "s"}{" "}
               encontrado{resultado.total === 1 ? "" : "s"}
               {resultado.facetas.tipoProdutoAtivo
                 ? ` em ${resultado.facetas.tipoProdutoAtivo.nomePlural}`
                 : ""}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-              <ArrowRightLeft className="size-3.5 text-[#2563EB]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+              <ArrowRightLeft className="size-3.5 text-primary" aria-hidden="true" />
               Marque 2 a 4 modelos do mesmo tipo para comparar
             </span>
           </div>
 
           {resultado.itens.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-2xs">
-              <h2 className="font-heading text-xl font-bold text-[#1F2937]">
+            <div className="rounded-2xl border border-border bg-card p-8 text-center shadow-2xs">
+              <h2 className="font-heading text-xl font-bold text-foreground">
                 Nenhum produto combina com todos os filtros escolhidos
               </h2>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Remova um dos filtros acima ou limpe a busca para explorar todos
                 os produtos disponíveis.
               </p>
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="mt-5 inline-flex min-h-[44px] items-center rounded-xl bg-[#2563EB] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                className="mt-5 inline-flex min-h-[44px] items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
               >
                 Ver todos os produtos
               </button>
@@ -724,85 +724,85 @@ export function CatalogExplorer({
                   <article
                     key={produto.id}
                     className={cn(
-                      "rounded-2xl border bg-white p-5 shadow-2xs transition-all hover:shadow-md",
+                      "rounded-2xl border bg-card p-5 shadow-2xs transition-all hover:shadow-md",
                       isSelected
-                        ? "border-[#2563EB] ring-1 ring-[#2563EB]/20"
-                        : "border-slate-200"
+                        ? "border-primary ring-1 ring-primary/25"
+                        : "border-border"
                     )}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                          <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 font-bold text-[#1D4ED8]">
+                          <span className="rounded-full bg-accent px-2.5 py-0.5 font-bold text-primary">
                             {tipoProduto.nome} · {nivelContextual.rotulo}
                           </span>
-                          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-semibold text-slate-600">
+                          <span className="rounded-full bg-surface-elevated px-2.5 py-0.5 font-semibold text-muted-foreground">
                             {departamento.nome}
                           </span>
-                          <span className="font-semibold text-slate-500">
+                          <span className="font-semibold text-muted-foreground">
                             {produto.marca}
                           </span>
                         </div>
 
-                        <h2 className="font-heading mt-2 text-lg font-extrabold leading-snug text-[#1F2937] sm:text-xl">
+                        <h2 className="font-heading mt-2 text-lg font-extrabold leading-snug text-foreground sm:text-xl">
                           {produto.nome}
                         </h2>
                       </div>
 
-                      <label className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 text-xs font-semibold text-[#1F2937] transition-colors hover:border-[#2563EB]">
+                      <label className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-border bg-surface-subtle px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary">
                         <input
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleCompare(produto.id)}
                           aria-label={`Comparar ${produto.nome}`}
-                          className="size-4 rounded accent-[#2563EB]"
+                          className="size-4 rounded accent-primary"
                         />
                         <span>{isSelected ? "Selecionado" : "Comparar"}</span>
                       </label>
                     </div>
 
-                    <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+                    <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
                       {produto.resumo}
                     </p>
 
                     {/* Classificação Multidimensional verificável */}
-                    <dl className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-slate-100 bg-[#F8FAFC] p-3 text-xs sm:grid-cols-4">
+                    <dl className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-border/70 bg-surface-subtle p-3 text-xs sm:grid-cols-4">
                       <div>
-                        <dt className="text-[11px] font-medium text-slate-500">
+                        <dt className="text-[11px] font-medium text-muted-foreground">
                           Faixa
                         </dt>
-                        <dd className="mt-0.5 font-bold text-[#1F2937]">
+                        <dd className="mt-0.5 font-bold text-foreground">
                           {FAIXA_MERCADO_LABELS[classificacao.faixaMercado]}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[11px] font-medium text-slate-500">
+                        <dt className="text-[11px] font-medium text-muted-foreground">
                           Intensidade de uso
                         </dt>
-                        <dd className="mt-0.5 font-bold text-[#1F2937]">
+                        <dd className="mt-0.5 font-bold text-foreground">
                           {INTENSIDADE_USO_LABELS[classificacao.intensidadeUso]}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[11px] font-medium text-slate-500">
+                        <dt className="text-[11px] font-medium text-muted-foreground">
                           Perfil
                         </dt>
-                        <dd className="mt-0.5 font-bold text-[#15803D]">
+                        <dd className="mt-0.5 font-bold text-positive">
                           {POSICIONAMENTO_LABELS[classificacao.posicionamento]}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[11px] font-medium text-slate-500">
+                        <dt className="text-[11px] font-medium text-muted-foreground">
                           Destaques oficiais
                         </dt>
-                        <dd className="mt-0.5 font-semibold text-[#1F2937]">
+                        <dd className="mt-0.5 font-semibold text-foreground">
                           {produto.destaquesCurtos.join(" · ")}
                         </dd>
                       </div>
                     </dl>
 
-                    <p className="mt-2.5 text-xs text-slate-500">
-                      <strong className="font-semibold text-[#1F2937]">
+                    <p className="mt-2.5 text-xs text-muted-foreground">
+                      <strong className="font-semibold text-foreground">
                         Por que se destaca:
                       </strong>{" "}
                       {classificacao.criterioVerificavel}
@@ -818,7 +818,7 @@ export function CatalogExplorer({
                         )}
                     </p>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3.5">
                       <div className="flex flex-wrap gap-2">
                         {ofertas.map((oferta, oIdx) => (
                           <AffiliateButton
@@ -836,7 +836,7 @@ export function CatalogExplorer({
                       {rankingPrincipal && (
                         <Link
                           href={`/${rankingPrincipal.categoriaSlug}/${rankingPrincipal.slug}#produto-${produto.id}`}
-                          className="inline-flex min-h-[38px] items-center gap-1 text-xs font-bold text-[#2563EB] hover:underline underline-offset-4"
+                          className="inline-flex min-h-[38px] items-center gap-1 text-xs font-bold text-primary hover:underline underline-offset-4"
                         >
                           Ver no ranking
                           <ArrowRight className="size-3.5" aria-hidden="true" />

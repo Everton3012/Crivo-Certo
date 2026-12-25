@@ -1,6 +1,6 @@
 # PROJECT_STATE.md — Estado Atual do Crivo Certo
 
-> **Última atualização**: 2026-12-25 (sessão: **46/47 Links Oficiais do Mercado Livre Importados (`NS-005`)** — links curtos `https://meli.la/...` gerados no Link Builder oficial com etiqueta `moev56898`, validados e gravados em `data/links-afiliados.ts`)  
+> **Última atualização**: 2026-12-25 (sessão: **Rebranding Dark-First "Revista Noturna" (`D-019`)** — Modo Escuro padrão zero-FOUC, botão alternador Claro/Escuro, Carvão Quente `#111113` + Coral Brasa `#FF6B4A`, `Space Grotesk` + `DM Sans` + `JetBrains Mono`, novo logo e 100% de `app/`/`components/` em tokens semânticos)  
 > **Nota**: este arquivo resume o estado conhecido, mas **não substitui** a verificação real no código, no Git e nos testes. Em caso de divergência, o código e os testes vencem.
 
 ---
@@ -8,7 +8,7 @@
 ## 1. Resumo do Projeto
 
 - **Marca editorial**: **Crivo Certo** (ex-*Afiliados ML*), configurável via `NEXT_PUBLIC_SITE_NAME` em `lib/brand.ts`. Verificação jurídica oficial no INPI e disponibilidade no Registro.br ainda **pendentes** (`NS-007`).
-- **Identidade visual vigente (`D-017` — Crivo Certo 5.0)**: plataforma brasileira amigável, popular, moderna, equilibradamente colorida e intuitiva (`#2563EB` Azul, `#16A34A` Verde, `#FACC15` Amarelo, `#F97360` Coral, `#F8FAFC` Fundo, `#FFFFFF` Cards, `#1F2937` Texto, `#0F172A` Footer; fontes `Plus Jakarta Sans` + `Nunito Sans`). Substituiu integralmente a direção anterior *Caderno Técnico* (`D-014`).
+- **Identidade visual vigente (`D-019` — Revista Noturna, Dark-First)**: **Modo Escuro como padrão** (`#111113` Carvão Quente, `#19191D` Card, `#232329` Elevado, `#2E2E36` Borda, `#F4F4F5` / `#A1A1AA` Texto, assinatura **Coral Brasa `#FF6B4A`**, Menta `#4ADE80`, Dourado `#FBBF24`) + alternador acessível `ThemeToggle` para **Modo Claro** (`#FAF9F7` / `#FFFFFF` / `#18181B` / `#D9482B`) com zero FOUC; fontes `Space Grotesk` + `DM Sans` + `JetBrains Mono`. Substituiu integralmente o visual claro azul (`D-017`).
 - **Stack confirmada (`package.json`)**: Next.js `16.5.3` (App Router, Turbopack, `proxy.ts`), React `19.2.4`, TypeScript `^5`, Tailwind CSS `^4`, Zod `^4.6.7`, React Hook Form `^7.73.1`, Lucide React `^1.11.0`, `radix-ui` `^1.4.3`, ESLint `^9` (`eslint-config-next@16.5.3`), `shadcn` em `devDependencies`.
 - **Modelo de receita**: exclusivamente programas de afiliados (Mercado Livre, Shopee, Amazon, Magalu em stand-by) + Google AdSense (sem campanhas pagas do Google Ads).
 - **Persistência no MVP**: módulos TypeScript em `data/` validados por Zod e versionados no Git (sem banco ativo em runtime; blueprint SQL universal em `db/schema.sql` e contrato em `lib/storage/types.ts`).
@@ -20,7 +20,7 @@
 
 | Área | Status | Referência principal |
 | :--- | :--- | :--- |
-| Rebranding & Design System Crivo Certo 5.0 (`D-017`) em 100% de `app/` e `components/` | `TESTADO` (`LEFTOVER_COUNT: 0`, gates técnicos + smoke; browser visual em `NS-003`) | `lib/brand.ts`, `app/globals.css`, `app/layout.tsx`, `components/brand/BrandLogo.tsx`, `app/icon.tsx`, `app/apple-icon.tsx`, `app/manifest.ts`, `app/opengraph-image.tsx` |
+| Rebranding & Design System Dark-First *Revista Noturna* (`D-019`) em 100% de `app/` e `components/` | `TESTADO` (`LEFTOVER_COUNT: 0`, Dark padrão + zero FOUC + toggle Claro + smoke; browser visual em `NS-003`) | `lib/brand.ts`, `app/globals.css`, `app/layout.tsx`, `components/theme/ThemeToggle.tsx`, `components/brand/BrandLogo.tsx`, `app/icon.tsx`, `app/apple-icon.tsx`, `app/manifest.ts`, `app/opengraph-image.tsx` |
 | Navegação amigável + busca sempre visível com autocomplete (320px–1440px) + Nova Home | `TESTADO` | `components/layout/SiteHeader.tsx`, `components/layout/SiteFooter.tsx`, `components/search/SearchOverlay.tsx`, `components/search/SearchForm.tsx`, `app/page.tsx` |
 | Taxonomia Universal Expandida (18 departamentos, 20 tipos de produto, 7 dimensões incl. `intensidadeUso`, filtros com chips ativos e comparador inteligente) | `TESTADO` | `lib/validators/taxonomia.ts`, `data/taxonomia.ts`, `data/classificacao-produtos.ts`, `lib/discovery.ts`, `components/discovery/CatalogExplorer.tsx`, `app/explorar/page.tsx`, `app/departamentos/`, `tests/taxonomia.test.ts` |
 | 10 formatos editoriais + Top 3 e Guia de Presentes (todos em Crivo Certo 5.0) | `TESTADO` | `data/experiencias.ts`, `app/[categoria]/[slug]/page.tsx`, `app/guias/`, `app/comparativos/`, `app/comparar/`, `app/para/`, `app/orcamento/`, `app/alternativas/`, `app/analises/`, `app/selecoes/` |
@@ -47,19 +47,25 @@
 
 ## 4. Últimas Evidências de Testes e Validação
 
-### Evidências atuais — 46/47 Links Oficiais Mercado Livre (`NS-005`, `2026-12-25`)
+### Evidências atuais — Rebranding Dark-First *Revista Noturna* (`D-019`, `2026-12-25`)
 | Verificação | Comando | Resultado | Data |
 | :--- | :--- | :--- | :--- |
+| Auditoria de tokens antigos (`D-017`) | `Select-String` em `app/` e `components/` | **`0` classes legadas** (`1` matte intencional para foto externa em `ProductVisual`) | `2026-12-25` |
 | TypeScript | `npx tsc --noEmit` | **`EXIT 0`** | `2026-12-25` |
 | ESLint | `npm run lint` | **`EXIT 0` (0 erros, 0 warnings)** | `2026-12-25` |
-| Testes automatizados (13 suítes) | `npm test` | **`55/55` pass (`0` fail)** | `2026-12-25` |
-| Build produção (`Next.js 16.5.3`) | `npm run build` | **`EXIT 0` (`83/83` páginas estáticas/SSG)** | `2026-12-25` |
+| Testes automatizados (13 suítes) | `npm test` | **`56/56` pass (`0` fail)** | `2026-12-25` |
+| Build produção (`Next.js 16.5.3`) | `npm run build` | **`EXIT 0` (`83/83` rotas + `Space Grotesk`/`DM Sans`/`JetBrains Mono`)** | `2026-12-25` |
+| HTML Dark-First & Toggle | Inspeção `.next/server/app/index.html` | **`DARK_DEFAULT:True`, `ZERO_FOUC:True`, `THEME_TOGGLE:True`** | `2026-12-25` |
 | Smoke test produção | `.agents/skills/quality-assurance/scripts/smoke-test.ps1 -Port 3015` | **`FAILURES COUNT: 0` (`47×200`, `11×404`, Cron `503`)** | `2026-12-25` |
-| QA visual em navegador real | `Chrome remote debugging` | **`PENDENTE` (próximo passo em `NS-003`)** | `2026-12-25` |
+| QA visual em navegador real | `320px/390px/768px/1023px/1440px` (Dark + Light) | **`PENDENTE` (`NS-003`)** | `2026-12-25` |
 
 ---
 
 ## 5. Registro de Sessões Recentes
+
+### 2026-12-25 — Rebranding Dark-First "Revista Noturna" (`D-019`) + Retirada da Shopee (`34ce437`)
+- **Escopo**: pesquisar 11 portais de comparação/recomendação dark-first (RTINGS, The Verge, Versus.com, NanoReview, PCPartPicker, Canaltech, Tecnoblog, Adrenaline, Escolha Segura, Promobit/Pelando, Buscapé/Zoom); registrar `D-019` (Direção C — *Revista Noturna*, mantendo **Crivo Certo**); implementar Modo Escuro padrão com zero-FOUC (`app/layout.tsx`, `app/globals.css`, `@custom-variant dark`), criar `components/theme/ThemeToggle.tsx` no cabeçalho desktop/mobile, renovar `BrandLogo` + `icon`/`apple-icon`/`opengraph-image`/`manifest` em Carvão `#111113` + Coral Brasa `#FF6B4A` + Dourado `#FBBF24`, redesenhar a Home assimétrica (`app/page.tsx`) e migrar 100% de `app/` e `components/` para tokens semânticos WCAG AA+ tanto no modo escuro quanto no claro; atualizar `BRAND_IDENTITY.md`, `DESIGN_SYSTEM.md`, `REDESIGN_REPORT.md`, `DECISIONS.md`, `PROJECT_STATE.md` e `NEXT_STEPS.md`.
+- **Testes / evidências**: `tsc EXIT 0`, `lint EXIT 0`, `npm test 56/56 pass`, `npm run build EXIT 0 (83/83)`, `DARK_DEFAULT/ZERO_FOUC/THEME_TOGGLE: True`, `smoke-test.ps1 FAILURES COUNT: 0` (`2026-12-25`).
 
 ### 2026-12-25 — Importação de 46/47 Links Oficiais Mercado Livre (`NS-005`)
 - **Escopo**: gerados 46 links curtos oficiais (`https://meli.la/...`) diretamente pelo Link Builder oficial autenticado (`moev56898`, páginas de catálogo `/p/MLB...` de produtos novos elegíveis), importados via `npm run affiliates:ml-import` em `data/links-afiliados.ts` e validados por `tests/batch-affiliates.test.ts` (atualizado para validar dinamicamente pendentes + allowlist de links configurados). Apenas `motorola-moto-g54-5g` permaneceu em busca oficial por não haver anúncio novo elegível no programa ML; `samsung-galaxy-buds-fe` aponta para o sucessor oficial *Galaxy Buds3 FE (SM-R420)* e `mondial-c-08` para a *Coffee Cream C-08*.

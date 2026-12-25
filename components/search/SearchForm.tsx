@@ -35,7 +35,7 @@ export function SearchForm({
       <div className="relative flex-1">
         <Search
           className={cn(
-            "pointer-events-none absolute top-1/2 -translate-y-1/2 text-[#475569]",
+            "pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground",
             size === "lg" ? "left-4 size-5" : "left-3.5 size-4"
           )}
           aria-hidden="true"
@@ -48,7 +48,7 @@ export function SearchForm({
           placeholder={placeholder}
           aria-label="Termo de busca"
           className={cn(
-            "w-full rounded-xl border border-slate-300 bg-white text-[#1F2937] placeholder:text-[#64748B] shadow-2xs transition-all focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25",
+            "w-full rounded-xl border border-input bg-card text-foreground placeholder:text-muted-foreground transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25",
             size === "lg"
               ? "h-12 pr-4 pl-11 text-base"
               : "h-10 pr-3 pl-10 text-sm"
@@ -59,7 +59,7 @@ export function SearchForm({
         type="submit"
         size={size === "lg" ? "lg" : "default"}
         className={cn(
-          "shrink-0",
+          "shrink-0 font-bold",
           size === "lg"
             ? "h-12 min-h-[44px] w-full px-6 text-sm sm:w-auto"
             : "h-10 min-h-[40px] px-4 text-sm"

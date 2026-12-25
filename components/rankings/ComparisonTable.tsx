@@ -87,9 +87,9 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
     : 0
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
-      {/* Barra de controles amigáveis */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-[#F8FAFC] px-4 py-3">
+    <div className="overflow-hidden rounded-2xl border border-border bg-card">
+      {/* Barra de controles */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-subtle px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -97,10 +97,10 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
             aria-checked={onlyDifferences}
             onClick={() => setOnlyDifferences((prev) => !prev)}
             className={cn(
-              "inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]",
+              "inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               onlyDifferences
-                ? "border-[#2563EB] bg-[#2563EB] text-white"
-                : "border-slate-200 bg-white text-[#1F2937] hover:border-[#2563EB]"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-foreground hover:border-primary/70"
             )}
           >
             <SlidersHorizontal className="size-3.5" aria-hidden="true" />
@@ -112,10 +112,10 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
               type="button"
               onClick={() => setCompareSelectedOnly((prev) => !prev)}
               className={cn(
-                "inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition-colors",
+                "inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 text-xs font-bold transition-colors",
                 compareSelectedOnly
-                  ? "border-[#16A34A] bg-[#16A34A] text-white"
-                  : "border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#2563EB] hover:text-white"
+                  ? "border-positive bg-positive-soft text-positive"
+                  : "border-primary bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground"
               )}
             >
               {compareSelectedOnly
@@ -131,16 +131,16 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
                 setSelectedIds([])
                 setCompareSelectedOnly(false)
               }}
-              className="text-xs font-semibold text-slate-500 underline underline-offset-4 hover:text-[#1F2937]"
+              className="text-xs font-semibold text-muted-foreground underline underline-offset-4 hover:text-foreground"
             >
               Limpar seleção
             </button>
           )}
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-slate-500">
+        <div className="flex items-center gap-3 text-xs text-muted-foreground">
           {onlyDifferences && hiddenSameColumnsCount > 0 ? (
-            <span className="font-semibold text-[#2563EB]">
+            <span className="font-mono font-semibold text-primary">
               {hiddenSameColumnsCount} coluna igual oculta
             </span>
           ) : (
@@ -148,7 +148,7 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
               Marque até 4 modelos para comparar só os seus favoritos
             </span>
           )}
-          <span className="inline-flex items-center gap-1 font-semibold text-[#2563EB] md:hidden">
+          <span className="inline-flex items-center gap-1 font-semibold text-primary md:hidden">
             <ArrowRightLeft className="size-3.5" aria-hidden="true" />
             Deslize →
           </span>
@@ -163,10 +163,10 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
               selecionados
             </caption>
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-bold text-slate-600">
+              <tr className="border-b border-border bg-surface-subtle font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 <th
                   scope="col"
-                  className="sticky left-0 z-10 w-[156px] max-w-[164px] bg-slate-50 px-3 py-3 shadow-[1px_0_0_0_#e2e8f0] sm:w-[248px] sm:max-w-none sm:px-4"
+                  className="sticky left-0 z-10 w-[156px] max-w-[164px] border-r border-border bg-surface-subtle px-3 py-3 sm:w-[248px] sm:max-w-none sm:px-4"
                 >
                   # / Modelo
                 </th>
@@ -180,23 +180,23 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border/70">
               {visibleItems.map((entry, rowIdx) => {
                 const isChecked = selectedIds.includes(entry.produto.id)
                 return (
                   <tr
                     key={entry.produto.id}
                     className={cn(
-                      "group transition-colors hover:bg-[#F8FAFC]",
-                      isChecked ? "bg-[#EFF6FF]/60" : ""
+                      "group transition-colors hover:bg-surface-elevated/60",
+                      isChecked ? "bg-accent/50" : ""
                     )}
                   >
                     <td
                       className={cn(
-                        "sticky left-0 z-10 w-[156px] max-w-[164px] px-3 py-3.5 align-top shadow-[1px_0_0_0_#e2e8f0] sm:w-[248px] sm:max-w-none sm:px-4",
+                        "sticky left-0 z-10 w-[156px] max-w-[164px] border-r border-border px-3 py-3.5 align-top sm:w-[248px] sm:max-w-none sm:px-4",
                         isChecked
-                          ? "bg-[#EFF6FF]"
-                          : "bg-white group-hover:bg-[#F8FAFC]"
+                          ? "bg-surface-elevated"
+                          : "bg-card group-hover:bg-surface-elevated"
                       )}
                     >
                       <div className="flex items-start gap-2">
@@ -205,18 +205,18 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
                           checked={isChecked}
                           onChange={() => toggleSelection(entry.produto.id)}
                           aria-label={`Selecionar ${entry.produto.nome} para comparar`}
-                          className="mt-1 size-4 shrink-0 rounded accent-[#2563EB]"
+                          className="mt-1 size-4 shrink-0 rounded accent-primary"
                         />
                         <Link
                           href={`#produto-${entry.produto.id}`}
-                          className="min-w-0 text-xs font-bold leading-snug text-[#1F2937] hover:text-[#2563EB] hover:underline underline-offset-4 sm:text-sm"
+                          className="min-w-0 text-xs font-bold leading-snug text-foreground hover:text-primary hover:underline underline-offset-4 sm:text-sm"
                         >
                           <span
                             className={cn(
-                              "mr-1.5 inline-flex rounded-md px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums",
+                              "mr-1.5 inline-flex rounded-md px-1.5 py-0.5 font-mono text-[11px] font-bold tabular-nums",
                               entry.posicao === 1
-                                ? "bg-[#FACC15] text-[#1F2937]"
-                                : "bg-slate-100 text-slate-600"
+                                ? "bg-primary text-primary-foreground"
+                                : "bg-surface-elevated text-muted-foreground"
                             )}
                           >
                             #{entry.posicao}
@@ -229,7 +229,7 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
                     </td>
 
                     <td className="px-4 py-3.5 align-top">
-                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#1D4ED8]">
+                      <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
                         {entry.seloPerfil}
                       </span>
                     </td>
@@ -240,22 +240,22 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
                       return (
                         <td
                           key={colInfo.col}
-                          className="px-4 py-3.5 align-top text-xs text-slate-700 sm:text-sm"
+                          className="px-4 py-3.5 align-top text-xs text-muted-foreground sm:text-sm"
                         >
-                          <div className="tabular-nums font-semibold text-[#1F2937]">
+                          <div className="font-mono text-xs font-semibold text-foreground tabular-nums sm:text-[13px]">
                             {val}
                           </div>
                           {scale && (
                             <div
                               aria-hidden="true"
-                              className="mt-1.5 h-1.5 w-full max-w-[120px] overflow-hidden rounded-full bg-slate-100"
+                              className="mt-1.5 h-1.5 w-full max-w-[120px] overflow-hidden rounded-full bg-surface-elevated"
                             >
                               <div
                                 className={cn(
                                   "h-full rounded-full",
                                   scale.percent === 100
-                                    ? "bg-[#16A34A]"
-                                    : "bg-[#2563EB]"
+                                    ? "bg-positive"
+                                    : "bg-primary"
                                 )}
                                 style={{ width: `${scale.percent}%` }}
                               />
@@ -272,11 +272,11 @@ export function ComparisonTable({ colunas, itens }: ComparisonTableProps) {
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-white via-white/75 to-transparent md:hidden"
+          className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-card via-card/75 to-transparent md:hidden"
         />
       </div>
 
-      <div className="border-t border-slate-100 bg-[#F8FAFC] px-4 py-2.5 text-xs text-slate-500">
+      <div className="border-t border-border bg-surface-subtle px-4 py-2.5 text-xs text-muted-foreground">
         As barras coloridas comparam proporcionalmente os números oficiais entre
         os modelos desta tabela (sem notas inventadas).
       </div>

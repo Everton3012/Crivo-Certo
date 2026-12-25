@@ -63,18 +63,18 @@ function normalizeText(value: string): string {
 function getTipoBadgeClass(tipo: SearchIndexItem["tipo"]): string {
   switch (tipo) {
     case "Produto":
-      return "bg-[#EFF6FF] text-[#1D4ED8]"
+      return "bg-accent text-accent-foreground"
     case "Ranking":
-      return "bg-[#FEFCE8] text-[#854D0E]"
+      return "bg-warning-soft text-warning"
     case "Departamento":
     case "Categoria":
     case "Tipo de produto":
-      return "bg-[#F0FDF4] text-[#15803D]"
+      return "bg-positive-soft text-positive"
     case "Por necessidade":
     case "Seleção editorial":
-      return "bg-[#FFF1EE] text-[#C2410C]"
+      return "bg-attention-soft text-attention"
     default:
-      return "bg-slate-100 text-slate-700"
+      return "bg-surface-elevated text-muted-foreground"
   }
 }
 
@@ -132,17 +132,17 @@ export function SearchOverlay({
       role="dialog"
       aria-modal="true"
       aria-label="Pesquisar produtos, rankings e guias"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/50 px-4 pt-12 pb-6 backdrop-blur-xs sm:pt-20"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-12 pb-6 backdrop-blur-sm sm:pt-20"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+      <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3"
+          className="flex items-center gap-3 border-b border-border bg-card px-4 py-3"
         >
-          <Search className="size-5 shrink-0 text-[#2563EB]" aria-hidden="true" />
+          <Search className="size-5 shrink-0 text-primary" aria-hidden="true" />
           <input
             ref={inputRef}
             type="search"
@@ -150,13 +150,13 @@ export function SearchOverlay({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="O que você procura? Ex: air fryer, notebook, fone..."
             aria-label="Pesquisar no Crivo Certo"
-            className="h-11 w-full bg-transparent text-base text-[#1F2937] placeholder:text-slate-400 focus:outline-none"
+            className="h-11 w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar busca"
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-border text-muted-foreground transition-colors hover:bg-surface-elevated hover:text-foreground"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
@@ -165,8 +165,8 @@ export function SearchOverlay({
         <div className="max-h-[70vh] overflow-y-auto p-5">
           {!query.trim() && (
             <div className="mb-5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                <Sparkles className="size-3.5 text-[#2563EB]" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
                 Sugestões populares
               </div>
               <div className="mt-2.5 flex flex-wrap gap-2">
@@ -175,7 +175,7 @@ export function SearchOverlay({
                     key={item.href}
                     href={item.href}
                     onClick={onClose}
-                    className="inline-flex min-h-[38px] items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
+                    className="inline-flex min-h-[38px] items-center rounded-full border border-border bg-surface-subtle px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground"
                   >
                     {item.label}
                   </Link>
@@ -184,8 +184,8 @@ export function SearchOverlay({
             </div>
           )}
 
-          <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-            <span className="text-xs font-semibold text-slate-500">
+          <div className="flex items-center justify-between border-b border-border pb-2.5">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               {query.trim()
                 ? `Sugestões rápidas (${filtered.length})`
                 : "Em destaque no catálogo"}
@@ -197,7 +197,7 @@ export function SearchOverlay({
                   : "/buscar"
               }
               onClick={onClose}
-              className="text-xs font-semibold text-[#2563EB] hover:underline underline-offset-4"
+              className="text-xs font-semibold text-primary hover:underline underline-offset-4"
             >
               Ver busca completa →
             </Link>
@@ -205,7 +205,7 @@ export function SearchOverlay({
 
           {filtered.length === 0 ? (
             <div className="py-8 text-center">
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-muted-foreground">
                 Nenhuma sugestão rápida para &ldquo;{query.trim()}&rdquo;.
               </p>
               <button
@@ -215,7 +215,7 @@ export function SearchOverlay({
                   onClose()
                   router.push(`/buscar?q=${encodeURIComponent(trimmed)}`)
                 }}
-                className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#2563EB] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
               >
                 Buscar em todos os produtos e fichas
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -228,23 +228,23 @@ export function SearchOverlay({
                   <Link
                     href={item.href}
                     onClick={onClose}
-                    className="group flex min-h-[48px] items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#F8FAFC]"
+                    className="group flex min-h-[48px] items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface-elevated"
                   >
                     <div className="min-w-0">
                       <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${getTipoBadgeClass(item.tipo)}`}
+                        className={`inline-flex rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${getTipoBadgeClass(item.tipo)}`}
                       >
                         {item.tipo}
                       </span>
-                      <div className="font-heading mt-1 text-sm font-bold leading-snug text-[#1F2937] group-hover:text-[#2563EB]">
+                      <div className="font-heading mt-1 text-sm font-bold leading-snug text-foreground group-hover:text-primary">
                         {item.titulo}
                       </div>
-                      <div className="truncate text-xs text-slate-500">
+                      <div className="truncate text-xs text-muted-foreground">
                         {item.detalhe}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]"
+                      className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </Link>

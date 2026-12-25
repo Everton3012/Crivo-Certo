@@ -16,9 +16,10 @@ export const lojas: Loja[] = [
       "meli.la",
     ],
     ativo: true,
-    corBadge: "bg-amber-50 text-amber-900 border-amber-200",
+    corBadge:
+      "bg-warning-soft text-warning border-warning-border",
     corBotao:
-      "bg-white text-[#1F2937] border-slate-300 hover:border-[#2563EB] hover:bg-blue-50/70 hover:text-[#1D4ED8]",
+      "bg-card text-foreground border-border hover:border-warning hover:bg-surface-elevated",
   },
   {
     id: "shopee",
@@ -34,9 +35,10 @@ export const lojas: Loja[] = [
     ],
     ativo:
       process.env.NEXT_PUBLIC_SHOPEE_ENABLED?.trim().toLowerCase() === "true",
-    corBadge: "bg-orange-50 text-orange-900 border-orange-200",
+    corBadge:
+      "bg-attention-soft text-attention border-attention-border",
     corBotao:
-      "bg-white text-[#1F2937] border-slate-300 hover:border-[#F97360] hover:bg-orange-50/70 hover:text-[#C2410C]",
+      "bg-card text-foreground border-border hover:border-attention hover:bg-surface-elevated",
   },
   {
     id: "amazon",
@@ -46,9 +48,10 @@ export const lojas: Loja[] = [
     dominioPrincipal: "amazon.com.br",
     dominiosPermitidos: ["amazon.com.br", "www.amazon.com.br", "amzn.to"],
     ativo: true,
-    corBadge: "bg-blue-50 text-blue-900 border-blue-200",
+    corBadge:
+      "bg-positive-soft text-positive border-positive-border",
     corBotao:
-      "bg-white text-[#1F2937] border-slate-300 hover:border-[#16A34A] hover:bg-emerald-50/70 hover:text-[#15803D]",
+      "bg-card text-foreground border-border hover:border-positive hover:bg-surface-elevated",
   },
   {
     id: "magalu",
@@ -64,9 +67,10 @@ export const lojas: Loja[] = [
       "maga.lu",
     ],
     ativo: Boolean(process.env.NEXT_PUBLIC_MAGALU_STORE_SLUG?.trim()),
-    corBadge: "bg-sky-50 text-sky-900 border-sky-200",
+    corBadge:
+      "bg-sky-500/12 text-sky-600 dark:text-sky-400 border-sky-500/30",
     corBotao:
-      "bg-white text-[#1F2937] border-slate-300 hover:border-[#2563EB] hover:bg-sky-50/70 hover:text-[#1D4ED8]",
+      "bg-card text-foreground border-border hover:border-sky-400 hover:bg-surface-elevated",
   },
 ]
 

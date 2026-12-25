@@ -110,27 +110,27 @@ export default async function SelecaoEditorialDetailPage({
 
       <Breadcrumbs items={breadcrumbs} />
 
-      <header className="rounded-2xl border border-orange-200 bg-gradient-to-br from-[#FFF1EE] via-white to-[#FEFCE8] p-6 shadow-2xs sm:p-8">
+      <header className="rounded-2xl border border-attention-border bg-card p-6 shadow-2xs sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-bold text-[#C2410C] shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 font-bold text-attention shadow-2xs">
             <Gift className="size-3.5" aria-hidden="true" />
             {selecao.sazonalidade}
           </span>
-          <span className="text-slate-600 tabular-nums">
+          <span className="text-muted-foreground tabular-nums">
             Próxima revisão:{" "}
             {selecao.proximaRevisao.split("-").reverse().join("/")}
           </span>
-          <span className="text-slate-400">·</span>
-          <span className="text-slate-600 tabular-nums">
+          <span className="text-muted-foreground">·</span>
+          <span className="text-muted-foreground tabular-nums">
             Validade:{" "}
             {selecao.validadeEditorial.split("-").reverse().join("/")}
           </span>
         </div>
 
-        <h1 className="font-heading mt-3.5 max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-[#1F2937] sm:text-5xl">
+        <h1 className="font-heading mt-3.5 max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-5xl">
           {selecao.titulo}
         </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
           {selecao.resumo}
         </p>
 
@@ -142,7 +142,7 @@ export default async function SelecaoEditorialDetailPage({
             <a
               key={g.id}
               href={`#grupo-${g.id}`}
-              className="inline-flex min-h-[38px] items-center rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-[#1F2937] shadow-2xs transition-colors hover:border-[#2563EB] hover:text-[#1D4ED8]"
+              className="inline-flex min-h-[38px] items-center rounded-full border border-border bg-card px-3.5 text-xs font-bold text-foreground shadow-2xs transition-colors hover:border-primary hover:text-primary"
             >
               {g.titulo}
             </a>
@@ -156,7 +156,7 @@ export default async function SelecaoEditorialDetailPage({
 
       <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0">
-          <div className="guide-prose space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+          <div className="guide-prose space-y-4 rounded-2xl border border-border bg-card p-6 shadow-2xs">
             {selecao.introducao.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}
@@ -174,10 +174,10 @@ export default async function SelecaoEditorialDetailPage({
                   id={`grupo-${grupo.id}`}
                   className="scroll-mt-32"
                 >
-                  <h2 className="font-heading text-2xl font-extrabold text-[#1F2937]">
+                  <h2 className="font-heading text-2xl font-extrabold text-foreground">
                     {grupo.titulo}
                   </h2>
-                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
+                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                     {grupo.descricao}
                   </p>
 
@@ -195,27 +195,27 @@ export default async function SelecaoEditorialDetailPage({
                         <div
                           key={produto.id}
                           id={`produto-${produto.id}`}
-                          className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
+                          className="scroll-mt-32 rounded-2xl border border-border bg-card p-5 shadow-2xs"
                         >
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <div>
-                              <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                              <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-primary">
                                 {produto.marca}
                               </span>
-                              <h3 className="font-heading mt-1.5 text-lg font-extrabold text-[#1F2937]">
+                              <h3 className="font-heading mt-1.5 text-lg font-extrabold text-foreground">
                                 {produto.nome}
                               </h3>
                             </div>
-                            <span className="text-xs font-semibold text-slate-500">
+                            <span className="text-xs font-semibold text-muted-foreground">
                               {produto.destaquesCurtos.join(" · ")}
                             </span>
                           </div>
 
-                          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                             {produto.resumo}
                           </p>
-                          <p className="mt-1.5 text-xs text-slate-500">
-                            <strong className="font-bold text-[#1F2937]">
+                          <p className="mt-1.5 text-xs text-muted-foreground">
+                            <strong className="font-bold text-foreground">
                               Ideal para:
                             </strong>{" "}
                             {produto.idealPara}
@@ -245,20 +245,20 @@ export default async function SelecaoEditorialDetailPage({
 
           <AdInArticle />
 
-          <section className="mt-10 rounded-2xl border border-blue-200 bg-[#EFF6FF]/70 p-6 sm:p-7">
-            <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+          <section className="mt-10 rounded-2xl border border-border bg-accent p-6 sm:p-7">
+            <span className="inline-flex rounded-full bg-card px-3 py-1 text-xs font-bold text-primary">
               Antes de comprar
             </span>
-            <h2 className="font-heading mt-2 text-2xl font-extrabold text-[#1F2937]">
+            <h2 className="font-heading mt-2 text-2xl font-extrabold text-foreground">
               Checklist rápido
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700">
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-foreground/90">
               {selecao.checklistCompra.map((item, i) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-xl bg-white p-3.5 shadow-2xs"
+                  className="flex items-start gap-3 rounded-xl bg-card p-3.5 shadow-2xs"
                 >
-                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-xs font-bold text-white tabular-nums">
+                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground tabular-nums">
                     {i + 1}
                   </span>
                   <span>{item}</span>
@@ -273,7 +273,7 @@ export default async function SelecaoEditorialDetailPage({
 
           {(rankingsRel.length > 0 || guiasRel.length > 0) && (
             <section className="mt-10">
-              <h2 className="font-heading text-xl font-extrabold text-[#1F2937]">
+              <h2 className="font-heading text-xl font-extrabold text-foreground">
                 Rankings e guias completos
               </h2>
               <div className="mt-4 space-y-3">
@@ -281,18 +281,18 @@ export default async function SelecaoEditorialDetailPage({
                   <Link
                     key={r.id}
                     href={`/${r.categoriaSlug}/${r.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-[#FEFCE8] px-2.5 py-0.5 text-[11px] font-bold text-[#854D0E]">
+                      <span className="inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-bold text-warning">
                         Ranking completo
                       </span>
-                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-foreground group-hover:text-primary">
                         {r.titulo}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </Link>
@@ -301,18 +301,18 @@ export default async function SelecaoEditorialDetailPage({
                   <Link
                     key={g.slug}
                     href={`/guias/${g.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-[#2563EB] hover:shadow-md"
+                    className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-2xs transition-all hover:border-primary hover:shadow-md"
                   >
                     <div>
-                      <span className="inline-flex rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
+                      <span className="inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-primary">
                         Guia permanente
                       </span>
-                      <div className="font-heading mt-1.5 text-lg font-bold text-[#1F2937] group-hover:text-[#2563EB]">
+                      <div className="font-heading mt-1.5 text-lg font-bold text-foreground group-hover:text-primary">
                         {g.titulo}
                       </div>
                     </div>
                     <ArrowRight
-                      className="size-4 shrink-0 text-slate-400 group-hover:text-[#2563EB]"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </Link>

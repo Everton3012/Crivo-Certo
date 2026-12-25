@@ -47,8 +47,8 @@ export default async function AdminPage() {
   if (!configured) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6 sm:p-8">
-          <div className="flex items-center gap-2 text-amber-900">
+        <div className="rounded-2xl border border-warning-border bg-warning-soft p-6 sm:p-8">
+          <div className="flex items-center gap-2 text-warning">
             <ShieldAlert className="size-5" aria-hidden="true" />
             <h1 className="text-xl font-bold">
               Painel administrativo desativado por segurança
@@ -63,7 +63,7 @@ export default async function AdminPage() {
             <li>ADMIN_PASSWORD (mínimo 6 caracteres)</li>
             <li>ADMIN_SESSION_SECRET (segredo aleatório, mín. 16–32 caracteres)</li>
           </ul>
-          <p className="mt-4 text-xs text-amber-900">
+          <p className="mt-4 text-xs text-warning">
             Nenhuma função administrativa fica exposta sem autenticação.
           </p>
         </div>

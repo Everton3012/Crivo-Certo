@@ -10,7 +10,7 @@ export type BrandLogoVariant =
 
 type BrandLogoProps = {
   variant?: BrandLogoVariant
-  tone?: "light" | "dark"
+  tone?: "auto" | "light" | "dark"
   name?: string
   subtitle?: string
   className?: string
@@ -18,19 +18,12 @@ type BrandLogoProps = {
 
 function EmblemSvg({
   variant,
-  tone,
   sizeClass,
 }: {
   variant: BrandLogoVariant
-  tone: "light" | "dark"
   sizeClass: string
 }) {
   const isMono = variant === "mono"
-  const isDark = tone === "dark"
-
-  const bgFill = isMono ? (isDark ? "#FFFFFF" : "#1F2937") : "#2563EB"
-  const checkStroke = isMono ? (isDark ? "#0F172A" : "#FFFFFF") : "#FFFFFF"
-  const sparkFill = isMono ? (isDark ? "#2563EB" : "#FFFFFF") : "#FACC15"
 
   return (
     <svg
@@ -39,62 +32,103 @@ function EmblemSvg({
       aria-hidden="true"
       className={cn("shrink-0", sizeClass)}
     >
-      <rect width="40" height="40" rx="12" fill={bgFill} />
-      {/* Check amigável arredondado */}
-      <path
-        d="M11.5 20.8L17.2 26.2L28.5 14.5"
-        stroke={checkStroke}
-        strokeWidth="3.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      {/* Emblema editorial Revista Noturna: carvão com corte geométrico Coral Brasa */}
+      <rect
+        x="1"
+        y="1"
+        width="38"
+        height="38"
+        rx="10"
+        fill={isMono ? "currentColor" : "#18181B"}
+        stroke={isMono ? "none" : "#2E2E36"}
+        strokeWidth="1.5"
       />
-      {/* Ponto de destaque amarelo acolhedor */}
-      <circle cx="29.5" cy="27.5" r="3.6" fill={sparkFill} />
+      {/* Faixa diagonal de crivo / seleção editorial */}
+      <path
+        d="M11 21.5L17 27.2L29.5 13.5"
+        stroke={isMono ? "#111113" : "#FF6B4A"}
+        strokeWidth="3.8"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+      {/* Ponto de precisão dourado */}
+      <rect
+        x="26.5"
+        y="25.5"
+        width="5.5"
+        height="5.5"
+        rx="1.5"
+        fill={isMono ? "#111113" : "#FBBF24"}
+      />
     </svg>
   )
 }
 
+function splitBrandWords(brandName: string): [string, string | null] {
+  const parts = brandName.trim().split(/\s+/)
+  if (parts.length < 2) return [brandName, null]
+  return [parts.slice(0, -1).join(" "), parts[parts.length - 1]]
+}
+
 export function BrandLogo({
   variant = "primary",
-  tone = "light",
+  tone = "auto",
   name,
   subtitle = DEFAULT_BRAND_SUBTITLE,
   className,
 }: BrandLogoProps) {
   const brandName = name ?? getBrandName()
-  const isDark = tone === "dark"
+  const [firstPart, accentWord] = splitBrandWords(brandName)
 
   if (variant === "icon") {
     return (
-      <EmblemSvg
-        variant="icon"
-        tone={tone}
-        sizeClass={cn("size-9", className)}
-      />
+      <EmblemSvg variant="icon" sizeClass={cn("size-9", className)} />
     )
   }
 
   const sizeClass = variant === "compact" ? "size-8" : "size-9"
-  const titleColor = isDark ? "text-white" : "text-[#1F2937]"
-  const subtitleColor = isDark ? "text-slate-300" : "text-[#475569]"
+  const titleColor =
+    tone === "dark"
+      ? "text-[#F4F4F5]"
+      : tone === "light"
+        ? "text-[#18181B]"
+        : "text-foreground"
+  const accentColor =
+    tone === "dark"
+      ? "text-[#FF6B4A]"
+      : tone === "light"
+        ? "text-[#D9482B]"
+        : "text-primary"
+  const subtitleColor =
+    tone === "dark"
+      ? "text-[#A1A1AA]"
+      : tone === "light"
+        ? "text-[#52525B]"
+        : "text-muted-foreground"
 
   return (
     <span className={cn("inline-flex shrink-0 items-center gap-2.5", className)}>
-      <EmblemSvg variant={variant} tone={tone} sizeClass={sizeClass} />
+      <EmblemSvg variant={variant} sizeClass={sizeClass} />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-heading font-extrabold tracking-tight",
+            "font-heading font-bold tracking-tight",
             variant === "compact" ? "text-lg" : "text-xl",
             titleColor
           )}
         >
-          {brandName}
+          {firstPart}
+          {accentWord ? (
+            <>
+              {" "}
+              <span className={accentColor}>{accentWord}</span>
+            </>
+          ) : null}
         </span>
         {variant === "primary" && (
           <span
             className={cn(
-              "mt-0.5 hidden text-[11px] font-medium sm:block",
+              "mt-0.5 hidden font-mono text-[10px] font-medium uppercase tracking-wider sm:block",
               subtitleColor
             )}
           >
