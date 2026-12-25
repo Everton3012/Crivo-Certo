@@ -1,6 +1,6 @@
 # PROJECT_STATE.md — Estado Atual do Crivo Certo
 
-> **Última atualização**: 2026-12-25 (sessão: **Missão Master 5.0 `D-017`** — Rebranding completo amigável/popular, nova navegação com busca persistente, 18 departamentos, 20 tipos de produto, `intensidadeUso`, novos kits/Top 3 e validação completa)  
+> **Última atualização**: 2026-12-25 (sessão: **Automação Oficial Multilojas de Afiliados `D-018`** — Amazon tag automática, Magalu vitrine automática por slug, CLI Shopee Open API, lote Mercado Livre + `/admin`, inlining client-side e validação completa)  
 > **Nota**: este arquivo resume o estado conhecido, mas **não substitui** a verificação real no código, no Git e nos testes. Em caso de divergência, o código e os testes vencem.
 
 ---
@@ -28,7 +28,7 @@
 | SEO técnico (metadata, canonical, sitemap limpo, robots, JSON-LD XSS-safe, 404 real) | `TESTADO` | `lib/seo/site.ts`, `lib/seo/jsonld.ts`, `app/sitemap.ts`, `app/robots.ts` |
 | Segurança (`/admin` e `/api/cron/check-catalog` fail-closed, headers, `X-Robots-Tag`, `0` vulnerabilidades de produção) | `TESTADO` | `lib/auth/session.ts`, `lib/auth/admin.ts`, `next.config.ts`, `proxy.ts`, `vercel.json` |
 | Painel `/admin` (9 abas incl. *Taxonomia & Expansão*) + Consent Mode v2 + `CookieConsentManager` | `IMPLEMENTADO` | `app/admin/page.tsx`, `components/admin/AdminDashboard.tsx`, `components/privacy/CookieConsentManager.tsx` |
-| Mapa central de afiliados (`data/links-afiliados.ts`) + CSV (`141` linhas) + `AFFILIATE_LINK_MAP.md` | `TESTADO` (aguarda links reais em `NS-005`) | `data/links-afiliados.ts`, `data/affiliate-links-template.csv`, `AFFILIATE_LINK_MAP.md` |
+| Mapa central de afiliados (`data/links-afiliados.ts`), fluxo em lote ML (`affiliates:ml-export` / `affiliates:ml-import` + `/admin`), sync oficial Shopee (`affiliates:sync-shopee`), Amazon tag automática e Magalu slug automático (`NEXT_PUBLIC_MAGALU_STORE_SLUG`) | `TESTADO` (aguarda links/chaves reais em `NS-005`) | `lib/affiliates/batch-workflow.ts`, `scripts/affiliates-*.ts`, `app/api/admin/providers/batch-ml/route.ts`, `data/links-afiliados.ts`, `AFFILIATE_LINK_MAP.md`, `tests/batch-affiliates.test.ts` |
 
 ---
 
@@ -47,20 +47,24 @@
 
 ## 4. Últimas Evidências de Testes e Validação
 
-### Evidências atuais — Missão Master 5.0 (`D-017`, `2026-12-25`)
+### Evidências atuais — Automação Oficial de Afiliados (`D-018`, `2026-12-25`)
 | Verificação | Comando | Resultado | Data |
 | :--- | :--- | :--- | :--- |
-| Auditoria de tokens antigos (`D-014`) | `Select-String` em `app/` e `components/` | **`LEFTOVER_COUNT: 0`** | `2026-12-25` |
 | TypeScript | `npx tsc --noEmit` | **`EXIT 0`** | `2026-12-25` |
 | ESLint | `npm run lint` | **`EXIT 0` (0 erros, 0 warnings)** | `2026-12-25` |
-| Testes automatizados (12 suítes) | `npm test` | **`51/51` pass (`0` fail)** | `2026-12-25` |
-| Build produção (`Next.js 16.5.3`) | `npm run build` | **`EXIT 0` (`82/82` páginas estáticas/SSG)** | `2026-12-25` |
-| Smoke test produção | `.agents/skills/quality-assurance/scripts/smoke-test.ps1 -Port 3015 -BrandName "Crivo Certo"` | **`FAILURES COUNT: 0` (`47×200`, `11×404`, Cron `503`)** | `2026-12-25` |
+| Testes automatizados (13 suítes) | `npm test` | **`55/55` pass (`0` fail)** | `2026-12-25` |
+| Build produção (`Next.js 16.5.3`) | `npm run build` | **`EXIT 0` (`83/83` páginas estáticas/SSG)** | `2026-12-25` |
+| Smoke test produção | `.agents/skills/quality-assurance/scripts/smoke-test.ps1 -Port 3015` | **`FAILURES COUNT: 0` (`47×200`, `11×404`, Cron `503`)** | `2026-12-25` |
 | QA visual em navegador real | `Test-Path "...DevToolsActivePort"` | **`BLOQUEADO` (`False`)** | `2026-12-25` |
 
 ---
 
 ## 5. Registro de Sessões Recentes
+
+### 2026-12-25 — Automação Oficial Multilojas de Afiliados (`D-018`)
+- **Escopo**: automatizar Amazon (`AMAZON_ASSOCIATE_TAG` + `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG` com inlining client-side e divulgação obrigatória Amazon Brasil em `/divulgacao-de-afiliados`), automatizar Magalu (`NEXT_PUBLIC_MAGALU_STORE_SLUG` ativando `magalu` em `data/lojas.ts` e `data/produtos.ts` + vitrine `magazinevoce.com.br/<slug>/busca/...` + allowlist `maga.lu`), adicionar CLI oficial Shopee GraphQL (`npm run affiliates:sync-shopee`), adicionar fluxo oficial em lote para o Link Builder do Mercado Livre (`lib/affiliates/batch-workflow.ts`, `npm run affiliates:ml-export`, `npm run affiliates:ml-import`, `POST /api/admin/providers/batch-ml` e assistente no `/admin`), atualizar `.env.example`, `.gitignore`, `ENV_SETUP_GUIDE.md`, `AFFILIATE_LINK_MAP.md`, `DECISIONS.md` (`D-018`) e `NEXT_STEPS.md`, e adicionar `tests/batch-affiliates.test.ts` (4 novos testes).
+- **Testes / evidências**: `tsc EXIT 0`, `lint EXIT 0`, `npm test 55/55 pass`, `npm run build EXIT 0 (83/83)`, `smoke-test.ps1 FAILURES COUNT: 0 (47×200, 11×404, Cron 503)` (`2026-12-25`).
+- **Pendências externas abertas**: preencher as 3 variáveis de Amazon e Magalu em `.env.local`/Vercel e importar o lote ML (`NS-005`), QA visual no navegador (`NS-003`), consulta INPI/Registro.br (`NS-007`), deploy Vercel (`NS-008`) e AdSense (`NS-009`).
 
 ### 2026-12-25 — Missão Master 5.0: Rebranding Completo e Expansão Universal (`D-017` / `NS-012`)
 - **Escopo**: substituir completamente a direção *Caderno Técnico* (`D-014`) pelo novo sistema amigável, popular, colorido e intuitivo **Crivo Certo 5.0 (`D-017`)** em 100% de `app/` e `components/`; implementar barra de busca sempre visível com autocomplete em Desktop/Tablet/Mobile; redesenhar a Home e todos os templates; expandir taxonomia para **18 departamentos** (50 grupos consolidados: 3 ativos + 15 em expansão), **20 `TipoProduto`** (6 novos blueprints não-tech: `roupa-esportiva`, `colchao`, `bicicleta`, `acessorio-pet`, `cadeirinha-bebe`, `camera-seguranca-smart`), adicionar a 7ª dimensão `intensidadeUso` para todos os 47 produtos, barra de chips ativos em `/explorar`, 2 novas páginas publicadas (`/para/top-3-essenciais-para-rotina-diaria` e `/selecoes/presentes-uteis-para-casa-e-tecnologia`), atualizar `db/schema.sql`, testes, documentação (`MARKET_UX_RESEARCH.md`, `INFORMATION_ARCHITECTURE.md`, `BRAND_IDENTITY.md`, `DESIGN_SYSTEM.md`, `PRODUCT_TAXONOMY.md`, `PRODUCT_CLASSIFICATION.md`, `PRODUCT_ATTRIBUTES.md`, `CATALOG_EXPANSION.md`, `REDESIGN_REPORT.md`, `VISUAL_QA_REPORT.md`, `PROJECT_STATE.md`, `NEXT_STEPS.md`, `DECISIONS.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`) e executar `commit` + `sync` autorizados pelo usuário.

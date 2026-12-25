@@ -8,10 +8,12 @@ import {
 const AMAZON_TAG_REGEX = /^[a-zA-Z0-9_-]{3,40}$/
 const AMAZON_ASIN_REGEX = /\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:[/?#]|$)/i
 
-function getAmazonTag(env: EnvMap = process.env): string | null {
-  const raw =
-    env.AMAZON_ASSOCIATE_TAG?.trim() ||
-    env.NEXT_PUBLIC_AMAZON_AFFILIATE_TAG?.trim()
+function getAmazonTag(env?: EnvMap): string | null {
+  const raw = env
+    ? env.AMAZON_ASSOCIATE_TAG?.trim() ||
+      env.NEXT_PUBLIC_AMAZON_AFFILIATE_TAG?.trim()
+    : process.env.AMAZON_ASSOCIATE_TAG?.trim() ||
+      process.env.NEXT_PUBLIC_AMAZON_AFFILIATE_TAG?.trim()
   if (!raw || !AMAZON_TAG_REGEX.test(raw)) return null
   return raw
 }
@@ -83,11 +85,11 @@ export const AmazonProvider: AffiliateProvider = {
     return validateHttpsAllowlist(url, loja.dominiosPermitidos, loja.nome)
   },
 
-  buildOfficialSearchUrl(termoBusca: string, env: EnvMap = process.env) {
+  buildOfficialSearchUrl(termoBusca: string, env?: EnvMap) {
     const url = new URL("https://www.amazon.com.br/s")
     url.searchParams.set("k", termoBusca.trim().slice(0, 120))
-    const tag = env.NEXT_PUBLIC_AMAZON_AFFILIATE_TAG?.trim()
-    if (tag && AMAZON_TAG_REGEX.test(tag)) {
+    const tag = getAmazonTag(env)
+    if (tag) {
       url.searchParams.set("tag", tag)
     }
     return url.toString()

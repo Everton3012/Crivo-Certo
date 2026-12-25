@@ -5,6 +5,7 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import {
   CheckCircle2,
+  Copy,
   Download,
   LogOut,
   RefreshCw,
@@ -14,6 +15,10 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { AD_SLOT_LABELS, type AdSlotKey } from "@/lib/ads/config"
+import type {
+  LotePendentesResult,
+  ResultadoRetornoLote,
+} from "@/lib/affiliates/batch-workflow"
 import type {
   AuditoriaLinksResultado,
   RegistroLinkAfiliado,
@@ -71,6 +76,7 @@ type AdminDashboardProps = {
   integrationsStatus: IntegrationStatusItem[]
   auditoriaLinks: AuditoriaLinksResultado
   registrosLinks: RegistroLinkAfiliado[]
+  mlLotePendentes: LotePendentesResult
   csvTemplate: string
   rankings: Ranking[]
   produtos: ProdutoCatalogo[]
@@ -138,6 +144,7 @@ export function AdminDashboard({
   integrationsStatus,
   auditoriaLinks,
   registrosLinks,
+  mlLotePendentes,
   csvTemplate,
   rankings,
   produtos,
@@ -174,6 +181,76 @@ export function AdminDashboard({
   // Revalidação on-demand
   const [revalidateMsg, setRevalidateMsg] = useState<string | null>(null)
   const [revalidating, setRevalidating] = useState(false)
+
+  // Conversão em lote (Mercado Livre Link Builder)
+  const [mlBlocoIdx, setMlBlocoIdx] = useState(0)
+  const [mlCopied, setMlCopied] = useState(false)
+  const [mlBatchText, setMlBatchText] = useState("")
+  const [mlBatchResult, setMlBatchResult] =
+    useState<ResultadoRetornoLote | null>(null)
+  const [mlBatchLoading, setMlBatchLoading] = useState(false)
+
+  const handleCopyMlBloco = async () => {
+    const bloco = mlLotePendentes.blocos[mlBlocoIdx]
+    if (!bloco) return
+    try {
+      await navigator.clipboard.writeText(bloco.urlsTexto)
+      setMlCopied(true)
+      window.setTimeout(() => setMlCopied(false), 2000)
+    } catch {
+      setMlCopied(false)
+    }
+  }
+
+  const handleValidateMlBatch = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const bloco = mlLotePendentes.blocos[mlBlocoIdx]
+    setMlBatchLoading(true)
+    setMlBatchResult(null)
+    try {
+      const res = await fetch("/api/admin/providers/batch-ml", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lojaId: "mercadolivre",
+          produtoIdsNaOrdem: bloco?.itens.map((i) => i.produtoId),
+          textoLinks: mlBatchText,
+        }),
+      })
+      const data = (await res.json()) as ResultadoRetornoLote & {
+        error?: string
+      }
+      if (data.error) {
+        setMlBatchResult({
+          valido: false,
+          modoDetectado: "vazio",
+          totalLidos: 0,
+          validas: 0,
+          invalidas: 1,
+          atualizacoes: [],
+          erros: [data.error],
+          snippetTs: "",
+          snippetCsv: "",
+        })
+      } else {
+        setMlBatchResult(data)
+      }
+    } catch {
+      setMlBatchResult({
+        valido: false,
+        modoDetectado: "vazio",
+        totalLidos: 0,
+        validas: 0,
+        invalidas: 1,
+        atualizacoes: [],
+        erros: ["Falha de comunicação ao validar lote do Mercado Livre."],
+        snippetTs: "",
+        snippetCsv: "",
+      })
+    } finally {
+      setMlBatchLoading(false)
+    }
+  }
 
   // Importação CSV
   const [csvText, setCsvText] = useState(csvTemplate)
@@ -726,6 +803,123 @@ export function AdminDashboard({
               </div>
             )}
           </form>
+
+          {/* Conversor Rápido em Lote — Mercado Livre Link Builder */}
+          {mlLotePendentes.totalPendentes > 0 && (
+            <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-slate-900">
+                    Conversão Rápida em Lote — Mercado Livre (
+                    {mlLotePendentes.totalPendentes} pendentes)
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-600">
+                    1) Copie as URLs de um bloco abaixo e cole no{" "}
+                    <a
+                      href="https://www.mercadolivre.com.br/afiliados"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-blue-700 underline"
+                    >
+                      Link Builder oficial do Mercado Livre
+                    </a>
+                    . 2) Cole os links curtos gerados (<code>meli.la</code> ou{" "}
+                    <code>/sec/</code>) na mesma ordem abaixo — ou use{" "}
+                    <code>npm run affiliates:ml-export</code> e{" "}
+                    <code>npm run affiliates:ml-import</code> localmente para
+                    gravar direto em <code>data/links-afiliados.ts</code>.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {mlLotePendentes.blocos.map((bloco, idx) => (
+                    <Button
+                      key={bloco.numero}
+                      type="button"
+                      size="sm"
+                      variant={mlBlocoIdx === idx ? "default" : "outline"}
+                      onClick={() => {
+                        setMlBlocoIdx(idx)
+                        setMlBatchResult(null)
+                      }}
+                    >
+                      Bloco {bloco.numero} ({bloco.inicio}–{bloco.fim})
+                    </Button>
+                  ))}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={handleCopyMlBloco}
+                  >
+                    <Copy className="size-3.5" aria-hidden="true" />
+                    {mlCopied ? "Copiado!" : "Copiar URLs do bloco"}
+                  </Button>
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <div>
+                  <div className="mb-1 text-xs font-semibold text-slate-700">
+                    URLs oficiais deste bloco (copiar → Link Builder ML)
+                  </div>
+                  <textarea
+                    readOnly
+                    rows={7}
+                    value={mlLotePendentes.blocos[mlBlocoIdx]?.urlsTexto ?? ""}
+                    className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-[11px] text-slate-700"
+                  />
+                </div>
+
+                <form onSubmit={handleValidateMlBatch}>
+                  <div className="mb-1 text-xs font-semibold text-slate-700">
+                    Cole aqui os links curtos gerados pelo ML (1 por linha)
+                  </div>
+                  <textarea
+                    rows={7}
+                    value={mlBatchText}
+                    onChange={(e) => setMlBatchText(e.target.value)}
+                    placeholder={"https://meli.la/...\nhttps://mercadolivre.com/sec/..."}
+                    className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-[11px] text-slate-900 focus:border-blue-600 focus:outline-none"
+                  />
+                  <Button
+                    type="submit"
+                    size="sm"
+                    disabled={mlBatchLoading || !mlBatchText.trim()}
+                    className="mt-2"
+                  >
+                    {mlBatchLoading
+                      ? "Validando lote..."
+                      : "Validar links e gerar código"}
+                  </Button>
+                </form>
+              </div>
+
+              {mlBatchResult && (
+                <div className="mt-4 space-y-2 rounded-xl border border-slate-200 bg-white p-4 text-xs">
+                  <div className="flex flex-wrap gap-3 font-semibold">
+                    <span>Modo: {mlBatchResult.modoDetectado}</span>
+                    <span className="text-emerald-700">
+                      Válidos: {mlBatchResult.validas}
+                    </span>
+                    <span className="text-red-700">
+                      Inválidos: {mlBatchResult.invalidas}
+                    </span>
+                  </div>
+                  {mlBatchResult.erros.map((err) => (
+                    <div key={err} className="text-red-700">
+                      • {err}
+                    </div>
+                  ))}
+                  {mlBatchResult.snippetTs && (
+                    <pre className="max-h-56 overflow-auto rounded-lg bg-slate-900 p-3 text-[11px] text-slate-100">
+                      {mlBatchResult.snippetTs}
+                    </pre>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-3">
             <select

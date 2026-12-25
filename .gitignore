@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# arquivos temporários de lote de afiliados (gerados pelos scripts locais)
+data/ml-lote-pendentes.txt
+data/ml-lote-ordem.json
+data/ml-links-gerados.txt

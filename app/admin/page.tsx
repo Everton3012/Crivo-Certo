@@ -5,6 +5,7 @@ import { AdminLoginForm } from "@/components/admin/AdminLoginForm"
 import { lojas } from "@/data/lojas"
 import { getAdSenseConfig } from "@/lib/ads/config"
 import { CSV_SAMPLE_TEMPLATE } from "@/lib/affiliates/csv-importer"
+import { gerarLotePendentesLoja } from "@/lib/affiliates/batch-workflow"
 import {
   auditarLinksAfiliados,
   listarLinksAfiliados,
@@ -89,6 +90,7 @@ export default async function AdminPage() {
         integrationsStatus={getAllIntegrationsStatus()}
         auditoriaLinks={auditarLinksAfiliados()}
         registrosLinks={listarLinksAfiliados()}
+        mlLotePendentes={gerarLotePendentesLoja("mercadolivre", 25)}
         csvTemplate={CSV_SAMPLE_TEMPLATE}
         rankings={getTodosRankings()}
         produtos={getTodosProdutos()}

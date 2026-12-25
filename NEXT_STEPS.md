@@ -16,14 +16,15 @@
   - [x] Gates verdes: `tsc EXIT 0`, `lint EXIT 0`, `npm test 51/51`, `npm run build 82/82`, `smoke-test.ps1 FAILURES COUNT: 0` (`2026-12-25`).
   - [x] Commit e sync com `origin/master` autorizados pelo usuário.
 
-### NS-005 — Cadastro de links reais de afiliados e credenciais de provedores
+### NS-005 — Ativação de credenciais reais de afiliados (Amazon/Magalu/Shopee) e lote Mercado Livre
 - **Prioridade**: P1
-- **Status**: PENDENTE DE DADOS / CREDENCIAIS (INFRAESTRUTURA E MAPA PRONTOS)
-- **Dependências**: Contas aprovadas pelo proprietário (Mercado Livre, Shopee, Amazon Associados).
-- **Arquivos relevantes**: `AFFILIATE_LINK_MAP.md`, `data/links-afiliados.ts`, `data/affiliate-links-template.csv`, `data/produtos.ts`, `ENV_SETUP_GUIDE.md`
+- **Status**: PENDENTE DE DADOS / CREDENCIAIS (AUTOMAÇÃO `D-018` PRONTA E TESTADA)
+- **Dependências**: Contas aprovadas pelo proprietário (Mercado Livre, Amazon Associados e Parceiro Magalu já aprovados; Shopee Open API após aprovação).
+- **Arquivos relevantes**: `AFFILIATE_LINK_MAP.md`, `ENV_SETUP_GUIDE.md`, `data/links-afiliados.ts`, `lib/affiliates/batch-workflow.ts`, `scripts/affiliates-*.ts`, `data/affiliate-links-template.csv`
 - **Critérios de aceitação**:
-  - [x] Mapa central (`data/links-afiliados.ts`), planilha CSV modelo (`141` linhas) e guia `AFFILIATE_LINK_MAP.md` prontos.
-  - [ ] Links reais colados em `data/links-afiliados.ts` (ou importados via CSV) com `statusLink: "afiliado_configurado"`.
+  - [x] Automação oficial pronta (`D-018`): Amazon (`AMAZON_ASSOCIATE_TAG` + `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG`), Magalu (`NEXT_PUBLIC_MAGALU_STORE_SLUG`), Shopee CLI (`npm run affiliates:sync-shopee`) e lote ML (`npm run affiliates:ml-export` / `npm run affiliates:ml-import` + `/admin`).
+  - [ ] Configurar as 3 variáveis de Amazon e Magalu em `.env.local` e na Vercel (+ Redeploy).
+  - [ ] Converter os 2 blocos do Mercado Livre no Link Builder oficial e importar via `npm run affiliates:ml-import`.
   - [ ] `auditarLinksAfiliados()` confirma cobertura atualizada e zero links inválidos.
 
 ### NS-003 — QA visual real em navegador (`320px`, `390px`, `768px`, `1023px`, `1440px`)

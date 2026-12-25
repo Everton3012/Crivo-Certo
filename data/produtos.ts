@@ -1473,20 +1473,46 @@ const produtosBase: ProdutoCatalogo[] = [
 
 export const produtos: ProdutoCatalogo[] = produtosBase.map((produto) => {
   const mapaProduto = linksAfiliados[produto.id]
-  if (!mapaProduto) return produto
+  const magaluSlugAtivo = Boolean(
+    process.env.NEXT_PUBLIC_MAGALU_STORE_SLUG?.trim()
+  )
+  const magaluUrlDireta = mapaProduto?.magalu?.trim()
+
+  const ofertasBase = produto.ofertas.map((oferta) => {
+    if (oferta.urlAfiliado) return oferta
+    const urlConfigurada = mapaProduto?.[oferta.lojaId]?.trim()
+    if (!urlConfigurada) return oferta
+
+    return {
+      ...oferta,
+      urlAfiliado: urlConfigurada,
+      statusLink: "afiliado_configurado" as const,
+    }
+  })
+
+  if (
+    (magaluSlugAtivo || magaluUrlDireta) &&
+    !ofertasBase.some((o) => o.lojaId === "magalu")
+  ) {
+    const termoRef = ofertasBase[0]?.termoBusca ?? produto.nome
+    ofertasBase.push(
+      magaluUrlDireta
+        ? {
+            lojaId: "magalu",
+            termoBusca: termoRef,
+            urlAfiliado: magaluUrlDireta,
+            statusLink: "afiliado_configurado",
+          }
+        : {
+            lojaId: "magalu",
+            termoBusca: termoRef,
+            statusLink: "busca_oficial_pendente",
+          }
+    )
+  }
 
   return {
     ...produto,
-    ofertas: produto.ofertas.map((oferta) => {
-      if (oferta.urlAfiliado) return oferta
-      const urlConfigurada = mapaProduto[oferta.lojaId]?.trim()
-      if (!urlConfigurada) return oferta
-
-      return {
-        ...oferta,
-        urlAfiliado: urlConfigurada,
-        statusLink: "afiliado_configurado" as const,
-      }
-    }),
+    ofertas: ofertasBase,
   }
 })

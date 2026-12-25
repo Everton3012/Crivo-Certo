@@ -47,7 +47,8 @@ export default function DivulgacaoAfiliadosPage() {
           Quando você clica em um link de afiliado configurado em nosso portal e
           realiza uma compra elegível na loja parceira, podemos receber uma
           pequena comissão paga pela própria plataforma —{" "}
-          <strong>sem nenhum custo adicional para você</strong>.
+          <strong>sem nenhum custo adicional para você</strong>. Como associado
+          da Amazon, eu recebo por compras qualificadas.
         </p>
 
         <h2>Identificação clara e links diretos</h2>

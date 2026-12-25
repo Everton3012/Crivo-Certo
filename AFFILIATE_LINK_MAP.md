@@ -13,48 +13,59 @@ Cada um dos **47 produtos** cadastrados possui **3 botões ativos** (`Mercado Li
 
 ---
 
-## 2. Escolha o Caminho Mais Rápido para Você
+## 2. Escolha o Caminho Mais Rápido para Cada Loja (Quase Zero Trabalho Manual)
 
-### Caminho 1 (RECOMENDADO — 1 arquivo só): Colar direto em `data/links-afiliados.ts`
+### A) Amazon Brasil — 100% Automático com 1 Variável
 
-Criamos o arquivo central **`data/links-afiliados.ts`** com todos os **47 produtos já listados por ordem de prioridade comercial**.
-
-1. Abra [`data/links-afiliados.ts`](file:///c:/repositorios/afiliado-ml/data/links-afiliados.ts).
-2. Localize o produto desejado (ex.: `"mondial-afn-40-bi"`).
-3. Cole os links reais gerados no painel de cada programa entre as aspas:
-   ```ts
-   "mondial-afn-40-bi": {
-     mercadolivre: "https://meli.la/SEU-LINK-REAL",
-     shopee: "https://s.shopee.com.br/SEU-LINK-REAL",
-     amazon: "https://amzn.to/SEU-LINK-REAL",
-   },
+1. Em `.env.local` (e na Vercel), defina:
+   ```env
+   AMAZON_ASSOCIATE_TAG=seutag-20
+   NEXT_PUBLIC_AMAZON_AFFILIATE_TAG=seutag-20
    ```
-4. **Você não precisa preencher todos de uma vez.** Campos deixados como `""` continuam usando busca oficial normalmente.
-5. Rode `npm test` para validar automaticamente HTTPS, formato de URL e se cada link pertence ao domínio oficial da loja certa.
-6. Faça commit no Git e publique/redeploy na Vercel.
+2. **Pronto!** Todos os **47 botões da Amazon** no site inteiro passam a enviar `?tag=seutag-20` automaticamente, sem precisar colar 47 links manualmente.
+
+### B) Magazine Luiza (Parceiro Magalu / Magazine Você) — 100% Automático com 1 Variável
+
+1. Crie sua loja gratuita em `https://www.parceiromagalu.com.br` (ela ganha um endereço como `magazinevoce.com.br/magazinecrivo`).
+2. Em `.env.local` (e na Vercel), defina o nome/slug da sua loja:
+   ```env
+   NEXT_PUBLIC_MAGALU_STORE_SLUG=magazinecrivo
+   ```
+3. **Pronto!** O botão **"Ver no Magalu"** é ativado automaticamente nos **47 produtos**, levando direto para a busca dentro da **sua** vitrine (`magazinevoce.com.br/<sualoja>/busca/...`).
+
+### C) Shopee Brasil — 100% Automático via API Oficial (`npm run affiliates:sync-shopee`)
+
+1. No painel de Afiliados da Shopee (`https://affiliate.shopee.com.br`), obtenha `SHOPEE_APP_ID` e `SHOPEE_APP_SECRET` e coloque em `.env.local`.
+2. Rode localmente:
+   ```powershell
+   npm run affiliates:sync-shopee -- --dry-run   # pré-visualiza sem alterar arquivos
+   npm run affiliates:sync-shopee                # grava os 47 links curtos oficiais em data/links-afiliados.ts
+   ```
+
+### D) Mercado Livre — Fluxo Rápido em Lote (3 minutos para todos os 47 produtos!)
+
+Como o Mercado Livre não oferece API pública oficial de afiliados, criamos dois comandos automáticos (e também um assistente em `/admin` → **Gerenciador de Links**):
+
+1. Exporte os blocos prontos de URLs pendentes:
+   ```powershell
+   npm run affiliates:ml-export
+   ```
+   Isso gera `data/ml-lote-pendentes.txt` dividido em **2 blocos** (25 + 22 URLs).
+2. Abra o **Link Builder oficial** (`https://www.mercadolivre.com.br/afiliados`), selecione sua etiqueta (ex.: `crivo-certo`), cole as URLs do Bloco 1 e depois do Bloco 2.
+3. Salve os links curtos gerados (`meli.la/...` ou `mercadolivre.com/sec/...`), um por linha na mesma ordem, em `data/ml-links-gerados.txt`.
+4. Rode o importador automático:
+   ```powershell
+   npm run affiliates:ml-import
+   ```
+   O script valida todos os domínios na allowlist oficial e grava automaticamente os 47 links em [`data/links-afiliados.ts`](file:///c:/repositorios/afiliado-ml/data/links-afiliados.ts)!
 
 ---
 
-### Caminho 2 (Em lote por planilha): `data/affiliate-links-template.csv` + `/admin`
+### Alternativa Manual / Planilha (para ajustes pontuais)
 
-Se preferir preencher em **Excel / Google Sheets / LibreOffice**:
+Você também pode editar diretamente [`data/links-afiliados.ts`](file:///c:/repositorios/afiliado-ml/data/links-afiliados.ts) ou usar [`data/affiliate-links-template.csv`](file:///c:/repositorios/afiliado-ml/data/affiliate-links-template.csv) em `/admin` → **Importação CSV**.
 
-1. Abra [`data/affiliate-links-template.csv`](file:///c:/repositorios/afiliado-ml/data/affiliate-links-template.csv) (já contém as **141 linhas** com `produtoId;lojaId;urlAfiliado;termoBusca;...`).
-2. Preencha a coluna **`urlAfiliado`** nas linhas que quiser ativar.
-3. No painel `/admin` → aba **Importação CSV**, cole ou carregue o arquivo para validar todas as URLs, detectar duplicatas e gerar o JSON auditado.
-4. Transfira os links validados para `data/links-afiliados.ts` (ou diretamente em `data/produtos.ts`) e valide com `npm test`.
-
----
-
-### Caminho 3 (Aceleradores via `.env.local` e Vercel — Semiautomático)
-
-| Programa | O que configurar em `.env.local` / Vercel | O que automatiza de imediato |
-| :--- | :--- | :--- |
-| **Amazon Brasil** | `AMAZON_ASSOCIATE_TAG=suatag-20`<br>`NEXT_PUBLIC_AMAZON_AFFILIATE_TAG=suatag-20` | **Ativa imediatamente `?tag=suatag-20` até nos links de busca oficial da Amazon**, além de liberar a geração por ASIN em `/admin` → **Gerenciador de Links**. |
-| **Shopee Brasil** | `SHOPEE_APP_ID=...`<br>`SHOPEE_APP_SECRET=...` | Quando aprovado na **Open API** da Shopee Afiliados, libera busca de ofertas (`productOfferV2`) e geração automática de shortlinks (`generateShortLink`) em `/admin`. |
-| **Mercado Livre** | *(Sem API pública de afiliados)* | Converta links manualmente no portal oficial `mercadolivre.com.br/afiliados` (gera `meli.la` ou `/sec/`) e cole em `data/links-afiliados.ts`. |
-
-> **Regra de ouro**: **nunca** coloque links individuais de produtos no `.env.local` e **nunca** coloque `NEXT_PUBLIC_` em senhas/chaves secretas (`SHOPEE_APP_SECRET`, `ADMIN_PASSWORD`, etc.).
+> **Regra de ouro**: **nunca** coloque links individuais de produtos no `.env.local`, **nunca** use `NEXT_PUBLIC_` em senhas/chaves secretas (`SHOPEE_APP_SECRET`, `ADMIN_PASSWORD`, etc.) e cadastre o domínio do seu site em **Canais de Divulgação** no Mercado Livre.
 
 ---
 
@@ -67,7 +78,7 @@ O validador `validarUrlLoja()` só aceita `https://` sem credenciais embutidas e
 | **`mercadolivre`** | `https://www.mercadolivre.com.br/afiliados` | `mercadolivre.com.br`, `www.mercadolivre.com.br`, `lista.mercadolivre.com.br`, `produto.mercadolivre.com.br`, `mercadolivre.com`, `meli.la` |
 | **`shopee`** | `https://affiliate.shopee.com.br` | `shopee.com.br`, `www.shopee.com.br`, `shope.ee`, `s.shopee.com.br` |
 | **`amazon`** | `https://associados.amazon.com.br` (SiteStripe) | `amazon.com.br`, `www.amazon.com.br`, `amzn.to` |
-| **`magalu`** *(stand-by)* | `https://www.parceiromagalu.com.br` | `magazineluiza.com.br`, `www.magazineluiza.com.br`, `magazinevoce.com.br`, `www.magazinevoce.com.br` *(para ativar, mude `ativo: true` em `data/lojas.ts`)* |
+| **`magalu`** *(automático com `NEXT_PUBLIC_MAGALU_STORE_SLUG`)* | `https://www.parceiromagalu.com.br` | `magazineluiza.com.br`, `www.magazineluiza.com.br`, `magazinevoce.com.br`, `www.magazinevoce.com.br`, `maga.lu` |
 
 ---
 

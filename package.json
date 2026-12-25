@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import ./tests/register-alias.mjs --test tests/*.test.ts"
+    "test": "node --import ./tests/register-alias.mjs --test tests/*.test.ts",
+    "affiliates:ml-export": "node --import ./tests/register-alias.mjs scripts/affiliates-ml-export.ts",
+    "affiliates:ml-import": "node --import ./tests/register-alias.mjs scripts/affiliates-ml-import.ts",
+    "affiliates:sync-shopee": "node --import ./tests/register-alias.mjs scripts/affiliates-sync-shopee.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

@@ -60,8 +60,9 @@ export const lojas: Loja[] = [
       "www.magazineluiza.com.br",
       "magazinevoce.com.br",
       "www.magazinevoce.com.br",
+      "maga.lu",
     ],
-    ativo: false,
+    ativo: Boolean(process.env.NEXT_PUBLIC_MAGALU_STORE_SLUG?.trim()),
     corBadge: "bg-sky-50 text-sky-900 border-sky-200",
     corBotao:
       "bg-white text-[#1F2937] border-slate-300 hover:border-[#2563EB] hover:bg-sky-50/70 hover:text-[#1D4ED8]",

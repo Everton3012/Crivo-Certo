@@ -22,10 +22,11 @@
 | `SHOPEE_APP_ID` | **Privada (Servidor)** | Para API Shopee | Painel Shopee Afiliados Brasil → seção **Open API** (requer aprovação). |
 | `SHOPEE_APP_SECRET` | **Privada (Servidor)** | Para API Shopee | Chave secreta usada na assinatura SHA-256 da Shopee Affiliate Open API. |
 | `AMAZON_ASSOCIATE_TAG` | Privada (Servidor) | Para links Amazon | Sua tag no Associados Amazon Brasil (`associados.amazon.com.br`, ex.: `suatag-20`). |
-| `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG` | Pública | Opcional | Se preenchida, inclui `?tag=` nos botões de busca oficial da Amazon. |
+| `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG` | Pública | **Recomendada (Amazon)** | Sua tag pública do Associados (ex.: `suatag-20`); injeta `&tag=` automaticamente em **todos** os botões "Ver na Amazon" (inclusive em páginas client-side como `/explorar`). |
 | `AMAZON_ACCESS_KEY` | **Privada (Servidor)** | Futuro (Creators API) | Associates Central → Creators API (exige 10 vendas qualificadas em 30 dias). |
 | `AMAZON_SECRET_KEY` | **Privada (Servidor)** | Futuro (Creators API) | Associates Central → Creators API. |
-| `MAGALU_PARTNER_ID` | Privada (Servidor) | Opcional | Identificação Parceiro Magalu (loja em stand-by). |
+| `NEXT_PUBLIC_MAGALU_STORE_SLUG` | Pública | **Recomendada (Magalu)** | Apenas o nome/slug final da sua vitrine no Parceiro Magalu (`magazinevoce.com.br/<sualoja>/`, ex.: `magazinecrivo`). Ao preencher, ativa o botão **"Ver no Magalu"** em todos os 47 produtos automaticamente. |
+| `MAGALU_PARTNER_ID` | Privada (Servidor) | Opcional | Identificação alternativa Parceiro Magalu somente servidor (prefira `NEXT_PUBLIC_MAGALU_STORE_SLUG`). |
 | `NEXT_PUBLIC_ADSENSE_ENABLED` | Pública | Manter `false` até aprovação | Só altere para `true` após aprovação oficial do Google AdSense. |
 | `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` | Pública | Pós-cadastro AdSense | Formato `ca-pub-XXXXXXXXXXXXXXXX` (16 dígitos). Atualiza `/ads.txt`. |
 | `NEXT_PUBLIC_ADSENSE_DEV_PREVIEW` | Pública | Somente dev local | `true` exibe wireframes de slots em dev; ignorado em produção. |
@@ -82,5 +83,6 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 1. **Mercado Livre**: converta o produto em `https://www.mercadolivre.com.br/afiliados` → copie o link oficial (`meli.la` ou `/sec/`).
 2. **Shopee**: gere no painel Shopee Afiliados ou automaticamente via `ShopeeProvider` quando `SHOPEE_APP_ID` / `SHOPEE_APP_SECRET` estiverem ativos.
-3. **Amazon**: gere no SiteStripe (`amzn.to`) ou aplique `AMAZON_ASSOCIATE_TAG` na aba **Gerenciador de Links**.
-4. **Validação em lote**: use `/admin` → **Importação CSV** para validar todas as URLs, detectar duplicatas e gerar o JSON pronto para atualizar `data/produtos.ts` via Git.
+3. **Amazon**: configure `AMAZON_ASSOCIATE_TAG` e `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG` para automatizar os 47 produtos na hora; se quiser link direto para um ASIN específico, gere no SiteStripe (`amzn.to`) ou na aba **Gerenciador de Links**.
+4. **Magazine Luiza (Parceiro Magalu)**: configure `NEXT_PUBLIC_MAGALU_STORE_SLUG` com o slug da sua vitrine Magazine Você — todos os 47 produtos recebem o botão **"Ver no Magalu"** automaticamente.
+5. **Validação em lote**: use `/admin` → **Importação CSV** para validar todas as URLs, detectar duplicatas e gerar o JSON pronto para atualizar `data/produtos.ts` via Git.
