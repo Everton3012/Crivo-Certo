@@ -18,6 +18,7 @@ import { ProductRankingCard } from "@/components/rankings/ProductRankingCard"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { FaqAccordion } from "@/components/seo/FaqAccordion"
 import { JsonLd } from "@/components/seo/JsonLd"
+import { getLoja } from "@/data/lojas"
 import { resolverLinkOferta } from "@/lib/affiliates"
 import {
   getCategoriaBySlug,
@@ -185,7 +186,7 @@ export default async function RankingPage({
           <ol className="space-y-3">
             {itens.map((entry) => {
               const ofertasAtivas = entry.produto.ofertas.filter(
-                (o) => o.statusLink !== "inativo"
+                (o) => getLoja(o.lojaId).ativo && o.statusLink !== "inativo"
               )
               const linkPrincipal = ofertasAtivas[0]
                 ? resolverLinkOferta(ofertasAtivas[0], entry.produto)
@@ -278,7 +279,7 @@ export default async function RankingPage({
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {top3.map((entry) => {
               const ofertasAtivas = entry.produto.ofertas.filter(
-                (o) => o.statusLink !== "inativo"
+                (o) => getLoja(o.lojaId).ativo && o.statusLink !== "inativo"
               )
               const linksDestaque = ofertasAtivas
                 .slice(0, 2)

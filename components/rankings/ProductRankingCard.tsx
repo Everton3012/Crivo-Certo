@@ -7,6 +7,7 @@ import {
 } from "lucide-react"
 import { AffiliateButton } from "@/components/affiliates/AffiliateButton"
 import { ProductVisual } from "@/components/products/ProductVisual"
+import { getLoja } from "@/data/lojas"
 import { resolverLinkOferta } from "@/lib/affiliates"
 import type { ProdutoCatalogo } from "@/lib/validators/catalogo"
 
@@ -48,7 +49,7 @@ export function ProductRankingCard({
   variant = "detailed",
 }: ProductRankingCardProps) {
   const linksResolvidos = produto.ofertas
-    .filter((o) => o.statusLink !== "inativo")
+    .filter((o) => getLoja(o.lojaId).ativo && o.statusLink !== "inativo")
     .map((o) => resolverLinkOferta(o, produto))
 
   const isTopPick = posicao === 1

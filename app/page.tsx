@@ -198,7 +198,7 @@ export default function HomePage() {
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
               Rankings claros, comparações lado a lado e filtros inteligentes
               para ajudar você a escolher bem e conferir o melhor preço no
-              Mercado Livre, Shopee, Amazon e Magalu.
+              Mercado Livre, Amazon e Magalu.
             </p>
 
             {/* Barra de busca grande */}
@@ -770,7 +770,7 @@ export default function HomePage() {
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                 Como preços mudam toda hora, levamos você direto para conferir o
-                valor atualizado no Mercado Livre, Shopee, Amazon e Magalu.
+                valor atualizado no Mercado Livre, Amazon e Magalu.
               </p>
             </div>
 

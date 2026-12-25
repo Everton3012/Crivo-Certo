@@ -1,6 +1,6 @@
 import { categorias } from "@/data/categorias"
 import { classificacoesProdutos } from "@/data/classificacao-produtos"
-import { lojas } from "@/data/lojas"
+import { getLoja, lojas } from "@/data/lojas"
 import { produtos } from "@/data/produtos"
 import {
   departamentos,
@@ -361,7 +361,10 @@ function aplicaFiltroBase(
       filtro.loja &&
       ignorarCampo !== "loja" &&
       !produto.ofertas.some(
-        (o) => o.lojaId === filtro.loja && o.statusLink !== "inativo"
+        (o) =>
+          o.lojaId === filtro.loja &&
+          o.statusLink !== "inativo" &&
+          getLoja(o.lojaId).ativo
       )
     ) {
       return false

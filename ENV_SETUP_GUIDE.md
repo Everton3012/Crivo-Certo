@@ -18,6 +18,7 @@
 | `MERCADOLIVRE_CLIENT_ID` | **Privada (Servidor)** | Opcional | Mercado Livre Developers (`developers.mercadolivre.com.br`) — API comercial. |
 | `MERCADOLIVRE_CLIENT_SECRET` | **Privada (Servidor)** | Opcional | Mercado Livre Developers — API comercial. |
 | `MERCADOLIVRE_ACCESS_TOKEN` | **Privada (Servidor)** | Opcional | Token OAuth para busca comercial opcional em `/api/produtos/buscar?live=1`. *Não gera links de afiliado.* |
+| `NEXT_PUBLIC_SHOPEE_ENABLED` | Pública | Manter `false` até aprovação | `false` oculta o botão **"Ver na Shopee"** em todo o site; mude para `true` após aprovação na Shopee Afiliados. |
 | `SHOPEE_AFFILIATE_ID` | Privada (Servidor) | Opcional | Identificação interna da conta Shopee Afiliados. |
 | `SHOPEE_APP_ID` | **Privada (Servidor)** | Para API Shopee | Painel Shopee Afiliados Brasil → seção **Open API** (requer aprovação). |
 | `SHOPEE_APP_SECRET` | **Privada (Servidor)** | Para API Shopee | Chave secreta usada na assinatura SHA-256 da Shopee Affiliate Open API. |

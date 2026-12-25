@@ -36,7 +36,7 @@
 
 | Área | Status | Detalhe |
 | :--- | :--- | :--- |
-| Links reais de afiliados (`data/links-afiliados.ts`) | `EM ANDAMENTO (ML 46/47)` | **Mercado Livre**: `46/47` (`98%`) com `https://meli.la/...` oficiais ativos (apenas `motorola-moto-g54-5g` em busca oficial por ausência de anúncio novo elegível no ML). **Amazon** (`crivocerto06-20`) e **Magalu** (`magazinecrivocerto`): 100% automáticos via `.env.local`/Vercel. **Shopee**: aguarda credenciais Open API (`NS-005`). |
+| Links reais de afiliados (`data/links-afiliados.ts`) | `EM ANDAMENTO (ML 46/47)` | **Mercado Livre**: `46/47` (`98%`) com `https://meli.la/...` oficiais ativos (apenas `motorola-moto-g54-5g` em busca oficial por ausência de anúncio novo elegível no ML). **Amazon** (`crivocerto06-20`) e **Magalu** (`magazinecrivocerto`): 100% automáticos via `.env.local`/Vercel. **Shopee**: oculta em stand-by (`ativo: false` até `NEXT_PUBLIC_SHOPEE_ENABLED=true`) aguardando aprovação (`NS-005`). |
 | Shopee Affiliate Open API / Amazon Creators API | `PENDENTE DE CREDENCIAIS` | Adaptadores prontos em `lib/affiliates/providers/`; aguardam credenciais reais |
 | Google AdSense (8 slots + `/ads.txt`) | `PENDENTE DE APROVAÇÃO` | Travado em produção sem `NEXT_PUBLIC_ADSENSE_ENABLED=true` e IDs reais (`ca-pub-*` + slots) |
 | QA visual em navegador real (`NS-003`) | `BLOQUEADO` | `DevToolsActivePort` ausente (`False`); validar visualmente em `npm run dev` ou Preview Deploy |

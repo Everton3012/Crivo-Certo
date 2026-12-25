@@ -12,6 +12,7 @@ import {
   getMagaluStoreSlug,
   MagaluProvider,
 } from "../lib/affiliates/providers/magalu"
+import { getLoja } from "../data/lojas"
 import { produtos } from "../data/produtos"
 
 test("MagaluProvider gera busca e links oficiais na vitrine Magazine Você quando slug está configurada", async () => {
@@ -145,4 +146,10 @@ test("aplicarAtualizacoesNoArquivoLinks atualiza data/links-afiliados.ts sem que
     )
   )
   assert.ok(conteudo.includes('"mondial-afn-50-bi": {'))
+})
+
+test("Shopee permanece inativa por padrão até aprovação (NEXT_PUBLIC_SHOPEE_ENABLED=true)", () => {
+  assert.equal(getLoja("mercadolivre").ativo, true)
+  assert.equal(getLoja("amazon").ativo, true)
+  assert.equal(getLoja("shopee").ativo, false)
 })

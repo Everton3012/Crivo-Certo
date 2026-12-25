@@ -168,9 +168,10 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col gap-3 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-3xl leading-relaxed">
             © {anoAtual} {SITE_NAME}. Não vendemos produtos diretamente. Links
-            para lojas parceiras (Mercado Livre, Shopee, Amazon e Magalu) podem
-            gerar comissão de afiliado sem custo extra para você. Preços e
-            estoque são definidos exclusivamente por cada loja.
+            para lojas parceiras (Mercado Livre, Amazon, Magalu e outros
+            parceiros autorizados) podem gerar comissão de afiliado sem custo
+            extra para você. Preços e estoque são definidos exclusivamente por
+            cada loja.
           </p>
           <CookiePreferencesButton
             className="h-auto p-0 text-xs font-semibold text-[#FACC15] hover:text-yellow-200"

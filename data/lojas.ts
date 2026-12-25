@@ -32,7 +32,8 @@ export const lojas: Loja[] = [
       "shope.ee",
       "s.shopee.com.br",
     ],
-    ativo: true,
+    ativo:
+      process.env.NEXT_PUBLIC_SHOPEE_ENABLED?.trim().toLowerCase() === "true",
     corBadge: "bg-orange-50 text-orange-900 border-orange-200",
     corBotao:
       "bg-white text-[#1F2937] border-slate-300 hover:border-[#F97360] hover:bg-orange-50/70 hover:text-[#C2410C]",

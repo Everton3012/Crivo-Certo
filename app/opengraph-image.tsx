@@ -100,7 +100,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.4,
             }}
           >
-            Rankings claros, comparativos objetivos e guias práticos com links para Mercado Livre, Shopee e Amazon.
+            Rankings claros, comparativos objetivos e guias práticos com links para Mercado Livre, Amazon e Magalu.
           </div>
         </div>
 
@@ -118,8 +118,8 @@ export default function OpenGraphImage() {
           <span>Fichas oficiais · Sem preços inventados · Sem complicação</span>
           <div style={{ display: "flex", gap: "12px" }}>
             <span style={{ color: BRAND_COLORS.blue, fontWeight: 700 }}>Mercado Livre</span>
-            <span style={{ color: BRAND_COLORS.coralDark, fontWeight: 700 }}>Shopee</span>
             <span style={{ color: BRAND_COLORS.greenDark, fontWeight: 700 }}>Amazon</span>
+            <span style={{ color: BRAND_COLORS.blueDark, fontWeight: 700 }}>Magalu</span>
           </div>
         </div>
       </div>
