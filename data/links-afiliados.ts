@@ -287,4 +287,275 @@ export const linksAfiliados: MapaLinksAfiliados = {
     shopee: "",
     amazon: "",
   },
+
+  // ==========================================================================
+  // EXPANSÃO UNIVERSAL — 15 DEPARTAMENTOS ADICIONAIS (47 modelos reais)
+  // Nota: Amazon (tag automática) e Magalu (vitrine automática) já funcionam
+  // em todos os modelos abaixo; preencha `mercadolivre` com meli.la ou /sec/.
+  // ==========================================================================
+
+  // MÓVEIS E COLCHÕES
+  "emma-original-colchao": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "ortobom-physical-spring": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "castor-silver-star-d33": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // CASA INTELIGENTE E SEGURANÇA
+  "intelbras-im3-c": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "tp-link-tapo-c200": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "intelbras-im5-sc": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // ESCRITÓRIO E ERGONOMIA
+  "elements-astra-pro": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "flexform-uni-pro": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "dt3-moira": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // BELEZA E CUIDADOS PESSOAIS
+  "taiff-style-2000w": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "philips-essential-care-bhc010": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "gama-iq-perfetto": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // SAÚDE E BEM-ESTAR
+  "omron-hem-7122": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "g-tech-bsp11": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "omron-ne-c801": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // MODA ESPORTIVA E FUNCIONAL
+  "insider-tech-t-shirt": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "track-field-thermodry": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "nike-dri-fit-legend": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // ESPORTE, CORRIDA E BICICLETAS
+  "olympikus-corre-3": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "asics-gel-nimbus-26": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "olympikus-corre-grafeno-2": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "caloi-vulcan-aro-29": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "oggi-hacker-hds-29": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // AUTOMOTIVO E MOTOS
+  "xiaomi-portable-electric-air-compressor-2": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "intelbras-dc-3102": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "vonixx-v-floc-1-5l": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // FERRAMENTAS E CONSTRUÇÃO
+  "bosch-gsr-120-li": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "wap-bpfi-12k4": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "dewalt-dcd7781-20v": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // PETS
+  "furacao-pet-bebedouro-fonte": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "chalesco-comedouro-duplo-inox": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "furacao-pet-caixa-transporte-n3": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // BEBÊS E INFANTIL
+  "burigotto-matrix-evolution-k": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "cosco-unique-2-isofix": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "maxi-cosi-spinel-360": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // VIAGEM E MALAS
+  "sestini-360-ultra-light-p": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "samsonite-fiero-2-bordo": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "swiss-move-bordo-abs-p": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // HOBBIES, MÚSICA E CRIATIVIDADE
+  "wacom-one-ctl472": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "fifine-ampligame-a8": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "yamaha-c40m-violao": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // ALIMENTOS, CAFÉ E SUSTENTÁVEIS
+  "stanley-quencher-1-18l": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "orfeu-classico-graos-1kg": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "termolar-garrafa-magic-pump-1l": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+
+  // PROFISSIONAL, COMÉRCIO E PRESENTES
+  "kindle-11-geracao-16gb": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "brother-dcp-l2540dw": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
+  "elgin-i9-impressora-termica": {
+    mercadolivre: "",
+    shopee: "",
+    amazon: "",
+  },
 }

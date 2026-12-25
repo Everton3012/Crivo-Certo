@@ -14,7 +14,7 @@ import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Categorias de Produtos",
-  description: `Navegue pelas categorias ativas do ${SITE_NAME}: Casa e Cozinha, Celulares, Informática, Tecnologia e Áudio, Eletrodomésticos e Periféricos Gamer.`,
+  description: `Navegue pelas 23 categorias ativas do ${SITE_NAME}: Tecnologia, Casa e Cozinha, Móveis, Escritório, Beleza, Saúde, Esporte, Ferramentas, Automotivo, Pets, Bebês, Viagem e mais.`,
   alternates: { canonical: "/categorias" },
 }
 

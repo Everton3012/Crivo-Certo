@@ -85,7 +85,7 @@ test("buscarNoPortal encontra conteúdos dos novos formatos editoriais", () => {
   )
 })
 
-test("data/links-afiliados.ts cobre todos os 47 produtos do catálogo", () => {
+test("data/links-afiliados.ts cobre todos os produtos do catálogo", () => {
   for (const prod of produtos) {
     assert.ok(
       Object.prototype.hasOwnProperty.call(linksAfiliados, prod.id),
@@ -94,7 +94,7 @@ test("data/links-afiliados.ts cobre todos os 47 produtos do catálogo", () => {
   }
 })
 
-test("data/affiliate-links-template.csv é válido no importador oficial com 141 linhas", () => {
+test("data/affiliate-links-template.csv é válido no importador oficial para todas as lojas base", () => {
   const csvPath = resolve(process.cwd(), "data/affiliate-links-template.csv")
   const csvContent = readFileSync(csvPath, "utf8")
   const result = importarCsvAfiliados(csvContent)

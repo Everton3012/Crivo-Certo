@@ -35,6 +35,36 @@ function getPreClickChecklist(categoriaSlug: string): string {
     case "mouses":
     case "headsets":
       return "Confira padrão do layout (ABNT2/ANSI), tipo de conexão e compatibilidade com PC ou console."
+    case "moveis-e-colchoes":
+      return "Confirme o tamanho exato (Solteiro, Casal, Queen ou King), limite de peso por lado e selo Inmetro."
+    case "casa-inteligente":
+      return "Verifique se o local exige vedação externa (IP67), sinal Wi-Fi 2,4 GHz e se o microSD é vendido à parte."
+    case "escritorio":
+      return "Confira medidas do assento em relação à sua altura/mesa, limite de carga e laudo NR-17."
+    case "beleza":
+      return "Confirme atentamente a voltagem (127V, 220V ou bivolt) e a compatibilidade com sua tomada."
+    case "saude-e-bem-estar":
+      return "Verifique registro Anvisa/Inmetro, circunferência da braçadeira (ou máscaras) e tipo de alimentação."
+    case "moda-esportiva":
+      return "Consulte a tabela oficial de medidas em centímetros, composição do tecido e instruções de lavagem."
+    case "esporte-e-corrida":
+      return "Confira a tabela em cm para tênis (meia folga na ponta) ou o tamanho de quadro indicado para sua altura na bike."
+    case "automotivo-e-motos":
+      return "Valide compatibilidade com tomada 12V/bicos do veículo e prefira vendedores oficiais."
+    case "ferramentas":
+      return "Confirme se o kit inclui bateria(s) e carregador bivolt, além da função impacto se for furar alvenaria."
+    case "pets-e-cuidados":
+      return "Compare medidas internas/capacidade com o porte do seu pet e cheque disponibilidade de filtros refil."
+    case "bebes-e-infantil":
+      return "Confirme selo Inmetro, grupos de peso atendidos e se seu carro possui ancoragem ISOFIX + Top Tether."
+    case "viagem-e-malas":
+      return "Verifique medidas externas totais com rodinhas (padrão ANAC 55×35×25 cm) e tipo de cadeado."
+    case "hobbies-e-criatividade":
+      return "Confirme compatibilidade com seu sistema (Windows/macOS), cabos inclusos e acessórios iniciais."
+    case "alimentos-e-sustentaveis":
+      return "Prefira lojas oficiais (especialmente em térmicos) e verifique data de validade/torra nos alimentos."
+    case "profissional-e-presentes":
+      return "Atenção à voltagem (impressoras laser costumam ser 127V) e às conexões (USB, Wi-Fi ou Ethernet)."
     default:
       return "Confirme o código exato do modelo (SKU), garantia oficial e política de devolução da loja."
   }

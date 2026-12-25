@@ -44,9 +44,9 @@ motorola-moto-g54-5g;amazon;;Motorola Moto G54 5G;Motorola Moto G54 5G;Motorola;
 xiaomi-redmi-note-13-5g;mercadolivre;;Xiaomi Redmi Note 13 5G;Xiaomi Redmi Note 13 5G;Xiaomi;Redmi Note 13 5G;celulares;Especificações oficiais Xiaomi
 xiaomi-redmi-note-13-5g;shopee;;Xiaomi Redmi Note 13 5G;Xiaomi Redmi Note 13 5G;Xiaomi;Redmi Note 13 5G;celulares;Especificações oficiais Xiaomi
 xiaomi-redmi-note-13-5g;amazon;;Xiaomi Redmi Note 13 5G;Xiaomi Redmi Note 13 5G;Xiaomi;Redmi Note 13 5G;celulares;Especificações oficiais Xiaomi
-acer-aspire-5;mercadolivre;;Notebook Acer Aspire 5 15.6 Full HD SSD;"Acer Aspire 5 (15,6"" Full HD)";Acer;Aspire 5;informatica;Catálogo oficial Acer Brasil
-acer-aspire-5;shopee;;Notebook Acer Aspire 5 15.6 Full HD SSD;"Acer Aspire 5 (15,6"" Full HD)";Acer;Aspire 5;informatica;Catálogo oficial Acer Brasil
-acer-aspire-5;amazon;;Notebook Acer Aspire 5 15.6 Full HD SSD;"Acer Aspire 5 (15,6"" Full HD)";Acer;Aspire 5;informatica;Catálogo oficial Acer Brasil
+acer-aspire-5;mercadolivre;;Notebook Acer Aspire 5 15.6 Full HD SSD;Acer Aspire 5 (15,6" Full HD);Acer;Aspire 5;informatica;Catálogo oficial Acer Brasil
+acer-aspire-5;shopee;;Notebook Acer Aspire 5 15.6 Full HD SSD;Acer Aspire 5 (15,6" Full HD);Acer;Aspire 5;informatica;Catálogo oficial Acer Brasil
+acer-aspire-5;amazon;;Notebook Acer Aspire 5 15.6 Full HD SSD;Acer Aspire 5 (15,6" Full HD);Acer;Aspire 5;informatica;Catálogo oficial Acer Brasil
 lenovo-ideapad-slim-3;mercadolivre;;Notebook Lenovo IdeaPad Slim 3 8GB SSD;Lenovo IdeaPad 1 / Slim 3;Lenovo;IdeaPad 1 / Slim 3;informatica;Catálogo oficial Lenovo Brasil
 lenovo-ideapad-slim-3;shopee;;Notebook Lenovo IdeaPad Slim 3 8GB SSD;Lenovo IdeaPad 1 / Slim 3;Lenovo;IdeaPad 1 / Slim 3;informatica;Catálogo oficial Lenovo Brasil
 lenovo-ideapad-slim-3;amazon;;Notebook Lenovo IdeaPad Slim 3 8GB SSD;Lenovo IdeaPad 1 / Slim 3;Lenovo;IdeaPad 1 / Slim 3;informatica;Catálogo oficial Lenovo Brasil
@@ -140,3 +140,144 @@ redragon-zeus-h510;amazon;;Headset Gamer Redragon Zeus H510;Redragon Zeus X / H5
 jbl-quantum-100;mercadolivre;;Headset Gamer JBL Quantum 100;JBL Quantum 100;JBL;Quantum 100;headsets;Ficha técnica oficial JBL Brasil
 jbl-quantum-100;shopee;;Headset Gamer JBL Quantum 100;JBL Quantum 100;JBL;Quantum 100;headsets;Ficha técnica oficial JBL Brasil
 jbl-quantum-100;amazon;;Headset Gamer JBL Quantum 100;JBL Quantum 100;JBL;Quantum 100;headsets;Ficha técnica oficial JBL Brasil
+emma-original-colchao;mercadolivre;;Colchao Emma Original;Colchão Emma Original;Emma;Emma Original;moveis-e-colchoes;Ficha técnica oficial Emma Colchões Brasil
+emma-original-colchao;shopee;;Colchao Emma Original;Colchão Emma Original;Emma;Emma Original;moveis-e-colchoes;Ficha técnica oficial Emma Colchões Brasil
+emma-original-colchao;amazon;;Colchao Emma Original;Colchão Emma Original;Emma;Emma Original;moveis-e-colchoes;Ficha técnica oficial Emma Colchões Brasil
+ortobom-physical-spring;mercadolivre;;Colchao Ortobom Physical Spring Molas Ensacadas;Colchão Ortobom Physical Spring Molas Ensacadas;Ortobom;Physical Spring;moveis-e-colchoes;Ficha técnica oficial Ortobom Brasil
+ortobom-physical-spring;shopee;;Colchao Ortobom Physical Spring Molas Ensacadas;Colchão Ortobom Physical Spring Molas Ensacadas;Ortobom;Physical Spring;moveis-e-colchoes;Ficha técnica oficial Ortobom Brasil
+ortobom-physical-spring;amazon;;Colchao Ortobom Physical Spring Molas Ensacadas;Colchão Ortobom Physical Spring Molas Ensacadas;Ortobom;Physical Spring;moveis-e-colchoes;Ficha técnica oficial Ortobom Brasil
+castor-silver-star-d33;mercadolivre;;Colchao Castor Silver Star Espuma D33;Colchão Castor Silver Star Espuma D33;Castor;Silver Star D33;moveis-e-colchoes;Ficha técnica oficial Colchões Castor
+castor-silver-star-d33;shopee;;Colchao Castor Silver Star Espuma D33;Colchão Castor Silver Star Espuma D33;Castor;Silver Star D33;moveis-e-colchoes;Ficha técnica oficial Colchões Castor
+castor-silver-star-d33;amazon;;Colchao Castor Silver Star Espuma D33;Colchão Castor Silver Star Espuma D33;Castor;Silver Star D33;moveis-e-colchoes;Ficha técnica oficial Colchões Castor
+intelbras-im3-c;mercadolivre;;Camera Wi-Fi Intelbras iM3 C Full HD;Câmera Wi-Fi Interna Intelbras iM3 C Full HD;Intelbras;iM3 C;casa-inteligente;Ficha técnica oficial Intelbras Brasil
+intelbras-im3-c;shopee;;Camera Wi-Fi Intelbras iM3 C Full HD;Câmera Wi-Fi Interna Intelbras iM3 C Full HD;Intelbras;iM3 C;casa-inteligente;Ficha técnica oficial Intelbras Brasil
+intelbras-im3-c;amazon;;Camera Wi-Fi Intelbras iM3 C Full HD;Câmera Wi-Fi Interna Intelbras iM3 C Full HD;Intelbras;iM3 C;casa-inteligente;Ficha técnica oficial Intelbras Brasil
+tp-link-tapo-c200;mercadolivre;;Camera Wi-Fi TP-Link Tapo C200 360;Câmera Wi-Fi TP-Link Tapo C200 360°;TP-Link;Tapo C200;casa-inteligente;Ficha técnica oficial TP-Link Brasil
+tp-link-tapo-c200;shopee;;Camera Wi-Fi TP-Link Tapo C200 360;Câmera Wi-Fi TP-Link Tapo C200 360°;TP-Link;Tapo C200;casa-inteligente;Ficha técnica oficial TP-Link Brasil
+tp-link-tapo-c200;amazon;;Camera Wi-Fi TP-Link Tapo C200 360;Câmera Wi-Fi TP-Link Tapo C200 360°;TP-Link;Tapo C200;casa-inteligente;Ficha técnica oficial TP-Link Brasil
+intelbras-im5-sc;mercadolivre;;Camera Externa Wi-Fi Intelbras iM5 SC IP67;Câmera Externa Wi-Fi Intelbras iM5 SC IP67;Intelbras;iM5 SC;casa-inteligente;Ficha técnica oficial Intelbras Brasil
+intelbras-im5-sc;shopee;;Camera Externa Wi-Fi Intelbras iM5 SC IP67;Câmera Externa Wi-Fi Intelbras iM5 SC IP67;Intelbras;iM5 SC;casa-inteligente;Ficha técnica oficial Intelbras Brasil
+intelbras-im5-sc;amazon;;Camera Externa Wi-Fi Intelbras iM5 SC IP67;Câmera Externa Wi-Fi Intelbras iM5 SC IP67;Intelbras;iM5 SC;casa-inteligente;Ficha técnica oficial Intelbras Brasil
+elements-astra-pro;mercadolivre;;Cadeira Ergonomica Elements Astra Pro;Cadeira Ergonômica Elements Astra Pro;Elements;Astra Pro;escritorio;Ficha técnica oficial Elements Brasil
+elements-astra-pro;shopee;;Cadeira Ergonomica Elements Astra Pro;Cadeira Ergonômica Elements Astra Pro;Elements;Astra Pro;escritorio;Ficha técnica oficial Elements Brasil
+elements-astra-pro;amazon;;Cadeira Ergonomica Elements Astra Pro;Cadeira Ergonômica Elements Astra Pro;Elements;Astra Pro;escritorio;Ficha técnica oficial Elements Brasil
+flexform-uni-pro;mercadolivre;;Cadeira Ergonomica Flexform Uni Pro;Cadeira Ergonômica Flexform Uni Pro;Flexform;Uni Pro;escritorio;Ficha técnica oficial Flexform Brasil
+flexform-uni-pro;shopee;;Cadeira Ergonomica Flexform Uni Pro;Cadeira Ergonômica Flexform Uni Pro;Flexform;Uni Pro;escritorio;Ficha técnica oficial Flexform Brasil
+flexform-uni-pro;amazon;;Cadeira Ergonomica Flexform Uni Pro;Cadeira Ergonômica Flexform Uni Pro;Flexform;Uni Pro;escritorio;Ficha técnica oficial Flexform Brasil
+dt3-moira;mercadolivre;;Cadeira Ergonomica DT3 Moira;Cadeira Ergonômica DT3 Moira;DT3;Moira;escritorio;Ficha técnica oficial DT3 Office Brasil
+dt3-moira;shopee;;Cadeira Ergonomica DT3 Moira;Cadeira Ergonômica DT3 Moira;DT3;Moira;escritorio;Ficha técnica oficial DT3 Office Brasil
+dt3-moira;amazon;;Cadeira Ergonomica DT3 Moira;Cadeira Ergonômica DT3 Moira;DT3;Moira;escritorio;Ficha técnica oficial DT3 Office Brasil
+taiff-style-2000w;mercadolivre;;Secador de Cabelo Taiff Style 2000W;Secador de Cabelo Taiff Style 2000W;Taiff;Style 2000W;beleza;Ficha técnica oficial Taiff Brasil
+taiff-style-2000w;shopee;;Secador de Cabelo Taiff Style 2000W;Secador de Cabelo Taiff Style 2000W;Taiff;Style 2000W;beleza;Ficha técnica oficial Taiff Brasil
+taiff-style-2000w;amazon;;Secador de Cabelo Taiff Style 2000W;Secador de Cabelo Taiff Style 2000W;Taiff;Style 2000W;beleza;Ficha técnica oficial Taiff Brasil
+philips-essential-care-bhc010;mercadolivre;;Secador Philips EssentialCare BHC010;Secador Compacto Philips EssentialCare BHC010;Philips;EssentialCare BHC010;beleza;Ficha técnica oficial Philips Brasil
+philips-essential-care-bhc010;shopee;;Secador Philips EssentialCare BHC010;Secador Compacto Philips EssentialCare BHC010;Philips;EssentialCare BHC010;beleza;Ficha técnica oficial Philips Brasil
+philips-essential-care-bhc010;amazon;;Secador Philips EssentialCare BHC010;Secador Compacto Philips EssentialCare BHC010;Philips;EssentialCare BHC010;beleza;Ficha técnica oficial Philips Brasil
+gama-iq-perfetto;mercadolivre;;Secador GA.MA Italy iQ Perfetto;Secador Profissional GA.MA Italy iQ Perfetto;GA.MA Italy;iQ Perfetto;beleza;Ficha técnica oficial GA.MA Italy Brasil
+gama-iq-perfetto;shopee;;Secador GA.MA Italy iQ Perfetto;Secador Profissional GA.MA Italy iQ Perfetto;GA.MA Italy;iQ Perfetto;beleza;Ficha técnica oficial GA.MA Italy Brasil
+gama-iq-perfetto;amazon;;Secador GA.MA Italy iQ Perfetto;Secador Profissional GA.MA Italy iQ Perfetto;GA.MA Italy;iQ Perfetto;beleza;Ficha técnica oficial GA.MA Italy Brasil
+omron-hem-7122;mercadolivre;;Aparelho de Pressao Omron HEM-7122;Aparelho de Pressão Digital Omron HEM-7122 (Braço);Omron;HEM-7122;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
+omron-hem-7122;shopee;;Aparelho de Pressao Omron HEM-7122;Aparelho de Pressão Digital Omron HEM-7122 (Braço);Omron;HEM-7122;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
+omron-hem-7122;amazon;;Aparelho de Pressao Omron HEM-7122;Aparelho de Pressão Digital Omron HEM-7122 (Braço);Omron;HEM-7122;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
+g-tech-bsp11;mercadolivre;;Aparelho de Pressao G-Tech BSP11;Aparelho de Pressão Digital G-Tech BSP11 (Braço);G-Tech;BSP11;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
+g-tech-bsp11;shopee;;Aparelho de Pressao G-Tech BSP11;Aparelho de Pressão Digital G-Tech BSP11 (Braço);G-Tech;BSP11;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
+g-tech-bsp11;amazon;;Aparelho de Pressao G-Tech BSP11;Aparelho de Pressão Digital G-Tech BSP11 (Braço);G-Tech;BSP11;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
+omron-ne-c801;mercadolivre;;Inalador Nebulizador Omron NE-C801;Inalador Nebulizador Compressor Omron NE-C801;Omron;NE-C801;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
+omron-ne-c801;shopee;;Inalador Nebulizador Omron NE-C801;Inalador Nebulizador Compressor Omron NE-C801;Omron;NE-C801;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
+omron-ne-c801;amazon;;Inalador Nebulizador Omron NE-C801;Inalador Nebulizador Compressor Omron NE-C801;Omron;NE-C801;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
+insider-tech-t-shirt;mercadolivre;;Camiseta Insider Tech T-Shirt;Camiseta Insider Tech T-Shirt Modal;Insider;Tech T-Shirt;moda-esportiva;Ficha técnica oficial Insider Store Brasil
+insider-tech-t-shirt;shopee;;Camiseta Insider Tech T-Shirt;Camiseta Insider Tech T-Shirt Modal;Insider;Tech T-Shirt;moda-esportiva;Ficha técnica oficial Insider Store Brasil
+insider-tech-t-shirt;amazon;;Camiseta Insider Tech T-Shirt;Camiseta Insider Tech T-Shirt Modal;Insider;Tech T-Shirt;moda-esportiva;Ficha técnica oficial Insider Store Brasil
+track-field-thermodry;mercadolivre;;Camiseta Track Field Thermodry;Camiseta Track&Field Thermodry UV50+;Track&Field;Thermodry;moda-esportiva;Ficha técnica oficial Track&Field Brasil
+track-field-thermodry;shopee;;Camiseta Track Field Thermodry;Camiseta Track&Field Thermodry UV50+;Track&Field;Thermodry;moda-esportiva;Ficha técnica oficial Track&Field Brasil
+track-field-thermodry;amazon;;Camiseta Track Field Thermodry;Camiseta Track&Field Thermodry UV50+;Track&Field;Thermodry;moda-esportiva;Ficha técnica oficial Track&Field Brasil
+nike-dri-fit-legend;mercadolivre;;Camiseta Nike Dri-FIT Legend;Camiseta Nike Dri-FIT Legend;Nike;Dri-FIT Legend;moda-esportiva;Ficha técnica oficial Nike Brasil
+nike-dri-fit-legend;shopee;;Camiseta Nike Dri-FIT Legend;Camiseta Nike Dri-FIT Legend;Nike;Dri-FIT Legend;moda-esportiva;Ficha técnica oficial Nike Brasil
+nike-dri-fit-legend;amazon;;Camiseta Nike Dri-FIT Legend;Camiseta Nike Dri-FIT Legend;Nike;Dri-FIT Legend;moda-esportiva;Ficha técnica oficial Nike Brasil
+olympikus-corre-3;mercadolivre;;Tenis Olympikus Corre 3;Tênis de Corrida Olympikus Corre 3;Olympikus;Corre 3;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
+olympikus-corre-3;shopee;;Tenis Olympikus Corre 3;Tênis de Corrida Olympikus Corre 3;Olympikus;Corre 3;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
+olympikus-corre-3;amazon;;Tenis Olympikus Corre 3;Tênis de Corrida Olympikus Corre 3;Olympikus;Corre 3;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
+asics-gel-nimbus-26;mercadolivre;;Tenis ASICS Gel-Nimbus 26;Tênis de Corrida ASICS Gel-Nimbus 26;ASICS;Gel-Nimbus 26;esporte-e-corrida;Ficha técnica oficial ASICS Brasil
+asics-gel-nimbus-26;shopee;;Tenis ASICS Gel-Nimbus 26;Tênis de Corrida ASICS Gel-Nimbus 26;ASICS;Gel-Nimbus 26;esporte-e-corrida;Ficha técnica oficial ASICS Brasil
+asics-gel-nimbus-26;amazon;;Tenis ASICS Gel-Nimbus 26;Tênis de Corrida ASICS Gel-Nimbus 26;ASICS;Gel-Nimbus 26;esporte-e-corrida;Ficha técnica oficial ASICS Brasil
+olympikus-corre-grafeno-2;mercadolivre;;Tenis Olympikus Corre Grafeno 2;Tênis de Corrida Olympikus Corre Grafeno 2;Olympikus;Corre Grafeno 2;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
+olympikus-corre-grafeno-2;shopee;;Tenis Olympikus Corre Grafeno 2;Tênis de Corrida Olympikus Corre Grafeno 2;Olympikus;Corre Grafeno 2;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
+olympikus-corre-grafeno-2;amazon;;Tenis Olympikus Corre Grafeno 2;Tênis de Corrida Olympikus Corre Grafeno 2;Olympikus;Corre Grafeno 2;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
+caloi-vulcan-aro-29;mercadolivre;;Bicicleta Caloi Vulcan Aro 29;Bicicleta Mountain Bike Caloi Vulcan Aro 29;Caloi;Vulcan Aro 29;esporte-e-corrida;Ficha técnica oficial Caloi Brasil
+caloi-vulcan-aro-29;shopee;;Bicicleta Caloi Vulcan Aro 29;Bicicleta Mountain Bike Caloi Vulcan Aro 29;Caloi;Vulcan Aro 29;esporte-e-corrida;Ficha técnica oficial Caloi Brasil
+caloi-vulcan-aro-29;amazon;;Bicicleta Caloi Vulcan Aro 29;Bicicleta Mountain Bike Caloi Vulcan Aro 29;Caloi;Vulcan Aro 29;esporte-e-corrida;Ficha técnica oficial Caloi Brasil
+oggi-hacker-hds-29;mercadolivre;;Bicicleta Oggi Hacker HDS Aro 29;Bicicleta MTB Oggi Hacker HDS Aro 29;Oggi;Hacker HDS Aro 29;esporte-e-corrida;Ficha técnica oficial Oggi Bikes Brasil
+oggi-hacker-hds-29;shopee;;Bicicleta Oggi Hacker HDS Aro 29;Bicicleta MTB Oggi Hacker HDS Aro 29;Oggi;Hacker HDS Aro 29;esporte-e-corrida;Ficha técnica oficial Oggi Bikes Brasil
+oggi-hacker-hds-29;amazon;;Bicicleta Oggi Hacker HDS Aro 29;Bicicleta MTB Oggi Hacker HDS Aro 29;Oggi;Hacker HDS Aro 29;esporte-e-corrida;Ficha técnica oficial Oggi Bikes Brasil
+xiaomi-portable-electric-air-compressor-2;mercadolivre;;Compressor de Ar Portatil Xiaomi Air Compressor 2;Compressor de Ar Portátil Xiaomi Air Compressor 2;Xiaomi;Portable Air Compressor 2;automotivo-e-motos;Ficha técnica oficial Xiaomi
+xiaomi-portable-electric-air-compressor-2;shopee;;Compressor de Ar Portatil Xiaomi Air Compressor 2;Compressor de Ar Portátil Xiaomi Air Compressor 2;Xiaomi;Portable Air Compressor 2;automotivo-e-motos;Ficha técnica oficial Xiaomi
+xiaomi-portable-electric-air-compressor-2;amazon;;Compressor de Ar Portatil Xiaomi Air Compressor 2;Compressor de Ar Portátil Xiaomi Air Compressor 2;Xiaomi;Portable Air Compressor 2;automotivo-e-motos;Ficha técnica oficial Xiaomi
+intelbras-dc-3102;mercadolivre;;Camera Veicular Intelbras DC 3102;Câmera Veicular Dashcam Intelbras DC 3102 Full HD;Intelbras;DC 3102;automotivo-e-motos;Ficha técnica oficial Intelbras Brasil
+intelbras-dc-3102;shopee;;Camera Veicular Intelbras DC 3102;Câmera Veicular Dashcam Intelbras DC 3102 Full HD;Intelbras;DC 3102;automotivo-e-motos;Ficha técnica oficial Intelbras Brasil
+intelbras-dc-3102;amazon;;Camera Veicular Intelbras DC 3102;Câmera Veicular Dashcam Intelbras DC 3102 Full HD;Intelbras;DC 3102;automotivo-e-motos;Ficha técnica oficial Intelbras Brasil
+vonixx-v-floc-1-5l;mercadolivre;;Shampoo Automotivo Vonixx V-Floc 1,5L;Shampoo Automotivo Vonixx V-Floc 1,5L (pH Neutro);Vonixx;V-Floc 1,5L;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
+vonixx-v-floc-1-5l;shopee;;Shampoo Automotivo Vonixx V-Floc 1,5L;Shampoo Automotivo Vonixx V-Floc 1,5L (pH Neutro);Vonixx;V-Floc 1,5L;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
+vonixx-v-floc-1-5l;amazon;;Shampoo Automotivo Vonixx V-Floc 1,5L;Shampoo Automotivo Vonixx V-Floc 1,5L (pH Neutro);Vonixx;V-Floc 1,5L;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
+bosch-gsr-120-li;mercadolivre;;Parafusadeira Bosch GSR 120-LI 12V;Parafusadeira e Furadeira Bosch GSR 120-LI 12V;Bosch;GSR 120-LI;ferramentas;Ficha técnica oficial Bosch Ferramentas Brasil
+bosch-gsr-120-li;shopee;;Parafusadeira Bosch GSR 120-LI 12V;Parafusadeira e Furadeira Bosch GSR 120-LI 12V;Bosch;GSR 120-LI;ferramentas;Ficha técnica oficial Bosch Ferramentas Brasil
+bosch-gsr-120-li;amazon;;Parafusadeira Bosch GSR 120-LI 12V;Parafusadeira e Furadeira Bosch GSR 120-LI 12V;Bosch;GSR 120-LI;ferramentas;Ficha técnica oficial Bosch Ferramentas Brasil
+wap-bpfi-12k4;mercadolivre;;Parafusadeira de Impacto WAP BPFI 12K4;Parafusadeira e Furadeira de Impacto WAP BPFI 12K4;WAP;BPFI 12K4;ferramentas;Ficha técnica oficial WAP Brasil
+wap-bpfi-12k4;shopee;;Parafusadeira de Impacto WAP BPFI 12K4;Parafusadeira e Furadeira de Impacto WAP BPFI 12K4;WAP;BPFI 12K4;ferramentas;Ficha técnica oficial WAP Brasil
+wap-bpfi-12k4;amazon;;Parafusadeira de Impacto WAP BPFI 12K4;Parafusadeira e Furadeira de Impacto WAP BPFI 12K4;WAP;BPFI 12K4;ferramentas;Ficha técnica oficial WAP Brasil
+dewalt-dcd7781-20v;mercadolivre;;Parafusadeira DeWalt DCD7781 20V Brushless;Parafusadeira/Furadeira de Impacto DeWalt DCD7781 20V Brushless;DeWalt;DCD7781 20V;ferramentas;Ficha técnica oficial DeWalt Brasil
+dewalt-dcd7781-20v;shopee;;Parafusadeira DeWalt DCD7781 20V Brushless;Parafusadeira/Furadeira de Impacto DeWalt DCD7781 20V Brushless;DeWalt;DCD7781 20V;ferramentas;Ficha técnica oficial DeWalt Brasil
+dewalt-dcd7781-20v;amazon;;Parafusadeira DeWalt DCD7781 20V Brushless;Parafusadeira/Furadeira de Impacto DeWalt DCD7781 20V Brushless;DeWalt;DCD7781 20V;ferramentas;Ficha técnica oficial DeWalt Brasil
+furacao-pet-bebedouro-fonte;mercadolivre;;Fonte Bebedouro Furacao Pet Acqua Mini;Fonte Bebedouro Furacão Pet Acqua Mini (Bivolt);Furacão Pet;Acqua Mini;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
+furacao-pet-bebedouro-fonte;shopee;;Fonte Bebedouro Furacao Pet Acqua Mini;Fonte Bebedouro Furacão Pet Acqua Mini (Bivolt);Furacão Pet;Acqua Mini;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
+furacao-pet-bebedouro-fonte;amazon;;Fonte Bebedouro Furacao Pet Acqua Mini;Fonte Bebedouro Furacão Pet Acqua Mini (Bivolt);Furacão Pet;Acqua Mini;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
+chalesco-comedouro-duplo-inox;mercadolivre;;Comedouro Duplo Chalesco Aco Inox;Comedouro Duplo Chalesco Aço Inox Antiderrapante;Chalesco;Comedouro Duplo Inox;pets-e-cuidados;Ficha técnica oficial Chalesco Brasil
+chalesco-comedouro-duplo-inox;shopee;;Comedouro Duplo Chalesco Aco Inox;Comedouro Duplo Chalesco Aço Inox Antiderrapante;Chalesco;Comedouro Duplo Inox;pets-e-cuidados;Ficha técnica oficial Chalesco Brasil
+chalesco-comedouro-duplo-inox;amazon;;Comedouro Duplo Chalesco Aco Inox;Comedouro Duplo Chalesco Aço Inox Antiderrapante;Chalesco;Comedouro Duplo Inox;pets-e-cuidados;Ficha técnica oficial Chalesco Brasil
+furacao-pet-caixa-transporte-n3;mercadolivre;;Caixa de Transporte Furacao Pet Luxo N3;Caixa de Transporte Furacão Pet Luxo N° 3;Furacão Pet;Luxo N° 3;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
+furacao-pet-caixa-transporte-n3;shopee;;Caixa de Transporte Furacao Pet Luxo N3;Caixa de Transporte Furacão Pet Luxo N° 3;Furacão Pet;Luxo N° 3;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
+furacao-pet-caixa-transporte-n3;amazon;;Caixa de Transporte Furacao Pet Luxo N3;Caixa de Transporte Furacão Pet Luxo N° 3;Furacão Pet;Luxo N° 3;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
+burigotto-matrix-evolution-k;mercadolivre;;Cadeirinha Burigotto Matrix Evolution K;Cadeirinha Burigotto Matrix Evolution K (0 a 25 kg);Burigotto;Matrix Evolution K;bebes-e-infantil;Ficha técnica oficial Burigotto Brasil
+burigotto-matrix-evolution-k;shopee;;Cadeirinha Burigotto Matrix Evolution K;Cadeirinha Burigotto Matrix Evolution K (0 a 25 kg);Burigotto;Matrix Evolution K;bebes-e-infantil;Ficha técnica oficial Burigotto Brasil
+burigotto-matrix-evolution-k;amazon;;Cadeirinha Burigotto Matrix Evolution K;Cadeirinha Burigotto Matrix Evolution K (0 a 25 kg);Burigotto;Matrix Evolution K;bebes-e-infantil;Ficha técnica oficial Burigotto Brasil
+cosco-unique-2-isofix;mercadolivre;;Cadeirinha Cosco Unique 2 ISOFIX;Cadeirinha Cosco Unique 2 ISOFIX (0 a 36 kg);Cosco;Unique 2 ISOFIX;bebes-e-infantil;Ficha técnica oficial Cosco Kids Brasil
+cosco-unique-2-isofix;shopee;;Cadeirinha Cosco Unique 2 ISOFIX;Cadeirinha Cosco Unique 2 ISOFIX (0 a 36 kg);Cosco;Unique 2 ISOFIX;bebes-e-infantil;Ficha técnica oficial Cosco Kids Brasil
+cosco-unique-2-isofix;amazon;;Cadeirinha Cosco Unique 2 ISOFIX;Cadeirinha Cosco Unique 2 ISOFIX (0 a 36 kg);Cosco;Unique 2 ISOFIX;bebes-e-infantil;Ficha técnica oficial Cosco Kids Brasil
+maxi-cosi-spinel-360;mercadolivre;;Cadeirinha Maxi-Cosi Spinel 360 Plus ISOFIX;Cadeirinha Maxi-Cosi Spinel 360° Plus ISOFIX (0 a 36 kg);Maxi-Cosi;Spinel 360° Plus;bebes-e-infantil;Ficha técnica oficial Maxi-Cosi Brasil
+maxi-cosi-spinel-360;shopee;;Cadeirinha Maxi-Cosi Spinel 360 Plus ISOFIX;Cadeirinha Maxi-Cosi Spinel 360° Plus ISOFIX (0 a 36 kg);Maxi-Cosi;Spinel 360° Plus;bebes-e-infantil;Ficha técnica oficial Maxi-Cosi Brasil
+maxi-cosi-spinel-360;amazon;;Cadeirinha Maxi-Cosi Spinel 360 Plus ISOFIX;Cadeirinha Maxi-Cosi Spinel 360° Plus ISOFIX (0 a 36 kg);Maxi-Cosi;Spinel 360° Plus;bebes-e-infantil;Ficha técnica oficial Maxi-Cosi Brasil
+sestini-360-ultra-light-p;mercadolivre;;Mala de Bordo Sestini Polipropileno TSA;Mala de Bordo Sestini 360° Ultra Light P (Polipropileno);Sestini;360° Ultra Light P;viagem-e-malas;Ficha técnica oficial Sestini Brasil
+sestini-360-ultra-light-p;shopee;;Mala de Bordo Sestini Polipropileno TSA;Mala de Bordo Sestini 360° Ultra Light P (Polipropileno);Sestini;360° Ultra Light P;viagem-e-malas;Ficha técnica oficial Sestini Brasil
+sestini-360-ultra-light-p;amazon;;Mala de Bordo Sestini Polipropileno TSA;Mala de Bordo Sestini 360° Ultra Light P (Polipropileno);Sestini;360° Ultra Light P;viagem-e-malas;Ficha técnica oficial Sestini Brasil
+samsonite-fiero-2-bordo;mercadolivre;;Mala de Bordo Samsonite Fiero 2.0;Mala de Bordo Samsonite Fiero 2.0 (Policarbonato);Samsonite;Fiero 2.0 Bordo;viagem-e-malas;Ficha técnica oficial Samsonite Brasil
+samsonite-fiero-2-bordo;shopee;;Mala de Bordo Samsonite Fiero 2.0;Mala de Bordo Samsonite Fiero 2.0 (Policarbonato);Samsonite;Fiero 2.0 Bordo;viagem-e-malas;Ficha técnica oficial Samsonite Brasil
+samsonite-fiero-2-bordo;amazon;;Mala de Bordo Samsonite Fiero 2.0;Mala de Bordo Samsonite Fiero 2.0 (Policarbonato);Samsonite;Fiero 2.0 Bordo;viagem-e-malas;Ficha técnica oficial Samsonite Brasil
+swiss-move-bordo-abs-p;mercadolivre;;Mala de Bordo Swiss Move ABS P;Mala de Bordo Swiss Move Rígida P (ABS);Swiss Move;Bordo ABS P;viagem-e-malas;Ficha técnica oficial Swiss Move Brasil
+swiss-move-bordo-abs-p;shopee;;Mala de Bordo Swiss Move ABS P;Mala de Bordo Swiss Move Rígida P (ABS);Swiss Move;Bordo ABS P;viagem-e-malas;Ficha técnica oficial Swiss Move Brasil
+swiss-move-bordo-abs-p;amazon;;Mala de Bordo Swiss Move ABS P;Mala de Bordo Swiss Move Rígida P (ABS);Swiss Move;Bordo ABS P;viagem-e-malas;Ficha técnica oficial Swiss Move Brasil
+wacom-one-ctl472;mercadolivre;;Mesa Digitalizadora Wacom One CTL472;Mesa Digitalizadora Wacom One CTL472 (Pequena);Wacom;One by Wacom CTL472;hobbies-e-criatividade;Ficha técnica oficial Wacom Brasil
+wacom-one-ctl472;shopee;;Mesa Digitalizadora Wacom One CTL472;Mesa Digitalizadora Wacom One CTL472 (Pequena);Wacom;One by Wacom CTL472;hobbies-e-criatividade;Ficha técnica oficial Wacom Brasil
+wacom-one-ctl472;amazon;;Mesa Digitalizadora Wacom One CTL472;Mesa Digitalizadora Wacom One CTL472 (Pequena);Wacom;One by Wacom CTL472;hobbies-e-criatividade;Ficha técnica oficial Wacom Brasil
+fifine-ampligame-a8;mercadolivre;;Microfone USB Fifine AmpliGame A8;Microfone Condensador USB Fifine AmpliGame A8;Fifine;AmpliGame A8;hobbies-e-criatividade;Ficha técnica oficial Fifine Audio
+fifine-ampligame-a8;shopee;;Microfone USB Fifine AmpliGame A8;Microfone Condensador USB Fifine AmpliGame A8;Fifine;AmpliGame A8;hobbies-e-criatividade;Ficha técnica oficial Fifine Audio
+fifine-ampligame-a8;amazon;;Microfone USB Fifine AmpliGame A8;Microfone Condensador USB Fifine AmpliGame A8;Fifine;AmpliGame A8;hobbies-e-criatividade;Ficha técnica oficial Fifine Audio
+yamaha-c40m-violao;mercadolivre;;Violao Classico Yamaha C40M Nylon;Violão Clássico Acústico Yamaha C40M (Nylon);Yamaha;C40M;hobbies-e-criatividade;Ficha técnica oficial Yamaha Musical Brasil
+yamaha-c40m-violao;shopee;;Violao Classico Yamaha C40M Nylon;Violão Clássico Acústico Yamaha C40M (Nylon);Yamaha;C40M;hobbies-e-criatividade;Ficha técnica oficial Yamaha Musical Brasil
+yamaha-c40m-violao;amazon;;Violao Classico Yamaha C40M Nylon;Violão Clássico Acústico Yamaha C40M (Nylon);Yamaha;C40M;hobbies-e-criatividade;Ficha técnica oficial Yamaha Musical Brasil
+stanley-quencher-1-18l;mercadolivre;;Copo Termico Stanley Quencher 1,18L;Copo Térmico Stanley Quencher H2.0 1,18L (Aço Inox);Stanley;Quencher H2.0 1,18L;alimentos-e-sustentaveis;Ficha técnica oficial Stanley Brasil
+stanley-quencher-1-18l;shopee;;Copo Termico Stanley Quencher 1,18L;Copo Térmico Stanley Quencher H2.0 1,18L (Aço Inox);Stanley;Quencher H2.0 1,18L;alimentos-e-sustentaveis;Ficha técnica oficial Stanley Brasil
+stanley-quencher-1-18l;amazon;;Copo Termico Stanley Quencher 1,18L;Copo Térmico Stanley Quencher H2.0 1,18L (Aço Inox);Stanley;Quencher H2.0 1,18L;alimentos-e-sustentaveis;Ficha técnica oficial Stanley Brasil
+orfeu-classico-graos-1kg;mercadolivre;;Cafe em Graos Orfeu Classico 1kg;Café em Grãos Orfeu Clássico 100% Arábica (1 kg);Orfeu;Clássico em Grãos 1 kg;alimentos-e-sustentaveis;Ficha técnica oficial Orfeu Cafés Especiais
+orfeu-classico-graos-1kg;shopee;;Cafe em Graos Orfeu Classico 1kg;Café em Grãos Orfeu Clássico 100% Arábica (1 kg);Orfeu;Clássico em Grãos 1 kg;alimentos-e-sustentaveis;Ficha técnica oficial Orfeu Cafés Especiais
+orfeu-classico-graos-1kg;amazon;;Cafe em Graos Orfeu Classico 1kg;Café em Grãos Orfeu Clássico 100% Arábica (1 kg);Orfeu;Clássico em Grãos 1 kg;alimentos-e-sustentaveis;Ficha técnica oficial Orfeu Cafés Especiais
+termolar-garrafa-magic-pump-1l;mercadolivre;;Garrafa Termica Termolar Magic Pump 1L;Garrafa Térmica Termolar Magic Pump 1L;Termolar;Magic Pump 1L;alimentos-e-sustentaveis;Ficha técnica oficial Termolar Brasil
+termolar-garrafa-magic-pump-1l;shopee;;Garrafa Termica Termolar Magic Pump 1L;Garrafa Térmica Termolar Magic Pump 1L;Termolar;Magic Pump 1L;alimentos-e-sustentaveis;Ficha técnica oficial Termolar Brasil
+termolar-garrafa-magic-pump-1l;amazon;;Garrafa Termica Termolar Magic Pump 1L;Garrafa Térmica Termolar Magic Pump 1L;Termolar;Magic Pump 1L;alimentos-e-sustentaveis;Ficha técnica oficial Termolar Brasil
+kindle-11-geracao-16gb;mercadolivre;;Kindle 11 Geracao 16GB;Leitor Digital Amazon Kindle 11ª Geração (16 GB);Amazon;Kindle 11ª Geração 16 GB;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
+kindle-11-geracao-16gb;shopee;;Kindle 11 Geracao 16GB;Leitor Digital Amazon Kindle 11ª Geração (16 GB);Amazon;Kindle 11ª Geração 16 GB;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
+kindle-11-geracao-16gb;amazon;;Kindle 11 Geracao 16GB;Leitor Digital Amazon Kindle 11ª Geração (16 GB);Amazon;Kindle 11ª Geração 16 GB;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
+brother-dcp-l2540dw;mercadolivre;;Impressora Laser Brother DCP-L2540DW;Multifuncional Laser Monocromática Brother DCP-L2540DW;Brother;DCP-L2540DW;profissional-e-presentes;Ficha técnica oficial Brother Brasil
+brother-dcp-l2540dw;shopee;;Impressora Laser Brother DCP-L2540DW;Multifuncional Laser Monocromática Brother DCP-L2540DW;Brother;DCP-L2540DW;profissional-e-presentes;Ficha técnica oficial Brother Brasil
+brother-dcp-l2540dw;amazon;;Impressora Laser Brother DCP-L2540DW;Multifuncional Laser Monocromática Brother DCP-L2540DW;Brother;DCP-L2540DW;profissional-e-presentes;Ficha técnica oficial Brother Brasil
+elgin-i9-impressora-termica;mercadolivre;;Impressora Termica Elgin i9;Impressora Térmica Não Fiscal Elgin i9 (USB / Guilhotina);Elgin;Elgin i9;profissional-e-presentes;Ficha técnica oficial Elgin Automação Brasil
+elgin-i9-impressora-termica;shopee;;Impressora Termica Elgin i9;Impressora Térmica Não Fiscal Elgin i9 (USB / Guilhotina);Elgin;Elgin i9;profissional-e-presentes;Ficha técnica oficial Elgin Automação Brasil
+elgin-i9-impressora-termica;amazon;;Impressora Termica Elgin i9;Impressora Térmica Não Fiscal Elgin i9 (USB / Guilhotina);Elgin;Elgin i9;profissional-e-presentes;Ficha técnica oficial Elgin Automação Brasil

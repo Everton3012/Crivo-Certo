@@ -2,20 +2,35 @@ import Link from "next/link"
 import {
   ArrowRight,
   ArrowUpRight,
+  Baby,
+  BedDouble,
   BookOpen,
+  Briefcase,
+  Car,
   ChefHat,
+  Coffee,
   Cpu,
+  Footprints,
   Gamepad2,
   Gift,
   Headphones,
+  HeartPulse,
   Home,
   Keyboard,
   Laptop,
+  Luggage,
   Mouse,
+  Palette,
+  PawPrint,
+  Printer,
   Scale,
+  ShieldCheck,
+  Shirt,
   SlidersHorizontal,
   Smartphone,
+  Sparkles,
   Wallet,
+  Wrench,
 } from "lucide-react"
 import { AdBanner } from "@/components/ads/AdBanner"
 import { RankingCard } from "@/components/rankings/RankingCard"
@@ -52,12 +67,15 @@ const HERO_SUGGESTIONS = [
     label: "Celular 5G",
     href: "/celulares/melhores-celulares-custo-beneficio",
   },
+  { label: "Tênis corrida", href: "/esporte-e-corrida/melhores-tenis-de-corrida" },
   {
-    label: "Apartamento pequeno",
-    href: "/para/apartamento-pequeno-cozinha-e-limpeza",
+    label: "Parafusadeira",
+    href: "/ferramentas/melhores-parafusadeiras-e-furadeiras",
   },
-  { label: "Fone ANC", href: "/tecnologia/melhores-fones-bluetooth" },
-  { label: "Mouse FPS", href: "/mouses/melhor-mouse-para-fps" },
+  {
+    label: "Cadeira NR-17",
+    href: "/escritorio/melhores-cadeiras-ergonomicas-home-office",
+  },
 ]
 
 const NECESSIDADES_HOME = [
@@ -138,6 +156,57 @@ function getCategoryStyle(slug: string) {
       return { Icon: Mouse, tint: "bg-positive-soft text-positive" }
     case "headsets":
       return { Icon: Gamepad2, tint: "bg-attention-soft text-attention" }
+    case "moveis-e-colchoes":
+      return { Icon: BedDouble, tint: "bg-warning-soft text-warning" }
+    case "casa-inteligente":
+      return {
+        Icon: ShieldCheck,
+        tint: "bg-sky-500/15 text-sky-600 dark:text-sky-400",
+      }
+    case "escritorio":
+      return {
+        Icon: Briefcase,
+        tint: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
+      }
+    case "beleza":
+      return {
+        Icon: Sparkles,
+        tint: "bg-pink-500/15 text-pink-700 dark:text-pink-300",
+      }
+    case "saude-e-bem-estar":
+      return { Icon: HeartPulse, tint: "bg-positive-soft text-positive" }
+    case "moda-esportiva":
+      return {
+        Icon: Shirt,
+        tint: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
+      }
+    case "esporte-e-corrida":
+      return { Icon: Footprints, tint: "bg-positive-soft text-positive" }
+    case "automotivo-e-motos":
+      return { Icon: Car, tint: "bg-attention-soft text-attention" }
+    case "ferramentas":
+      return { Icon: Wrench, tint: "bg-warning-soft text-warning" }
+    case "pets-e-cuidados":
+      return { Icon: PawPrint, tint: "bg-accent text-accent-foreground" }
+    case "bebes-e-infantil":
+      return {
+        Icon: Baby,
+        tint: "bg-sky-500/15 text-sky-600 dark:text-sky-400",
+      }
+    case "viagem-e-malas":
+      return {
+        Icon: Luggage,
+        tint: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300",
+      }
+    case "hobbies-e-criatividade":
+      return {
+        Icon: Palette,
+        tint: "bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300",
+      }
+    case "alimentos-e-sustentaveis":
+      return { Icon: Coffee, tint: "bg-positive-soft text-positive" }
+    case "profissional-e-presentes":
+      return { Icon: Printer, tint: "bg-surface-elevated text-foreground" }
     default:
       return { Icon: Cpu, tint: "bg-surface-elevated text-foreground" }
   }
@@ -378,7 +447,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {categorias.map((cat) => {
+            {categorias.slice(0, 12).map((cat) => {
               const style = getCategoryStyle(cat.slug)
               const CatIcon = style.Icon
               const nRank = getRankingsPorCategoria(cat.slug).length
@@ -413,6 +482,31 @@ export default function HomePage() {
               )
             })}
           </div>
+
+          {categorias.length > 12 && (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Mais departamentos:
+                </span>
+                {categorias.slice(12).map((cat) => (
+                  <Link
+                    key={cat.slug}
+                    href={`/${cat.slug}`}
+                    className="inline-flex min-h-[30px] items-center rounded-full border border-border bg-surface-subtle px-2.5 text-xs font-semibold text-foreground/90 transition-colors hover:border-primary hover:text-primary"
+                  >
+                    {cat.nome}
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/departamentos"
+                className="shrink-0 text-xs font-bold text-primary hover:underline underline-offset-4"
+              >
+                Todos os {departamentosAtivos.length} departamentos →
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 

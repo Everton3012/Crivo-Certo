@@ -66,6 +66,24 @@ const ACTIVE_DEPARTMENTS = [
   },
 ]
 
+const MORE_ACTIVE_DEPARTMENTS = [
+  { href: "/departamentos/casa-decoracao-e-moveis", label: "Móveis & Colchões" },
+  { href: "/departamentos/casa-inteligente-e-seguranca", label: "Casa Inteligente" },
+  { href: "/departamentos/escritorio-e-estudos", label: "Escritório" },
+  { href: "/departamentos/beleza-e-cuidados-pessoais", label: "Beleza" },
+  { href: "/departamentos/saude-e-bem-estar", label: "Saúde" },
+  { href: "/departamentos/moda-e-acessorios", label: "Moda Funcional" },
+  { href: "/departamentos/esporte-e-lazer", label: "Esporte & Bikes" },
+  { href: "/departamentos/automotivo", label: "Automotivo" },
+  { href: "/departamentos/ferramentas-e-construcao", label: "Ferramentas" },
+  { href: "/departamentos/pets", label: "Pets" },
+  { href: "/departamentos/bebes-e-criancas", label: "Bebês" },
+  { href: "/departamentos/viagem-e-mobilidade", label: "Viagem" },
+  { href: "/departamentos/hobbies-e-criatividade", label: "Hobbies" },
+  { href: "/departamentos/alimentos-e-bebidas", label: "Café & Térmicos" },
+  { href: "/departamentos/equipamentos-profissionais", label: "Profissional" },
+]
+
 const QUICK_DISCOVERY_LINKS = [
   { href: "/para", label: "Por necessidade", desc: "Apartamento, home office e foco" },
   { href: "/orcamento", label: "Por orçamento", desc: "Econômico até avançado" },
@@ -439,7 +457,7 @@ export function SiteHeader({
                 <div className="col-span-8">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Departamentos ativos com catálogo publicado
+                      18 departamentos ativos com catálogo publicado
                     </span>
                     <Link
                       href="/departamentos"
@@ -489,6 +507,24 @@ export function SiteHeader({
                         </div>
                       )
                     })}
+                  </div>
+
+                  <div className="mt-4 rounded-2xl border border-border bg-surface-subtle p-3.5">
+                    <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Mais departamentos ativos
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {MORE_ACTIVE_DEPARTMENTS.map((dept) => (
+                        <Link
+                          key={dept.href}
+                          href={dept.href}
+                          onClick={closeAll}
+                          className="inline-flex min-h-[30px] items-center rounded-full border border-border bg-card px-2.5 text-xs font-semibold text-foreground/90 transition-colors hover:border-primary hover:text-primary"
+                        >
+                          {dept.label}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -609,6 +645,24 @@ export function SiteHeader({
                       </div>
                     )
                   })}
+                </div>
+
+                <div className="mt-3 rounded-2xl border border-border bg-surface-subtle p-3.5">
+                  <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    Outros 15 departamentos ativos
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {MORE_ACTIVE_DEPARTMENTS.map((dept) => (
+                      <Link
+                        key={dept.href}
+                        href={dept.href}
+                        onClick={closeAll}
+                        className="inline-flex min-h-[34px] items-center rounded-full border border-border bg-card px-2.5 text-xs font-semibold text-foreground/90 hover:border-primary hover:text-primary"
+                      >
+                        {dept.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

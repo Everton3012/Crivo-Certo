@@ -122,12 +122,12 @@ export const departamentos: Departamento[] = [
     slug: "casa-decoracao-e-moveis",
     nome: "Móveis, Decoração e Clima",
     descricaoCurta:
-      "Móveis, colchões, decoração, iluminação, cama/mesa/banho e climatização residencial.",
+      "Móveis, colchões certificados, decoração, iluminação, cama/mesa/banho e climatização residencial.",
     descricaoSeo:
-      "Departamento em expansão para móveis, colchões, decoração, iluminação, cama, mesa, banho e climatização para casa no Brasil.",
-    status: "em_expansao",
+      "Hub de Móveis, Decoração e Clima: compare colchões de espuma D33, molas ensacadas e híbridos certificados pelo Inmetro por suporte de peso e conforto.",
+    status: "ativo",
     ordem: 4,
-    categoriasSlugs: [],
+    categoriasSlugs: ["moveis-e-colchoes"],
     subcategoriasPlanejadas: [
       "Móveis e Estantes",
       "Colchões e Camas",
@@ -142,10 +142,10 @@ export const departamentos: Departamento[] = [
     descricaoCurta:
       "Câmeras Wi-Fi, fechaduras digitais, lâmpadas e tomadas inteligentes e segurança residencial.",
     descricaoSeo:
-      "Departamento em expansão para automação residencial, câmeras de segurança, fechaduras eletrônicas e dispositivos compatíveis com Alexa e Google Home.",
-    status: "em_expansao",
+      "Hub de Casa Inteligente e Segurança: compare câmeras Wi-Fi internas 360° e externas IP67 por resolução, visão noturna, microSD e compatibilidade.",
+    status: "ativo",
     ordem: 5,
-    categoriasSlugs: [],
+    categoriasSlugs: ["casa-inteligente"],
     subcategoriasPlanejadas: [
       "Câmeras de Segurança Wi-Fi",
       "Fechaduras Digitais",
@@ -158,12 +158,12 @@ export const departamentos: Departamento[] = [
     slug: "escritorio-e-estudos",
     nome: "Escritório, Estudos e Livros",
     descricaoCurta:
-      "Cadeiras ergonômicas, mesas, papelaria, livros e acessórios para produtividade diária.",
+      "Cadeiras ergonômicas NR-17, mesas, papelaria, livros e acessórios para produtividade diária.",
     descricaoSeo:
-      "Departamento em expansão dedicado a cadeiras ergonômicas, mesas reguláveis, papelaria, livros e equipamentos para home office e estudos.",
-    status: "em_expansao",
+      "Hub de Escritório e Estudos: compare cadeiras ergonômicas em tela mesh NR-17 para home office por ajustes 3D, pistão e carga suportada.",
+    status: "ativo",
     ordem: 6,
-    categoriasSlugs: [],
+    categoriasSlugs: ["escritorio"],
     subcategoriasPlanejadas: [
       "Cadeiras Ergonômicas",
       "Mesas e Estações de Trabalho",
@@ -178,10 +178,10 @@ export const departamentos: Departamento[] = [
     descricaoCurta:
       "Cabelo, pele, maquiagem, barbear, perfumes e aparelhos de higiene e estética pessoal.",
     descricaoSeo:
-      "Departamento em expansão para secadores, modeladores, aparadores de barba, skincare, maquiagem, perfumes e higiene pessoal.",
-    status: "em_expansao",
+      "Hub de Beleza e Cuidados Pessoais: compare secadores de cabelo AC, compactos e motores digitais brushless por potência, peso e tecnologia iônica.",
+    status: "ativo",
     ordem: 7,
-    categoriasSlugs: [],
+    categoriasSlugs: ["beleza"],
     subcategoriasPlanejadas: [
       "Cuidados com Cabelo",
       "Barbear e Aparadores",
@@ -194,12 +194,12 @@ export const departamentos: Departamento[] = [
     slug: "saude-bem-estar-e-acessibilidade",
     nome: "Saúde, Bem-Estar e Acessibilidade",
     descricaoCurta:
-      "Medidores domésticos, massagem, produtos para idosos, conforto ergonômico e acessibilidade.",
+      "Medidores domésticos certificados, inaladores, conforto ergonômico e cuidados em casa.",
     descricaoSeo:
-      "Departamento em expansão para saúde doméstica, bem-estar, produtos para idosos e soluções práticas de acessibilidade.",
-    status: "em_expansao",
+      "Hub de Saúde e Bem-Estar: compare aparelhos de pressão de braço e inaladores com registro Anvisa e selo Inmetro por fichas oficiais.",
+    status: "ativo",
     ordem: 8,
-    categoriasSlugs: [],
+    categoriasSlugs: ["saude-e-bem-estar"],
     subcategoriasPlanejadas: [
       "Monitoramento e Saúde Doméstica",
       "Bem-Estar e Relaxamento",
@@ -211,12 +211,12 @@ export const departamentos: Departamento[] = [
     slug: "moda-e-acessorios",
     nome: "Moda, Calçados e Acessórios",
     descricaoCurta:
-      "Roupas, calçados, bolsas, relógios, moda esportiva e acessórios funcionais.",
+      "Roupas tecnológicas, moda esportiva UV50+, calçados, bolsas e acessórios funcionais.",
     descricaoSeo:
-      "Departamento em expansão para roupas funcionais, calçados confortáveis, bolsas, relógios, joias e moda esportiva.",
-    status: "em_expansao",
+      "Hub de Moda e Acessórios: compare camisetas esportivas e funcionais por tecido respirável, proteção UV50+ e secagem rápida.",
+    status: "ativo",
     ordem: 9,
-    categoriasSlugs: [],
+    categoriasSlugs: ["moda-esportiva"],
     subcategoriasPlanejadas: [
       "Roupas e Moda Esportiva",
       "Calçados Casuais e Esportivos",
@@ -228,12 +228,12 @@ export const departamentos: Departamento[] = [
     slug: "esporte-e-lazer",
     nome: "Esportes, Fitness e Aventura",
     descricaoCurta:
-      "Corrida, musculação, bicicletas, mobilidade urbana, camping e atividades ao ar livre.",
+      "Corrida, musculação, bicicletas aro 29, mobilidade urbana, camping e atividades ao ar livre.",
     descricaoSeo:
-      "Departamento em expansão para tênis de corrida, equipamentos fitness, bicicletas, patinetes, camping e aventura.",
-    status: "em_expansao",
+      "Hub de Esportes, Fitness e Aventura: compare tênis de corrida de treino e prova e bicicletas MTB aro 29 por especificações oficiais.",
+    status: "ativo",
     ordem: 10,
-    categoriasSlugs: [],
+    categoriasSlugs: ["esporte-e-corrida"],
     subcategoriasPlanejadas: [
       "Corrida e Caminhada",
       "Fitness e Musculação em Casa",
@@ -246,12 +246,12 @@ export const departamentos: Departamento[] = [
     slug: "automotivo",
     nome: "Automotivo e Motos",
     descricaoCurta:
-      "Acessórios para carros e motos, limpeza automotiva, eletrônicos, ferramentas e segurança.",
+      "Compressores portáteis, dashcams, limpeza automotiva pH neutro e segurança veicular.",
     descricaoSeo:
-      "Departamento em expansão para câmeras veiculares, compressores portáteis, acessórios para motos, limpeza e segurança veicular.",
-    status: "em_expansao",
+      "Hub Automotivo e Motos: compare compressores de ar portáteis, câmeras veiculares Full HD e produtos de estética automotiva por fichas oficiais.",
+    status: "ativo",
     ordem: 11,
-    categoriasSlugs: [],
+    categoriasSlugs: ["automotivo-e-motos"],
     subcategoriasPlanejadas: [
       "Acessórios para Carros",
       "Motos, Capacetes e Acessórios",
@@ -264,12 +264,12 @@ export const departamentos: Departamento[] = [
     slug: "ferramentas-e-construcao",
     nome: "Ferramentas, Reforma e Jardim",
     descricaoCurta:
-      "Ferramentas elétricas e manuais, construção, pintura, jardim, piscina e agro.",
+      "Parafusadeiras e furadeiras a bateria, ferramentas manuais, reforma, jardim e oficina.",
     descricaoSeo:
-      "Departamento em expansão para furadeiras, parafusadeiras, reforma, jardinagem, piscina, agro e organização de oficina.",
-    status: "em_expansao",
+      "Hub de Ferramentas, Reforma e Jardim: compare parafusadeiras 12V e 20V brushless por torque em Nm, função impacto e mandril.",
+    status: "ativo",
     ordem: 12,
-    categoriasSlugs: [],
+    categoriasSlugs: ["ferramentas"],
     subcategoriasPlanejadas: [
       "Ferramentas Elétricas e a Bateria",
       "Ferramentas Manuais e Medição",
@@ -282,12 +282,12 @@ export const departamentos: Departamento[] = [
     slug: "pets",
     nome: "Pets",
     descricaoCurta:
-      "Alimentação, bebedouros, higiene, camas, brinquedos e transporte para cães, gatos e outros pets.",
+      "Fontes bebedouro, comedouros inox, higiene, camas e transporte seguro para cães e gatos.",
     descricaoSeo:
-      "Departamento em expansão para comedouros, fontes de água, caixas de transporte, camas e higiene pet selecionados por porte e material.",
-    status: "em_expansao",
+      "Hub Pets: compare fontes bebedouro, comedouros em aço inox e caixas de transporte por porte, segurança de material e facilidade de limpeza.",
+    status: "ativo",
     ordem: 13,
-    categoriasSlugs: [],
+    categoriasSlugs: ["pets-e-cuidados"],
     subcategoriasPlanejadas: [
       "Alimentação e Hidratação",
       "Higiene e Limpeza Pet",
@@ -300,12 +300,12 @@ export const departamentos: Departamento[] = [
     slug: "bebes-e-criancas",
     nome: "Bebês, Crianças e Brinquedos",
     descricaoCurta:
-      "Carrinhos, cadeirinhas certificadas, berços, alimentação infantil e brinquedos educativos.",
+      "Cadeirinhas certificadas pelo Inmetro, ISOFIX 360°, carrinhos e itens infantis.",
     descricaoSeo:
-      "Departamento em expansão com foco em segurança certificada (Inmetro), carrinhos, cadeirinhas, berços e brinquedos para bebês e crianças.",
-    status: "em_expansao",
+      "Hub Bebês e Crianças: compare cadeirinhas automotivas com registro Inmetro por grupos de peso, fixação ISOFIX e rotação 360°.",
+    status: "ativo",
     ordem: 14,
-    categoriasSlugs: [],
+    categoriasSlugs: ["bebes-e-infantil"],
     subcategoriasPlanejadas: [
       "Carrinhos e Passeio",
       "Cadeirinhas e Segurança (Inmetro)",
@@ -320,10 +320,10 @@ export const departamentos: Departamento[] = [
     descricaoCurta:
       "Malas padrão bordo ANAC, malas de despacho, mochilas para notebook e organizadores.",
     descricaoSeo:
-      "Departamento em expansão para malas padronizadas ANAC, mochilas resistentes, organizadores e acessórios portáteis de viagem.",
-    status: "em_expansao",
+      "Hub de Viagem e Mobilidade: compare malas de bordo padrão ANAC em ABS, polipropileno e policarbonato com cadeado TSA e rodas 360°.",
+    status: "ativo",
     ordem: 15,
-    categoriasSlugs: [],
+    categoriasSlugs: ["viagem-e-malas"],
     subcategoriasPlanejadas: [
       "Malas de Bordo (ANAC) e Despacho",
       "Mochilas de Viagem e Notebook",
@@ -335,12 +335,12 @@ export const departamentos: Departamento[] = [
     slug: "hobbies-e-criatividade",
     nome: "Hobbies, Música e Fotografia",
     descricaoCurta:
-      "Fotografia, música, instrumentos, desenho, artesanato e equipamentos criativos.",
+      "Mesas digitalizadoras, microfones USB, instrumentos musicais, fotografia e projetos criativos.",
     descricaoSeo:
-      "Departamento em expansão para câmeras, áudio musical, instrumentos, mesas digitalizadoras, artesanato e projetos criativos.",
-    status: "em_expansao",
+      "Hub de Hobbies, Música e Fotografia: compare mesas digitalizadoras, microfones condensadores USB e instrumentos para estudo por especificações oficiais.",
+    status: "ativo",
     ordem: 16,
-    categoriasSlugs: [],
+    categoriasSlugs: ["hobbies-e-criatividade"],
     subcategoriasPlanejadas: [
       "Fotografia e Vídeo",
       "Música e Instrumentos",
@@ -352,12 +352,12 @@ export const departamentos: Departamento[] = [
     slug: "alimentos-bebidas-e-festas",
     nome: "Alimentos, Festas e Sustentáveis",
     descricaoCurta:
-      "Cafés especiais, alimentos e bebidas selecionados, festas, eventos e produtos sustentáveis.",
+      "Cafés 100% Arábica, copos e garrafas térmicas reutilizáveis e itens sustentáveis para o dia a dia.",
     descricaoSeo:
-      "Departamento em expansão para cafés, bebidas, itens para festas e eventos e alternativas sustentáveis para o dia a dia.",
-    status: "em_expansao",
+      "Hub de Alimentos, Café e Sustentáveis: compare copos térmicos em aço inox, garrafas térmicas e cafés em grãos por fichas oficiais.",
+    status: "ativo",
     ordem: 17,
-    categoriasSlugs: [],
+    categoriasSlugs: ["alimentos-e-sustentaveis"],
     subcategoriasPlanejadas: [
       "Cafés Especiais e Bebidas",
       "Alimentos Funcionais e Despensa",
@@ -369,12 +369,12 @@ export const departamentos: Departamento[] = [
     slug: "profissional-industria-e-presentes",
     nome: "Profissional, Indústria e Presentes",
     descricaoCurta:
-      "Equipamentos profissionais, comércio, kits para presentear e seleções sazonais.",
+      "Impressoras laser e térmicas para comércio, leitores digitais e presentes úteis duráveis.",
     descricaoSeo:
-      "Departamento em expansão para equipamentos profissionais, comércio, kits de presentes e curadorias sazonais.",
-    status: "em_expansao",
+      "Hub Profissional, Comércio e Presentes: compare impressoras laser multifuncionais, térmicas 80 mm e leitores digitais por especificações oficiais.",
+    status: "ativo",
     ordem: 18,
-    categoriasSlugs: [],
+    categoriasSlugs: ["profissional-e-presentes"],
     subcategoriasPlanejadas: [
       "Equipamentos Profissionais",
       "Indústria e Comércio",
@@ -1249,16 +1249,17 @@ export const tiposProduto: TipoProduto[] = [
   },
 
   // ===========================================================================
-  // 5 TIPOS DE PRODUTO BLUEPRINT (EM EXPANSÃO — PRONTOS SEM ALTERAR CÓDIGO!)
+  // 16 TIPOS DE PRODUTO ATIVADOS NA EXPANSÃO UNIVERSAL (TOTAL: 25 TIPOS ATIVOS)
   // ===========================================================================
   {
     slug: "cadeira-ergonomica",
     nome: "Cadeira Ergonômica",
     nomePlural: "Cadeiras Ergonômicas",
     departamentoSlug: "escritorio-e-estudos",
+    categoriaSlug: "escritorio",
     descricao:
       "Cadeiras de escritório e home office avaliadas por NR-17, ajustes 3D/4D, tela mesh e carga suportada.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       {
         slug: "economico",
@@ -1306,9 +1307,10 @@ export const tiposProduto: TipoProduto[] = [
     nome: "Furadeira / Parafusadeira",
     nomePlural: "Furadeiras e Parafusadeiras",
     departamentoSlug: "ferramentas-e-construcao",
+    categoriaSlug: "ferramentas",
     descricao:
       "Ferramentas elétricas e a bateria classificadas por torque em Nm, motor brushless e ciclo de trabalho.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       { slug: "uso_ocasional", rotulo: "Uso Ocasional", descricao: "Montagem leve de móveis e pequenos reparos.", ordem: 1, criterioVerificavel: "Bateria 12V e torque até 25 Nm sem impacto." },
       { slug: "hobby", rotulo: "Hobby / Bricolagem", descricao: "Madeira, metal leve e alvenaria eventual.", ordem: 2, criterioVerificavel: "Função impacto ou bateria 18–20V com 30–45 Nm." },
@@ -1333,9 +1335,10 @@ export const tiposProduto: TipoProduto[] = [
     nome: "Tênis de Corrida",
     nomePlural: "Tênis de Corrida",
     departamentoSlug: "esporte-e-lazer",
+    categoriaSlug: "esporte-e-corrida",
     descricao:
       "Calçados para corrida avaliados por tipo de pisada, drop em mm, amortecimento e placa.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       { slug: "iniciante", rotulo: "Iniciante / Caminhada", descricao: "Conforto e estabilidade para primeiros quilômetros.", ordem: 1, criterioVerificavel: "Entressola EVA simples e foco em durabilidade." },
       { slug: "treino_diario", rotulo: "Treino Diário", descricao: "Equilíbrio entre amortecimento responsivo e solado resistente.", ordem: 2, criterioVerificavel: "Espuma responsiva dedicada e boa borracha no solado." },
@@ -1358,9 +1361,10 @@ export const tiposProduto: TipoProduto[] = [
     nome: "Secador / Modelador",
     nomePlural: "Secadores e Modeladores",
     departamentoSlug: "beleza-e-cuidados-pessoais",
+    categoriaSlug: "beleza",
     descricao:
       "Equipamentos térmicos capilares avaliados por potência, motor AC/digital, íons e controle térmico.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       { slug: "essencial", rotulo: "Essencial Doméstico", descricao: "Secagem rápida cotidiana com motor DC.", ordem: 1, criterioVerificavel: "Motor DC e 2 níveis de temperatura." },
       { slug: "intermediario", rotulo: "Intermediário (Íons + Cerâmica)", descricao: "Maior proteção térmica e difusor/bico direcionador.", ordem: 2, criterioVerificavel: "Tecnologia iônica, jato frio e acessórios inclusos." },
@@ -1383,9 +1387,10 @@ export const tiposProduto: TipoProduto[] = [
     nome: "Mala de Viagem",
     nomePlural: "Malas de Viagem",
     departamentoSlug: "viagem-e-mobilidade",
+    categoriaSlug: "viagem-e-malas",
     descricao:
       "Malas de bordo (padrão ANAC) e despacho avaliadas por material do casco, rodinhas 360° e cadeado TSA.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       { slug: "economico", rotulo: "Econômica (ABS)", descricao: "Para viagens ocasionais priorizando baixo custo.", ordem: 1, criterioVerificavel: "Casco em ABS com 4 rodas." },
       { slug: "funcional", rotulo: "Funcional (Polipropileno)", descricao: "Mais resistente a impactos em despachos frequentes.", ordem: 2, criterioVerificavel: "Casco em polipropileno ou policarbonato + rodas duplas 360°." },
@@ -1408,9 +1413,10 @@ export const tiposProduto: TipoProduto[] = [
     nome: "Roupa Esportiva",
     nomePlural: "Roupas Esportivas",
     departamentoSlug: "moda-e-acessorios",
+    categoriaSlug: "moda-esportiva",
     descricao:
       "Camisetas, bermudas e peças esportivas avaliadas por tecido respirável, proteção UV e caimento.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       { slug: "basico", rotulo: "Básico para Treino", descricao: "Peças leves de poliéster para caminhadas e academia.", ordem: 1, criterioVerificavel: "Tecido sintético de secagem rápida e modelagem regular." },
       { slug: "intermediario", rotulo: "Performance Diária", descricao: "Poliamida respirável com costuras planas e proteção UV50+.", ordem: 2, criterioVerificavel: "Poliamida com elastano, costuras antiatrito e UV50+." },
@@ -1432,9 +1438,10 @@ export const tiposProduto: TipoProduto[] = [
     nome: "Colchão",
     nomePlural: "Colchões",
     departamentoSlug: "casa-decoracao-e-moveis",
+    categoriaSlug: "moveis-e-colchoes",
     descricao:
       "Colchões de espuma certificada e molas ensacadas avaliados por densidade, suporte de peso e conforto.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       { slug: "economico", rotulo: "Econômico (Espuma D28/D33)", descricao: "Espuma selada Inmetro para quartos de apoio ou uso leve.", ordem: 1, criterioVerificavel: "Espuma certificada D28/D33 com suporte até 90–100 kg." },
       { slug: "funcional", rotulo: "Conforto Diário (D33/Molas)", descricao: "Molas ensacadas individualmente ou espuma D33/D45 para uso diário.", ordem: 2, criterioVerificavel: "Molas ensacadas ou D33/D45 com suporte ≥ 110 kg por lado." },
@@ -1458,9 +1465,10 @@ export const tiposProduto: TipoProduto[] = [
     nome: "Bicicleta",
     nomePlural: "Bicicletas",
     departamentoSlug: "esporte-e-lazer",
+    categoriaSlug: "esporte-e-corrida",
     descricao:
       "Bicicletas urbanas, mountain bike e dobráveis avaliadas por aro, material do quadro, marchas e freios.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       { slug: "passeio", rotulo: "Passeio / Entrada", descricao: "Pedais leves em ciclovias e parques com manutenção simples.", ordem: 1, criterioVerificavel: "Quadro aço ou alumínio de entrada e freio V-Brake/disco mecânico." },
       { slug: "intermediario", rotulo: "Urbana / Trilha Leve", descricao: "Quadro alumínio, freios a disco hidráulicos e grupo Shimano.", ordem: 2, criterioVerificavel: "Alumínio 6061, 21–24 marchas e freio a disco hidráulico." },
@@ -1482,9 +1490,10 @@ export const tiposProduto: TipoProduto[] = [
     nome: "Acessório Pet",
     nomePlural: "Acessórios para Pets",
     departamentoSlug: "pets",
+    categoriaSlug: "pets-e-cuidados",
     descricao:
       "Fontes bebedouro, comedouros, camas e caixas de transporte avaliados por material, porte e higiene.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       { slug: "essencial", rotulo: "Essencial Diário", descricao: "Itens práticos, seguros e fáceis de higienizar.", ordem: 1, criterioVerificavel: "Material atóxico (PP livre de BPA ou aço inox) e lavagem simples." },
       { slug: "intermediario", rotulo: "Conforto / Filtragem", descricao: "Fontes silenciosas com filtro de carvão ou camas laváveis.", ordem: 2, criterioVerificavel: "Filtragem multicamada ou capa removível com zíper." },
@@ -1506,9 +1515,10 @@ export const tiposProduto: TipoProduto[] = [
     nome: "Cadeirinha de Carro",
     nomePlural: "Cadeirinhas de Carro",
     departamentoSlug: "bebes-e-criancas",
+    categoriaSlug: "bebes-e-infantil",
     descricao:
       "Dispositivos de retenção infantil avaliados por certificação Inmetro, grupos de peso e fixação ISOFIX.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       { slug: "essencial", rotulo: "Essencial (Cinto 3 Pontos)", descricao: "Fixação universal por cinto com selo Inmetro obrigatório.", ordem: 1, criterioVerificavel: "Registro Inmetro válido e cinto de 5 pontos para a criança." },
       { slug: "intermediario", rotulo: "Multigrupos (0 a 36 kg)", descricao: "Acompanha o crescimento com múltiplos reclínios e redutores.", ordem: 2, criterioVerificavel: "Cobertura de grupos 0+/1/2/3 e ajuste de altura de cabeça." },
@@ -1531,9 +1541,10 @@ export const tiposProduto: TipoProduto[] = [
     nome: "Câmera de Segurança Wi-Fi",
     nomePlural: "Câmeras de Segurança Wi-Fi",
     departamentoSlug: "casa-inteligente-e-seguranca",
+    categoriaSlug: "casa-inteligente",
     descricao:
       "Câmeras internas e externas conectadas avaliadas por resolução, visão noturna, proteção IP e microSD.",
-    status: "em_expansao",
+    status: "ativo",
     escalaNiveis: [
       { slug: "essencial", rotulo: "Interna Fixa / 360°", descricao: "Monitoramento residencial Full HD com áudio bidirecional.", ordem: 1, criterioVerificavel: "Resolução Full HD 1080p, visão noturna IR e cartão microSD." },
       { slug: "intermediario", rotulo: "Externa Resistente (IP65/IP66)", descricao: "Proteção contra chuva e sol com detecção de movimento.", ordem: 2, criterioVerificavel: "Certificação IP65/IP66 e visão noturna colorida ou IR longo." },
@@ -1548,6 +1559,126 @@ export const tiposProduto: TipoProduto[] = [
       "Uso interno vs. proteção contra chuva (IP65/IP66)",
       "Armazenamento local microSD vs. nuvem paga",
       "Resolução real e compatibilidade de aplicativo",
+    ],
+  },
+  {
+    slug: "monitor-saude-domestico",
+    nome: "Saúde Doméstica",
+    nomePlural: "Aparelhos de Saúde Doméstica",
+    departamentoSlug: "saude-bem-estar-e-acessibilidade",
+    categoriaSlug: "saude-e-bem-estar",
+    descricao:
+      "Medidores de pressão arterial de braço e inaladores domésticos avaliados por registro Anvisa e Inmetro.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "essencial", rotulo: "Essencial Validado", descricao: "Operação simples com registro Anvisa/Inmetro para rotina doméstica.", ordem: 1, criterioVerificavel: "Registro Anvisa e Inmetro com leitura digital clara." },
+      { slug: "intermediario", rotulo: "Memória Ampliada / Família", descricao: "Mais registros salvos, detector de arritmia ou kit adulto/infantil.", ordem: 2, criterioVerificavel: "Memória ampliada, detector de arritmia ou máscaras adulto/infantil." },
+    ],
+    atributosDefinidos: [
+      { codigo: "categoria_aparelho", rotulo: "Tipo de aparelho", tipo: "enum", opcoesPermitidas: ["Monitor de Pressão (Braço)", "Inalador / Nebulizador"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "registro_anvisa", rotulo: "Registro Anvisa/Inmetro", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "alimentacao_bivolt", rotulo: "Bivolt / Pilhas", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Registro obrigatório Anvisa/Inmetro e validação clínica",
+      "Facilidade de leitura do visor e uso por idosos",
+      "Tipo de alimentação e garantia oficial no Brasil",
+    ],
+  },
+  {
+    slug: "acessorio-automotivo",
+    nome: "Acessório Automotivo",
+    nomePlural: "Acessórios Automotivos",
+    departamentoSlug: "automotivo",
+    categoriaSlug: "automotivo-e-motos",
+    descricao:
+      "Compressores portáteis digitais, dashcams Full HD e estética automotiva segura para carro e moto.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "essencial", rotulo: "Cuidado & Manutenção", descricao: "Itens essenciais para conservação segura e rotina do veículo.", ordem: 1, criterioVerificavel: "Fórmula pH neutro segura ou uso prático no dia a dia." },
+      { slug: "intermediario", rotulo: "Emergência & Segurança", descricao: "Compressores digitais portáteis 150 PSI e câmeras veiculares Full HD.", ordem: 2, criterioVerificavel: "Operação autônoma digital (150 PSI) ou gravação Full HD em loop." },
+    ],
+    atributosDefinidos: [
+      { codigo: "aplicacao_auto", rotulo: "Aplicação", tipo: "enum", opcoesPermitidas: ["Calibragem / Emergência", "Segurança / Vídeo", "Estética / Limpeza"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "uso_carro_moto", rotulo: "Compatível Carro e Moto", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "alimentacao_auto", rotulo: "Alimentação", tipo: "enum", opcoesPermitidas: ["Bateria USB-C", "Tomada 12V Veicular", "Produto Químico (Sem energia)"], filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Utilidade prática em viagens e emergências",
+      "Segurança de aplicação em pintura e elétrica do carro",
+      "Portabilidade e durabilidade dos componentes",
+    ],
+  },
+  {
+    slug: "equipamento-criativo",
+    nome: "Equipamento Criativo",
+    nomePlural: "Equipamentos Criativos e Música",
+    departamentoSlug: "hobbies-e-criatividade",
+    categoriaSlug: "hobbies-e-criatividade",
+    descricao:
+      "Mesas digitalizadoras, microfones USB e instrumentos musicais de entrada para estudo e criação.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "iniciante", rotulo: "Iniciante / Estudo", descricao: "Plug-and-play confiável para começar a desenhar, gravar ou tocar.", ordem: 1, criterioVerificavel: "Operação simples plug-and-play ou instrumento de estudo reconhecido." },
+      { slug: "intermediario", rotulo: "Criador de Conteúdo", descricao: "Recursos dedicados como controle de ganho, mute touch e monitoramento.", ordem: 2, criterioVerificavel: "Captação cardioide dedicada com mute rápido e suporte antivibração." },
+    ],
+    atributosDefinidos: [
+      { codigo: "area_criativa", rotulo: "Área criativa", tipo: "enum", opcoesPermitidas: ["Desenho / Ilustração", "Áudio / Podcast", "Música / Instrumento"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "conexao_usb", rotulo: "Conexão USB Plug-and-Play", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "indicado_iniciantes", rotulo: "Indicado para iniciantes", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Curva de aprendizado e compatibilidade com PC/Mac",
+      "Qualidade de construção e precisão de entrada",
+      "Durabilidade para evoluir no hobby",
+    ],
+  },
+  {
+    slug: "bebida-e-sustentavel",
+    nome: "Café & Térmico Sustentável",
+    nomePlural: "Cafés e Térmicos Sustentáveis",
+    departamentoSlug: "alimentos-bebidas-e-festas",
+    categoriaSlug: "alimentos-e-sustentaveis",
+    descricao:
+      "Copos e garrafas térmicas reutilizáveis e cafés 100% Arábica avaliados por material e conservação.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "essencial", rotulo: "Uso Diário", descricao: "Conservação confiável para casa, mesa ou escritório.", ordem: 1, criterioVerificavel: "Isolamento eficiente ou café 100% Arábica certificado." },
+      { slug: "premium", rotulo: "Alta Durabilidade (Inox 18/8)", descricao: "Aço inox parede dupla livre de BPA para anos de reuso.", ordem: 2, criterioVerificavel: "Aço inox 18/8 com isolamento a vácuo de parede dupla." },
+    ],
+    atributosDefinidos: [
+      { codigo: "subtipo_item", rotulo: "Categoria", tipo: "enum", opcoesPermitidas: ["Copo Térmico Inox", "Garrafa Térmica", "Café em Grãos 100% Arábica"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "reutilizavel_bpa_free", rotulo: "Livre de BPA / Reutilizável", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "capacidade_peso", rotulo: "Volume / Peso", tipo: "enum", opcoesPermitidas: ["1 Litro", "1,18 Litros", "1 kg (Grãos)"], filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Qualidade do isolamento térmico e vedação",
+      "Segurança alimentar (livre de BPA / aço inox 18/8)",
+      "Rendimento e certificação de origem",
+    ],
+  },
+  {
+    slug: "equipamento-profissional-presente",
+    nome: "Profissional & Presentes",
+    nomePlural: "Equipamentos Profissionais e Presentes",
+    departamentoSlug: "profissional-industria-e-presentes",
+    categoriaSlug: "profissional-e-presentes",
+    descricao:
+      "Impressoras laser e térmicas para comércio/escritório e leitores digitais duráveis para presentear.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "presente_util", rotulo: "Presente Útil Durável", descricao: "Dispositivo de alto uso diário, bateria longa e apelo universal.", ordem: 1, criterioVerificavel: "Tela antirreflexo 300 ppi e leveza para leitura cotidiana." },
+      { slug: "profissional", rotulo: "Escritório & Comércio (PDV)", descricao: "Impressão laser duplex Wi-Fi ou térmica 80 mm com guilhotina.", ordem: 2, criterioVerificavel: "Ciclo de trabalho comercial com conectividade de rede/USB." },
+    ],
+    atributosDefinidos: [
+      { codigo: "perfil_aplicacao", rotulo: "Aplicação", tipo: "enum", opcoesPermitidas: ["Leitura / Presente", "Escritório Laser Duplex", "Comércio / PDV Térmico"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "conectividade_wifi", rotulo: "Wi-Fi integrado", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "uso_comercial", rotulo: "Pronto para comércio/escritório", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Custo por página / consumíveis e facilidade de reposição",
+      "Conectividade (Wi-Fi, Ethernet, USB) e compatibilidade",
+      "Durabilidade e garantia oficial no Brasil",
     ],
   },
 ]
@@ -1657,10 +1788,10 @@ export const jornadasNecessidade: JornadaNecessidade[] = [
     titulo: "Quero começar a correr com segurança",
     perguntaConsumidor: "Como escolher o primeiro tênis de corrida sem cair em marketing de placa?",
     resumo:
-      "Jornada estruturada na arquitetura (departamento Esporte e Lazer) pronta para receber modelos verificados na próxima onda de catálogo.",
-    status: "em_expansao",
+      "Reúne tênis de treino diário, máximo amortecimento e performance em asfalto com drop e peso oficiais verificados.",
+    status: "ativo",
     departamentosSlugs: ["esporte-e-lazer"],
-    categoriasSlugs: [],
+    categoriasSlugs: ["esporte-e-corrida"],
     tiposProdutoSlugs: ["tenis-corrida"],
     criteriosEscolha: [
       "Priorizar amortecimento e estabilidade antes de placa de carbono",
@@ -1668,17 +1799,17 @@ export const jornadasNecessidade: JornadaNecessidade[] = [
       "Solado com boa borracha para asfalto brasileiro",
     ],
     finalidadeFiltro: "corrida-iniciante",
-    rankingSlugs: [],
+    rankingSlugs: ["melhores-tenis-de-corrida"],
   },
   {
     slug: "montar-oficina-domestica",
     titulo: "Quero montar uma oficina doméstica funcional",
     perguntaConsumidor: "Qual furadeira/parafusadeira escolher entre uso ocasional, hobby e semiprofissional?",
     resumo:
-      "Jornada estruturada na arquitetura (departamento Ferramentas e Construção) pronta para receber fichas verificadas na próxima onda.",
-    status: "em_expansao",
+      "Compara modelos 12V e 20V brushless de Bosch, WAP e DeWalt por torque em Nm, função impacto e autonomia de bateria.",
+    status: "ativo",
     departamentosSlugs: ["ferramentas-e-construcao"],
-    categoriasSlugs: [],
+    categoriasSlugs: ["ferramentas"],
     tiposProdutoSlugs: ["furadeira-parafusadeira"],
     criteriosEscolha: [
       "Definir se há perfuração em alvenaria (função impacto)",
@@ -1686,6 +1817,6 @@ export const jornadasNecessidade: JornadaNecessidade[] = [
       "Verificar mandril, iluminação LED e disponibilidade de assistência",
     ],
     finalidadeFiltro: "oficina-domestica",
-    rankingSlugs: [],
+    rankingSlugs: ["melhores-parafusadeiras-e-furadeiras"],
   },
 ]

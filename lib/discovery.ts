@@ -223,6 +223,22 @@ const FINALIDADE_LABELS: Record<string, string> = {
   "foco-silencio": "Foco e silêncio",
   "limpeza-automatizada": "Limpeza automatizada",
   "precisao-competitiva": "Precisão competitiva / FPS",
+  "sono-conforto": "Sono e conforto diário",
+  "seguranca-residencial": "Segurança residencial",
+  "ergonomia-home-office": "Ergonomia no home office",
+  "cuidados-pessoais": "Cuidados pessoais",
+  "saude-domestica": "Monitoramento e saúde em casa",
+  "moda-conforto-treino": "Conforto e treino diário",
+  "corrida-iniciante": "Corrida e esportes",
+  "mobilidade-pedal": "Pedal urbano e trilha leve",
+  "manutencao-automotiva": "Manutenção e segurança no carro",
+  "oficina-domestica": "Oficina doméstica e reparos",
+  "bem-estar-pet": "Higiene e bem-estar pet",
+  "seguranca-infantil": "Segurança infantil no carro",
+  "viagem-bordo": "Viagens de bordo (ANAC)",
+  "criacao-hobbies": "Criação de conteúdo e música",
+  "consumo-sustentavel": "Consumo sustentável e café",
+  "comercio-presentes": "Escritório, comércio e presentes",
 }
 
 function formatarValorAtributo(

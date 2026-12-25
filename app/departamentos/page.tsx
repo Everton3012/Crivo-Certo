@@ -15,7 +15,7 @@ import { SITE_NAME } from "@/lib/seo/site"
 
 export const metadata: Metadata = {
   title: "Departamentos e Mapa do Catálogo",
-  description: `Navegue pelos departamentos ativos do ${SITE_NAME} e acompanhe os 18 grandes grupos planejados na plataforma de descoberta de produtos no Brasil.`,
+  description: `Navegue pelos 18 departamentos ativos do ${SITE_NAME}, cobrindo Tecnologia, Casa, Móveis, Escritório, Beleza, Saúde, Esporte, Ferramentas, Automotivo, Pets, Bebês, Viagem e mais.`,
   alternates: { canonical: "/departamentos" },
 }
 
@@ -36,16 +36,16 @@ export default function DepartamentosPage() {
 
       <header className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-6 shadow-2xs md:flex-row md:items-end">
         <div className="max-w-3xl">
-          <span className="inline-flex rounded-full bg-accent px-3 py-1 text-xs font-bold text-primary">
-            {ativos.length + emExpansao.length} departamentos mapeados
+          <span className="inline-flex rounded-full bg-positive-soft px-3 py-1 text-xs font-bold text-positive">
+            {ativos.length} de {ativos.length + emExpansao.length} departamentos ativos
           </span>
           <h1 className="font-heading mt-2.5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Departamentos do {SITE_NAME}
           </h1>
           <p className="mt-2.5 text-base leading-relaxed text-muted-foreground">
             Organizamos o catálogo em grandes departamentos, categorias, tipos de
-            produto e filtros específicos. Só abrimos páginas públicas quando há
-            produtos reais e fichas conferidas — zero páginas vazias.
+            produto e filtros específicos. Todos os departamentos publicados
+            contam com produtos reais e fichas conferidas — zero páginas vazias.
           </p>
         </div>
 
@@ -149,56 +149,58 @@ export default function DepartamentosPage() {
         </div>
       </section>
 
-      {/* EXPANSÃO PROGRAMADA (NÃO GERA PÁGINAS VAZIAS INDEXÁVEIS) */}
-      <section className="mt-14 rounded-3xl border border-border bg-card p-6 shadow-2xs sm:p-8">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-3 py-1 text-xs font-bold text-warning">
-            <Clock className="size-3.5" aria-hidden="true" />
-            Prontos para expansão ({emExpansao.length} departamentos)
-          </span>
-          <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-foreground">
-            Próximos departamentos no mapa
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Todos estes departamentos já têm estrutura de subcategorias, níveis
-            contextuais e atributos configurados na plataforma. Eles só entram no
-            índice público quando recebem produtos reais verificados.
-          </p>
-        </div>
+      {/* EXPANSÃO PROGRAMADA (SOMENTE QUANDO HOUVER DEPARTAMENTOS EM EXPANSÃO) */}
+      {emExpansao.length > 0 && (
+        <section className="mt-14 rounded-3xl border border-border bg-card p-6 shadow-2xs sm:p-8">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-3 py-1 text-xs font-bold text-warning">
+              <Clock className="size-3.5" aria-hidden="true" />
+              Prontos para expansão ({emExpansao.length} departamentos)
+            </span>
+            <h2 className="font-heading mt-2.5 text-2xl font-extrabold text-foreground">
+              Próximos departamentos no mapa
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Todos estes departamentos já têm estrutura de subcategorias, níveis
+              contextuais e atributos configurados na plataforma. Eles só entram no
+              índice público quando recebem produtos reais verificados.
+            </p>
+          </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {emExpansao.map((dept) => {
-            const blueprints = getTiposProdutoPorDepartamento(dept.slug)
-            return (
-              <div
-                key={dept.slug}
-                className="rounded-2xl border border-border bg-surface-subtle p-4"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="font-heading text-base font-bold text-foreground">
-                    {dept.nome}
-                  </span>
-                  <span className="shrink-0 rounded-full bg-card px-2 py-0.5 text-[10px] font-bold text-muted-foreground ring-1 ring-border">
-                    Em breve
-                  </span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                  {dept.descricaoCurta}
-                </p>
-                <div className="mt-3 border-t border-border pt-2.5 text-[11px] text-muted-foreground">
-                  {dept.subcategoriasPlanejadas.slice(0, 4).join(" · ")}
-                </div>
-                {blueprints.length > 0 && (
-                  <div className="mt-2 inline-flex rounded-lg bg-accent px-2.5 py-1 text-[11px] font-semibold text-primary">
-                    Filtros prontos:{" "}
-                    {blueprints.map((b) => b.nomePlural).join(", ")}
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {emExpansao.map((dept) => {
+              const blueprints = getTiposProdutoPorDepartamento(dept.slug)
+              return (
+                <div
+                  key={dept.slug}
+                  className="rounded-2xl border border-border bg-surface-subtle p-4"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-heading text-base font-bold text-foreground">
+                      {dept.nome}
+                    </span>
+                    <span className="shrink-0 rounded-full bg-card px-2 py-0.5 text-[10px] font-bold text-muted-foreground ring-1 ring-border">
+                      Em breve
+                    </span>
                   </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </section>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    {dept.descricaoCurta}
+                  </p>
+                  <div className="mt-3 border-t border-border pt-2.5 text-[11px] text-muted-foreground">
+                    {dept.subcategoriasPlanejadas.slice(0, 4).join(" · ")}
+                  </div>
+                  {blueprints.length > 0 && (
+                    <div className="mt-2 inline-flex rounded-lg bg-accent px-2.5 py-1 text-[11px] font-semibold text-primary">
+                      Filtros prontos:{" "}
+                      {blueprints.map((b) => b.nomePlural).join(", ")}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
     </div>
   )
 }

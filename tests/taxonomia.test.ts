@@ -21,23 +21,24 @@ test("taxonomia universal inteira passa na validação Zod e integridade referen
   assert.equal(res.valido, true)
 })
 
-test("cobre 18 departamentos (ativos vs em_expansao) e nunca expõe departamento vazio como ativo", () => {
+test("cobre 18 departamentos ativos e nunca expõe slug inexistente como ativo", () => {
   const todos = getTodosDepartamentos()
   const ativos = getDepartamentosAtivos()
   const expansao = getDepartamentosEmExpansao()
 
   assert.equal(todos.length, 18)
-  assert.equal(ativos.length, 3)
-  assert.equal(expansao.length, 15)
-  assert.equal(getDepartamentoAtivoBySlug("automotivo"), undefined)
-  assert.equal(getDepartamentoAtivoBySlug("casa-decoracao-e-moveis"), undefined)
+  assert.equal(ativos.length, 18)
+  assert.equal(expansao.length, 0)
+  assert.ok(getDepartamentoAtivoBySlug("automotivo"))
+  assert.ok(getDepartamentoAtivoBySlug("casa-decoracao-e-moveis"))
   assert.ok(getDepartamentoAtivoBySlug("tecnologia-e-eletronicos"))
+  assert.equal(getDepartamentoAtivoBySlug("slug-inexistente"), undefined)
 })
 
-test("todos os 47 produtos possuem classificação multidimensional (incl. intensidadeUso), nível contextual e atributos estruturados", () => {
+test("todos os 94 produtos possuem classificação multidimensional (incl. intensidadeUso), nível contextual e atributos estruturados", () => {
   const enriquecidos = getProdutosEnriquecidos()
   assert.equal(enriquecidos.length, produtos.length)
-  assert.equal(enriquecidos.length, 47)
+  assert.equal(enriquecidos.length, 94)
 
   for (const item of enriquecidos) {
     assert.ok(item.classificacao.intensidadeUso)
@@ -68,7 +69,7 @@ test("filtro por intensidadeUso e facetas funcionam sem opções vazias", () => 
 
 test("filtros dinâmicos nunca retornam opções vazias e exibem atributos específicos apenas para o tipo ativo", () => {
   const geral = filtrarCatalogo({})
-  assert.equal(geral.total, 47)
+  assert.equal(geral.total, 94)
   assert.equal(geral.facetas.atributosDinamicos.length, 0)
   for (const d of geral.facetas.departamentos) {
     assert.ok(d.contagem > 0)
@@ -149,5 +150,5 @@ test("gerador de blueprint de expansão valida novo TipoProduto e o cria em stat
   })
   assert.equal(bp.valido, true)
   assert.ok(bp.snippetTs?.includes('"status": "em_expansao"'))
-  assert.equal(getTodosTiposProduto().length, 20)
+  assert.equal(getTodosTiposProduto().length, 25)
 })

@@ -1,4 +1,5 @@
 import { linksAfiliados } from "@/data/links-afiliados"
+import { produtosExpansaoBase } from "@/data/produtos-expansao"
 import type { OfertaAfiliado, ProdutoCatalogo } from "@/lib/validators/catalogo"
 
 function ofertasPadrao(termoBusca: string): OfertaAfiliado[] {
@@ -1469,6 +1470,7 @@ const produtosBase: ProdutoCatalogo[] = [
     fonteEspecificacoes: "Ficha técnica oficial JBL Brasil",
     atualizadoEm: DATA_CURADORIA,
   },
+  ...produtosExpansaoBase,
 ]
 
 export const produtos: ProdutoCatalogo[] = produtosBase.map((produto) => {
