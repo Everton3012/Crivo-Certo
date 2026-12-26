@@ -45,3 +45,8 @@ next-env.d.ts
 data/ml-lote-pendentes.txt
 data/ml-lote-ordem.json
 data/ml-links-gerados.txt
+
+# cloudflare / opennext
+/.open-next/
+/.wrangler/
+.dev.vars
