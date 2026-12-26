@@ -512,8 +512,12 @@ export default function HomePage() {
       </section>
 
       {/* 3. RANKINGS EM DESTAQUE */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_200px] xl:items-start">
+      <section className="mx-auto max-w-[1560px] px-4 py-14 sm:px-6">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[176px_minmax(0,1fr)_176px] xl:items-start">
+          <aside className="hidden xl:sticky xl:top-24 xl:block xl:self-start">
+            <AdSidebar className="xl:block" />
+          </aside>
+
           <div className="min-w-0">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -542,7 +546,7 @@ export default function HomePage() {
             <AdBanner slotKey="home_mid" />
           </div>
 
-          <aside className="hidden xl:block">
+          <aside className="hidden xl:sticky xl:top-24 xl:block xl:self-start">
             <AdSidebar className="xl:block" />
           </aside>
         </div>

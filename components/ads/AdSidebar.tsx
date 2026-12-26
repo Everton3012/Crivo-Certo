@@ -9,7 +9,7 @@ export function AdSidebar({ className }: { className?: string }) {
           slotKey="sidebar"
           format="auto"
           minHeightClass="min-h-[250px]"
-          className="my-0"
+          className="my-0 px-1.5 py-2.5"
         />
       </div>
     </div>

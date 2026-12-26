@@ -70,7 +70,7 @@ export default async function CategoriaPage({
   ]
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-[1560px] px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
@@ -96,7 +96,11 @@ export default async function CategoriaPage({
         </Link>
       </header>
 
-      <div className="mt-10 grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_200px] xl:items-start">
+      <div className="mt-10 grid grid-cols-1 gap-6 xl:grid-cols-[176px_minmax(0,1fr)_176px] xl:items-start">
+        <aside className="hidden xl:sticky xl:top-24 xl:block xl:self-start">
+          <AdSidebar className="xl:block" />
+        </aside>
+
         <div className="min-w-0">
           {rankings.length > 0 && (
             <section>
@@ -193,7 +197,7 @@ export default async function CategoriaPage({
       )}
         </div>
 
-        <aside className="hidden xl:block">
+        <aside className="hidden xl:sticky xl:top-24 xl:block xl:self-start">
           <AdSidebar className="xl:block" />
         </aside>
       </div>
