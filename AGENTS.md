@@ -38,7 +38,7 @@ Priorize sempre nesta ordem:
 - **Framework**: Next.js `16.5.3` (App Router, Turbopack, Server Components, SSG/ISR, Route Handlers, `proxy.ts`)
 - **UI**: React `19.2.4`, TypeScript `5`, Tailwind CSS `v4`, shadcn/ui (`radix-nova`, `radix-ui`), Lucide React `1.11.0`
 - **Validação e Formulários**: Zod `4.6.7`, React Hook Form `7.73.1`
-- **Qualidade**: ESLint `9` (`eslint-config-next@16.5.3`), TypeScript strict, Node built-in test runner (`node --test`, 51 testes em 12 suítes)
+- **Qualidade**: ESLint `9` (`eslint-config-next@16.5.3`), TypeScript strict, Node built-in test runner (`node --test`, **57 testes em 13 suítes**)
 - **Persistência no MVP**: Módulos TypeScript versionados no Git em `data/`, validados em tempo de execução/testes por schemas Zod (`lib/validators/`). **Não** use filesystem local da Vercel para gravar dados em produção (armazenamento serverless é efêmero/somente leitura). Blueprint PostgreSQL futuro em `db/schema.sql`.
 
 > Nota de compatibilidade Zod v4: use `z.record(z.string(), z.string())` (sempre 2 argumentos).
@@ -96,7 +96,7 @@ components/
   ui/                       # Componentes base shadcn/ui (ex: button.tsx)
 data/                       # Fonte de verdade do MVP (validada por Zod)
   categorias.ts classificacao-produtos.ts comparativos.ts experiencias.ts guias.ts links-afiliados.ts lojas.ts paginas.ts produtos.ts rankings.ts taxonomia.ts
-  affiliate-links-template.csv # Planilha modelo de 141 ofertas para importação CSV
+  affiliate-links-template.csv # Planilha modelo de 1.500 ofertas (500 x 3 lojas base) para importação CSV
 lib/
   ads/config.ts             # Configuração estrita e validação do AdSense
   affiliates/
@@ -111,6 +111,7 @@ lib/
   brand.ts                  # Configuração central da marca (Crivo Certo + NEXT_PUBLIC_SITE_NAME)
   catalogo.ts               # Consultas, busca sem acentos e checagem de integridade
   discovery.ts              # Motor universal de taxonomia, filtros dinâmicos, comparação contextual e blueprints de expansão
+  editorial-themes.ts       # 6 temas editoriais ativos canônicos (navegação progressiva e cobertura mínima >= 9 guias / >= 9 listas)
   integrations/             # Camada modular de APIs públicas (types, registry, google-apis, editorial-images)
   normalizers/produto.ts    # Normalização de payloads do Mercado Livre
   rankings/
@@ -122,7 +123,7 @@ lib/
   validators/               # Schemas Zod (`produto.ts`, `catalogo.ts`, `taxonomia.ts`)
 db/schema.sql               # Blueprint PostgreSQL opcional (P2)
 public/                     # Assets estáticos (limpo de SVGs padrão não usados)
-tests/                      # 12 suítes automatizadas (51 testes) com `node --test`
+tests/                      # 13 suítes automatizadas (57 testes) com `node --test`
 proxy.ts                    # Proxy Next.js 16 (X-Robots-Tag noindex em /admin e /api)
 vercel.json                 # Vercel Cron diário (/api/cron/check-catalog)
 PROJECT_STATE.md            # Estado atual, problemas conhecidos e evidências de teste

@@ -2,6 +2,12 @@ import { linksAfiliados } from "@/data/links-afiliados"
 import { produtosExpansaoBase } from "@/data/produtos-expansao"
 import { produtosExpansaoV2A } from "@/data/produtos-expansao-v2-a"
 import { produtosExpansaoV2B } from "@/data/produtos-expansao-v2-b"
+import { produtosV3Casa } from "@/data/produtos-v3-casa"
+import { produtosV3EsporteAutoFerr } from "@/data/produtos-v3-esporte-auto-ferr"
+import { produtosV3EstiloSaude } from "@/data/produtos-v3-estilo-saude"
+import { produtosV3FamiliaHobbies } from "@/data/produtos-v3-familia-hobbies"
+import { produtosV3GamesOffice } from "@/data/produtos-v3-games-office"
+import { produtosV3Tech } from "@/data/produtos-v3-tech"
 import type { OfertaAfiliado, ProdutoCatalogo } from "@/lib/validators/catalogo"
 
 function ofertasPadrao(termoBusca: string): OfertaAfiliado[] {
@@ -1475,6 +1481,12 @@ const produtosBase: ProdutoCatalogo[] = [
   ...produtosExpansaoBase,
   ...produtosExpansaoV2A,
   ...produtosExpansaoV2B,
+  ...produtosV3Tech,
+  ...produtosV3Casa,
+  ...produtosV3GamesOffice,
+  ...produtosV3EstiloSaude,
+  ...produtosV3EsporteAutoFerr,
+  ...produtosV3FamiliaHobbies,
 ]
 
 export const produtos: ProdutoCatalogo[] = produtosBase.map((produto) => {

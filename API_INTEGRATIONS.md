@@ -1,6 +1,6 @@
 # API_INTEGRATIONS.md — Pesquisa de APIs Públicas e Arquitetura Modular
 
-> Data de referência: 24/12/2026  
+> Data de referência: 26/12/2026 (atualizado na Missão Master 6.0 — `121/500` links curtos ML sob etiqueta **`crivocerto`**, Amazon e Magalu automáticas via env, Shopee oculta em stand-by)  
 > Política rígida: **somente APIs oficiais e documentadas**, compatíveis com Next.js 16 + Vercel, **sem scraping proibido**, **sem APIs privadas** e **sem contratação de serviços pagos**.
 
 ---

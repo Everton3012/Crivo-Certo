@@ -46,6 +46,8 @@ Rotas legadas preservadas sem quebra:
 | Headsets | `/headsets/melhor-headset-custo-beneficio` | `/comparativos/fone-intra-auricular-ou-over-ear` | Comercial (legado) |
 
 > **Regra anti-thin content**: cada página possui conteúdo original em português brasileiro, critérios de seleção claros, tabela comparativa, pontos positivos/de atenção e FAQ. Não há páginas geradas em massa nem conteúdo duplicado.
+>
+> **Cobertura atual (Missão Master 6.0 — `2026-12-26`)**: **18/18 departamentos ativos**, **23 categorias**, **27 subcategorias**, **63 `TipoProduto`**, **500 produtos reais**, **129 rankings publicados** (+1 rascunho excluído), **54 guias publicados** (9 por tema nos 6 temas editoriais de `lib/editorial-themes.ts` com navegação progressiva em `/guias`) e **168 listas/experiências**. O `sitemap.xml` publica exatamente **`283` URLs** (`draft=false`, `admin=false`, `api=false`, `buscar=false`). Detalhes em [`CONTENT_EXPANSION_REPORT.md`](file:///c:/repositorios/afiliado-ml/CONTENT_EXPANSION_REPORT.md).
 
 ---
 

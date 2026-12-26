@@ -1,6 +1,6 @@
 # VERCEL_DEPLOYMENT.md — Guia de Publicação na Vercel
 
-O projeto **Crivo Certo** (repositório `afiliado-ml`) está tecnicamente preparado para deploy na Vercel (build de produção validado localmente com Next.js `16.5.3` / Turbopack, `80/80` páginas estáticas/SSG e zero escrita em filesystem local).
+O projeto **Crivo Certo** (repositório `afiliado-ml`) está tecnicamente preparado para deploy na Vercel (build de produção validado localmente com Next.js `16.5.3` / Turbopack, **`304/304` páginas estáticas/SSG**, **`283` URLs no sitemap**, **`0` vulnerabilidades em produção** via `npm audit --omit=dev` e zero escrita em filesystem local).
 
 > **Importante**: nenhum deploy automático nem `git push` foi executado neste ambiente. Siga os passos abaixo quando decidir publicar.
 

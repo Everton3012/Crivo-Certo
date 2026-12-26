@@ -1,6 +1,8 @@
 import { rankingsExpansao } from "@/data/rankings-expansao"
 import { rankingsExpansaoV2A } from "@/data/rankings-expansao-v2-a"
 import { rankingsExpansaoV2B } from "@/data/rankings-expansao-v2-b"
+import { rankingsExpansaoV3A } from "@/data/rankings-expansao-v3-a"
+import { rankingsExpansaoV3B } from "@/data/rankings-expansao-v3-b"
 import type { Ranking } from "@/lib/validators/catalogo"
 
 const DATA_CURADORIA = "2026-12-24"
@@ -942,4 +944,6 @@ export const rankings: Ranking[] = [
   ...rankingsExpansao,
   ...rankingsExpansaoV2A,
   ...rankingsExpansaoV2B,
+  ...rankingsExpansaoV3A,
+  ...rankingsExpansaoV3B,
 ]

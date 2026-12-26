@@ -1,3 +1,5 @@
+import { guiasExpansaoA } from "@/data/guias-expansao-a"
+import { guiasExpansaoB } from "@/data/guias-expansao-b"
 import type { GuiaCompra } from "@/lib/validators/catalogo"
 
 const DATA_CURADORIA = "2026-12-24"
@@ -526,4 +528,6 @@ export const guias: GuiaCompra[] = [
     ],
     comparativosRelacionados: [],
   },
+  ...guiasExpansaoA,
+  ...guiasExpansaoB,
 ]

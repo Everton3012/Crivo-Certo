@@ -1,6 +1,6 @@
 # PROJECT_STATE.md — Estado Atual do Crivo Certo
 
-> **Última atualização**: 2026-12-26 (sessão: **Expansão Universal v2** — **18/18 departamentos ativos** com **mínimo de 3 rankings por departamento**, **23 categorias**, **57 tipos de produto**, **211 produtos reais**, **64 rankings publicados**, **47 listas especiais/guias/comparativos** = **111 listas publicadas**, **193/193 rotas estáticas/SSG** + Rebranding Dark-First *Revista Noturna* `D-019`)  
+> **Última atualização**: 2026-12-26 (sessão: **Missão Master 6.0** — **500 produtos reais verificáveis**, **18/18 departamentos ativos**, **23 categorias**, **27 subcategorias**, **63 tipos de produto**, **129 rankings publicados** (+1 rascunho), **54 guias publicados** (9 em cada um dos 6 temas), **168 listas/experiências**, **121/500 links ML migrados/ativos sob etiqueta `crivocerto`**, **304/304 rotas estáticas/SSG**, **283 URLs no sitemap**, **`0` vulnerabilidades em produção** + Rebranding Dark-First *Revista Noturna* `D-019`)  
 > **Nota**: este arquivo resume o estado conhecido, mas **não substitui** a verificação real no código, no Git e nos testes. Em caso de divergência, o código e os testes vencem.
 
 ---
@@ -12,7 +12,7 @@
 - **Stack confirmada (`package.json`)**: Next.js `16.5.3` (App Router, Turbopack, `proxy.ts`), React `19.2.4`, TypeScript `^5`, Tailwind CSS `^4`, Zod `^4.6.7`, React Hook Form `^7.73.1`, Lucide React `^1.11.0`, `radix-ui` `^1.4.3`, ESLint `^9` (`eslint-config-next@16.5.3`), `shadcn` em `devDependencies`.
 - **Modelo de receita**: exclusivamente programas de afiliados (Mercado Livre, Shopee, Amazon, Magalu em stand-by) + Google AdSense (sem campanhas pagas do Google Ads).
 - **Persistência no MVP**: módulos TypeScript em `data/` validados por Zod e versionados no Git (sem banco ativo em runtime; blueprint SQL universal em `db/schema.sql` e contrato em `lib/storage/types.ts`).
-- **Catálogo atual**: **18/18 departamentos ativos** (`0` `em_expansao`), **57 tipos de produto ativos configuráveis**, **23 categorias ativas**, **211 produtos reais verificáveis** classificados em **7 dimensões** (incluindo `intensidadeUso`), 7/7 jornadas de necessidade ativas, **64 rankings publicados** (mínimo 3 por departamento — Tecnologia: 8, Casa e Cozinha: 6, Games: 5, demais 15 departamentos: 3 cada) + 1 em `rascunho`, **8 guias de compra**, **6 comparativos A vs B**, **33 páginas publicadas** nos formatos especiais (`6` `/comparar`, `6` `/para`, `5` `/orcamento`, `5` `/alternativas`, `5` `/analises`, `6` `/selecoes` — **111 listas editoriais publicadas** ao todo), explorador `/explorar`, 4 lojas cadastradas (Shopee `ativo: false` por padrão aguardando aprovação; Amazon e Magalu 100% automáticas via env), mapa central `data/links-afiliados.ts` + planilha `data/affiliate-links-template.csv` (`633` ofertas) e 7 páginas institucionais/legais.
+- **Catálogo atual**: **18/18 departamentos ativos** (`0` `em_expansao`), **23 categorias ativas**, **27 subcategorias ativas**, **63 tipos de produto ativos configuráveis**, **500 produtos reais verificáveis** classificados em **7 dimensões** (100% cobertos em rankings publicados), 7/7 jornadas de necessidade ativas, **129 rankings publicados** (mínimo 4 por departamento; **9 guias e 21–35 listas distintas em cada um dos 6 temas editoriais**) + 1 em `rascunho`, **54 guias de compra**, **6 comparativos A vs B**, **33 páginas publicadas** nos formatos especiais (`6` `/comparar`, `6` `/para`, `5` `/orcamento`, `5` `/alternativas`, `5` `/analises`, `6` `/selecoes` — **168 listas/experiências** ao todo), explorador `/explorar`, 4 lojas cadastradas (Shopee `ativo: false` por padrão aguardando aprovação; Amazon e Magalu automáticas via env), mapa central `data/links-afiliados.ts` + planilha `data/affiliate-links-template.csv` (`1.500` ofertas) e 7 páginas institucionais/legais.
 
 ---
 
@@ -36,7 +36,7 @@
 
 | Área | Status | Detalhe |
 | :--- | :--- | :--- |
-| Links reais de afiliados (`data/links-afiliados.ts`) | `EM ANDAMENTO (ML 46/211)` | **Mercado Livre**: `46/211` com `https://meli.la/...` oficiais ativos; **`165` pendentes** prontos em `data/ml-lote-pendentes.txt` (7 blocos) aguardando liberação de depuração remota no Chrome para conversão pelo Link Builder oficial (`NS-005`). **Amazon** (`crivocerto06-20`) e **Magalu** (`magazinecrivocerto`): 100% automáticos em todos os **211 produtos** via `.env.local`/Vercel. **Shopee**: oculta em stand-by (`ativo: false` até `NEXT_PUBLIC_SHOPEE_ENABLED=true`) aguardando aprovação. |
+| Links reais de afiliados (`data/links-afiliados.ts`) | `EM ANDAMENTO (ML 121/500)` | **Mercado Livre**: etiqueta ativa **`crivocerto`** confirmada no Link Builder oficial (`matt_word=crivocerto&matt_tool=83019503`); **46/46** links antigos migrados + **75** novos = **`121/500`** `https://meli.la/...` ativos; **`379` pendentes** prontos em `data/ml-lote-pendentes.txt` (16 blocos). **Amazon** (`crivocerto06-20`) e **Magalu** (`magazinecrivocerto`): automáticos em todos os **500 produtos** via `.env.local`/Vercel. **Shopee**: oculta em stand-by (`ativo: false` até `NEXT_PUBLIC_SHOPEE_ENABLED=true`). |
 | Shopee Affiliate Open API / Amazon Creators API | `PENDENTE DE CREDENCIAIS` | Adaptadores prontos em `lib/affiliates/providers/`; aguardam credenciais reais |
 | Google AdSense (8 slots + `/ads.txt`) | `PENDENTE DE APROVAÇÃO` | Travado em produção sem `NEXT_PUBLIC_ADSENSE_ENABLED=true` e IDs reais (`ca-pub-*` + slots) |
 | QA visual em navegador real (`NS-003`) | `BLOQUEADO` | `DevToolsActivePort` ausente (`False`); validar visualmente em `npm run dev` ou Preview Deploy |
@@ -47,7 +47,20 @@
 
 ## 4. Últimas Evidências de Testes e Validação
 
-### Evidências atuais — Expansão Universal v2 (211 Produtos / 111 Listas / 18 Departamentos Ativos, `2026-12-26`)
+### Evidências atuais — Missão Master 6.0 (500 Produtos / 54 Guias / 129 Rankings / 121 Links ML `crivocerto`, `2026-12-26`)
+| Verificação | Comando | Resultado | Data |
+| :--- | :--- | :--- | :--- |
+| TypeScript | `npx tsc --noEmit` | **`EXIT 0`** | `2026-12-26` |
+| ESLint | `npm run lint` | **`EXIT 0` (0 erros, 0 warnings)** | `2026-12-26` |
+| Testes automatizados (13 suítes) | `npm test` | **`57/57` pass (`0` fail — inclui 500 produtos, 63 tipos, ≥ 3 rankings/dept, ≥ 9 guias e ≥ 9 listas nos 6 temas e CSV `1.500` linhas)** | `2026-12-26` |
+| Auditoria de dependências | `npm audit --omit=dev` | **`found 0 vulnerabilities`** | `2026-12-26` |
+| Exportação lote ML | `npm run affiliates:ml-export` | **`EXIT 0` (`379` URLs pendentes em 16 blocos)** | `2026-12-26` |
+| Build produção (`Next.js 16.5.3`) | `npm run build` | **`EXIT 0` (`304/304` rotas estáticas/SSG em 14,2s)** | `2026-12-26` |
+| Smoke test produção | `.agents/skills/quality-assurance/scripts/smoke-test.ps1 -Port 3015` | **`FAILURES COUNT: 0` (`54×200`, `9×404`, Cron `503`)** | `2026-12-26` |
+| Sitemap / AdSense / Shopee HTML | Inspeção de `283` HTMLs + `sitemap.xml.body` | **`283` URLs, `draft/admin/api/buscar=false`, `adsbygoogle=0`, `0` botões Shopee em produtos** | `2026-12-26` |
+| QA visual em navegador (5 viewports) | `320/390/768/1023/1440px` | **`PENDENTE` (servidor sandboxed Windows não acessível por Chrome externo — validar em `npm run dev` ou Preview Vercel)** | `2026-12-26` |
+
+### Evidências anteriores — Expansão Universal v2 (211 Produtos / 111 Listas / 18 Departamentos Ativos, `2026-12-26`)
 | Verificação | Comando | Resultado | Data |
 | :--- | :--- | :--- | :--- |
 | TypeScript | `npx tsc --noEmit` | **`EXIT 0`** | `2026-12-26` |
@@ -73,6 +86,10 @@
 ---
 
 ## 5. Registro de Sessões Recentes
+
+### 2026-12-26 — Missão Master 6.0: 500 Produtos, 54 Guias, 129 Rankings e Migração ML para `crivocerto` (`D-020`)
+- **Escopo**: confirmada etiqueta ativa **`crivocerto`** (`matt_word=crivocerto&matt_tool=83019503`) no Link Builder oficial do Mercado Livre; migrados **46/46** links antigos e gerados **+75** novos (**`121/500`** ativos); adicionado modo `--all` em `scripts/affiliates-ml-export.ts`; expandidas `subcategorias` (`7 → 27`) e `tiposProduto` (`57 → 63`); adicionados **+289 produtos reais** (`211 → 500`, 100% cobertos em rankings publicados), **+46 guias** (`8 → 54`, 9 por tema nos 6 temas de `lib/editorial-themes.ts`), **+65 rankings publicados** (`64 → 129`, total **`168` listas/experiências**); `/guias` agrupado progressivamente por tema; CSV regenerado com **`1.500`** linhas; criados 5 novos relatórios (`LAUNCH_EXECUTION_TRACKER.md`, `CATALOG_EXPANSION_REPORT.md`, `AFFILIATE_LINK_MIGRATION.md`, `CONTENT_EXPANSION_REPORT.md`, `LAUNCH_READINESS_REPORT.md`).
+- **Testes / evidências**: `tsc EXIT 0`, `lint EXIT 0`, `npm test 57/57 pass`, `npm audit --omit=dev: 0 vulnerabilities`, `npm run build EXIT 0 (304/304)`, `smoke-test.ps1 FAILURES COUNT: 0`, `283` URLs no sitemap (`2026-12-26`).
 
 ### 2026-12-26 — Expansão Universal v2: 18/18 Departamentos Ativos, Mínimo 3 Listas em Cada, 211 Produtos e 111 Listas Publicadas (`NS-011`)
 - **Escopo**: ativar todos os **15 departamentos restantes** (`18/18` ativos, `23` categorias ativas, `57` `TipoProduto` ativos, `7/7` jornadas ativas); adicionar **164 novos produtos reais verificáveis** (`data/produtos-expansao.ts`, `data/produtos-expansao-v2-a.ts`, `data/produtos-expansao-v2-b.ts` -> **211 produtos**), **164 classificações de 7 dimensões** (`data/classificacao-expansao*.ts`), **55 novos rankings publicados** (`data/rankings-expansao*.ts` -> **64 rankings**, garantindo mínimo 3 por departamento — Tecnologia: 8, Casa e Cozinha: 6, Games: 5, demais 15 departamentos: 3 cada) e **25 novas listas em formatos especiais/guias/duelos** (`data/experiencias-expansao.ts`, `data/guias.ts`, `data/comparativos.ts` -> **47 listas especiais**, totalizando **111 listas editoriais publicadas**); atualizar `ProductVisual`, `ProductRankingCard`, `SiteHeader`, `app/page.tsx`, `app/departamentos/page.tsx`, `app/categorias/page.tsx`, `lib/affiliates/batch-workflow.ts` (suporte a blocos single-line e multi-line), `data/links-afiliados.ts` (211 chaves preservando os 46 `meli.la` existentes) e `data/affiliate-links-template.csv` (`633` linhas); travar invariante de `>= 3` rankings por departamento em `tests/taxonomia.test.ts`.

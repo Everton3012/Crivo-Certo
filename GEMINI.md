@@ -58,5 +58,5 @@ No Windows PowerShell 5.1, não use `&&` nem utilitários POSIX (`head`, `grep`,
 
 - Documente somente o que foi realmente implementado e validado.
 - Diferencie claramente: *Implementado*, *Testado*, *Pronto para deploy*, *Pendente de configuração* e *Pendente de aprovação externa*.
-- Atualize `PROJECT_STATE.md`, `NEXT_STEPS.md`, `DECISIONS.md`, `PROJECT_ROADMAP.md`, `ADSENSE_READINESS.md`, `VERCEL_DEPLOYMENT.md`, `AFFILIATE_AUTOMATION.md`, `API_INTEGRATIONS.md`, `BRAND_IDENTITY.md`, `REDESIGN_REPORT.md`, `VISUAL_QA_REPORT.md`, `ENV_SETUP_GUIDE.md` e `FINAL_PROJECT_REPORT.md` sempre que o status real mudar.
+- Atualize `PROJECT_STATE.md`, `NEXT_STEPS.md`, `DECISIONS.md`, `PROJECT_ROADMAP.md`, `ADSENSE_READINESS.md`, `VERCEL_DEPLOYMENT.md`, `AFFILIATE_AUTOMATION.md`, `API_INTEGRATIONS.md`, `BRAND_IDENTITY.md`, `REDESIGN_REPORT.md`, `VISUAL_QA_REPORT.md`, `ENV_SETUP_GUIDE.md`, `FINAL_PROJECT_REPORT.md` e os relatórios da Missão 6.0 (`LAUNCH_EXECUTION_TRACKER.md`, `CATALOG_EXPANSION_REPORT.md`, `AFFILIATE_LINK_MIGRATION.md`, `CONTENT_EXPANSION_REPORT.md`, `LAUNCH_READINESS_REPORT.md`) sempre que o status real mudar.
 - Não execute deploy real na Vercel nem `git push` sem autorização explícita do usuário.

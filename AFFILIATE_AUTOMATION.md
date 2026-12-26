@@ -41,8 +41,9 @@ Todos os provedores implementam a interface `AffiliateProvider` ([types.ts](file
 
 ## 3. Gerenciador Centralizado de Links (`lib/affiliates/link-manager.ts`)
 
-- `listarLinksAfiliados(filtro?)` lista todas as ofertas (`141` no catálogo atual) com produto, ranking, loja, status, tipo resolvido (`afiliado_direto` vs `busca_oficial`), validade e data de verificação.
+- `listarLinksAfiliados(filtro?)` lista todas as ofertas (**`1.500`** no catálogo base atual: `500 × 3`, além da oferta dinâmica Magalu quando configurada) com produto, ranking, loja, status, tipo resolvido (`afiliado_direto` vs `busca_oficial`), validade e data de verificação.
 - `auditarLinksAfiliados()` calcula cobertura percentual por loja e sinaliza links inválidos.
+- **Migração ML (`D-020`, `2026-12-26`)**: `gerarLoteMigracaoLoja()` / `npm run affiliates:ml-export -- --all` exporta todos os produtos para migração segura de etiqueta sem apagar links antigos. **`121/500`** links curtos oficiais `meli.la/...` já estão ativos sob a etiqueta **`crivocerto`** (`46` migrados + `75` novos); **`379` pendentes** prontos em `data/ml-lote-pendentes.txt` (16 blocos). Detalhes em [`AFFILIATE_LINK_MIGRATION.md`](file:///c:/repositorios/afiliado-ml/AFFILIATE_LINK_MIGRATION.md).
 - Integrado na aba **Gerenciador de Links** de `/admin`.
 
 ---

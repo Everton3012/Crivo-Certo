@@ -1,634 +1,1501 @@
-produtoId;lojaId;urlAfiliado;termoBusca;nome;marca;modelo;categoriaSlug;fonteEspecificacoes
-mondial-afn-40-bi;mercadolivre;;Air Fryer Mondial Family AFN-40-BI 4L;Mondial Family AFN-40-BI 4L;Mondial;AFN-40-BI;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-afn-40-bi;shopee;;Air Fryer Mondial Family AFN-40-BI 4L;Mondial Family AFN-40-BI 4L;Mondial;AFN-40-BI;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-afn-40-bi;amazon;;Air Fryer Mondial Family AFN-40-BI 4L;Mondial Family AFN-40-BI 4L;Mondial;AFN-40-BI;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-afn-50-bi;mercadolivre;;Air Fryer Mondial Grand Family AFN-50-BI 5L;Mondial Grand Family AFN-50-BI 5L;Mondial;AFN-50-BI;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-afn-50-bi;shopee;;Air Fryer Mondial Grand Family AFN-50-BI 5L;Mondial Grand Family AFN-50-BI 5L;Mondial;AFN-50-BI;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-afn-50-bi;amazon;;Air Fryer Mondial Grand Family AFN-50-BI 5L;Mondial Grand Family AFN-50-BI 5L;Mondial;AFN-50-BI;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-philips-walita-ri9252;mercadolivre;;Air Fryer Philips Walita Serie 3000 RI9252;Philips Walita Série 3000 RI9252 Digital;Philips Walita;RI9252;casa-e-cozinha;Ficha técnica oficial Philips Walita
-philips-walita-ri9252;shopee;;Air Fryer Philips Walita Serie 3000 RI9252;Philips Walita Série 3000 RI9252 Digital;Philips Walita;RI9252;casa-e-cozinha;Ficha técnica oficial Philips Walita
-philips-walita-ri9252;amazon;;Air Fryer Philips Walita Serie 3000 RI9252;Philips Walita Série 3000 RI9252 Digital;Philips Walita;RI9252;casa-e-cozinha;Ficha técnica oficial Philips Walita
-electrolux-eaf50;mercadolivre;;Air Fryer Electrolux Grand EAF50 5L;Electrolux Grand Airfryer EAF50 5L;Electrolux;EAF50;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-electrolux-eaf50;shopee;;Air Fryer Electrolux Grand EAF50 5L;Electrolux Grand Airfryer EAF50 5L;Electrolux;EAF50;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-electrolux-eaf50;amazon;;Air Fryer Electrolux Grand EAF50 5L;Electrolux Grand Airfryer EAF50 5L;Electrolux;EAF50;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-oster-ofrt520;mercadolivre;;Air Fryer Oster Compact Inox OFRT520;Oster Compact Inox OFRT520 4,6L;Oster;OFRT520;casa-e-cozinha;Ficha técnica oficial Oster Brasil
-oster-ofrt520;shopee;;Air Fryer Oster Compact Inox OFRT520;Oster Compact Inox OFRT520 4,6L;Oster;OFRT520;casa-e-cozinha;Ficha técnica oficial Oster Brasil
-oster-ofrt520;amazon;;Air Fryer Oster Compact Inox OFRT520;Oster Compact Inox OFRT520 4,6L;Oster;OFRT520;casa-e-cozinha;Ficha técnica oficial Oster Brasil
-arno-afd7;mercadolivre;;Air Fryer Arno Mega Digital AFD7 7,5L;Arno Mega Digital AFD7 7,5L;Arno;AFD7;casa-e-cozinha;Ficha técnica oficial Arno Brasil
-arno-afd7;shopee;;Air Fryer Arno Mega Digital AFD7 7,5L;Arno Mega Digital AFD7 7,5L;Arno;AFD7;casa-e-cozinha;Ficha técnica oficial Arno Brasil
-arno-afd7;amazon;;Air Fryer Arno Mega Digital AFD7 7,5L;Arno Mega Digital AFD7 7,5L;Arno;AFD7;casa-e-cozinha;Ficha técnica oficial Arno Brasil
-electrolux-eaf90;mercadolivre;;Air Fryer Oven Electrolux EAF90 12L;Electrolux Oven EAF90 12L;Electrolux;EAF90;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-electrolux-eaf90;shopee;;Air Fryer Oven Electrolux EAF90 12L;Electrolux Oven EAF90 12L;Electrolux;EAF90;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-electrolux-eaf90;amazon;;Air Fryer Oven Electrolux EAF90 12L;Electrolux Oven EAF90 12L;Electrolux;EAF90;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-oster-ofrt780;mercadolivre;;Air Fryer Oven Oster OFRT780 12L;Oster Oven Digital OFRT780 12L;Oster;OFRT780;casa-e-cozinha;Ficha técnica oficial Oster Brasil
-oster-ofrt780;shopee;;Air Fryer Oven Oster OFRT780 12L;Oster Oven Digital OFRT780 12L;Oster;OFRT780;casa-e-cozinha;Ficha técnica oficial Oster Brasil
-oster-ofrt780;amazon;;Air Fryer Oven Oster OFRT780 12L;Oster Oven Digital OFRT780 12L;Oster;OFRT780;casa-e-cozinha;Ficha técnica oficial Oster Brasil
-mondial-afon-12l-bi;mercadolivre;;Air Fryer Oven Mondial AFON-12L-BI 12L;Mondial Air Fryer Oven AFON-12L-BI;Mondial;AFON-12L-BI;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-afon-12l-bi;shopee;;Air Fryer Oven Mondial AFON-12L-BI 12L;Mondial Air Fryer Oven AFON-12L-BI;Mondial;AFON-12L-BI;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-afon-12l-bi;amazon;;Air Fryer Oven Mondial AFON-12L-BI 12L;Mondial Air Fryer Oven AFON-12L-BI;Mondial;AFON-12L-BI;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-philco-pfr15p;mercadolivre;;Air Fryer Philco Gourmet Black PFR15P;Philco Gourmet Black PFR15P 4L;Philco;PFR15P;casa-e-cozinha;Ficha técnica oficial Philco Brasil
-philco-pfr15p;shopee;;Air Fryer Philco Gourmet Black PFR15P;Philco Gourmet Black PFR15P 4L;Philco;PFR15P;casa-e-cozinha;Ficha técnica oficial Philco Brasil
-philco-pfr15p;amazon;;Air Fryer Philco Gourmet Black PFR15P;Philco Gourmet Black PFR15P 4L;Philco;PFR15P;casa-e-cozinha;Ficha técnica oficial Philco Brasil
-samsung-galaxy-a55-5g;mercadolivre;;Samsung Galaxy A55 5G;Samsung Galaxy A55 5G;Samsung;Galaxy A55 5G;celulares;Especificações oficiais Samsung Brasil
-samsung-galaxy-a55-5g;shopee;;Samsung Galaxy A55 5G;Samsung Galaxy A55 5G;Samsung;Galaxy A55 5G;celulares;Especificações oficiais Samsung Brasil
-samsung-galaxy-a55-5g;amazon;;Samsung Galaxy A55 5G;Samsung Galaxy A55 5G;Samsung;Galaxy A55 5G;celulares;Especificações oficiais Samsung Brasil
-samsung-galaxy-a35-5g;mercadolivre;;Samsung Galaxy A35 5G;Samsung Galaxy A35 5G;Samsung;Galaxy A35 5G;celulares;Especificações oficiais Samsung Brasil
-samsung-galaxy-a35-5g;shopee;;Samsung Galaxy A35 5G;Samsung Galaxy A35 5G;Samsung;Galaxy A35 5G;celulares;Especificações oficiais Samsung Brasil
-samsung-galaxy-a35-5g;amazon;;Samsung Galaxy A35 5G;Samsung Galaxy A35 5G;Samsung;Galaxy A35 5G;celulares;Especificações oficiais Samsung Brasil
-motorola-moto-g84-5g;mercadolivre;;Motorola Moto G84 5G 256GB;Motorola Moto G84 5G;Motorola;Moto G84 5G;celulares;Especificações oficiais Motorola Brasil
-motorola-moto-g84-5g;shopee;;Motorola Moto G84 5G 256GB;Motorola Moto G84 5G;Motorola;Moto G84 5G;celulares;Especificações oficiais Motorola Brasil
-motorola-moto-g84-5g;amazon;;Motorola Moto G84 5G 256GB;Motorola Moto G84 5G;Motorola;Moto G84 5G;celulares;Especificações oficiais Motorola Brasil
-motorola-moto-g54-5g;mercadolivre;;Motorola Moto G54 5G;Motorola Moto G54 5G;Motorola;Moto G54 5G;celulares;Especificações oficiais Motorola Brasil
-motorola-moto-g54-5g;shopee;;Motorola Moto G54 5G;Motorola Moto G54 5G;Motorola;Moto G54 5G;celulares;Especificações oficiais Motorola Brasil
-motorola-moto-g54-5g;amazon;;Motorola Moto G54 5G;Motorola Moto G54 5G;Motorola;Moto G54 5G;celulares;Especificações oficiais Motorola Brasil
-xiaomi-redmi-note-13-5g;mercadolivre;;Xiaomi Redmi Note 13 5G;Xiaomi Redmi Note 13 5G;Xiaomi;Redmi Note 13 5G;celulares;Especificações oficiais Xiaomi
-xiaomi-redmi-note-13-5g;shopee;;Xiaomi Redmi Note 13 5G;Xiaomi Redmi Note 13 5G;Xiaomi;Redmi Note 13 5G;celulares;Especificações oficiais Xiaomi
-xiaomi-redmi-note-13-5g;amazon;;Xiaomi Redmi Note 13 5G;Xiaomi Redmi Note 13 5G;Xiaomi;Redmi Note 13 5G;celulares;Especificações oficiais Xiaomi
-acer-aspire-5;mercadolivre;;Notebook Acer Aspire 5 15.6 Full HD SSD;Acer Aspire 5 (15,6" Full HD);Acer;Aspire 5;informatica;Catálogo oficial Acer Brasil
-acer-aspire-5;shopee;;Notebook Acer Aspire 5 15.6 Full HD SSD;Acer Aspire 5 (15,6" Full HD);Acer;Aspire 5;informatica;Catálogo oficial Acer Brasil
-acer-aspire-5;amazon;;Notebook Acer Aspire 5 15.6 Full HD SSD;Acer Aspire 5 (15,6" Full HD);Acer;Aspire 5;informatica;Catálogo oficial Acer Brasil
-lenovo-ideapad-slim-3;mercadolivre;;Notebook Lenovo IdeaPad Slim 3 8GB SSD;Lenovo IdeaPad 1 / Slim 3;Lenovo;IdeaPad 1 / Slim 3;informatica;Catálogo oficial Lenovo Brasil
-lenovo-ideapad-slim-3;shopee;;Notebook Lenovo IdeaPad Slim 3 8GB SSD;Lenovo IdeaPad 1 / Slim 3;Lenovo;IdeaPad 1 / Slim 3;informatica;Catálogo oficial Lenovo Brasil
-lenovo-ideapad-slim-3;amazon;;Notebook Lenovo IdeaPad Slim 3 8GB SSD;Lenovo IdeaPad 1 / Slim 3;Lenovo;IdeaPad 1 / Slim 3;informatica;Catálogo oficial Lenovo Brasil
-samsung-galaxy-book4;mercadolivre;;Notebook Samsung Galaxy Book4 15.6 Full HD;Samsung Galaxy Book4;Samsung;Galaxy Book4;informatica;Catálogo oficial Samsung Brasil
-samsung-galaxy-book4;shopee;;Notebook Samsung Galaxy Book4 15.6 Full HD;Samsung Galaxy Book4;Samsung;Galaxy Book4;informatica;Catálogo oficial Samsung Brasil
-samsung-galaxy-book4;amazon;;Notebook Samsung Galaxy Book4 15.6 Full HD;Samsung Galaxy Book4;Samsung;Galaxy Book4;informatica;Catálogo oficial Samsung Brasil
-dell-inspiron-15;mercadolivre;;Notebook Dell Inspiron 15 Core i5 SSD;Dell Inspiron 15;Dell;Inspiron 15;informatica;Catálogo oficial Dell Brasil
-dell-inspiron-15;shopee;;Notebook Dell Inspiron 15 Core i5 SSD;Dell Inspiron 15;Dell;Inspiron 15;informatica;Catálogo oficial Dell Brasil
-dell-inspiron-15;amazon;;Notebook Dell Inspiron 15 Core i5 SSD;Dell Inspiron 15;Dell;Inspiron 15;informatica;Catálogo oficial Dell Brasil
-asus-vivobook-15;mercadolivre;;Notebook Asus Vivobook 15 Full HD SSD;Asus Vivobook 15;Asus;Vivobook 15;informatica;Catálogo oficial Asus Brasil
-asus-vivobook-15;shopee;;Notebook Asus Vivobook 15 Full HD SSD;Asus Vivobook 15;Asus;Vivobook 15;informatica;Catálogo oficial Asus Brasil
-asus-vivobook-15;amazon;;Notebook Asus Vivobook 15 Full HD SSD;Asus Vivobook 15;Asus;Vivobook 15;informatica;Catálogo oficial Asus Brasil
-anker-soundcore-q30;mercadolivre;;Fone Anker Soundcore Life Q30;Anker Soundcore Life Q30;Anker Soundcore;Life Q30;tecnologia;Especificações oficiais Soundcore / Anker
-anker-soundcore-q30;shopee;;Fone Anker Soundcore Life Q30;Anker Soundcore Life Q30;Anker Soundcore;Life Q30;tecnologia;Especificações oficiais Soundcore / Anker
-anker-soundcore-q30;amazon;;Fone Anker Soundcore Life Q30;Anker Soundcore Life Q30;Anker Soundcore;Life Q30;tecnologia;Especificações oficiais Soundcore / Anker
-edifier-w820nb-plus;mercadolivre;;Fone Edifier W820NB Plus;Edifier W820NB Plus;Edifier;W820NB Plus;tecnologia;Especificações oficiais Edifier Brasil
-edifier-w820nb-plus;shopee;;Fone Edifier W820NB Plus;Edifier W820NB Plus;Edifier;W820NB Plus;tecnologia;Especificações oficiais Edifier Brasil
-edifier-w820nb-plus;amazon;;Fone Edifier W820NB Plus;Edifier W820NB Plus;Edifier;W820NB Plus;tecnologia;Especificações oficiais Edifier Brasil
-jbl-tune-520bt;mercadolivre;;Fone JBL Tune 520BT;JBL Tune 520BT;JBL;Tune 520BT;tecnologia;Especificações oficiais JBL Brasil
-jbl-tune-520bt;shopee;;Fone JBL Tune 520BT;JBL Tune 520BT;JBL;Tune 520BT;tecnologia;Especificações oficiais JBL Brasil
-jbl-tune-520bt;amazon;;Fone JBL Tune 520BT;JBL Tune 520BT;JBL;Tune 520BT;tecnologia;Especificações oficiais JBL Brasil
-samsung-galaxy-buds-fe;mercadolivre;;Samsung Galaxy Buds FE;Samsung Galaxy Buds FE;Samsung;Galaxy Buds FE;tecnologia;Especificações oficiais Samsung Brasil
-samsung-galaxy-buds-fe;shopee;;Samsung Galaxy Buds FE;Samsung Galaxy Buds FE;Samsung;Galaxy Buds FE;tecnologia;Especificações oficiais Samsung Brasil
-samsung-galaxy-buds-fe;amazon;;Samsung Galaxy Buds FE;Samsung Galaxy Buds FE;Samsung;Galaxy Buds FE;tecnologia;Especificações oficiais Samsung Brasil
-qcy-t13-enc;mercadolivre;;Fone Bluetooth QCY T13 ENC;QCY T13 / T13 ENC;QCY;T13 ENC;tecnologia;Especificações oficiais QCY Brasil
-qcy-t13-enc;shopee;;Fone Bluetooth QCY T13 ENC;QCY T13 / T13 ENC;QCY;T13 ENC;tecnologia;Especificações oficiais QCY Brasil
-qcy-t13-enc;amazon;;Fone Bluetooth QCY T13 ENC;QCY T13 / T13 ENC;QCY;T13 ENC;tecnologia;Especificações oficiais QCY Brasil
-xiaomi-robot-vacuum-s20;mercadolivre;;Xiaomi Robot Vacuum S20;Xiaomi Robot Vacuum S20;Xiaomi;Robot Vacuum S20;eletrodomesticos;Especificações oficiais Xiaomi Brasil / Global
-xiaomi-robot-vacuum-s20;shopee;;Xiaomi Robot Vacuum S20;Xiaomi Robot Vacuum S20;Xiaomi;Robot Vacuum S20;eletrodomesticos;Especificações oficiais Xiaomi Brasil / Global
-xiaomi-robot-vacuum-s20;amazon;;Xiaomi Robot Vacuum S20;Xiaomi Robot Vacuum S20;Xiaomi;Robot Vacuum S20;eletrodomesticos;Especificações oficiais Xiaomi Brasil / Global
-kabum-smart-700;mercadolivre;;Aspirador Robo Kabum Smart 700;KaBuM! Smart 700;KaBuM! Smart;Smart 700;eletrodomesticos;Ficha técnica oficial KaBuM! Smart
-kabum-smart-700;shopee;;Aspirador Robo Kabum Smart 700;KaBuM! Smart 700;KaBuM! Smart;Smart 700;eletrodomesticos;Ficha técnica oficial KaBuM! Smart
-kabum-smart-700;amazon;;Aspirador Robo Kabum Smart 700;KaBuM! Smart 700;KaBuM! Smart;Smart 700;eletrodomesticos;Ficha técnica oficial KaBuM! Smart
-wap-robot-w400;mercadolivre;;Aspirador Robo WAP Robot W400;WAP Robot W400;WAP;Robot W400;eletrodomesticos;Ficha técnica oficial WAP Brasil
-wap-robot-w400;shopee;;Aspirador Robo WAP Robot W400;WAP Robot W400;WAP;Robot W400;eletrodomesticos;Ficha técnica oficial WAP Brasil
-wap-robot-w400;amazon;;Aspirador Robo WAP Robot W400;WAP Robot W400;WAP;Robot W400;eletrodomesticos;Ficha técnica oficial WAP Brasil
-electrolux-erb20;mercadolivre;;Aspirador Robo Electrolux ERB20;Electrolux ERB20 (Home-e Control);Electrolux;ERB20;eletrodomesticos;Ficha técnica oficial Electrolux Brasil
-electrolux-erb20;shopee;;Aspirador Robo Electrolux ERB20;Electrolux ERB20 (Home-e Control);Electrolux;ERB20;eletrodomesticos;Ficha técnica oficial Electrolux Brasil
-electrolux-erb20;amazon;;Aspirador Robo Electrolux ERB20;Electrolux ERB20 (Home-e Control);Electrolux;ERB20;eletrodomesticos;Ficha técnica oficial Electrolux Brasil
-wap-robot-w100;mercadolivre;;Aspirador Robo WAP Robot W100;WAP Robot W100;WAP;Robot W100;eletrodomesticos;Ficha técnica oficial WAP Brasil
-wap-robot-w100;shopee;;Aspirador Robo WAP Robot W100;WAP Robot W100;WAP;Robot W100;eletrodomesticos;Ficha técnica oficial WAP Brasil
-wap-robot-w100;amazon;;Aspirador Robo WAP Robot W100;WAP Robot W100;WAP;Robot W100;eletrodomesticos;Ficha técnica oficial WAP Brasil
-nespresso-essenza-mini;mercadolivre;;Cafeteira Nespresso Essenza Mini;Nespresso Essenza Mini;Nespresso;Essenza Mini;casa-e-cozinha;Ficha técnica oficial Nespresso Brasil
-nespresso-essenza-mini;shopee;;Cafeteira Nespresso Essenza Mini;Nespresso Essenza Mini;Nespresso;Essenza Mini;casa-e-cozinha;Ficha técnica oficial Nespresso Brasil
-nespresso-essenza-mini;amazon;;Cafeteira Nespresso Essenza Mini;Nespresso Essenza Mini;Nespresso;Essenza Mini;casa-e-cozinha;Ficha técnica oficial Nespresso Brasil
-dolce-gusto-genio-s;mercadolivre;;Cafeteira Dolce Gusto Genio S;Nescafé Dolce Gusto Genio S;Arno / Nescafé;Dolce Gusto Genio S;casa-e-cozinha;Ficha técnica oficial Nescafé Dolce Gusto / Arno
-dolce-gusto-genio-s;shopee;;Cafeteira Dolce Gusto Genio S;Nescafé Dolce Gusto Genio S;Arno / Nescafé;Dolce Gusto Genio S;casa-e-cozinha;Ficha técnica oficial Nescafé Dolce Gusto / Arno
-dolce-gusto-genio-s;amazon;;Cafeteira Dolce Gusto Genio S;Nescafé Dolce Gusto Genio S;Arno / Nescafé;Dolce Gusto Genio S;casa-e-cozinha;Ficha técnica oficial Nescafé Dolce Gusto / Arno
-oster-primalatte;mercadolivre;;Cafeteira Oster PrimaLatte;Oster PrimaLatte (II / Touch);Oster;PrimaLatte;casa-e-cozinha;Ficha técnica oficial Oster Brasil
-oster-primalatte;shopee;;Cafeteira Oster PrimaLatte;Oster PrimaLatte (II / Touch);Oster;PrimaLatte;casa-e-cozinha;Ficha técnica oficial Oster Brasil
-oster-primalatte;amazon;;Cafeteira Oster PrimaLatte;Oster PrimaLatte (II / Touch);Oster;PrimaLatte;casa-e-cozinha;Ficha técnica oficial Oster Brasil
-electrolux-ecm10;mercadolivre;;Cafeteira Eletrica Electrolux ECM10;Electrolux Efficient ECM10;Electrolux;ECM10;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-electrolux-ecm10;shopee;;Cafeteira Eletrica Electrolux ECM10;Electrolux Efficient ECM10;Electrolux;ECM10;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-electrolux-ecm10;amazon;;Cafeteira Eletrica Electrolux ECM10;Electrolux Efficient ECM10;Electrolux;ECM10;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-mondial-c-08;mercadolivre;;Cafeteira Eletrica Mondial C-08;Mondial Pratic / Dolce Arome C-08;Mondial;C-08;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-c-08;shopee;;Cafeteira Eletrica Mondial C-08;Mondial Pratic / Dolce Arome C-08;Mondial;C-08;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-c-08;amazon;;Cafeteira Eletrica Mondial C-08;Mondial Pratic / Dolce Arome C-08;Mondial;C-08;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-redragon-kumara-k552;mercadolivre;;Teclado Mecanico Redragon Kumara K552 ABNT2;Redragon Kumara K552;Redragon;Kumara K552;teclados;Ficha técnica oficial Redragon Brasil
-redragon-kumara-k552;shopee;;Teclado Mecanico Redragon Kumara K552 ABNT2;Redragon Kumara K552;Redragon;Kumara K552;teclados;Ficha técnica oficial Redragon Brasil
-redragon-kumara-k552;amazon;;Teclado Mecanico Redragon Kumara K552 ABNT2;Redragon Kumara K552;Redragon;Kumara K552;teclados;Ficha técnica oficial Redragon Brasil
-husky-blizzard;mercadolivre;;Teclado Mecanico Husky Blizzard 60 ABNT2;Husky Blizzard 60%;Husky Gaming;Blizzard;teclados;Ficha técnica oficial Husky Gaming
-husky-blizzard;shopee;;Teclado Mecanico Husky Blizzard 60 ABNT2;Husky Blizzard 60%;Husky Gaming;Blizzard;teclados;Ficha técnica oficial Husky Gaming
-husky-blizzard;amazon;;Teclado Mecanico Husky Blizzard 60 ABNT2;Husky Blizzard 60%;Husky Gaming;Blizzard;teclados;Ficha técnica oficial Husky Gaming
-machenike-k500;mercadolivre;;Teclado Mecanico Machenike K500;Machenike K500;Machenike;K500;teclados;Ficha técnica oficial Machenike
-machenike-k500;shopee;;Teclado Mecanico Machenike K500;Machenike K500;Machenike;K500;teclados;Ficha técnica oficial Machenike
-machenike-k500;amazon;;Teclado Mecanico Machenike K500;Machenike K500;Machenike;K500;teclados;Ficha técnica oficial Machenike
-hyperx-alloy-mkw100;mercadolivre;;Teclado Mecanico HyperX Alloy MKW100;HyperX Alloy MKW100;HyperX;Alloy MKW100;teclados;Ficha técnica oficial HyperX
-hyperx-alloy-mkw100;shopee;;Teclado Mecanico HyperX Alloy MKW100;HyperX Alloy MKW100;HyperX;Alloy MKW100;teclados;Ficha técnica oficial HyperX
-hyperx-alloy-mkw100;amazon;;Teclado Mecanico HyperX Alloy MKW100;HyperX Alloy MKW100;HyperX;Alloy MKW100;teclados;Ficha técnica oficial HyperX
-logitech-g305-lightspeed;mercadolivre;;Mouse Gamer Logitech G305 Lightspeed;Logitech G305 Lightspeed Wireless;Logitech G;G305 Lightspeed;mouses;Ficha técnica oficial Logitech G Brasil
-logitech-g305-lightspeed;shopee;;Mouse Gamer Logitech G305 Lightspeed;Logitech G305 Lightspeed Wireless;Logitech G;G305 Lightspeed;mouses;Ficha técnica oficial Logitech G Brasil
-logitech-g305-lightspeed;amazon;;Mouse Gamer Logitech G305 Lightspeed;Logitech G305 Lightspeed Wireless;Logitech G;G305 Lightspeed;mouses;Ficha técnica oficial Logitech G Brasil
-razer-cobra;mercadolivre;;Mouse Gamer Razer Cobra;Razer Cobra;Razer;Cobra;mouses;Ficha técnica oficial Razer
-razer-cobra;shopee;;Mouse Gamer Razer Cobra;Razer Cobra;Razer;Cobra;mouses;Ficha técnica oficial Razer
-razer-cobra;amazon;;Mouse Gamer Razer Cobra;Razer Cobra;Razer;Cobra;mouses;Ficha técnica oficial Razer
-logitech-g203-lightsync;mercadolivre;;Mouse Gamer Logitech G203 Lightsync;Logitech G203 Lightsync;Logitech G;G203 Lightsync;mouses;Ficha técnica oficial Logitech G Brasil
-logitech-g203-lightsync;shopee;;Mouse Gamer Logitech G203 Lightsync;Logitech G203 Lightsync;Logitech G;G203 Lightsync;mouses;Ficha técnica oficial Logitech G Brasil
-logitech-g203-lightsync;amazon;;Mouse Gamer Logitech G203 Lightsync;Logitech G203 Lightsync;Logitech G;G203 Lightsync;mouses;Ficha técnica oficial Logitech G Brasil
-razer-deathadder-essential;mercadolivre;;Mouse Gamer Razer DeathAdder Essential;Razer DeathAdder Essential;Razer;DeathAdder Essential;mouses;Ficha técnica oficial Razer
-razer-deathadder-essential;shopee;;Mouse Gamer Razer DeathAdder Essential;Razer DeathAdder Essential;Razer;DeathAdder Essential;mouses;Ficha técnica oficial Razer
-razer-deathadder-essential;amazon;;Mouse Gamer Razer DeathAdder Essential;Razer DeathAdder Essential;Razer;DeathAdder Essential;mouses;Ficha técnica oficial Razer
-havit-h2002d;mercadolivre;;Headset Gamer Havit H2002D;Havit H2002D;Havit;H2002D;headsets;Ficha técnica oficial Havit
-havit-h2002d;shopee;;Headset Gamer Havit H2002D;Havit H2002D;Havit;H2002D;headsets;Ficha técnica oficial Havit
-havit-h2002d;amazon;;Headset Gamer Havit H2002D;Havit H2002D;Havit;H2002D;headsets;Ficha técnica oficial Havit
-hyperx-cloud-stinger-2;mercadolivre;;Headset Gamer HyperX Cloud Stinger 2;HyperX Cloud Stinger 2;HyperX;Cloud Stinger 2;headsets;Ficha técnica oficial HyperX
-hyperx-cloud-stinger-2;shopee;;Headset Gamer HyperX Cloud Stinger 2;HyperX Cloud Stinger 2;HyperX;Cloud Stinger 2;headsets;Ficha técnica oficial HyperX
-hyperx-cloud-stinger-2;amazon;;Headset Gamer HyperX Cloud Stinger 2;HyperX Cloud Stinger 2;HyperX;Cloud Stinger 2;headsets;Ficha técnica oficial HyperX
-redragon-zeus-h510;mercadolivre;;Headset Gamer Redragon Zeus H510;Redragon Zeus X / H510;Redragon;Zeus H510;headsets;Ficha técnica oficial Redragon Brasil
-redragon-zeus-h510;shopee;;Headset Gamer Redragon Zeus H510;Redragon Zeus X / H510;Redragon;Zeus H510;headsets;Ficha técnica oficial Redragon Brasil
-redragon-zeus-h510;amazon;;Headset Gamer Redragon Zeus H510;Redragon Zeus X / H510;Redragon;Zeus H510;headsets;Ficha técnica oficial Redragon Brasil
-jbl-quantum-100;mercadolivre;;Headset Gamer JBL Quantum 100;JBL Quantum 100;JBL;Quantum 100;headsets;Ficha técnica oficial JBL Brasil
-jbl-quantum-100;shopee;;Headset Gamer JBL Quantum 100;JBL Quantum 100;JBL;Quantum 100;headsets;Ficha técnica oficial JBL Brasil
-jbl-quantum-100;amazon;;Headset Gamer JBL Quantum 100;JBL Quantum 100;JBL;Quantum 100;headsets;Ficha técnica oficial JBL Brasil
-emma-original-colchao;mercadolivre;;Colchao Emma Original;Colchão Emma Original;Emma;Emma Original;moveis-e-colchoes;Ficha técnica oficial Emma Colchões Brasil
-emma-original-colchao;shopee;;Colchao Emma Original;Colchão Emma Original;Emma;Emma Original;moveis-e-colchoes;Ficha técnica oficial Emma Colchões Brasil
-emma-original-colchao;amazon;;Colchao Emma Original;Colchão Emma Original;Emma;Emma Original;moveis-e-colchoes;Ficha técnica oficial Emma Colchões Brasil
-ortobom-physical-spring;mercadolivre;;Colchao Ortobom Physical Spring Molas Ensacadas;Colchão Ortobom Physical Spring Molas Ensacadas;Ortobom;Physical Spring;moveis-e-colchoes;Ficha técnica oficial Ortobom Brasil
-ortobom-physical-spring;shopee;;Colchao Ortobom Physical Spring Molas Ensacadas;Colchão Ortobom Physical Spring Molas Ensacadas;Ortobom;Physical Spring;moveis-e-colchoes;Ficha técnica oficial Ortobom Brasil
-ortobom-physical-spring;amazon;;Colchao Ortobom Physical Spring Molas Ensacadas;Colchão Ortobom Physical Spring Molas Ensacadas;Ortobom;Physical Spring;moveis-e-colchoes;Ficha técnica oficial Ortobom Brasil
-castor-silver-star-d33;mercadolivre;;Colchao Castor Silver Star Espuma D33;Colchão Castor Silver Star Espuma D33;Castor;Silver Star D33;moveis-e-colchoes;Ficha técnica oficial Colchões Castor
-castor-silver-star-d33;shopee;;Colchao Castor Silver Star Espuma D33;Colchão Castor Silver Star Espuma D33;Castor;Silver Star D33;moveis-e-colchoes;Ficha técnica oficial Colchões Castor
-castor-silver-star-d33;amazon;;Colchao Castor Silver Star Espuma D33;Colchão Castor Silver Star Espuma D33;Castor;Silver Star D33;moveis-e-colchoes;Ficha técnica oficial Colchões Castor
-intelbras-im3-c;mercadolivre;;Camera Wi-Fi Intelbras iM3 C Full HD;Câmera Wi-Fi Interna Intelbras iM3 C Full HD;Intelbras;iM3 C;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-im3-c;shopee;;Camera Wi-Fi Intelbras iM3 C Full HD;Câmera Wi-Fi Interna Intelbras iM3 C Full HD;Intelbras;iM3 C;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-im3-c;amazon;;Camera Wi-Fi Intelbras iM3 C Full HD;Câmera Wi-Fi Interna Intelbras iM3 C Full HD;Intelbras;iM3 C;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-tp-link-tapo-c200;mercadolivre;;Camera Wi-Fi TP-Link Tapo C200 360;Câmera Wi-Fi TP-Link Tapo C200 360°;TP-Link;Tapo C200;casa-inteligente;Ficha técnica oficial TP-Link Brasil
-tp-link-tapo-c200;shopee;;Camera Wi-Fi TP-Link Tapo C200 360;Câmera Wi-Fi TP-Link Tapo C200 360°;TP-Link;Tapo C200;casa-inteligente;Ficha técnica oficial TP-Link Brasil
-tp-link-tapo-c200;amazon;;Camera Wi-Fi TP-Link Tapo C200 360;Câmera Wi-Fi TP-Link Tapo C200 360°;TP-Link;Tapo C200;casa-inteligente;Ficha técnica oficial TP-Link Brasil
-intelbras-im5-sc;mercadolivre;;Camera Externa Wi-Fi Intelbras iM5 SC IP67;Câmera Externa Wi-Fi Intelbras iM5 SC IP67;Intelbras;iM5 SC;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-im5-sc;shopee;;Camera Externa Wi-Fi Intelbras iM5 SC IP67;Câmera Externa Wi-Fi Intelbras iM5 SC IP67;Intelbras;iM5 SC;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-im5-sc;amazon;;Camera Externa Wi-Fi Intelbras iM5 SC IP67;Câmera Externa Wi-Fi Intelbras iM5 SC IP67;Intelbras;iM5 SC;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-elements-astra-pro;mercadolivre;;Cadeira Ergonomica Elements Astra Pro;Cadeira Ergonômica Elements Astra Pro;Elements;Astra Pro;escritorio;Ficha técnica oficial Elements Brasil
-elements-astra-pro;shopee;;Cadeira Ergonomica Elements Astra Pro;Cadeira Ergonômica Elements Astra Pro;Elements;Astra Pro;escritorio;Ficha técnica oficial Elements Brasil
-elements-astra-pro;amazon;;Cadeira Ergonomica Elements Astra Pro;Cadeira Ergonômica Elements Astra Pro;Elements;Astra Pro;escritorio;Ficha técnica oficial Elements Brasil
-flexform-uni-pro;mercadolivre;;Cadeira Ergonomica Flexform Uni Pro;Cadeira Ergonômica Flexform Uni Pro;Flexform;Uni Pro;escritorio;Ficha técnica oficial Flexform Brasil
-flexform-uni-pro;shopee;;Cadeira Ergonomica Flexform Uni Pro;Cadeira Ergonômica Flexform Uni Pro;Flexform;Uni Pro;escritorio;Ficha técnica oficial Flexform Brasil
-flexform-uni-pro;amazon;;Cadeira Ergonomica Flexform Uni Pro;Cadeira Ergonômica Flexform Uni Pro;Flexform;Uni Pro;escritorio;Ficha técnica oficial Flexform Brasil
-dt3-moira;mercadolivre;;Cadeira Ergonomica DT3 Moira;Cadeira Ergonômica DT3 Moira;DT3;Moira;escritorio;Ficha técnica oficial DT3 Office Brasil
-dt3-moira;shopee;;Cadeira Ergonomica DT3 Moira;Cadeira Ergonômica DT3 Moira;DT3;Moira;escritorio;Ficha técnica oficial DT3 Office Brasil
-dt3-moira;amazon;;Cadeira Ergonomica DT3 Moira;Cadeira Ergonômica DT3 Moira;DT3;Moira;escritorio;Ficha técnica oficial DT3 Office Brasil
-taiff-style-2000w;mercadolivre;;Secador de Cabelo Taiff Style 2000W;Secador de Cabelo Taiff Style 2000W;Taiff;Style 2000W;beleza;Ficha técnica oficial Taiff Brasil
-taiff-style-2000w;shopee;;Secador de Cabelo Taiff Style 2000W;Secador de Cabelo Taiff Style 2000W;Taiff;Style 2000W;beleza;Ficha técnica oficial Taiff Brasil
-taiff-style-2000w;amazon;;Secador de Cabelo Taiff Style 2000W;Secador de Cabelo Taiff Style 2000W;Taiff;Style 2000W;beleza;Ficha técnica oficial Taiff Brasil
-philips-essential-care-bhc010;mercadolivre;;Secador Philips EssentialCare BHC010;Secador Compacto Philips EssentialCare BHC010;Philips;EssentialCare BHC010;beleza;Ficha técnica oficial Philips Brasil
-philips-essential-care-bhc010;shopee;;Secador Philips EssentialCare BHC010;Secador Compacto Philips EssentialCare BHC010;Philips;EssentialCare BHC010;beleza;Ficha técnica oficial Philips Brasil
-philips-essential-care-bhc010;amazon;;Secador Philips EssentialCare BHC010;Secador Compacto Philips EssentialCare BHC010;Philips;EssentialCare BHC010;beleza;Ficha técnica oficial Philips Brasil
-gama-iq-perfetto;mercadolivre;;Secador GA.MA Italy iQ Perfetto;Secador Profissional GA.MA Italy iQ Perfetto;GA.MA Italy;iQ Perfetto;beleza;Ficha técnica oficial GA.MA Italy Brasil
-gama-iq-perfetto;shopee;;Secador GA.MA Italy iQ Perfetto;Secador Profissional GA.MA Italy iQ Perfetto;GA.MA Italy;iQ Perfetto;beleza;Ficha técnica oficial GA.MA Italy Brasil
-gama-iq-perfetto;amazon;;Secador GA.MA Italy iQ Perfetto;Secador Profissional GA.MA Italy iQ Perfetto;GA.MA Italy;iQ Perfetto;beleza;Ficha técnica oficial GA.MA Italy Brasil
-omron-hem-7122;mercadolivre;;Aparelho de Pressao Omron HEM-7122;Aparelho de Pressão Digital Omron HEM-7122 (Braço);Omron;HEM-7122;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
-omron-hem-7122;shopee;;Aparelho de Pressao Omron HEM-7122;Aparelho de Pressão Digital Omron HEM-7122 (Braço);Omron;HEM-7122;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
-omron-hem-7122;amazon;;Aparelho de Pressao Omron HEM-7122;Aparelho de Pressão Digital Omron HEM-7122 (Braço);Omron;HEM-7122;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
-g-tech-bsp11;mercadolivre;;Aparelho de Pressao G-Tech BSP11;Aparelho de Pressão Digital G-Tech BSP11 (Braço);G-Tech;BSP11;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
-g-tech-bsp11;shopee;;Aparelho de Pressao G-Tech BSP11;Aparelho de Pressão Digital G-Tech BSP11 (Braço);G-Tech;BSP11;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
-g-tech-bsp11;amazon;;Aparelho de Pressao G-Tech BSP11;Aparelho de Pressão Digital G-Tech BSP11 (Braço);G-Tech;BSP11;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
-omron-ne-c801;mercadolivre;;Inalador Nebulizador Omron NE-C801;Inalador Nebulizador Compressor Omron NE-C801;Omron;NE-C801;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
-omron-ne-c801;shopee;;Inalador Nebulizador Omron NE-C801;Inalador Nebulizador Compressor Omron NE-C801;Omron;NE-C801;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
-omron-ne-c801;amazon;;Inalador Nebulizador Omron NE-C801;Inalador Nebulizador Compressor Omron NE-C801;Omron;NE-C801;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
-insider-tech-t-shirt;mercadolivre;;Camiseta Insider Tech T-Shirt;Camiseta Insider Tech T-Shirt Modal;Insider;Tech T-Shirt;moda-esportiva;Ficha técnica oficial Insider Store Brasil
-insider-tech-t-shirt;shopee;;Camiseta Insider Tech T-Shirt;Camiseta Insider Tech T-Shirt Modal;Insider;Tech T-Shirt;moda-esportiva;Ficha técnica oficial Insider Store Brasil
-insider-tech-t-shirt;amazon;;Camiseta Insider Tech T-Shirt;Camiseta Insider Tech T-Shirt Modal;Insider;Tech T-Shirt;moda-esportiva;Ficha técnica oficial Insider Store Brasil
-track-field-thermodry;mercadolivre;;Camiseta Track Field Thermodry;Camiseta Track&Field Thermodry UV50+;Track&Field;Thermodry;moda-esportiva;Ficha técnica oficial Track&Field Brasil
-track-field-thermodry;shopee;;Camiseta Track Field Thermodry;Camiseta Track&Field Thermodry UV50+;Track&Field;Thermodry;moda-esportiva;Ficha técnica oficial Track&Field Brasil
-track-field-thermodry;amazon;;Camiseta Track Field Thermodry;Camiseta Track&Field Thermodry UV50+;Track&Field;Thermodry;moda-esportiva;Ficha técnica oficial Track&Field Brasil
-nike-dri-fit-legend;mercadolivre;;Camiseta Nike Dri-FIT Legend;Camiseta Nike Dri-FIT Legend;Nike;Dri-FIT Legend;moda-esportiva;Ficha técnica oficial Nike Brasil
-nike-dri-fit-legend;shopee;;Camiseta Nike Dri-FIT Legend;Camiseta Nike Dri-FIT Legend;Nike;Dri-FIT Legend;moda-esportiva;Ficha técnica oficial Nike Brasil
-nike-dri-fit-legend;amazon;;Camiseta Nike Dri-FIT Legend;Camiseta Nike Dri-FIT Legend;Nike;Dri-FIT Legend;moda-esportiva;Ficha técnica oficial Nike Brasil
-olympikus-corre-3;mercadolivre;;Tenis Olympikus Corre 3;Tênis de Corrida Olympikus Corre 3;Olympikus;Corre 3;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
-olympikus-corre-3;shopee;;Tenis Olympikus Corre 3;Tênis de Corrida Olympikus Corre 3;Olympikus;Corre 3;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
-olympikus-corre-3;amazon;;Tenis Olympikus Corre 3;Tênis de Corrida Olympikus Corre 3;Olympikus;Corre 3;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
-asics-gel-nimbus-26;mercadolivre;;Tenis ASICS Gel-Nimbus 26;Tênis de Corrida ASICS Gel-Nimbus 26;ASICS;Gel-Nimbus 26;esporte-e-corrida;Ficha técnica oficial ASICS Brasil
-asics-gel-nimbus-26;shopee;;Tenis ASICS Gel-Nimbus 26;Tênis de Corrida ASICS Gel-Nimbus 26;ASICS;Gel-Nimbus 26;esporte-e-corrida;Ficha técnica oficial ASICS Brasil
-asics-gel-nimbus-26;amazon;;Tenis ASICS Gel-Nimbus 26;Tênis de Corrida ASICS Gel-Nimbus 26;ASICS;Gel-Nimbus 26;esporte-e-corrida;Ficha técnica oficial ASICS Brasil
-olympikus-corre-grafeno-2;mercadolivre;;Tenis Olympikus Corre Grafeno 2;Tênis de Corrida Olympikus Corre Grafeno 2;Olympikus;Corre Grafeno 2;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
-olympikus-corre-grafeno-2;shopee;;Tenis Olympikus Corre Grafeno 2;Tênis de Corrida Olympikus Corre Grafeno 2;Olympikus;Corre Grafeno 2;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
-olympikus-corre-grafeno-2;amazon;;Tenis Olympikus Corre Grafeno 2;Tênis de Corrida Olympikus Corre Grafeno 2;Olympikus;Corre Grafeno 2;esporte-e-corrida;Ficha técnica oficial Olympikus Brasil
-caloi-vulcan-aro-29;mercadolivre;;Bicicleta Caloi Vulcan Aro 29;Bicicleta Mountain Bike Caloi Vulcan Aro 29;Caloi;Vulcan Aro 29;esporte-e-corrida;Ficha técnica oficial Caloi Brasil
-caloi-vulcan-aro-29;shopee;;Bicicleta Caloi Vulcan Aro 29;Bicicleta Mountain Bike Caloi Vulcan Aro 29;Caloi;Vulcan Aro 29;esporte-e-corrida;Ficha técnica oficial Caloi Brasil
-caloi-vulcan-aro-29;amazon;;Bicicleta Caloi Vulcan Aro 29;Bicicleta Mountain Bike Caloi Vulcan Aro 29;Caloi;Vulcan Aro 29;esporte-e-corrida;Ficha técnica oficial Caloi Brasil
-oggi-hacker-hds-29;mercadolivre;;Bicicleta Oggi Hacker HDS Aro 29;Bicicleta MTB Oggi Hacker HDS Aro 29;Oggi;Hacker HDS Aro 29;esporte-e-corrida;Ficha técnica oficial Oggi Bikes Brasil
-oggi-hacker-hds-29;shopee;;Bicicleta Oggi Hacker HDS Aro 29;Bicicleta MTB Oggi Hacker HDS Aro 29;Oggi;Hacker HDS Aro 29;esporte-e-corrida;Ficha técnica oficial Oggi Bikes Brasil
-oggi-hacker-hds-29;amazon;;Bicicleta Oggi Hacker HDS Aro 29;Bicicleta MTB Oggi Hacker HDS Aro 29;Oggi;Hacker HDS Aro 29;esporte-e-corrida;Ficha técnica oficial Oggi Bikes Brasil
-xiaomi-portable-electric-air-compressor-2;mercadolivre;;Compressor de Ar Portatil Xiaomi Air Compressor 2;Compressor de Ar Portátil Xiaomi Air Compressor 2;Xiaomi;Portable Air Compressor 2;automotivo-e-motos;Ficha técnica oficial Xiaomi
-xiaomi-portable-electric-air-compressor-2;shopee;;Compressor de Ar Portatil Xiaomi Air Compressor 2;Compressor de Ar Portátil Xiaomi Air Compressor 2;Xiaomi;Portable Air Compressor 2;automotivo-e-motos;Ficha técnica oficial Xiaomi
-xiaomi-portable-electric-air-compressor-2;amazon;;Compressor de Ar Portatil Xiaomi Air Compressor 2;Compressor de Ar Portátil Xiaomi Air Compressor 2;Xiaomi;Portable Air Compressor 2;automotivo-e-motos;Ficha técnica oficial Xiaomi
-intelbras-dc-3102;mercadolivre;;Camera Veicular Intelbras DC 3102;Câmera Veicular Dashcam Intelbras DC 3102 Full HD;Intelbras;DC 3102;automotivo-e-motos;Ficha técnica oficial Intelbras Brasil
-intelbras-dc-3102;shopee;;Camera Veicular Intelbras DC 3102;Câmera Veicular Dashcam Intelbras DC 3102 Full HD;Intelbras;DC 3102;automotivo-e-motos;Ficha técnica oficial Intelbras Brasil
-intelbras-dc-3102;amazon;;Camera Veicular Intelbras DC 3102;Câmera Veicular Dashcam Intelbras DC 3102 Full HD;Intelbras;DC 3102;automotivo-e-motos;Ficha técnica oficial Intelbras Brasil
-vonixx-v-floc-1-5l;mercadolivre;;Shampoo Automotivo Vonixx V-Floc 1,5L;Shampoo Automotivo Vonixx V-Floc 1,5L (pH Neutro);Vonixx;V-Floc 1,5L;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
-vonixx-v-floc-1-5l;shopee;;Shampoo Automotivo Vonixx V-Floc 1,5L;Shampoo Automotivo Vonixx V-Floc 1,5L (pH Neutro);Vonixx;V-Floc 1,5L;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
-vonixx-v-floc-1-5l;amazon;;Shampoo Automotivo Vonixx V-Floc 1,5L;Shampoo Automotivo Vonixx V-Floc 1,5L (pH Neutro);Vonixx;V-Floc 1,5L;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
-bosch-gsr-120-li;mercadolivre;;Parafusadeira Bosch GSR 120-LI 12V;Parafusadeira e Furadeira Bosch GSR 120-LI 12V;Bosch;GSR 120-LI;ferramentas;Ficha técnica oficial Bosch Ferramentas Brasil
-bosch-gsr-120-li;shopee;;Parafusadeira Bosch GSR 120-LI 12V;Parafusadeira e Furadeira Bosch GSR 120-LI 12V;Bosch;GSR 120-LI;ferramentas;Ficha técnica oficial Bosch Ferramentas Brasil
-bosch-gsr-120-li;amazon;;Parafusadeira Bosch GSR 120-LI 12V;Parafusadeira e Furadeira Bosch GSR 120-LI 12V;Bosch;GSR 120-LI;ferramentas;Ficha técnica oficial Bosch Ferramentas Brasil
-wap-bpfi-12k4;mercadolivre;;Parafusadeira de Impacto WAP BPFI 12K4;Parafusadeira e Furadeira de Impacto WAP BPFI 12K4;WAP;BPFI 12K4;ferramentas;Ficha técnica oficial WAP Brasil
-wap-bpfi-12k4;shopee;;Parafusadeira de Impacto WAP BPFI 12K4;Parafusadeira e Furadeira de Impacto WAP BPFI 12K4;WAP;BPFI 12K4;ferramentas;Ficha técnica oficial WAP Brasil
-wap-bpfi-12k4;amazon;;Parafusadeira de Impacto WAP BPFI 12K4;Parafusadeira e Furadeira de Impacto WAP BPFI 12K4;WAP;BPFI 12K4;ferramentas;Ficha técnica oficial WAP Brasil
-dewalt-dcd7781-20v;mercadolivre;;Parafusadeira DeWalt DCD7781 20V Brushless;Parafusadeira/Furadeira de Impacto DeWalt DCD7781 20V Brushless;DeWalt;DCD7781 20V;ferramentas;Ficha técnica oficial DeWalt Brasil
-dewalt-dcd7781-20v;shopee;;Parafusadeira DeWalt DCD7781 20V Brushless;Parafusadeira/Furadeira de Impacto DeWalt DCD7781 20V Brushless;DeWalt;DCD7781 20V;ferramentas;Ficha técnica oficial DeWalt Brasil
-dewalt-dcd7781-20v;amazon;;Parafusadeira DeWalt DCD7781 20V Brushless;Parafusadeira/Furadeira de Impacto DeWalt DCD7781 20V Brushless;DeWalt;DCD7781 20V;ferramentas;Ficha técnica oficial DeWalt Brasil
-furacao-pet-bebedouro-fonte;mercadolivre;;Fonte Bebedouro Furacao Pet Acqua Mini;Fonte Bebedouro Furacão Pet Acqua Mini (Bivolt);Furacão Pet;Acqua Mini;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
-furacao-pet-bebedouro-fonte;shopee;;Fonte Bebedouro Furacao Pet Acqua Mini;Fonte Bebedouro Furacão Pet Acqua Mini (Bivolt);Furacão Pet;Acqua Mini;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
-furacao-pet-bebedouro-fonte;amazon;;Fonte Bebedouro Furacao Pet Acqua Mini;Fonte Bebedouro Furacão Pet Acqua Mini (Bivolt);Furacão Pet;Acqua Mini;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
-chalesco-comedouro-duplo-inox;mercadolivre;;Comedouro Duplo Chalesco Aco Inox;Comedouro Duplo Chalesco Aço Inox Antiderrapante;Chalesco;Comedouro Duplo Inox;pets-e-cuidados;Ficha técnica oficial Chalesco Brasil
-chalesco-comedouro-duplo-inox;shopee;;Comedouro Duplo Chalesco Aco Inox;Comedouro Duplo Chalesco Aço Inox Antiderrapante;Chalesco;Comedouro Duplo Inox;pets-e-cuidados;Ficha técnica oficial Chalesco Brasil
-chalesco-comedouro-duplo-inox;amazon;;Comedouro Duplo Chalesco Aco Inox;Comedouro Duplo Chalesco Aço Inox Antiderrapante;Chalesco;Comedouro Duplo Inox;pets-e-cuidados;Ficha técnica oficial Chalesco Brasil
-furacao-pet-caixa-transporte-n3;mercadolivre;;Caixa de Transporte Furacao Pet Luxo N3;Caixa de Transporte Furacão Pet Luxo N° 3;Furacão Pet;Luxo N° 3;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
-furacao-pet-caixa-transporte-n3;shopee;;Caixa de Transporte Furacao Pet Luxo N3;Caixa de Transporte Furacão Pet Luxo N° 3;Furacão Pet;Luxo N° 3;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
-furacao-pet-caixa-transporte-n3;amazon;;Caixa de Transporte Furacao Pet Luxo N3;Caixa de Transporte Furacão Pet Luxo N° 3;Furacão Pet;Luxo N° 3;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
-burigotto-matrix-evolution-k;mercadolivre;;Cadeirinha Burigotto Matrix Evolution K;Cadeirinha Burigotto Matrix Evolution K (0 a 25 kg);Burigotto;Matrix Evolution K;bebes-e-infantil;Ficha técnica oficial Burigotto Brasil
-burigotto-matrix-evolution-k;shopee;;Cadeirinha Burigotto Matrix Evolution K;Cadeirinha Burigotto Matrix Evolution K (0 a 25 kg);Burigotto;Matrix Evolution K;bebes-e-infantil;Ficha técnica oficial Burigotto Brasil
-burigotto-matrix-evolution-k;amazon;;Cadeirinha Burigotto Matrix Evolution K;Cadeirinha Burigotto Matrix Evolution K (0 a 25 kg);Burigotto;Matrix Evolution K;bebes-e-infantil;Ficha técnica oficial Burigotto Brasil
-cosco-unique-2-isofix;mercadolivre;;Cadeirinha Cosco Unique 2 ISOFIX;Cadeirinha Cosco Unique 2 ISOFIX (0 a 36 kg);Cosco;Unique 2 ISOFIX;bebes-e-infantil;Ficha técnica oficial Cosco Kids Brasil
-cosco-unique-2-isofix;shopee;;Cadeirinha Cosco Unique 2 ISOFIX;Cadeirinha Cosco Unique 2 ISOFIX (0 a 36 kg);Cosco;Unique 2 ISOFIX;bebes-e-infantil;Ficha técnica oficial Cosco Kids Brasil
-cosco-unique-2-isofix;amazon;;Cadeirinha Cosco Unique 2 ISOFIX;Cadeirinha Cosco Unique 2 ISOFIX (0 a 36 kg);Cosco;Unique 2 ISOFIX;bebes-e-infantil;Ficha técnica oficial Cosco Kids Brasil
-maxi-cosi-spinel-360;mercadolivre;;Cadeirinha Maxi-Cosi Spinel 360 Plus ISOFIX;Cadeirinha Maxi-Cosi Spinel 360° Plus ISOFIX (0 a 36 kg);Maxi-Cosi;Spinel 360° Plus;bebes-e-infantil;Ficha técnica oficial Maxi-Cosi Brasil
-maxi-cosi-spinel-360;shopee;;Cadeirinha Maxi-Cosi Spinel 360 Plus ISOFIX;Cadeirinha Maxi-Cosi Spinel 360° Plus ISOFIX (0 a 36 kg);Maxi-Cosi;Spinel 360° Plus;bebes-e-infantil;Ficha técnica oficial Maxi-Cosi Brasil
-maxi-cosi-spinel-360;amazon;;Cadeirinha Maxi-Cosi Spinel 360 Plus ISOFIX;Cadeirinha Maxi-Cosi Spinel 360° Plus ISOFIX (0 a 36 kg);Maxi-Cosi;Spinel 360° Plus;bebes-e-infantil;Ficha técnica oficial Maxi-Cosi Brasil
-sestini-360-ultra-light-p;mercadolivre;;Mala de Bordo Sestini Polipropileno TSA;Mala de Bordo Sestini 360° Ultra Light P (Polipropileno);Sestini;360° Ultra Light P;viagem-e-malas;Ficha técnica oficial Sestini Brasil
-sestini-360-ultra-light-p;shopee;;Mala de Bordo Sestini Polipropileno TSA;Mala de Bordo Sestini 360° Ultra Light P (Polipropileno);Sestini;360° Ultra Light P;viagem-e-malas;Ficha técnica oficial Sestini Brasil
-sestini-360-ultra-light-p;amazon;;Mala de Bordo Sestini Polipropileno TSA;Mala de Bordo Sestini 360° Ultra Light P (Polipropileno);Sestini;360° Ultra Light P;viagem-e-malas;Ficha técnica oficial Sestini Brasil
-samsonite-fiero-2-bordo;mercadolivre;;Mala de Bordo Samsonite Fiero 2.0;Mala de Bordo Samsonite Fiero 2.0 (Policarbonato);Samsonite;Fiero 2.0 Bordo;viagem-e-malas;Ficha técnica oficial Samsonite Brasil
-samsonite-fiero-2-bordo;shopee;;Mala de Bordo Samsonite Fiero 2.0;Mala de Bordo Samsonite Fiero 2.0 (Policarbonato);Samsonite;Fiero 2.0 Bordo;viagem-e-malas;Ficha técnica oficial Samsonite Brasil
-samsonite-fiero-2-bordo;amazon;;Mala de Bordo Samsonite Fiero 2.0;Mala de Bordo Samsonite Fiero 2.0 (Policarbonato);Samsonite;Fiero 2.0 Bordo;viagem-e-malas;Ficha técnica oficial Samsonite Brasil
-swiss-move-bordo-abs-p;mercadolivre;;Mala de Bordo Swiss Move ABS P;Mala de Bordo Swiss Move Rígida P (ABS);Swiss Move;Bordo ABS P;viagem-e-malas;Ficha técnica oficial Swiss Move Brasil
-swiss-move-bordo-abs-p;shopee;;Mala de Bordo Swiss Move ABS P;Mala de Bordo Swiss Move Rígida P (ABS);Swiss Move;Bordo ABS P;viagem-e-malas;Ficha técnica oficial Swiss Move Brasil
-swiss-move-bordo-abs-p;amazon;;Mala de Bordo Swiss Move ABS P;Mala de Bordo Swiss Move Rígida P (ABS);Swiss Move;Bordo ABS P;viagem-e-malas;Ficha técnica oficial Swiss Move Brasil
-wacom-one-ctl472;mercadolivre;;Mesa Digitalizadora Wacom One CTL472;Mesa Digitalizadora Wacom One CTL472 (Pequena);Wacom;One by Wacom CTL472;hobbies-e-criatividade;Ficha técnica oficial Wacom Brasil
-wacom-one-ctl472;shopee;;Mesa Digitalizadora Wacom One CTL472;Mesa Digitalizadora Wacom One CTL472 (Pequena);Wacom;One by Wacom CTL472;hobbies-e-criatividade;Ficha técnica oficial Wacom Brasil
-wacom-one-ctl472;amazon;;Mesa Digitalizadora Wacom One CTL472;Mesa Digitalizadora Wacom One CTL472 (Pequena);Wacom;One by Wacom CTL472;hobbies-e-criatividade;Ficha técnica oficial Wacom Brasil
-fifine-ampligame-a8;mercadolivre;;Microfone USB Fifine AmpliGame A8;Microfone Condensador USB Fifine AmpliGame A8;Fifine;AmpliGame A8;hobbies-e-criatividade;Ficha técnica oficial Fifine Audio
-fifine-ampligame-a8;shopee;;Microfone USB Fifine AmpliGame A8;Microfone Condensador USB Fifine AmpliGame A8;Fifine;AmpliGame A8;hobbies-e-criatividade;Ficha técnica oficial Fifine Audio
-fifine-ampligame-a8;amazon;;Microfone USB Fifine AmpliGame A8;Microfone Condensador USB Fifine AmpliGame A8;Fifine;AmpliGame A8;hobbies-e-criatividade;Ficha técnica oficial Fifine Audio
-yamaha-c40m-violao;mercadolivre;;Violao Classico Yamaha C40M Nylon;Violão Clássico Acústico Yamaha C40M (Nylon);Yamaha;C40M;hobbies-e-criatividade;Ficha técnica oficial Yamaha Musical Brasil
-yamaha-c40m-violao;shopee;;Violao Classico Yamaha C40M Nylon;Violão Clássico Acústico Yamaha C40M (Nylon);Yamaha;C40M;hobbies-e-criatividade;Ficha técnica oficial Yamaha Musical Brasil
-yamaha-c40m-violao;amazon;;Violao Classico Yamaha C40M Nylon;Violão Clássico Acústico Yamaha C40M (Nylon);Yamaha;C40M;hobbies-e-criatividade;Ficha técnica oficial Yamaha Musical Brasil
-stanley-quencher-1-18l;mercadolivre;;Copo Termico Stanley Quencher 1,18L;Copo Térmico Stanley Quencher H2.0 1,18L (Aço Inox);Stanley;Quencher H2.0 1,18L;alimentos-e-sustentaveis;Ficha técnica oficial Stanley Brasil
-stanley-quencher-1-18l;shopee;;Copo Termico Stanley Quencher 1,18L;Copo Térmico Stanley Quencher H2.0 1,18L (Aço Inox);Stanley;Quencher H2.0 1,18L;alimentos-e-sustentaveis;Ficha técnica oficial Stanley Brasil
-stanley-quencher-1-18l;amazon;;Copo Termico Stanley Quencher 1,18L;Copo Térmico Stanley Quencher H2.0 1,18L (Aço Inox);Stanley;Quencher H2.0 1,18L;alimentos-e-sustentaveis;Ficha técnica oficial Stanley Brasil
-orfeu-classico-graos-1kg;mercadolivre;;Cafe em Graos Orfeu Classico 1kg;Café em Grãos Orfeu Clássico 100% Arábica (1 kg);Orfeu;Clássico em Grãos 1 kg;alimentos-e-sustentaveis;Ficha técnica oficial Orfeu Cafés Especiais
-orfeu-classico-graos-1kg;shopee;;Cafe em Graos Orfeu Classico 1kg;Café em Grãos Orfeu Clássico 100% Arábica (1 kg);Orfeu;Clássico em Grãos 1 kg;alimentos-e-sustentaveis;Ficha técnica oficial Orfeu Cafés Especiais
-orfeu-classico-graos-1kg;amazon;;Cafe em Graos Orfeu Classico 1kg;Café em Grãos Orfeu Clássico 100% Arábica (1 kg);Orfeu;Clássico em Grãos 1 kg;alimentos-e-sustentaveis;Ficha técnica oficial Orfeu Cafés Especiais
-termolar-garrafa-magic-pump-1l;mercadolivre;;Garrafa Termica Termolar Magic Pump 1L;Garrafa Térmica Termolar Magic Pump 1L;Termolar;Magic Pump 1L;alimentos-e-sustentaveis;Ficha técnica oficial Termolar Brasil
-termolar-garrafa-magic-pump-1l;shopee;;Garrafa Termica Termolar Magic Pump 1L;Garrafa Térmica Termolar Magic Pump 1L;Termolar;Magic Pump 1L;alimentos-e-sustentaveis;Ficha técnica oficial Termolar Brasil
-termolar-garrafa-magic-pump-1l;amazon;;Garrafa Termica Termolar Magic Pump 1L;Garrafa Térmica Termolar Magic Pump 1L;Termolar;Magic Pump 1L;alimentos-e-sustentaveis;Ficha técnica oficial Termolar Brasil
-kindle-11-geracao-16gb;mercadolivre;;Kindle 11 Geracao 16GB;Leitor Digital Amazon Kindle 11ª Geração (16 GB);Amazon;Kindle 11ª Geração 16 GB;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
-kindle-11-geracao-16gb;shopee;;Kindle 11 Geracao 16GB;Leitor Digital Amazon Kindle 11ª Geração (16 GB);Amazon;Kindle 11ª Geração 16 GB;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
-kindle-11-geracao-16gb;amazon;;Kindle 11 Geracao 16GB;Leitor Digital Amazon Kindle 11ª Geração (16 GB);Amazon;Kindle 11ª Geração 16 GB;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
-brother-dcp-l2540dw;mercadolivre;;Impressora Laser Brother DCP-L2540DW;Multifuncional Laser Monocromática Brother DCP-L2540DW;Brother;DCP-L2540DW;profissional-e-presentes;Ficha técnica oficial Brother Brasil
-brother-dcp-l2540dw;shopee;;Impressora Laser Brother DCP-L2540DW;Multifuncional Laser Monocromática Brother DCP-L2540DW;Brother;DCP-L2540DW;profissional-e-presentes;Ficha técnica oficial Brother Brasil
-brother-dcp-l2540dw;amazon;;Impressora Laser Brother DCP-L2540DW;Multifuncional Laser Monocromática Brother DCP-L2540DW;Brother;DCP-L2540DW;profissional-e-presentes;Ficha técnica oficial Brother Brasil
-elgin-i9-impressora-termica;mercadolivre;;Impressora Termica Elgin i9;Impressora Térmica Não Fiscal Elgin i9 (USB / Guilhotina);Elgin;Elgin i9;profissional-e-presentes;Ficha técnica oficial Elgin Automação Brasil
-elgin-i9-impressora-termica;shopee;;Impressora Termica Elgin i9;Impressora Térmica Não Fiscal Elgin i9 (USB / Guilhotina);Elgin;Elgin i9;profissional-e-presentes;Ficha técnica oficial Elgin Automação Brasil
-elgin-i9-impressora-termica;amazon;;Impressora Termica Elgin i9;Impressora Térmica Não Fiscal Elgin i9 (USB / Guilhotina);Elgin;Elgin i9;profissional-e-presentes;Ficha técnica oficial Elgin Automação Brasil
-samsung-crystal-uhd-du7700-50;mercadolivre;;Smart TV Samsung 50 4K DU7700;Smart TV Samsung 50" Crystal UHD 4K DU7700;Samsung;50DU7700;tecnologia;Ficha técnica oficial Samsung Brasil
-samsung-crystal-uhd-du7700-50;shopee;;Smart TV Samsung 50 4K DU7700;Smart TV Samsung 50" Crystal UHD 4K DU7700;Samsung;50DU7700;tecnologia;Ficha técnica oficial Samsung Brasil
-samsung-crystal-uhd-du7700-50;amazon;;Smart TV Samsung 50 4K DU7700;Smart TV Samsung 50" Crystal UHD 4K DU7700;Samsung;50DU7700;tecnologia;Ficha técnica oficial Samsung Brasil
-lg-ut8050-4k-50;mercadolivre;;Smart TV LG 50 4K UT8050;Smart TV LG 50" 4K UHD UT8050 ThinQ AI;LG;50UT8050;tecnologia;Ficha técnica oficial LG Brasil
-lg-ut8050-4k-50;shopee;;Smart TV LG 50 4K UT8050;Smart TV LG 50" 4K UHD UT8050 ThinQ AI;LG;50UT8050;tecnologia;Ficha técnica oficial LG Brasil
-lg-ut8050-4k-50;amazon;;Smart TV LG 50 4K UT8050;Smart TV LG 50" 4K UHD UT8050 ThinQ AI;LG;50UT8050;tecnologia;Ficha técnica oficial LG Brasil
-tcl-p755-4k-50;mercadolivre;;Smart TV TCL 50 4K P755 Google TV;Smart TV TCL 50" 4K UHD Google TV P755;TCL;50P755;tecnologia;Ficha técnica oficial TCL Brasil
-tcl-p755-4k-50;shopee;;Smart TV TCL 50 4K P755 Google TV;Smart TV TCL 50" 4K UHD Google TV P755;TCL;50P755;tecnologia;Ficha técnica oficial TCL Brasil
-tcl-p755-4k-50;amazon;;Smart TV TCL 50 4K P755 Google TV;Smart TV TCL 50" 4K UHD Google TV P755;TCL;50P755;tecnologia;Ficha técnica oficial TCL Brasil
-jbl-flip-6;mercadolivre;;Caixa de Som JBL Flip 6 Original;Caixa de Som Bluetooth JBL Flip 6 IP67;JBL;Flip 6;tecnologia;Ficha técnica oficial JBL Brasil
-jbl-flip-6;shopee;;Caixa de Som JBL Flip 6 Original;Caixa de Som Bluetooth JBL Flip 6 IP67;JBL;Flip 6;tecnologia;Ficha técnica oficial JBL Brasil
-jbl-flip-6;amazon;;Caixa de Som JBL Flip 6 Original;Caixa de Som Bluetooth JBL Flip 6 IP67;JBL;Flip 6;tecnologia;Ficha técnica oficial JBL Brasil
-jbl-go-4;mercadolivre;;Caixa de Som JBL Go 4 Original;Caixa de Som Bluetooth JBL Go 4 Ultracompacta;JBL;Go 4;tecnologia;Ficha técnica oficial JBL Brasil
-jbl-go-4;shopee;;Caixa de Som JBL Go 4 Original;Caixa de Som Bluetooth JBL Go 4 Ultracompacta;JBL;Go 4;tecnologia;Ficha técnica oficial JBL Brasil
-jbl-go-4;amazon;;Caixa de Som JBL Go 4 Original;Caixa de Som Bluetooth JBL Go 4 Ultracompacta;JBL;Go 4;tecnologia;Ficha técnica oficial JBL Brasil
-anker-soundcore-motion-300;mercadolivre;;Caixa de Som Anker Soundcore Motion 300;Caixa de Som Bluetooth Anker Soundcore Motion 300;Anker Soundcore;Motion 300;tecnologia;Ficha técnica oficial Anker Soundcore
-anker-soundcore-motion-300;shopee;;Caixa de Som Anker Soundcore Motion 300;Caixa de Som Bluetooth Anker Soundcore Motion 300;Anker Soundcore;Motion 300;tecnologia;Ficha técnica oficial Anker Soundcore
-anker-soundcore-motion-300;amazon;;Caixa de Som Anker Soundcore Motion 300;Caixa de Som Bluetooth Anker Soundcore Motion 300;Anker Soundcore;Motion 300;tecnologia;Ficha técnica oficial Anker Soundcore
-samsung-galaxy-tab-s6-lite-2024;mercadolivre;;Tablet Samsung Galaxy Tab S6 Lite 2024;Tablet Samsung Galaxy Tab S6 Lite (2024) com S Pen;Samsung;Tab S6 Lite 2024;informatica;Ficha técnica oficial Samsung Brasil
-samsung-galaxy-tab-s6-lite-2024;shopee;;Tablet Samsung Galaxy Tab S6 Lite 2024;Tablet Samsung Galaxy Tab S6 Lite (2024) com S Pen;Samsung;Tab S6 Lite 2024;informatica;Ficha técnica oficial Samsung Brasil
-samsung-galaxy-tab-s6-lite-2024;amazon;;Tablet Samsung Galaxy Tab S6 Lite 2024;Tablet Samsung Galaxy Tab S6 Lite (2024) com S Pen;Samsung;Tab S6 Lite 2024;informatica;Ficha técnica oficial Samsung Brasil
-samsung-galaxy-tab-a9-plus;mercadolivre;;Tablet Samsung Galaxy Tab A9 Plus 11;Tablet Samsung Galaxy Tab A9+ 11" 90 Hz;Samsung;Tab A9+;informatica;Ficha técnica oficial Samsung Brasil
-samsung-galaxy-tab-a9-plus;shopee;;Tablet Samsung Galaxy Tab A9 Plus 11;Tablet Samsung Galaxy Tab A9+ 11" 90 Hz;Samsung;Tab A9+;informatica;Ficha técnica oficial Samsung Brasil
-samsung-galaxy-tab-a9-plus;amazon;;Tablet Samsung Galaxy Tab A9 Plus 11;Tablet Samsung Galaxy Tab A9+ 11" 90 Hz;Samsung;Tab A9+;informatica;Ficha técnica oficial Samsung Brasil
-redmi-pad-se-11;mercadolivre;;Tablet Xiaomi Redmi Pad SE 11;Tablet Xiaomi Redmi Pad SE 11" Full HD+;Xiaomi;Redmi Pad SE;informatica;Ficha técnica oficial Xiaomi Brasil
-redmi-pad-se-11;shopee;;Tablet Xiaomi Redmi Pad SE 11;Tablet Xiaomi Redmi Pad SE 11" Full HD+;Xiaomi;Redmi Pad SE;informatica;Ficha técnica oficial Xiaomi Brasil
-redmi-pad-se-11;amazon;;Tablet Xiaomi Redmi Pad SE 11;Tablet Xiaomi Redmi Pad SE 11" Full HD+;Xiaomi;Redmi Pad SE;informatica;Ficha técnica oficial Xiaomi Brasil
-lg-24ms500-ips-100hz;mercadolivre;;Monitor LG 24 IPS 100Hz 24MS500;Monitor LG 24" IPS Full HD 100 Hz (24MS500);LG;24MS500-B;informatica;Ficha técnica oficial LG Brasil
-lg-24ms500-ips-100hz;shopee;;Monitor LG 24 IPS 100Hz 24MS500;Monitor LG 24" IPS Full HD 100 Hz (24MS500);LG;24MS500-B;informatica;Ficha técnica oficial LG Brasil
-lg-24ms500-ips-100hz;amazon;;Monitor LG 24 IPS 100Hz 24MS500;Monitor LG 24" IPS Full HD 100 Hz (24MS500);LG;24MS500-B;informatica;Ficha técnica oficial LG Brasil
-samsung-t350-24-ips;mercadolivre;;Monitor Samsung T350 24 IPS;Monitor Samsung T350 24" IPS Full HD 75 Hz;Samsung;LF24T350FHLMZD;informatica;Ficha técnica oficial Samsung Brasil
-samsung-t350-24-ips;shopee;;Monitor Samsung T350 24 IPS;Monitor Samsung T350 24" IPS Full HD 75 Hz;Samsung;LF24T350FHLMZD;informatica;Ficha técnica oficial Samsung Brasil
-samsung-t350-24-ips;amazon;;Monitor Samsung T350 24 IPS;Monitor Samsung T350 24" IPS Full HD 75 Hz;Samsung;LF24T350FHLMZD;informatica;Ficha técnica oficial Samsung Brasil
-dell-se2422h-24;mercadolivre;;Monitor Dell 24 Full HD SE2422H;Monitor Dell 24" Full HD VA 75 Hz (SE2422H);Dell;SE2422H;informatica;Ficha técnica oficial Dell Brasil
-dell-se2422h-24;shopee;;Monitor Dell 24 Full HD SE2422H;Monitor Dell 24" Full HD VA 75 Hz (SE2422H);Dell;SE2422H;informatica;Ficha técnica oficial Dell Brasil
-dell-se2422h-24;amazon;;Monitor Dell 24 Full HD SE2422H;Monitor Dell 24" Full HD VA 75 Hz (SE2422H);Dell;SE2422H;informatica;Ficha técnica oficial Dell Brasil
-xiaomi-smart-band-9;mercadolivre;;Xiaomi Smart Band 9 Original;Smartband Xiaomi Smart Band 9 AMOLED;Xiaomi;Smart Band 9;celulares;Ficha técnica oficial Xiaomi
-xiaomi-smart-band-9;shopee;;Xiaomi Smart Band 9 Original;Smartband Xiaomi Smart Band 9 AMOLED;Xiaomi;Smart Band 9;celulares;Ficha técnica oficial Xiaomi
-xiaomi-smart-band-9;amazon;;Xiaomi Smart Band 9 Original;Smartband Xiaomi Smart Band 9 AMOLED;Xiaomi;Smart Band 9;celulares;Ficha técnica oficial Xiaomi
-amazfit-bip-5;mercadolivre;;Smartwatch Amazfit Bip 5 GPS;Smartwatch Amazfit Bip 5 com GPS Integrado;Amazfit;Bip 5;celulares;Ficha técnica oficial Amazfit
-amazfit-bip-5;shopee;;Smartwatch Amazfit Bip 5 GPS;Smartwatch Amazfit Bip 5 com GPS Integrado;Amazfit;Bip 5;celulares;Ficha técnica oficial Amazfit
-amazfit-bip-5;amazon;;Smartwatch Amazfit Bip 5 GPS;Smartwatch Amazfit Bip 5 com GPS Integrado;Amazfit;Bip 5;celulares;Ficha técnica oficial Amazfit
-samsung-galaxy-fit3;mercadolivre;;Samsung Galaxy Fit3 Original;Smartband Samsung Galaxy Fit3 AMOLED;Samsung;Galaxy Fit3;celulares;Ficha técnica oficial Samsung Brasil
-samsung-galaxy-fit3;shopee;;Samsung Galaxy Fit3 Original;Smartband Samsung Galaxy Fit3 AMOLED;Samsung;Galaxy Fit3;celulares;Ficha técnica oficial Samsung Brasil
-samsung-galaxy-fit3;amazon;;Samsung Galaxy Fit3 Original;Smartband Samsung Galaxy Fit3 AMOLED;Samsung;Galaxy Fit3;celulares;Ficha técnica oficial Samsung Brasil
-electrolux-pcc20;mercadolivre;;Panela de Pressao Eletrica Electrolux PCC20 6L;Panela de Pressão Elétrica Electrolux Experience PCC20 6L;Electrolux;PCC20;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-electrolux-pcc20;shopee;;Panela de Pressao Eletrica Electrolux PCC20 6L;Panela de Pressão Elétrica Electrolux Experience PCC20 6L;Electrolux;PCC20;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-electrolux-pcc20;amazon;;Panela de Pressao Eletrica Electrolux PCC20 6L;Panela de Pressão Elétrica Electrolux Experience PCC20 6L;Electrolux;PCC20;casa-e-cozinha;Ficha técnica oficial Electrolux Brasil
-mondial-pratic-cook-pe-49;mercadolivre;;Panela de Pressao Eletrica Mondial PE-49 5L;Panela de Pressão Elétrica Mondial Digital PE-49 5L;Mondial;PE-49;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-pratic-cook-pe-49;shopee;;Panela de Pressao Eletrica Mondial PE-49 5L;Panela de Pressão Elétrica Mondial Digital PE-49 5L;Mondial;PE-49;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-mondial-pratic-cook-pe-49;amazon;;Panela de Pressao Eletrica Mondial PE-49 5L;Panela de Pressão Elétrica Mondial Digital PE-49 5L;Mondial;PE-49;casa-e-cozinha;Ficha técnica oficial Mondial Brasil
-philco-digital-ppp01p;mercadolivre;;Panela de Pressao Eletrica Philco Digital 6L PPP01P;Panela de Pressão Elétrica Philco Digital PPP01P 6L;Philco;PPP01P;casa-e-cozinha;Ficha técnica oficial Philco Brasil
-philco-digital-ppp01p;shopee;;Panela de Pressao Eletrica Philco Digital 6L PPP01P;Panela de Pressão Elétrica Philco Digital PPP01P 6L;Philco;PPP01P;casa-e-cozinha;Ficha técnica oficial Philco Brasil
-philco-digital-ppp01p;amazon;;Panela de Pressao Eletrica Philco Digital 6L PPP01P;Panela de Pressão Elétrica Philco Digital PPP01P 6L;Philco;PPP01P;casa-e-cozinha;Ficha técnica oficial Philco Brasil
-consul-cpb34as;mercadolivre;;Purificador de Agua Consul CPB34AS;Purificador de Água Gelada Consul CPB34AS (Classe A);Consul;CPB34AS;eletrodomesticos;Ficha técnica oficial Consul Brasil
-consul-cpb34as;shopee;;Purificador de Agua Consul CPB34AS;Purificador de Água Gelada Consul CPB34AS (Classe A);Consul;CPB34AS;eletrodomesticos;Ficha técnica oficial Consul Brasil
-consul-cpb34as;amazon;;Purificador de Agua Consul CPB34AS;Purificador de Água Gelada Consul CPB34AS (Classe A);Consul;CPB34AS;eletrodomesticos;Ficha técnica oficial Consul Brasil
-electrolux-pe12b;mercadolivre;;Purificador de Agua Electrolux PE12B;Purificador de Água Electrolux PE12B Compacto;Electrolux;PE12B;eletrodomesticos;Ficha técnica oficial Electrolux Brasil
-electrolux-pe12b;shopee;;Purificador de Agua Electrolux PE12B;Purificador de Água Electrolux PE12B Compacto;Electrolux;PE12B;eletrodomesticos;Ficha técnica oficial Electrolux Brasil
-electrolux-pe12b;amazon;;Purificador de Agua Electrolux PE12B;Purificador de Água Electrolux PE12B Compacto;Electrolux;PE12B;eletrodomesticos;Ficha técnica oficial Electrolux Brasil
-ibbl-fr600-speciale;mercadolivre;;Purificador de Agua IBBL FR600 Speciale;Purificador de Água Compressor IBBL FR600 Speciale;IBBL;FR600 Speciale;eletrodomesticos;Ficha técnica oficial IBBL Brasil
-ibbl-fr600-speciale;shopee;;Purificador de Agua IBBL FR600 Speciale;Purificador de Água Compressor IBBL FR600 Speciale;IBBL;FR600 Speciale;eletrodomesticos;Ficha técnica oficial IBBL Brasil
-ibbl-fr600-speciale;amazon;;Purificador de Agua IBBL FR600 Speciale;Purificador de Água Compressor IBBL FR600 Speciale;IBBL;FR600 Speciale;eletrodomesticos;Ficha técnica oficial IBBL Brasil
-oster-oliq610-1400w;mercadolivre;;Liquidificador Oster OLIQ610 1400W;Liquidificador Oster OLIQ610 1400W (3,2 Litros);Oster;OLIQ610;eletrodomesticos;Ficha técnica oficial Oster Brasil
-oster-oliq610-1400w;shopee;;Liquidificador Oster OLIQ610 1400W;Liquidificador Oster OLIQ610 1400W (3,2 Litros);Oster;OLIQ610;eletrodomesticos;Ficha técnica oficial Oster Brasil
-oster-oliq610-1400w;amazon;;Liquidificador Oster OLIQ610 1400W;Liquidificador Oster OLIQ610 1400W (3,2 Litros);Oster;OLIQ610;eletrodomesticos;Ficha técnica oficial Oster Brasil
-mondial-turbo-power-l-99;mercadolivre;;Liquidificador Mondial Turbo Power L-99 550W;Liquidificador Mondial Turbo Power L-99 550W;Mondial;L-99 FB;eletrodomesticos;Ficha técnica oficial Mondial Brasil
-mondial-turbo-power-l-99;shopee;;Liquidificador Mondial Turbo Power L-99 550W;Liquidificador Mondial Turbo Power L-99 550W;Mondial;L-99 FB;eletrodomesticos;Ficha técnica oficial Mondial Brasil
-mondial-turbo-power-l-99;amazon;;Liquidificador Mondial Turbo Power L-99 550W;Liquidificador Mondial Turbo Power L-99 550W;Mondial;L-99 FB;eletrodomesticos;Ficha técnica oficial Mondial Brasil
-philips-walita-problend-ri2240;mercadolivre;;Liquidificador Philips Walita RI2240 1200W;Liquidificador Philips Walita Série 5000 RI2240 (1200W);Philips Walita;RI2240;eletrodomesticos;Ficha técnica oficial Philips Walita
-philips-walita-problend-ri2240;shopee;;Liquidificador Philips Walita RI2240 1200W;Liquidificador Philips Walita Série 5000 RI2240 (1200W);Philips Walita;RI2240;eletrodomesticos;Ficha técnica oficial Philips Walita
-philips-walita-problend-ri2240;amazon;;Liquidificador Philips Walita RI2240 1200W;Liquidificador Philips Walita Série 5000 RI2240 (1200W);Philips Walita;RI2240;eletrodomesticos;Ficha técnica oficial Philips Walita
-xbox-wireless-controller-carbon;mercadolivre;;Controle Sem Fio Xbox Carbon Black Original;Controle Sem Fio Xbox Carbon Black (Bluetooth / USB-C);Microsoft Xbox;Xbox Wireless Controller;teclados;Ficha técnica oficial Microsoft Xbox Brasil
-xbox-wireless-controller-carbon;shopee;;Controle Sem Fio Xbox Carbon Black Original;Controle Sem Fio Xbox Carbon Black (Bluetooth / USB-C);Microsoft Xbox;Xbox Wireless Controller;teclados;Ficha técnica oficial Microsoft Xbox Brasil
-xbox-wireless-controller-carbon;amazon;;Controle Sem Fio Xbox Carbon Black Original;Controle Sem Fio Xbox Carbon Black (Bluetooth / USB-C);Microsoft Xbox;Xbox Wireless Controller;teclados;Ficha técnica oficial Microsoft Xbox Brasil
-8bitdo-ultimate-2c-wireless;mercadolivre;;Controle 8BitDo Ultimate 2C Wireless;Controle 8BitDo Ultimate 2C Wireless (Hall Effect);8BitDo;Ultimate 2C Wireless;teclados;Ficha técnica oficial 8BitDo
-8bitdo-ultimate-2c-wireless;shopee;;Controle 8BitDo Ultimate 2C Wireless;Controle 8BitDo Ultimate 2C Wireless (Hall Effect);8BitDo;Ultimate 2C Wireless;teclados;Ficha técnica oficial 8BitDo
-8bitdo-ultimate-2c-wireless;amazon;;Controle 8BitDo Ultimate 2C Wireless;Controle 8BitDo Ultimate 2C Wireless (Hall Effect);8BitDo;Ultimate 2C Wireless;teclados;Ficha técnica oficial 8BitDo
-dualsense-ps5-branco;mercadolivre;;Controle Sony DualSense PS5 Original;Controle Sony DualSense PS5 Sem Fio;Sony PlayStation;DualSense CFI-ZCT1W;teclados;Ficha técnica oficial PlayStation Brasil
-dualsense-ps5-branco;shopee;;Controle Sony DualSense PS5 Original;Controle Sony DualSense PS5 Sem Fio;Sony PlayStation;DualSense CFI-ZCT1W;teclados;Ficha técnica oficial PlayStation Brasil
-dualsense-ps5-branco;amazon;;Controle Sony DualSense PS5 Original;Controle Sony DualSense PS5 Sem Fio;Sony PlayStation;DualSense CFI-ZCT1W;teclados;Ficha técnica oficial PlayStation Brasil
-logitech-c920s-pro-hd;mercadolivre;;Webcam Logitech C920s Pro Full HD;Webcam Logitech C920s Pro Full HD 1080p;Logitech;C920s Pro HD;mouses;Ficha técnica oficial Logitech Brasil
-logitech-c920s-pro-hd;shopee;;Webcam Logitech C920s Pro Full HD;Webcam Logitech C920s Pro Full HD 1080p;Logitech;C920s Pro HD;mouses;Ficha técnica oficial Logitech Brasil
-logitech-c920s-pro-hd;amazon;;Webcam Logitech C920s Pro Full HD;Webcam Logitech C920s Pro Full HD 1080p;Logitech;C920s Pro HD;mouses;Ficha técnica oficial Logitech Brasil
-logitech-brio-100;mercadolivre;;Webcam Logitech Brio 100 Full HD;Webcam Logitech Brio 100 Full HD com Tampa;Logitech;Brio 100;mouses;Ficha técnica oficial Logitech Brasil
-logitech-brio-100;shopee;;Webcam Logitech Brio 100 Full HD;Webcam Logitech Brio 100 Full HD com Tampa;Logitech;Brio 100;mouses;Ficha técnica oficial Logitech Brasil
-logitech-brio-100;amazon;;Webcam Logitech Brio 100 Full HD;Webcam Logitech Brio 100 Full HD com Tampa;Logitech;Brio 100;mouses;Ficha técnica oficial Logitech Brasil
-hyperx-solocast-usb;mercadolivre;;Microfone HyperX SoloCast USB;Microfone Condensador USB HyperX SoloCast;HyperX;SoloCast;mouses;Ficha técnica oficial HyperX Brasil
-hyperx-solocast-usb;shopee;;Microfone HyperX SoloCast USB;Microfone Condensador USB HyperX SoloCast;HyperX;SoloCast;mouses;Ficha técnica oficial HyperX Brasil
-hyperx-solocast-usb;amazon;;Microfone HyperX SoloCast USB;Microfone Condensador USB HyperX SoloCast;HyperX;SoloCast;mouses;Ficha técnica oficial HyperX Brasil
-duoflex-nasa-viscoelastico;mercadolivre;;Travesseiro Duoflex NASA Viscoelastico;Travesseiro Duoflex NASA Viscoelástico;Duoflex;NASA Viscoelástico;moveis-e-colchoes;Ficha técnica oficial Duoflex Brasil
-duoflex-nasa-viscoelastico;shopee;;Travesseiro Duoflex NASA Viscoelastico;Travesseiro Duoflex NASA Viscoelástico;Duoflex;NASA Viscoelástico;moveis-e-colchoes;Ficha técnica oficial Duoflex Brasil
-duoflex-nasa-viscoelastico;amazon;;Travesseiro Duoflex NASA Viscoelastico;Travesseiro Duoflex NASA Viscoelástico;Duoflex;NASA Viscoelástico;moveis-e-colchoes;Ficha técnica oficial Duoflex Brasil
-emma-antistress-travesseiro;mercadolivre;;Travesseiro Emma Espuma 3 Camadas;Travesseiro Emma Espuma Ajustável (3 Camadas);Emma;Travesseiro Emma Original;moveis-e-colchoes;Ficha técnica oficial Emma Brasil
-emma-antistress-travesseiro;shopee;;Travesseiro Emma Espuma 3 Camadas;Travesseiro Emma Espuma Ajustável (3 Camadas);Emma;Travesseiro Emma Original;moveis-e-colchoes;Ficha técnica oficial Emma Brasil
-emma-antistress-travesseiro;amazon;;Travesseiro Emma Espuma 3 Camadas;Travesseiro Emma Espuma Ajustável (3 Camadas);Emma;Travesseiro Emma Original;moveis-e-colchoes;Ficha técnica oficial Emma Brasil
-altenburg-suporte-firme;mercadolivre;;Travesseiro Altenburg Suporte Firme 50x70;Travesseiro Altenburg Suporte Firme (Fibra Siliconizada);Altenburg;Suporte Firme;moveis-e-colchoes;Ficha técnica oficial Altenburg Brasil
-altenburg-suporte-firme;shopee;;Travesseiro Altenburg Suporte Firme 50x70;Travesseiro Altenburg Suporte Firme (Fibra Siliconizada);Altenburg;Suporte Firme;moveis-e-colchoes;Ficha técnica oficial Altenburg Brasil
-altenburg-suporte-firme;amazon;;Travesseiro Altenburg Suporte Firme 50x70;Travesseiro Altenburg Suporte Firme (Fibra Siliconizada);Altenburg;Suporte Firme;moveis-e-colchoes;Ficha técnica oficial Altenburg Brasil
-arno-ultra-silence-force-40cm;mercadolivre;;Ventilador Arno Ultra Silence Force 40cm;Ventilador de Mesa Arno Ultra Silence Force 40 cm;Arno;VU40 / VF40;moveis-e-colchoes;Ficha técnica oficial Arno Brasil
-arno-ultra-silence-force-40cm;shopee;;Ventilador Arno Ultra Silence Force 40cm;Ventilador de Mesa Arno Ultra Silence Force 40 cm;Arno;VU40 / VF40;moveis-e-colchoes;Ficha técnica oficial Arno Brasil
-arno-ultra-silence-force-40cm;amazon;;Ventilador Arno Ultra Silence Force 40cm;Ventilador de Mesa Arno Ultra Silence Force 40 cm;Arno;VU40 / VF40;moveis-e-colchoes;Ficha técnica oficial Arno Brasil
-mondial-super-power-vsp-40;mercadolivre;;Ventilador Mondial Super Power VSP-40 40cm;Ventilador de Mesa Mondial Super Power VSP-40 (40 cm);Mondial;VSP-40-B;moveis-e-colchoes;Ficha técnica oficial Mondial Brasil
-mondial-super-power-vsp-40;shopee;;Ventilador Mondial Super Power VSP-40 40cm;Ventilador de Mesa Mondial Super Power VSP-40 (40 cm);Mondial;VSP-40-B;moveis-e-colchoes;Ficha técnica oficial Mondial Brasil
-mondial-super-power-vsp-40;amazon;;Ventilador Mondial Super Power VSP-40 40cm;Ventilador de Mesa Mondial Super Power VSP-40 (40 cm);Mondial;VSP-40-B;moveis-e-colchoes;Ficha técnica oficial Mondial Brasil
-wap-flow-turbo-8-pas;mercadolivre;;Ventilador WAP Flow Turbo 8 Pas;Ventilador WAP Flow Turbo 50 cm (8 Pás);WAP;Flow Turbo;moveis-e-colchoes;Ficha técnica oficial WAP Brasil
-wap-flow-turbo-8-pas;shopee;;Ventilador WAP Flow Turbo 8 Pas;Ventilador WAP Flow Turbo 50 cm (8 Pás);WAP;Flow Turbo;moveis-e-colchoes;Ficha técnica oficial WAP Brasil
-wap-flow-turbo-8-pas;amazon;;Ventilador WAP Flow Turbo 8 Pas;Ventilador WAP Flow Turbo 50 cm (8 Pás);WAP;Flow Turbo;moveis-e-colchoes;Ficha técnica oficial WAP Brasil
-intelbras-fr-101;mercadolivre;;Fechadura Digital Intelbras FR 101;Fechadura Digital de Sobrepor Intelbras FR 101;Intelbras;FR 101;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-fr-101;shopee;;Fechadura Digital Intelbras FR 101;Fechadura Digital de Sobrepor Intelbras FR 101;Intelbras;FR 101;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-fr-101;amazon;;Fechadura Digital Intelbras FR 101;Fechadura Digital de Sobrepor Intelbras FR 101;Intelbras;FR 101;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-ifr-1001;mercadolivre;;Fechadura Digital Intelbras IFR 1001;Fechadura Digital Smart Intelbras IFR 1001 (Izy Smart);Intelbras;IFR 1001;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-ifr-1001;shopee;;Fechadura Digital Intelbras IFR 1001;Fechadura Digital Smart Intelbras IFR 1001 (Izy Smart);Intelbras;IFR 1001;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-ifr-1001;amazon;;Fechadura Digital Intelbras IFR 1001;Fechadura Digital Smart Intelbras IFR 1001 (Izy Smart);Intelbras;IFR 1001;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-elsys-esf-de4000b;mercadolivre;;Fechadura Digital Elsys ESF-DE4000B Biometria;Fechadura Digital de Embutir Elsys ESF-DE4000B (Biometria);Elsys;ESF-DE4000B;casa-inteligente;Ficha técnica oficial Elsys Brasil
-elsys-esf-de4000b;shopee;;Fechadura Digital Elsys ESF-DE4000B Biometria;Fechadura Digital de Embutir Elsys ESF-DE4000B (Biometria);Elsys;ESF-DE4000B;casa-inteligente;Ficha técnica oficial Elsys Brasil
-elsys-esf-de4000b;amazon;;Fechadura Digital Elsys ESF-DE4000B Biometria;Fechadura Digital de Embutir Elsys ESF-DE4000B (Biometria);Elsys;ESF-DE4000B;casa-inteligente;Ficha técnica oficial Elsys Brasil
-echo-dot-5-geracao;mercadolivre;;Amazon Echo Dot 5 Geracao Alexa;Smart Speaker Amazon Echo Dot 5ª Geração com Alexa;Amazon;Echo Dot 5ª Geração;casa-inteligente;Ficha técnica oficial Amazon Brasil
-echo-dot-5-geracao;shopee;;Amazon Echo Dot 5 Geracao Alexa;Smart Speaker Amazon Echo Dot 5ª Geração com Alexa;Amazon;Echo Dot 5ª Geração;casa-inteligente;Ficha técnica oficial Amazon Brasil
-echo-dot-5-geracao;amazon;;Amazon Echo Dot 5 Geracao Alexa;Smart Speaker Amazon Echo Dot 5ª Geração com Alexa;Amazon;Echo Dot 5ª Geração;casa-inteligente;Ficha técnica oficial Amazon Brasil
-positivo-smart-plug-wifi-16a;mercadolivre;;Tomada Inteligente Positivo Smart Plug 16A;Tomada Inteligente Positivo Casa Inteligente Wi-Fi 16A;Positivo Casa Inteligente;Smart Plug Wi-Fi Max 16A;casa-inteligente;Ficha técnica oficial Positivo Casa Inteligente
-positivo-smart-plug-wifi-16a;shopee;;Tomada Inteligente Positivo Smart Plug 16A;Tomada Inteligente Positivo Casa Inteligente Wi-Fi 16A;Positivo Casa Inteligente;Smart Plug Wi-Fi Max 16A;casa-inteligente;Ficha técnica oficial Positivo Casa Inteligente
-positivo-smart-plug-wifi-16a;amazon;;Tomada Inteligente Positivo Smart Plug 16A;Tomada Inteligente Positivo Casa Inteligente Wi-Fi 16A;Positivo Casa Inteligente;Smart Plug Wi-Fi Max 16A;casa-inteligente;Ficha técnica oficial Positivo Casa Inteligente
-intelbras-ews-410-lampada-smart;mercadolivre;;Lampada Smart Wi-Fi Intelbras EWS 410;Lâmpada LED Smart Wi-Fi Intelbras EWS 410 (10W RGB);Intelbras;EWS 410;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-ews-410-lampada-smart;shopee;;Lampada Smart Wi-Fi Intelbras EWS 410;Lâmpada LED Smart Wi-Fi Intelbras EWS 410 (10W RGB);Intelbras;EWS 410;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-intelbras-ews-410-lampada-smart;amazon;;Lampada Smart Wi-Fi Intelbras EWS 410;Lâmpada LED Smart Wi-Fi Intelbras EWS 410 (10W RGB);Intelbras;EWS 410;casa-inteligente;Ficha técnica oficial Intelbras Brasil
-elg-f80n-suporte-pistao;mercadolivre;;Suporte Articulado ELG F80N Pistao a Gas;Suporte Articulado a Gás ELG F80N para 1 Monitor (17" a 35");ELG;F80N;escritorio;Ficha técnica oficial ELG Brasil
-elg-f80n-suporte-pistao;shopee;;Suporte Articulado ELG F80N Pistao a Gas;Suporte Articulado a Gás ELG F80N para 1 Monitor (17" a 35");ELG;F80N;escritorio;Ficha técnica oficial ELG Brasil
-elg-f80n-suporte-pistao;amazon;;Suporte Articulado ELG F80N Pistao a Gas;Suporte Articulado a Gás ELG F80N para 1 Monitor (17" a 35");ELG;F80N;escritorio;Ficha técnica oficial ELG Brasil
-elg-f160n-duplo-pistao;mercadolivre;;Suporte Articulado Duplo ELG F160N;Suporte Articulado Duplo a Gás ELG F160N para 2 Monitores;ELG;F160N;escritorio;Ficha técnica oficial ELG Brasil
-elg-f160n-duplo-pistao;shopee;;Suporte Articulado Duplo ELG F160N;Suporte Articulado Duplo a Gás ELG F160N para 2 Monitores;ELG;F160N;escritorio;Ficha técnica oficial ELG Brasil
-elg-f160n-duplo-pistao;amazon;;Suporte Articulado Duplo ELG F160N;Suporte Articulado Duplo a Gás ELG F160N para 2 Monitores;ELG;F160N;escritorio;Ficha técnica oficial ELG Brasil
-reliza-suporte-notebook-aluminio;mercadolivre;;Suporte Notebook Aluminio Dobravel Ergonomico;Suporte Ergonômico Dobrável para Notebook em Alumínio;Reliza;Suporte Alumínio Regulável;escritorio;Especificações técnicas de referência (alinhamento NR-17)
-reliza-suporte-notebook-aluminio;shopee;;Suporte Notebook Aluminio Dobravel Ergonomico;Suporte Ergonômico Dobrável para Notebook em Alumínio;Reliza;Suporte Alumínio Regulável;escritorio;Especificações técnicas de referência (alinhamento NR-17)
-reliza-suporte-notebook-aluminio;amazon;;Suporte Notebook Aluminio Dobravel Ergonomico;Suporte Ergonômico Dobrável para Notebook em Alumínio;Reliza;Suporte Alumínio Regulável;escritorio;Especificações técnicas de referência (alinhamento NR-17)
-logitech-mk235-combo-sem-fio;mercadolivre;;Kit Teclado e Mouse Sem Fio Logitech MK235 ABNT2;Kit Teclado e Mouse Sem Fio Logitech MK235 (ABNT2);Logitech;MK235;escritorio;Ficha técnica oficial Logitech Brasil
-logitech-mk235-combo-sem-fio;shopee;;Kit Teclado e Mouse Sem Fio Logitech MK235 ABNT2;Kit Teclado e Mouse Sem Fio Logitech MK235 (ABNT2);Logitech;MK235;escritorio;Ficha técnica oficial Logitech Brasil
-logitech-mk235-combo-sem-fio;amazon;;Kit Teclado e Mouse Sem Fio Logitech MK235 ABNT2;Kit Teclado e Mouse Sem Fio Logitech MK235 (ABNT2);Logitech;MK235;escritorio;Ficha técnica oficial Logitech Brasil
-xiaomi-mi-computer-monitor-light-bar;mercadolivre;;Luminaria Monitor Xiaomi Mi Light Bar;Luminária de Monitor Xiaomi Mi Computer Monitor Light Bar;Xiaomi;MJGJD01YL;escritorio;Ficha técnica oficial Xiaomi
-xiaomi-mi-computer-monitor-light-bar;shopee;;Luminaria Monitor Xiaomi Mi Light Bar;Luminária de Monitor Xiaomi Mi Computer Monitor Light Bar;Xiaomi;MJGJD01YL;escritorio;Ficha técnica oficial Xiaomi
-xiaomi-mi-computer-monitor-light-bar;amazon;;Luminaria Monitor Xiaomi Mi Light Bar;Luminária de Monitor Xiaomi Mi Computer Monitor Light Bar;Xiaomi;MJGJD01YL;escritorio;Ficha técnica oficial Xiaomi
-iclamper-energia-5-tomadas;mercadolivre;;Filtro de Linha iClamper Energia 5 Tomadas;Filtro de Linha DPS iCLAMPER Energia 5 Tomadas;CLAMPER;iCLAMPER Energia 5;escritorio;Ficha técnica oficial CLAMPER Brasil
-iclamper-energia-5-tomadas;shopee;;Filtro de Linha iClamper Energia 5 Tomadas;Filtro de Linha DPS iCLAMPER Energia 5 Tomadas;CLAMPER;iCLAMPER Energia 5;escritorio;Ficha técnica oficial CLAMPER Brasil
-iclamper-energia-5-tomadas;amazon;;Filtro de Linha iClamper Energia 5 Tomadas;Filtro de Linha DPS iCLAMPER Energia 5 Tomadas;CLAMPER;iCLAMPER Energia 5;escritorio;Ficha técnica oficial CLAMPER Brasil
-mondial-black-rose-es-14;mercadolivre;;Escova Secadora Mondial Black Rose ES-14 1200W;Escova Secadora Mondial Black Rose Argan ES-14 (1200W);Mondial;ES-14;beleza;Ficha técnica oficial Mondial Brasil
-mondial-black-rose-es-14;shopee;;Escova Secadora Mondial Black Rose ES-14 1200W;Escova Secadora Mondial Black Rose Argan ES-14 (1200W);Mondial;ES-14;beleza;Ficha técnica oficial Mondial Brasil
-mondial-black-rose-es-14;amazon;;Escova Secadora Mondial Black Rose ES-14 1200W;Escova Secadora Mondial Black Rose Argan ES-14 (1200W);Mondial;ES-14;beleza;Ficha técnica oficial Mondial Brasil
-taiff-ceramica-chapa-180;mercadolivre;;Chapinha Prancha Taiff Ceramica 180 Bivolt;Prancha Chapinha Taiff Cerâmica 180 °C Bivolt;Taiff;Chapa Cerâmica 180°C;beleza;Ficha técnica oficial Taiff Brasil
-taiff-ceramica-chapa-180;shopee;;Chapinha Prancha Taiff Ceramica 180 Bivolt;Prancha Chapinha Taiff Cerâmica 180 °C Bivolt;Taiff;Chapa Cerâmica 180°C;beleza;Ficha técnica oficial Taiff Brasil
-taiff-ceramica-chapa-180;amazon;;Chapinha Prancha Taiff Ceramica 180 Bivolt;Prancha Chapinha Taiff Cerâmica 180 °C Bivolt;Taiff;Chapa Cerâmica 180°C;beleza;Ficha técnica oficial Taiff Brasil
-britania-soft-bec02;mercadolivre;;Escova Secadora Britania Soft BEC02 Bivolt;Escova Secadora Britânia Soft BEC02 (1200W / Bivolt);Britânia;BEC02;beleza;Ficha técnica oficial Britânia Brasil
-britania-soft-bec02;shopee;;Escova Secadora Britania Soft BEC02 Bivolt;Escova Secadora Britânia Soft BEC02 (1200W / Bivolt);Britânia;BEC02;beleza;Ficha técnica oficial Britânia Brasil
-britania-soft-bec02;amazon;;Escova Secadora Britania Soft BEC02 Bivolt;Escova Secadora Britânia Soft BEC02 (1200W / Bivolt);Britânia;BEC02;beleza;Ficha técnica oficial Britânia Brasil
-philips-oneblade-qp2724;mercadolivre;;Philips OneBlade QP2724 Original;Aparador e Barbeador Philips OneBlade QP2724 (Seco e Molhado);Philips;OneBlade QP2724;beleza;Ficha técnica oficial Philips Brasil
-philips-oneblade-qp2724;shopee;;Philips OneBlade QP2724 Original;Aparador e Barbeador Philips OneBlade QP2724 (Seco e Molhado);Philips;OneBlade QP2724;beleza;Ficha técnica oficial Philips Brasil
-philips-oneblade-qp2724;amazon;;Philips OneBlade QP2724 Original;Aparador e Barbeador Philips OneBlade QP2724 (Seco e Molhado);Philips;OneBlade QP2724;beleza;Ficha técnica oficial Philips Brasil
-philips-multigroom-mg3711;mercadolivre;;Aparador de Pelos Philips Multigroom MG3711;Aparador de Pelos Philips Multigroom MG3711 (6 em 1);Philips;MG3711/15;beleza;Ficha técnica oficial Philips Brasil
-philips-multigroom-mg3711;shopee;;Aparador de Pelos Philips Multigroom MG3711;Aparador de Pelos Philips Multigroom MG3711 (6 em 1);Philips;MG3711/15;beleza;Ficha técnica oficial Philips Brasil
-philips-multigroom-mg3711;amazon;;Aparador de Pelos Philips Multigroom MG3711;Aparador de Pelos Philips Multigroom MG3711 (6 em 1);Philips;MG3711/15;beleza;Ficha técnica oficial Philips Brasil
-wahl-home-cut-basic;mercadolivre;;Maquina de Cortar Cabelo Wahl Home Cut Basic;Máquina de Cortar Cabelo Wahl Home Cut Basic (Com Fio);Wahl;Home Cut Basic;beleza;Ficha técnica oficial Wahl Brasil
-wahl-home-cut-basic;shopee;;Maquina de Cortar Cabelo Wahl Home Cut Basic;Máquina de Cortar Cabelo Wahl Home Cut Basic (Com Fio);Wahl;Home Cut Basic;beleza;Ficha técnica oficial Wahl Brasil
-wahl-home-cut-basic;amazon;;Maquina de Cortar Cabelo Wahl Home Cut Basic;Máquina de Cortar Cabelo Wahl Home Cut Basic (Com Fio);Wahl;Home Cut Basic;beleza;Ficha técnica oficial Wahl Brasil
-xiaomi-mi-body-composition-scale-2;mercadolivre;;Balanca Bioimpedancia Xiaomi Mi Body Scale 2;Balança Digital Bioimpedância Xiaomi Mi Body Scale 2;Xiaomi;Mi Body Composition Scale 2;saude-e-bem-estar;Ficha técnica oficial Xiaomi
-xiaomi-mi-body-composition-scale-2;shopee;;Balanca Bioimpedancia Xiaomi Mi Body Scale 2;Balança Digital Bioimpedância Xiaomi Mi Body Scale 2;Xiaomi;Mi Body Composition Scale 2;saude-e-bem-estar;Ficha técnica oficial Xiaomi
-xiaomi-mi-body-composition-scale-2;amazon;;Balanca Bioimpedancia Xiaomi Mi Body Scale 2;Balança Digital Bioimpedância Xiaomi Mi Body Scale 2;Xiaomi;Mi Body Composition Scale 2;saude-e-bem-estar;Ficha técnica oficial Xiaomi
-omron-hbf-222t-bioimpedancia;mercadolivre;;Balanca Bioimpedancia Omron HBF-222T Bluetooth;Balança de Bioimpedância Bluetooth Omron HBF-222T;Omron;HBF-222T;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
-omron-hbf-222t-bioimpedancia;shopee;;Balanca Bioimpedancia Omron HBF-222T Bluetooth;Balança de Bioimpedância Bluetooth Omron HBF-222T;Omron;HBF-222T;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
-omron-hbf-222t-bioimpedancia;amazon;;Balanca Bioimpedancia Omron HBF-222T Bluetooth;Balança de Bioimpedância Bluetooth Omron HBF-222T;Omron;HBF-222T;saude-e-bem-estar;Ficha técnica oficial Omron Healthcare Brasil
-relaxmedic-balanca-bioimpedancia;mercadolivre;;Balanca Bioimpedancia Relaxmedic Bluetooth;Balança Digital de Bioimpedância Relaxmedic Bluetooth;Relaxmedic;RM-BD0205;saude-e-bem-estar;Ficha técnica oficial Relaxmedic Brasil
-relaxmedic-balanca-bioimpedancia;shopee;;Balanca Bioimpedancia Relaxmedic Bluetooth;Balança Digital de Bioimpedância Relaxmedic Bluetooth;Relaxmedic;RM-BD0205;saude-e-bem-estar;Ficha técnica oficial Relaxmedic Brasil
-relaxmedic-balanca-bioimpedancia;amazon;;Balanca Bioimpedancia Relaxmedic Bluetooth;Balança Digital de Bioimpedância Relaxmedic Bluetooth;Relaxmedic;RM-BD0205;saude-e-bem-estar;Ficha técnica oficial Relaxmedic Brasil
-g-tech-oximetro-oled-graph;mercadolivre;;Oximetro Digital G-Tech OLED Graph Anvisa;Oxímetro de Pulso Digital G-Tech OLED Graph (Anvisa);G-Tech;OLED Graph;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
-g-tech-oximetro-oled-graph;shopee;;Oximetro Digital G-Tech OLED Graph Anvisa;Oxímetro de Pulso Digital G-Tech OLED Graph (Anvisa);G-Tech;OLED Graph;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
-g-tech-oximetro-oled-graph;amazon;;Oximetro Digital G-Tech OLED Graph Anvisa;Oxímetro de Pulso Digital G-Tech OLED Graph (Anvisa);G-Tech;OLED Graph;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
-g-tech-termometro-infravermelho-fr1dz1;mercadolivre;;Termometro Infravermelho G-Tech FR1DZ1 Anvisa;Termômetro Clínico Infravermelho G-Tech FR1DZ1 (Sem Contato);G-Tech;FR1DZ1;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
-g-tech-termometro-infravermelho-fr1dz1;shopee;;Termometro Infravermelho G-Tech FR1DZ1 Anvisa;Termômetro Clínico Infravermelho G-Tech FR1DZ1 (Sem Contato);G-Tech;FR1DZ1;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
-g-tech-termometro-infravermelho-fr1dz1;amazon;;Termometro Infravermelho G-Tech FR1DZ1 Anvisa;Termômetro Clínico Infravermelho G-Tech FR1DZ1 (Sem Contato);G-Tech;FR1DZ1;saude-e-bem-estar;Ficha técnica oficial G-Tech Brasil
-wap-pistola-massageadora-wp-mp01;mercadolivre;;Pistola Massageadora WAP WP-MP01;Pistola Massageadora Percussiva WAP WP-MP01 (Sem Fio);WAP;WP-MP01;saude-e-bem-estar;Ficha técnica oficial WAP Brasil
-wap-pistola-massageadora-wp-mp01;shopee;;Pistola Massageadora WAP WP-MP01;Pistola Massageadora Percussiva WAP WP-MP01 (Sem Fio);WAP;WP-MP01;saude-e-bem-estar;Ficha técnica oficial WAP Brasil
-wap-pistola-massageadora-wp-mp01;amazon;;Pistola Massageadora WAP WP-MP01;Pistola Massageadora Percussiva WAP WP-MP01 (Sem Fio);WAP;WP-MP01;saude-e-bem-estar;Ficha técnica oficial WAP Brasil
-casio-vintage-a168wa;mercadolivre;;Relogio Casio Vintage A168WA Original;Relógio Digital Casio Vintage A168WA-1WDF (Aço Inox);Casio;A168WA-1WDF;moda-esportiva;Ficha técnica oficial Casio Brasil
-casio-vintage-a168wa;shopee;;Relogio Casio Vintage A168WA Original;Relógio Digital Casio Vintage A168WA-1WDF (Aço Inox);Casio;A168WA-1WDF;moda-esportiva;Ficha técnica oficial Casio Brasil
-casio-vintage-a168wa;amazon;;Relogio Casio Vintage A168WA Original;Relógio Digital Casio Vintage A168WA-1WDF (Aço Inox);Casio;A168WA-1WDF;moda-esportiva;Ficha técnica oficial Casio Brasil
-casio-g-shock-dw-5600e;mercadolivre;;Relogio Casio G-Shock DW-5600 Original;Relógio Casio G-Shock DW-5600UE (200 m / Resistente a Choques);Casio G-Shock;DW-5600UE-1V;moda-esportiva;Ficha técnica oficial Casio G-Shock Brasil
-casio-g-shock-dw-5600e;shopee;;Relogio Casio G-Shock DW-5600 Original;Relógio Casio G-Shock DW-5600UE (200 m / Resistente a Choques);Casio G-Shock;DW-5600UE-1V;moda-esportiva;Ficha técnica oficial Casio G-Shock Brasil
-casio-g-shock-dw-5600e;amazon;;Relogio Casio G-Shock DW-5600 Original;Relógio Casio G-Shock DW-5600UE (200 m / Resistente a Choques);Casio G-Shock;DW-5600UE-1V;moda-esportiva;Ficha técnica oficial Casio G-Shock Brasil
-orient-mbss1155a-aco;mercadolivre;;Relogio Orient Masculino Aco MBSS1155A Original;Relógio Analógico Orient MBSS1155A (Aço Inox · 50 m);Orient;MBSS1155A;moda-esportiva;Ficha técnica oficial Orient Brasil
-orient-mbss1155a-aco;shopee;;Relogio Orient Masculino Aco MBSS1155A Original;Relógio Analógico Orient MBSS1155A (Aço Inox · 50 m);Orient;MBSS1155A;moda-esportiva;Ficha técnica oficial Orient Brasil
-orient-mbss1155a-aco;amazon;;Relogio Orient Masculino Aco MBSS1155A Original;Relógio Analógico Orient MBSS1155A (Aço Inox · 50 m);Orient;MBSS1155A;moda-esportiva;Ficha técnica oficial Orient Brasil
-adidas-grand-court-base-2;mercadolivre;;Tenis Adidas Grand Court Base 2.0 Original;Tênis Casual Adidas Grand Court Base 2.0;Adidas;Grand Court Base 2.0;moda-esportiva;Ficha técnica oficial Adidas Brasil
-adidas-grand-court-base-2;shopee;;Tenis Adidas Grand Court Base 2.0 Original;Tênis Casual Adidas Grand Court Base 2.0;Adidas;Grand Court Base 2.0;moda-esportiva;Ficha técnica oficial Adidas Brasil
-adidas-grand-court-base-2;amazon;;Tenis Adidas Grand Court Base 2.0 Original;Tênis Casual Adidas Grand Court Base 2.0;Adidas;Grand Court Base 2.0;moda-esportiva;Ficha técnica oficial Adidas Brasil
-nike-court-vision-low;mercadolivre;;Tenis Nike Court Vision Low Next Nature Original;Tênis Casual Nike Court Vision Low Next Nature;Nike;Court Vision Low NN;moda-esportiva;Ficha técnica oficial Nike Brasil
-nike-court-vision-low;shopee;;Tenis Nike Court Vision Low Next Nature Original;Tênis Casual Nike Court Vision Low Next Nature;Nike;Court Vision Low NN;moda-esportiva;Ficha técnica oficial Nike Brasil
-nike-court-vision-low;amazon;;Tenis Nike Court Vision Low Next Nature Original;Tênis Casual Nike Court Vision Low Next Nature;Nike;Court Vision Low NN;moda-esportiva;Ficha técnica oficial Nike Brasil
-vans-old-skool-classico;mercadolivre;;Tenis Vans Old Skool Preto Branco Original;Tênis Casual Vans Old Skool Clássico;Vans;Old Skool;moda-esportiva;Ficha técnica oficial Vans Brasil
-vans-old-skool-classico;shopee;;Tenis Vans Old Skool Preto Branco Original;Tênis Casual Vans Old Skool Clássico;Vans;Old Skool;moda-esportiva;Ficha técnica oficial Vans Brasil
-vans-old-skool-classico;amazon;;Tenis Vans Old Skool Preto Branco Original;Tênis Casual Vans Old Skool Clássico;Vans;Old Skool;moda-esportiva;Ficha técnica oficial Vans Brasil
-acte-sports-kit-faixas-elasticas;mercadolivre;;Kit Faixas Elasticas Mini Band Acte Sports;Kit 3 Faixas Elásticas Mini Band Acte Sports (Leve, Média e Forte);Acte Sports;Kit Mini Band T73;esporte-e-corrida;Ficha técnica oficial Acte Sports Brasil
-acte-sports-kit-faixas-elasticas;shopee;;Kit Faixas Elasticas Mini Band Acte Sports;Kit 3 Faixas Elásticas Mini Band Acte Sports (Leve, Média e Forte);Acte Sports;Kit Mini Band T73;esporte-e-corrida;Ficha técnica oficial Acte Sports Brasil
-acte-sports-kit-faixas-elasticas;amazon;;Kit Faixas Elasticas Mini Band Acte Sports;Kit 3 Faixas Elásticas Mini Band Acte Sports (Leve, Média e Forte);Acte Sports;Kit Mini Band T73;esporte-e-corrida;Ficha técnica oficial Acte Sports Brasil
-vollo-corda-pular-rolamento;mercadolivre;;Corda de Pular com Rolamento Vollo;Corda de Pular com Rolamento Vollo PVC Ajustável;Vollo;VP1075 / Corda Rolamento;esporte-e-corrida;Ficha técnica oficial Vollo Sports Brasil
-vollo-corda-pular-rolamento;shopee;;Corda de Pular com Rolamento Vollo;Corda de Pular com Rolamento Vollo PVC Ajustável;Vollo;VP1075 / Corda Rolamento;esporte-e-corrida;Ficha técnica oficial Vollo Sports Brasil
-vollo-corda-pular-rolamento;amazon;;Corda de Pular com Rolamento Vollo;Corda de Pular com Rolamento Vollo PVC Ajustável;Vollo;VP1075 / Corda Rolamento;esporte-e-corrida;Ficha técnica oficial Vollo Sports Brasil
-acte-sports-tapete-yoga-tpe;mercadolivre;;Tapete de Yoga Acte Sports TPE 6mm;Tapete de Yoga e Treino Acte Sports TPE 6 mm;Acte Sports;Tapete TPE 6 mm;esporte-e-corrida;Ficha técnica oficial Acte Sports Brasil
-acte-sports-tapete-yoga-tpe;shopee;;Tapete de Yoga Acte Sports TPE 6mm;Tapete de Yoga e Treino Acte Sports TPE 6 mm;Acte Sports;Tapete TPE 6 mm;esporte-e-corrida;Ficha técnica oficial Acte Sports Brasil
-acte-sports-tapete-yoga-tpe;amazon;;Tapete de Yoga Acte Sports TPE 6mm;Tapete de Yoga e Treino Acte Sports TPE 6 mm;Acte Sports;Tapete TPE 6 mm;esporte-e-corrida;Ficha técnica oficial Acte Sports Brasil
-wap-car-12v2-aspirador;mercadolivre;;Aspirador Automotivo WAP Car 12V2;Aspirador de Pó Automotivo WAP Car 12V2;WAP;Car 12V2;automotivo-e-motos;Ficha técnica oficial WAP Brasil
-wap-car-12v2-aspirador;shopee;;Aspirador Automotivo WAP Car 12V2;Aspirador de Pó Automotivo WAP Car 12V2;WAP;Car 12V2;automotivo-e-motos;Ficha técnica oficial WAP Brasil
-wap-car-12v2-aspirador;amazon;;Aspirador Automotivo WAP Car 12V2;Aspirador de Pó Automotivo WAP Car 12V2;WAP;Car 12V2;automotivo-e-motos;Ficha técnica oficial WAP Brasil
-vonixx-blend-ceramic-spray;mercadolivre;;Cera Vonixx Blend Spray 500ml;Cera Líquida Vonixx Blend Ceramic & Carnaúba Spray (500 ml);Vonixx;Blend Spray Wax 500 ml;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
-vonixx-blend-ceramic-spray;shopee;;Cera Vonixx Blend Spray 500ml;Cera Líquida Vonixx Blend Ceramic & Carnaúba Spray (500 ml);Vonixx;Blend Spray Wax 500 ml;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
-vonixx-blend-ceramic-spray;amazon;;Cera Vonixx Blend Spray 500ml;Cera Líquida Vonixx Blend Ceramic & Carnaúba Spray (500 ml);Vonixx;Blend Spray Wax 500 ml;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
-vonixx-sintra-fast-500ml;mercadolivre;;Vonixx Sintra Fast 500ml;Limpador Bactericida Interno Vonixx Sintra Fast (500 ml);Vonixx;Sintra Fast 500 ml;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
-vonixx-sintra-fast-500ml;shopee;;Vonixx Sintra Fast 500ml;Limpador Bactericida Interno Vonixx Sintra Fast (500 ml);Vonixx;Sintra Fast 500 ml;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
-vonixx-sintra-fast-500ml;amazon;;Vonixx Sintra Fast 500ml;Limpador Bactericida Interno Vonixx Sintra Fast (500 ml);Vonixx;Sintra Fast 500 ml;automotivo-e-motos;Ficha técnica oficial Vonixx Brasil
-ls2-ff358-capacete-fechado;mercadolivre;;Capacete LS2 FF358 Original Inmetro;Capacete Fechado LS2 FF358 Classic (Inmetro);LS2;FF358;automotivo-e-motos;Ficha técnica oficial LS2 Brasil
-ls2-ff358-capacete-fechado;shopee;;Capacete LS2 FF358 Original Inmetro;Capacete Fechado LS2 FF358 Classic (Inmetro);LS2;FF358;automotivo-e-motos;Ficha técnica oficial LS2 Brasil
-ls2-ff358-capacete-fechado;amazon;;Capacete LS2 FF358 Original Inmetro;Capacete Fechado LS2 FF358 Classic (Inmetro);LS2;FF358;automotivo-e-motos;Ficha técnica oficial LS2 Brasil
-pro-tork-r8-capacete;mercadolivre;;Capacete Pro Tork R8 Inmetro;Capacete Fechado Pro Tork R8 (Certificado Inmetro);Pro Tork;R8;automotivo-e-motos;Ficha técnica oficial Pro Tork Brasil
-pro-tork-r8-capacete;shopee;;Capacete Pro Tork R8 Inmetro;Capacete Fechado Pro Tork R8 (Certificado Inmetro);Pro Tork;R8;automotivo-e-motos;Ficha técnica oficial Pro Tork Brasil
-pro-tork-r8-capacete;amazon;;Capacete Pro Tork R8 Inmetro;Capacete Fechado Pro Tork R8 (Certificado Inmetro);Pro Tork;R8;automotivo-e-motos;Ficha técnica oficial Pro Tork Brasil
-baseus-suporte-celular-carro-gravidade;mercadolivre;;Suporte Veicular Baseus Metal Age Gravidade;Suporte Veicular de Celular Baseus Metal Age (Gravidade);Baseus;Metal Age Gravity;automotivo-e-motos;Ficha técnica oficial Baseus
-baseus-suporte-celular-carro-gravidade;shopee;;Suporte Veicular Baseus Metal Age Gravidade;Suporte Veicular de Celular Baseus Metal Age (Gravidade);Baseus;Metal Age Gravity;automotivo-e-motos;Ficha técnica oficial Baseus
-baseus-suporte-celular-carro-gravidade;amazon;;Suporte Veicular Baseus Metal Age Gravidade;Suporte Veicular de Celular Baseus Metal Age (Gravidade);Baseus;Metal Age Gravity;automotivo-e-motos;Ficha técnica oficial Baseus
-wap-atacama-smart-2200;mercadolivre;;Lavadora de Alta Pressao WAP Atacama Smart 2200;Lavadora de Alta Pressão WAP Atacama Smart 2200 (1400W);WAP;Atacama Smart 2200;ferramentas;Ficha técnica oficial WAP Brasil
-wap-atacama-smart-2200;shopee;;Lavadora de Alta Pressao WAP Atacama Smart 2200;Lavadora de Alta Pressão WAP Atacama Smart 2200 (1400W);WAP;Atacama Smart 2200;ferramentas;Ficha técnica oficial WAP Brasil
-wap-atacama-smart-2200;amazon;;Lavadora de Alta Pressao WAP Atacama Smart 2200;Lavadora de Alta Pressão WAP Atacama Smart 2200 (1400W);WAP;Atacama Smart 2200;ferramentas;Ficha técnica oficial WAP Brasil
-karcher-k2-plus-turbo;mercadolivre;;Lavadora de Alta Pressao Karcher K2 Plus Turbo;Lavadora de Alta Pressão Kärcher K2 Plus Turbo (1600 PSI);Kärcher;K2 Plus Turbo;ferramentas;Ficha técnica oficial Kärcher Brasil
-karcher-k2-plus-turbo;shopee;;Lavadora de Alta Pressao Karcher K2 Plus Turbo;Lavadora de Alta Pressão Kärcher K2 Plus Turbo (1600 PSI);Kärcher;K2 Plus Turbo;ferramentas;Ficha técnica oficial Kärcher Brasil
-karcher-k2-plus-turbo;amazon;;Lavadora de Alta Pressao Karcher K2 Plus Turbo;Lavadora de Alta Pressão Kärcher K2 Plus Turbo (1600 PSI);Kärcher;K2 Plus Turbo;ferramentas;Ficha técnica oficial Kärcher Brasil
-electrolux-ews30-powerwash;mercadolivre;;Lavadora de Alta Pressao Electrolux EWS30 1800 PSI;Lavadora de Alta Pressão Electrolux PowerWash EWS30 (1800 PSI);Electrolux;EWS30;ferramentas;Ficha técnica oficial Electrolux Brasil
-electrolux-ews30-powerwash;shopee;;Lavadora de Alta Pressao Electrolux EWS30 1800 PSI;Lavadora de Alta Pressão Electrolux PowerWash EWS30 (1800 PSI);Electrolux;EWS30;ferramentas;Ficha técnica oficial Electrolux Brasil
-electrolux-ews30-powerwash;amazon;;Lavadora de Alta Pressao Electrolux EWS30 1800 PSI;Lavadora de Alta Pressão Electrolux PowerWash EWS30 (1800 PSI);Electrolux;EWS30;ferramentas;Ficha técnica oficial Electrolux Brasil
-bosch-glm-40-trena-laser;mercadolivre;;Trena a Laser Bosch GLM 40;Trena a Laser Digital Bosch GLM 40 (Alcance 40 m);Bosch;GLM 40;ferramentas;Ficha técnica oficial Bosch Ferramentas Brasil
-bosch-glm-40-trena-laser;shopee;;Trena a Laser Bosch GLM 40;Trena a Laser Digital Bosch GLM 40 (Alcance 40 m);Bosch;GLM 40;ferramentas;Ficha técnica oficial Bosch Ferramentas Brasil
-bosch-glm-40-trena-laser;amazon;;Trena a Laser Bosch GLM 40;Trena a Laser Digital Bosch GLM 40 (Alcance 40 m);Bosch;GLM 40;ferramentas;Ficha técnica oficial Bosch Ferramentas Brasil
-tramontina-maleta-ferramentas-110-pecas;mercadolivre;;Maleta de Ferramentas Tramontina 110 Pecas;Maleta de Ferramentas Tramontina Master 110 Peças;Tramontina;Master 110 Peças;ferramentas;Ficha técnica oficial Tramontina Brasil
-tramontina-maleta-ferramentas-110-pecas;shopee;;Maleta de Ferramentas Tramontina 110 Pecas;Maleta de Ferramentas Tramontina Master 110 Peças;Tramontina;Master 110 Peças;ferramentas;Ficha técnica oficial Tramontina Brasil
-tramontina-maleta-ferramentas-110-pecas;amazon;;Maleta de Ferramentas Tramontina 110 Pecas;Maleta de Ferramentas Tramontina Master 110 Peças;Tramontina;Master 110 Peças;ferramentas;Ficha técnica oficial Tramontina Brasil
-vonder-jogo-chaves-catraca-46-pecas;mercadolivre;;Jogo de Chaves Soquetes Catraca Vonder 46 Pecas;Jogo de Soquetes e Chaves Catraca Vonder 46 Peças (1/4");Vonder;Jogo Soquetes 46 Peças 1/4";ferramentas;Ficha técnica oficial Vonder Brasil
-vonder-jogo-chaves-catraca-46-pecas;shopee;;Jogo de Chaves Soquetes Catraca Vonder 46 Pecas;Jogo de Soquetes e Chaves Catraca Vonder 46 Peças (1/4");Vonder;Jogo Soquetes 46 Peças 1/4";ferramentas;Ficha técnica oficial Vonder Brasil
-vonder-jogo-chaves-catraca-46-pecas;amazon;;Jogo de Chaves Soquetes Catraca Vonder 46 Pecas;Jogo de Soquetes e Chaves Catraca Vonder 46 Peças (1/4");Vonder;Jogo Soquetes 46 Peças 1/4";ferramentas;Ficha técnica oficial Vonder Brasil
-super-secao-tapete-higienico-30un;mercadolivre;;Tapete Higienico Super Secao 30 Unidades;Tapete Higiênico Super Secão Citrus (30 Unidades · 80 × 60 cm);Petix Super Secão;Super Secão 80×60 30un;pets-e-cuidados;Ficha técnica oficial Petix Brasil
-super-secao-tapete-higienico-30un;shopee;;Tapete Higienico Super Secao 30 Unidades;Tapete Higiênico Super Secão Citrus (30 Unidades · 80 × 60 cm);Petix Super Secão;Super Secão 80×60 30un;pets-e-cuidados;Ficha técnica oficial Petix Brasil
-super-secao-tapete-higienico-30un;amazon;;Tapete Higienico Super Secao 30 Unidades;Tapete Higiênico Super Secão Citrus (30 Unidades · 80 × 60 cm);Petix Super Secão;Super Secão 80×60 30un;pets-e-cuidados;Ficha técnica oficial Petix Brasil
-pipicat-classic-areia-12kg;mercadolivre;;Areia Higienica Pipicat Classic 12kg;Areia Sanitária para Gatos Pipicat Classic (12 kg);Pipicat;Classic 12 kg;pets-e-cuidados;Ficha técnica oficial Pipicat / Kelco Brasil
-pipicat-classic-areia-12kg;shopee;;Areia Higienica Pipicat Classic 12kg;Areia Sanitária para Gatos Pipicat Classic (12 kg);Pipicat;Classic 12 kg;pets-e-cuidados;Ficha técnica oficial Pipicat / Kelco Brasil
-pipicat-classic-areia-12kg;amazon;;Areia Higienica Pipicat Classic 12kg;Areia Sanitária para Gatos Pipicat Classic (12 kg);Pipicat;Classic 12 kg;pets-e-cuidados;Ficha técnica oficial Pipicat / Kelco Brasil
-chalesco-rasqueadeira-autolimpante;mercadolivre;;Rasqueadeira Autolimpante Chalesco;Escova Rasqueadeira Autolimpante Chalesco (Cães e Gatos);Chalesco;Rasqueadeira Autolimpante;pets-e-cuidados;Ficha técnica oficial Chalesco Brasil
-chalesco-rasqueadeira-autolimpante;shopee;;Rasqueadeira Autolimpante Chalesco;Escova Rasqueadeira Autolimpante Chalesco (Cães e Gatos);Chalesco;Rasqueadeira Autolimpante;pets-e-cuidados;Ficha técnica oficial Chalesco Brasil
-chalesco-rasqueadeira-autolimpante;amazon;;Rasqueadeira Autolimpante Chalesco;Escova Rasqueadeira Autolimpante Chalesco (Cães e Gatos);Chalesco;Rasqueadeira Autolimpante;pets-e-cuidados;Ficha técnica oficial Chalesco Brasil
-zeedog-peitoral-mesh-plus;mercadolivre;;Peitoral Zee Dog Mesh Plus;Peitoral Respirável Zee.Dog Mesh Plus para Cães;Zee.Dog;Peitoral Mesh Plus;pets-e-cuidados;Ficha técnica oficial Zee.Dog Brasil
-zeedog-peitoral-mesh-plus;shopee;;Peitoral Zee Dog Mesh Plus;Peitoral Respirável Zee.Dog Mesh Plus para Cães;Zee.Dog;Peitoral Mesh Plus;pets-e-cuidados;Ficha técnica oficial Zee.Dog Brasil
-zeedog-peitoral-mesh-plus;amazon;;Peitoral Zee Dog Mesh Plus;Peitoral Respirável Zee.Dog Mesh Plus para Cães;Zee.Dog;Peitoral Mesh Plus;pets-e-cuidados;Ficha técnica oficial Zee.Dog Brasil
-pickorruchos-cama-impermeavel-g;mercadolivre;;Cama Pet Impermeavel com Ziper Pickorruchos;Cama Pet Impermeável com Zíper Pickorruchos (Lavável);Pickorruchos;Cama Impermeável Zíper;pets-e-cuidados;Ficha técnica oficial Pickorruchos Brasil
-pickorruchos-cama-impermeavel-g;shopee;;Cama Pet Impermeavel com Ziper Pickorruchos;Cama Pet Impermeável com Zíper Pickorruchos (Lavável);Pickorruchos;Cama Impermeável Zíper;pets-e-cuidados;Ficha técnica oficial Pickorruchos Brasil
-pickorruchos-cama-impermeavel-g;amazon;;Cama Pet Impermeavel com Ziper Pickorruchos;Cama Pet Impermeável com Zíper Pickorruchos (Lavável);Pickorruchos;Cama Impermeável Zíper;pets-e-cuidados;Ficha técnica oficial Pickorruchos Brasil
-furacao-pet-arranhador-rampa-gatos;mercadolivre;;Arranhador Rampa para Gatos Furacao Pet;Arranhador Rampa Furacão Pet para Gatos;Furacão Pet;Arranhador Rampa;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
-furacao-pet-arranhador-rampa-gatos;shopee;;Arranhador Rampa para Gatos Furacao Pet;Arranhador Rampa Furacão Pet para Gatos;Furacão Pet;Arranhador Rampa;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
-furacao-pet-arranhador-rampa-gatos;amazon;;Arranhador Rampa para Gatos Furacao Pet;Arranhador Rampa Furacão Pet para Gatos;Furacão Pet;Arranhador Rampa;pets-e-cuidados;Ficha técnica oficial Furacão Pet Brasil
-galzerano-olympus-carrinho;mercadolivre;;Carrinho de Bebe Galzerano Olympus;Carrinho de Bebê Berço Galzerano Olympus (Inmetro);Galzerano;Olympus;bebes-e-infantil;Ficha técnica oficial Galzerano Brasil
-galzerano-olympus-carrinho;shopee;;Carrinho de Bebe Galzerano Olympus;Carrinho de Bebê Berço Galzerano Olympus (Inmetro);Galzerano;Olympus;bebes-e-infantil;Ficha técnica oficial Galzerano Brasil
-galzerano-olympus-carrinho;amazon;;Carrinho de Bebe Galzerano Olympus;Carrinho de Bebê Berço Galzerano Olympus (Inmetro);Galzerano;Olympus;bebes-e-infantil;Ficha técnica oficial Galzerano Brasil
-cosco-reverse-carrinho-berco;mercadolivre;;Carrinho de Bebe Cosco Reverse;Carrinho de Bebê Cosco Reverse (Alça Reversível · Inmetro);Cosco;Reverse;bebes-e-infantil;Ficha técnica oficial Cosco Kids Brasil
-cosco-reverse-carrinho-berco;shopee;;Carrinho de Bebe Cosco Reverse;Carrinho de Bebê Cosco Reverse (Alça Reversível · Inmetro);Cosco;Reverse;bebes-e-infantil;Ficha técnica oficial Cosco Kids Brasil
-cosco-reverse-carrinho-berco;amazon;;Carrinho de Bebe Cosco Reverse;Carrinho de Bebê Cosco Reverse (Alça Reversível · Inmetro);Cosco;Reverse;bebes-e-infantil;Ficha técnica oficial Cosco Kids Brasil
-burigotto-up-carrinho-compacto;mercadolivre;;Carrinho de Bebe Compacto Burigotto Up;Carrinho Compacto de Viagem Burigotto Up! (Inmetro);Burigotto;Up!;bebes-e-infantil;Ficha técnica oficial Burigotto Brasil
-burigotto-up-carrinho-compacto;shopee;;Carrinho de Bebe Compacto Burigotto Up;Carrinho Compacto de Viagem Burigotto Up! (Inmetro);Burigotto;Up!;bebes-e-infantil;Ficha técnica oficial Burigotto Brasil
-burigotto-up-carrinho-compacto;amazon;;Carrinho de Bebe Compacto Burigotto Up;Carrinho Compacto de Viagem Burigotto Up! (Inmetro);Burigotto;Up!;bebes-e-infantil;Ficha técnica oficial Burigotto Brasil
-motorola-vm481-baba-eletronica;mercadolivre;;Baba Eletronica Motorola VM481;Babá Eletrônica com Tela Motorola Nursery VM481;Motorola Nursery;VM481;bebes-e-infantil;Ficha técnica oficial Motorola Nursery Brasil
-motorola-vm481-baba-eletronica;shopee;;Baba Eletronica Motorola VM481;Babá Eletrônica com Tela Motorola Nursery VM481;Motorola Nursery;VM481;bebes-e-infantil;Ficha técnica oficial Motorola Nursery Brasil
-motorola-vm481-baba-eletronica;amazon;;Baba Eletronica Motorola VM481;Babá Eletrônica com Tela Motorola Nursery VM481;Motorola Nursery;VM481;bebes-e-infantil;Ficha técnica oficial Motorola Nursery Brasil
-philips-avent-mamadeira-petala-3;mercadolivre;;Mamadeira Philips Avent Petala 3.0 260ml;Mamadeira Philips Avent Pétala 3.0 Anticólica (260 ml);Philips Avent;Pétala 3.0 (Natural Response) 260 ml;bebes-e-infantil;Ficha técnica oficial Philips Avent Brasil
-philips-avent-mamadeira-petala-3;shopee;;Mamadeira Philips Avent Petala 3.0 260ml;Mamadeira Philips Avent Pétala 3.0 Anticólica (260 ml);Philips Avent;Pétala 3.0 (Natural Response) 260 ml;bebes-e-infantil;Ficha técnica oficial Philips Avent Brasil
-philips-avent-mamadeira-petala-3;amazon;;Mamadeira Philips Avent Petala 3.0 260ml;Mamadeira Philips Avent Pétala 3.0 Anticólica (260 ml);Philips Avent;Pétala 3.0 (Natural Response) 260 ml;bebes-e-infantil;Ficha técnica oficial Philips Avent Brasil
-fisher-price-tapete-atividades-piano;mercadolivre;;Tapete de Atividades Fisher Price Piano Deluxe;Tapete de Atividades Fisher-Price Piano Deluxe (Inmetro);Fisher-Price;Ginásio Piano Deluxe;bebes-e-infantil;Ficha técnica oficial Fisher-Price / Mattel Brasil
-fisher-price-tapete-atividades-piano;shopee;;Tapete de Atividades Fisher Price Piano Deluxe;Tapete de Atividades Fisher-Price Piano Deluxe (Inmetro);Fisher-Price;Ginásio Piano Deluxe;bebes-e-infantil;Ficha técnica oficial Fisher-Price / Mattel Brasil
-fisher-price-tapete-atividades-piano;amazon;;Tapete de Atividades Fisher Price Piano Deluxe;Tapete de Atividades Fisher-Price Piano Deluxe (Inmetro);Fisher-Price;Ginásio Piano Deluxe;bebes-e-infantil;Ficha técnica oficial Fisher-Price / Mattel Brasil
-dell-essential-backpack-15;mercadolivre;;Mochila Dell Essential 15.6 ES1520P Original;Mochila para Notebook Dell Essential 15,6" (ES1520P);Dell;ES1520P;viagem-e-malas;Ficha técnica oficial Dell Brasil
-dell-essential-backpack-15;shopee;;Mochila Dell Essential 15.6 ES1520P Original;Mochila para Notebook Dell Essential 15,6" (ES1520P);Dell;ES1520P;viagem-e-malas;Ficha técnica oficial Dell Brasil
-dell-essential-backpack-15;amazon;;Mochila Dell Essential 15.6 ES1520P Original;Mochila para Notebook Dell Essential 15,6" (ES1520P);Dell;ES1520P;viagem-e-malas;Ficha técnica oficial Dell Brasil
-samsonite-ikonn-mochila-notebook;mercadolivre;;Mochila Samsonite Ikonn Notebook 15.6;Mochila Executiva Samsonite Ikonn para Notebook 15,6";Samsonite;Ikonn Laptop Backpack;viagem-e-malas;Ficha técnica oficial Samsonite Brasil
-samsonite-ikonn-mochila-notebook;shopee;;Mochila Samsonite Ikonn Notebook 15.6;Mochila Executiva Samsonite Ikonn para Notebook 15,6";Samsonite;Ikonn Laptop Backpack;viagem-e-malas;Ficha técnica oficial Samsonite Brasil
-samsonite-ikonn-mochila-notebook;amazon;;Mochila Samsonite Ikonn Notebook 15.6;Mochila Executiva Samsonite Ikonn para Notebook 15,6";Samsonite;Ikonn Laptop Backpack;viagem-e-malas;Ficha técnica oficial Samsonite Brasil
-swissport-mochila-executiva-impermeavel;mercadolivre;;Mochila Executiva Impermeavel Swissport Notebook;Mochila Executiva Impermeável Swissport com Alça de Mala;Swissport;Executiva Impermeável 15,6";viagem-e-malas;Ficha técnica oficial Swissport Brasil
-swissport-mochila-executiva-impermeavel;shopee;;Mochila Executiva Impermeavel Swissport Notebook;Mochila Executiva Impermeável Swissport com Alça de Mala;Swissport;Executiva Impermeável 15,6";viagem-e-malas;Ficha técnica oficial Swissport Brasil
-swissport-mochila-executiva-impermeavel;amazon;;Mochila Executiva Impermeavel Swissport Notebook;Mochila Executiva Impermeável Swissport com Alça de Mala;Swissport;Executiva Impermeável 15,6";viagem-e-malas;Ficha técnica oficial Swissport Brasil
-anker-powercore-10000-powerbank;mercadolivre;;Power Bank Anker 10000mAh Original;Carregador Portátil Power Bank Anker PowerCore 10.000 mAh;Anker;PowerCore 10000 (USB-C);viagem-e-malas;Ficha técnica oficial Anker
-anker-powercore-10000-powerbank;shopee;;Power Bank Anker 10000mAh Original;Carregador Portátil Power Bank Anker PowerCore 10.000 mAh;Anker;PowerCore 10000 (USB-C);viagem-e-malas;Ficha técnica oficial Anker
-anker-powercore-10000-powerbank;amazon;;Power Bank Anker 10000mAh Original;Carregador Portátil Power Bank Anker PowerCore 10.000 mAh;Anker;PowerCore 10000 (USB-C);viagem-e-malas;Ficha técnica oficial Anker
-baseus-carregador-gan-65w;mercadolivre;;Carregador Baseus GaN 65W 3 Portas Original;Carregador Rápido Baseus GaN5 Pro 65W (3 Portas USB-C/USB-A);Baseus;GaN5 Pro 65W;viagem-e-malas;Ficha técnica oficial Baseus
-baseus-carregador-gan-65w;shopee;;Carregador Baseus GaN 65W 3 Portas Original;Carregador Rápido Baseus GaN5 Pro 65W (3 Portas USB-C/USB-A);Baseus;GaN5 Pro 65W;viagem-e-malas;Ficha técnica oficial Baseus
-baseus-carregador-gan-65w;amazon;;Carregador Baseus GaN 65W 3 Portas Original;Carregador Rápido Baseus GaN5 Pro 65W (3 Portas USB-C/USB-A);Baseus;GaN5 Pro 65W;viagem-e-malas;Ficha técnica oficial Baseus
-jacki-design-kit-organizador-mala-6p;mercadolivre;;Kit Organizador de Mala 6 Pecas Jacki Design;Kit Organizador de Mala Jacki Design 6 Peças (Cubos de Viagem);Jacki Design;Kit Organizador 6 Peças;viagem-e-malas;Ficha técnica oficial Jacki Design Brasil
-jacki-design-kit-organizador-mala-6p;shopee;;Kit Organizador de Mala 6 Pecas Jacki Design;Kit Organizador de Mala Jacki Design 6 Peças (Cubos de Viagem);Jacki Design;Kit Organizador 6 Peças;viagem-e-malas;Ficha técnica oficial Jacki Design Brasil
-jacki-design-kit-organizador-mala-6p;amazon;;Kit Organizador de Mala 6 Pecas Jacki Design;Kit Organizador de Mala Jacki Design 6 Peças (Cubos de Viagem);Jacki Design;Kit Organizador 6 Peças;viagem-e-malas;Ficha técnica oficial Jacki Design Brasil
-casio-ct-s100-teclado-61;mercadolivre;;Teclado Musical Casio Casiotone CT-S100 61 Teclas;Teclado Musical Portátil Casio Casiotone CT-S100 (61 Teclas);Casio;CT-S100;hobbies-e-criatividade;Ficha técnica oficial Casio Musical Brasil
-casio-ct-s100-teclado-61;shopee;;Teclado Musical Casio Casiotone CT-S100 61 Teclas;Teclado Musical Portátil Casio Casiotone CT-S100 (61 Teclas);Casio;CT-S100;hobbies-e-criatividade;Ficha técnica oficial Casio Musical Brasil
-casio-ct-s100-teclado-61;amazon;;Teclado Musical Casio Casiotone CT-S100 61 Teclas;Teclado Musical Portátil Casio Casiotone CT-S100 (61 Teclas);Casio;CT-S100;hobbies-e-criatividade;Ficha técnica oficial Casio Musical Brasil
-tagima-memphis-ac39-violao;mercadolivre;;Violao Tagima Memphis AC-39 Nylon;Violão Clássico Nylon Tagima Memphis AC-39;Tagima Memphis;AC-39;hobbies-e-criatividade;Ficha técnica oficial Tagima Brasil
-tagima-memphis-ac39-violao;shopee;;Violao Tagima Memphis AC-39 Nylon;Violão Clássico Nylon Tagima Memphis AC-39;Tagima Memphis;AC-39;hobbies-e-criatividade;Ficha técnica oficial Tagima Brasil
-tagima-memphis-ac39-violao;amazon;;Violao Tagima Memphis AC-39 Nylon;Violão Clássico Nylon Tagima Memphis AC-39;Tagima Memphis;AC-39;hobbies-e-criatividade;Ficha técnica oficial Tagima Brasil
-fender-afinador-clipe-ft-1;mercadolivre;;Afinador Digital Fender FT-1 Pro Clip;Afinador Digital de Clipe Cromático Fender FT-1 Pro;Fender;FT-1 Pro Clip-On;hobbies-e-criatividade;Ficha técnica oficial Fender
-fender-afinador-clipe-ft-1;shopee;;Afinador Digital Fender FT-1 Pro Clip;Afinador Digital de Clipe Cromático Fender FT-1 Pro;Fender;FT-1 Pro Clip-On;hobbies-e-criatividade;Ficha técnica oficial Fender
-fender-afinador-clipe-ft-1;amazon;;Afinador Digital Fender FT-1 Pro Clip;Afinador Digital de Clipe Cromático Fender FT-1 Pro;Fender;FT-1 Pro Clip-On;hobbies-e-criatividade;Ficha técnica oficial Fender
-boya-by-m1-lapela;mercadolivre;;Microfone de Lapela Boya BY-M1 Original;Microfone de Lapela Omnidirecional Boya BY-M1 (P2 / P3);Boya;BY-M1;hobbies-e-criatividade;Ficha técnica oficial Boya Audio
-boya-by-m1-lapela;shopee;;Microfone de Lapela Boya BY-M1 Original;Microfone de Lapela Omnidirecional Boya BY-M1 (P2 / P3);Boya;BY-M1;hobbies-e-criatividade;Ficha técnica oficial Boya Audio
-boya-by-m1-lapela;amazon;;Microfone de Lapela Boya BY-M1 Original;Microfone de Lapela Omnidirecional Boya BY-M1 (P2 / P3);Boya;BY-M1;hobbies-e-criatividade;Ficha técnica oficial Boya Audio
-ulanzi-vl49-led-rgb-portatil;mercadolivre;;Iluminador LED Ulanzi VL49 RGB Original;Iluminador LED Portátil Recarregável Ulanzi VL49 RGB;Ulanzi;VL49 RGB;hobbies-e-criatividade;Ficha técnica oficial Ulanzi
-ulanzi-vl49-led-rgb-portatil;shopee;;Iluminador LED Ulanzi VL49 RGB Original;Iluminador LED Portátil Recarregável Ulanzi VL49 RGB;Ulanzi;VL49 RGB;hobbies-e-criatividade;Ficha técnica oficial Ulanzi
-ulanzi-vl49-led-rgb-portatil;amazon;;Iluminador LED Ulanzi VL49 RGB Original;Iluminador LED Portátil Recarregável Ulanzi VL49 RGB;Ulanzi;VL49 RGB;hobbies-e-criatividade;Ficha técnica oficial Ulanzi
-sandisk-extreme-pro-128gb-sdxc;mercadolivre;;Cartao de Memoria SanDisk Extreme PRO 128GB SDXC Original;Cartão de Memória SanDisk Extreme PRO 128 GB SDXC (UHS-I V30);SanDisk;SDSDXXD-128G-GN4IN;hobbies-e-criatividade;Ficha técnica oficial Western Digital / SanDisk
-sandisk-extreme-pro-128gb-sdxc;shopee;;Cartao de Memoria SanDisk Extreme PRO 128GB SDXC Original;Cartão de Memória SanDisk Extreme PRO 128 GB SDXC (UHS-I V30);SanDisk;SDSDXXD-128G-GN4IN;hobbies-e-criatividade;Ficha técnica oficial Western Digital / SanDisk
-sandisk-extreme-pro-128gb-sdxc;amazon;;Cartao de Memoria SanDisk Extreme PRO 128GB SDXC Original;Cartão de Memória SanDisk Extreme PRO 128 GB SDXC (UHS-I V30);SanDisk;SDSDXXD-128G-GN4IN;hobbies-e-criatividade;Ficha técnica oficial Western Digital / SanDisk
-hamilton-beach-moedor-cafe-80335;mercadolivre;;Moedor de Cafe Hamilton Beach 80335;Moedor de Café Elétrico Hamilton Beach Custom Grind (80335);Hamilton Beach;80335-BZ;alimentos-e-sustentaveis;Ficha técnica oficial Hamilton Beach Brasil
-hamilton-beach-moedor-cafe-80335;shopee;;Moedor de Cafe Hamilton Beach 80335;Moedor de Café Elétrico Hamilton Beach Custom Grind (80335);Hamilton Beach;80335-BZ;alimentos-e-sustentaveis;Ficha técnica oficial Hamilton Beach Brasil
-hamilton-beach-moedor-cafe-80335;amazon;;Moedor de Cafe Hamilton Beach 80335;Moedor de Café Elétrico Hamilton Beach Custom Grind (80335);Hamilton Beach;80335-BZ;alimentos-e-sustentaveis;Ficha técnica oficial Hamilton Beach Brasil
-hario-v60-02-coador-acrilico;mercadolivre;;Coador de Cafe Hario V60 02 Acrilico Original;Coador de Café Hario V60 Tamanho 02 (Acrílico Transparente);Hario;V60-02 (VD-02T);alimentos-e-sustentaveis;Ficha técnica oficial Hario
-hario-v60-02-coador-acrilico;shopee;;Coador de Cafe Hario V60 02 Acrilico Original;Coador de Café Hario V60 Tamanho 02 (Acrílico Transparente);Hario;V60-02 (VD-02T);alimentos-e-sustentaveis;Ficha técnica oficial Hario
-hario-v60-02-coador-acrilico;amazon;;Coador de Cafe Hario V60 02 Acrilico Original;Coador de Café Hario V60 Tamanho 02 (Acrílico Transparente);Hario;V60-02 (VD-02T);alimentos-e-sustentaveis;Ficha técnica oficial Hario
-bialetti-moka-express-3-xicaras;mercadolivre;;Cafeteira Italiana Bialetti Moka Express 3 Xicaras Original;Cafeteira Italiana Bialetti Moka Express (3 Xícaras);Bialetti;Moka Express 3 TZ;alimentos-e-sustentaveis;Ficha técnica oficial Bialetti
-bialetti-moka-express-3-xicaras;shopee;;Cafeteira Italiana Bialetti Moka Express 3 Xicaras Original;Cafeteira Italiana Bialetti Moka Express (3 Xícaras);Bialetti;Moka Express 3 TZ;alimentos-e-sustentaveis;Ficha técnica oficial Bialetti
-bialetti-moka-express-3-xicaras;amazon;;Cafeteira Italiana Bialetti Moka Express 3 Xicaras Original;Cafeteira Italiana Bialetti Moka Express (3 Xícaras);Bialetti;Moka Express 3 TZ;alimentos-e-sustentaveis;Ficha técnica oficial Bialetti
-stanley-classic-bottle-950ml;mercadolivre;;Garrafa Termica Stanley Classic 950ml Original;Garrafa Térmica Stanley Classic Legendary (950 ml · Inox);Stanley;Classic Legendary 950 ml;alimentos-e-sustentaveis;Ficha técnica oficial Stanley Brasil
-stanley-classic-bottle-950ml;shopee;;Garrafa Termica Stanley Classic 950ml Original;Garrafa Térmica Stanley Classic Legendary (950 ml · Inox);Stanley;Classic Legendary 950 ml;alimentos-e-sustentaveis;Ficha técnica oficial Stanley Brasil
-stanley-classic-bottle-950ml;amazon;;Garrafa Termica Stanley Classic 950ml Original;Garrafa Térmica Stanley Classic Legendary (950 ml · Inox);Stanley;Classic Legendary 950 ml;alimentos-e-sustentaveis;Ficha técnica oficial Stanley Brasil
-kouda-garrafa-termica-660ml;mercadolivre;;Garrafa Termica Kouda 660ml Inox;Garrafa Térmica Esportiva Kouda Inox 660 ml (Parede Dupla);Kouda;Kouda 660 ml Inox;alimentos-e-sustentaveis;Ficha técnica oficial Kouda Brasil
-kouda-garrafa-termica-660ml;shopee;;Garrafa Termica Kouda 660ml Inox;Garrafa Térmica Esportiva Kouda Inox 660 ml (Parede Dupla);Kouda;Kouda 660 ml Inox;alimentos-e-sustentaveis;Ficha técnica oficial Kouda Brasil
-kouda-garrafa-termica-660ml;amazon;;Garrafa Termica Kouda 660ml Inox;Garrafa Térmica Esportiva Kouda Inox 660 ml (Parede Dupla);Kouda;Kouda 660 ml Inox;alimentos-e-sustentaveis;Ficha técnica oficial Kouda Brasil
-electrolux-potes-hermeticos-vidro-kit;mercadolivre;;Conjunto Potes Hermeticos Vidro Electrolux;Conjunto de Potes Herméticos de Vidro Electrolux com Travas;Electrolux;Kit Potes Herméticos Vidro Borossilicato;alimentos-e-sustentaveis;Ficha técnica oficial Electrolux Brasil
-electrolux-potes-hermeticos-vidro-kit;shopee;;Conjunto Potes Hermeticos Vidro Electrolux;Conjunto de Potes Herméticos de Vidro Electrolux com Travas;Electrolux;Kit Potes Herméticos Vidro Borossilicato;alimentos-e-sustentaveis;Ficha técnica oficial Electrolux Brasil
-electrolux-potes-hermeticos-vidro-kit;amazon;;Conjunto Potes Hermeticos Vidro Electrolux;Conjunto de Potes Herméticos de Vidro Electrolux com Travas;Electrolux;Kit Potes Herméticos Vidro Borossilicato;alimentos-e-sustentaveis;Ficha técnica oficial Electrolux Brasil
-intelbras-attive-600va-nobreak;mercadolivre;;Nobreak Intelbras ATTIV 600VA;Nobreak Interativo Intelbras ATTIV 600VA (4 Tomadas);Intelbras;ATTIV 600VA;profissional-e-presentes;Ficha técnica oficial Intelbras Brasil
-intelbras-attive-600va-nobreak;shopee;;Nobreak Intelbras ATTIV 600VA;Nobreak Interativo Intelbras ATTIV 600VA (4 Tomadas);Intelbras;ATTIV 600VA;profissional-e-presentes;Ficha técnica oficial Intelbras Brasil
-intelbras-attive-600va-nobreak;amazon;;Nobreak Intelbras ATTIV 600VA;Nobreak Interativo Intelbras ATTIV 600VA (4 Tomadas);Intelbras;ATTIV 600VA;profissional-e-presentes;Ficha técnica oficial Intelbras Brasil
-apc-bz600-br-nobreak;mercadolivre;;Nobreak APC Back-UPS 600VA BZ600;Nobreak APC Back-UPS 600VA (BZ600-BR · 4 Tomadas);APC by Schneider Electric;BZ600-BR;profissional-e-presentes;Ficha técnica oficial APC / Schneider Electric Brasil
-apc-bz600-br-nobreak;shopee;;Nobreak APC Back-UPS 600VA BZ600;Nobreak APC Back-UPS 600VA (BZ600-BR · 4 Tomadas);APC by Schneider Electric;BZ600-BR;profissional-e-presentes;Ficha técnica oficial APC / Schneider Electric Brasil
-apc-bz600-br-nobreak;amazon;;Nobreak APC Back-UPS 600VA BZ600;Nobreak APC Back-UPS 600VA (BZ600-BR · 4 Tomadas);APC by Schneider Electric;BZ600-BR;profissional-e-presentes;Ficha técnica oficial APC / Schneider Electric Brasil
-iclamper-energia-8-tomadas;mercadolivre;;Filtro de Linha iClamper Energia 8 Tomadas;Filtro de Linha DPS iCLAMPER Energia 8 Tomadas;CLAMPER;iCLAMPER Energia 8;profissional-e-presentes;Ficha técnica oficial CLAMPER Brasil
-iclamper-energia-8-tomadas;shopee;;Filtro de Linha iClamper Energia 8 Tomadas;Filtro de Linha DPS iCLAMPER Energia 8 Tomadas;CLAMPER;iCLAMPER Energia 8;profissional-e-presentes;Ficha técnica oficial CLAMPER Brasil
-iclamper-energia-8-tomadas;amazon;;Filtro de Linha iClamper Energia 8 Tomadas;Filtro de Linha DPS iCLAMPER Energia 8 Tomadas;CLAMPER;iCLAMPER Energia 8;profissional-e-presentes;Ficha técnica oficial CLAMPER Brasil
-kindle-paperwhite-16gb;mercadolivre;;Kindle Paperwhite 16GB Original Amazon;Leitor Digital Amazon Kindle Paperwhite (16 GB · À Prova d'Água);Amazon;Kindle Paperwhite 16 GB;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
-kindle-paperwhite-16gb;shopee;;Kindle Paperwhite 16GB Original Amazon;Leitor Digital Amazon Kindle Paperwhite (16 GB · À Prova d'Água);Amazon;Kindle Paperwhite 16 GB;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
-kindle-paperwhite-16gb;amazon;;Kindle Paperwhite 16GB Original Amazon;Leitor Digital Amazon Kindle Paperwhite (16 GB · À Prova d'Água);Amazon;Kindle Paperwhite 16 GB;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
-echo-pop-smart-speaker;mercadolivre;;Amazon Echo Pop Alexa Original;Smart Speaker Compacto Amazon Echo Pop com Alexa;Amazon;Echo Pop;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
-echo-pop-smart-speaker;shopee;;Amazon Echo Pop Alexa Original;Smart Speaker Compacto Amazon Echo Pop com Alexa;Amazon;Echo Pop;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
-echo-pop-smart-speaker;amazon;;Amazon Echo Pop Alexa Original;Smart Speaker Compacto Amazon Echo Pop com Alexa;Amazon;Echo Pop;profissional-e-presentes;Ficha técnica oficial Amazon Brasil
-jbl-clip-5-portatil;mercadolivre;;Caixa de Som JBL Clip 5 Original;Caixa de Som Portátil JBL Clip 5 com Mosquetão (IP67);JBL;Clip 5;profissional-e-presentes;Ficha técnica oficial JBL Brasil
-jbl-clip-5-portatil;shopee;;Caixa de Som JBL Clip 5 Original;Caixa de Som Portátil JBL Clip 5 com Mosquetão (IP67);JBL;Clip 5;profissional-e-presentes;Ficha técnica oficial JBL Brasil
-jbl-clip-5-portatil;amazon;;Caixa de Som JBL Clip 5 Original;Caixa de Som Portátil JBL Clip 5 com Mosquetão (IP67);JBL;Clip 5;profissional-e-presentes;Ficha técnica oficial JBL Brasil
+produtoId;lojaId;urlAfiliado
+mondial-afn-40-bi;mercadolivre;https://meli.la/2NhbiQu
+mondial-afn-40-bi;shopee;
+mondial-afn-40-bi;amazon;
+mondial-afn-50-bi;mercadolivre;https://meli.la/2Xee8uY
+mondial-afn-50-bi;shopee;
+mondial-afn-50-bi;amazon;
+philips-walita-ri9252;mercadolivre;https://meli.la/1LtrGAG
+philips-walita-ri9252;shopee;
+philips-walita-ri9252;amazon;
+electrolux-eaf50;mercadolivre;https://meli.la/1wfXiyT
+electrolux-eaf50;shopee;
+electrolux-eaf50;amazon;
+oster-ofrt520;mercadolivre;https://meli.la/318ntzi
+oster-ofrt520;shopee;
+oster-ofrt520;amazon;
+arno-afd7;mercadolivre;https://meli.la/1j1NxH5
+arno-afd7;shopee;
+arno-afd7;amazon;
+electrolux-eaf90;mercadolivre;https://meli.la/2rVUWBo
+electrolux-eaf90;shopee;
+electrolux-eaf90;amazon;
+oster-ofrt780;mercadolivre;https://meli.la/2sv6pKj
+oster-ofrt780;shopee;
+oster-ofrt780;amazon;
+mondial-afon-12l-bi;mercadolivre;https://meli.la/24ADsqd
+mondial-afon-12l-bi;shopee;
+mondial-afon-12l-bi;amazon;
+philco-pfr15p;mercadolivre;https://meli.la/1kHTuTm
+philco-pfr15p;shopee;
+philco-pfr15p;amazon;
+samsung-galaxy-a55-5g;mercadolivre;https://meli.la/2y31wMT
+samsung-galaxy-a55-5g;shopee;
+samsung-galaxy-a55-5g;amazon;
+samsung-galaxy-a35-5g;mercadolivre;https://meli.la/1yaEK9s
+samsung-galaxy-a35-5g;shopee;
+samsung-galaxy-a35-5g;amazon;
+motorola-moto-g84-5g;mercadolivre;https://meli.la/1oiWyZQ
+motorola-moto-g84-5g;shopee;
+motorola-moto-g84-5g;amazon;
+motorola-moto-g54-5g;mercadolivre;https://meli.la/2dAvmc3
+motorola-moto-g54-5g;shopee;
+motorola-moto-g54-5g;amazon;
+xiaomi-redmi-note-13-5g;mercadolivre;https://meli.la/1cevLDa
+xiaomi-redmi-note-13-5g;shopee;
+xiaomi-redmi-note-13-5g;amazon;
+acer-aspire-5;mercadolivre;https://meli.la/1vV6qRQ
+acer-aspire-5;shopee;
+acer-aspire-5;amazon;
+lenovo-ideapad-slim-3;mercadolivre;https://meli.la/2TjUVZW
+lenovo-ideapad-slim-3;shopee;
+lenovo-ideapad-slim-3;amazon;
+samsung-galaxy-book4;mercadolivre;https://meli.la/1fTzjVP
+samsung-galaxy-book4;shopee;
+samsung-galaxy-book4;amazon;
+dell-inspiron-15;mercadolivre;https://meli.la/2nrcPu3
+dell-inspiron-15;shopee;
+dell-inspiron-15;amazon;
+asus-vivobook-15;mercadolivre;https://meli.la/1wj4Vgb
+asus-vivobook-15;shopee;
+asus-vivobook-15;amazon;
+anker-soundcore-q30;mercadolivre;https://meli.la/2Ebvh4d
+anker-soundcore-q30;shopee;
+anker-soundcore-q30;amazon;
+edifier-w820nb-plus;mercadolivre;https://meli.la/2LpTRg3
+edifier-w820nb-plus;shopee;
+edifier-w820nb-plus;amazon;
+jbl-tune-520bt;mercadolivre;https://meli.la/1vjTjXK
+jbl-tune-520bt;shopee;
+jbl-tune-520bt;amazon;
+samsung-galaxy-buds-fe;mercadolivre;https://meli.la/2W8dUT2
+samsung-galaxy-buds-fe;shopee;
+samsung-galaxy-buds-fe;amazon;
+qcy-t13-enc;mercadolivre;https://meli.la/1aHs5cm
+qcy-t13-enc;shopee;
+qcy-t13-enc;amazon;
+xiaomi-robot-vacuum-s20;mercadolivre;https://meli.la/2Ux66Je
+xiaomi-robot-vacuum-s20;shopee;
+xiaomi-robot-vacuum-s20;amazon;
+kabum-smart-700;mercadolivre;https://meli.la/2gdNbuW
+kabum-smart-700;shopee;
+kabum-smart-700;amazon;
+wap-robot-w400;mercadolivre;https://meli.la/2YDekNh
+wap-robot-w400;shopee;
+wap-robot-w400;amazon;
+electrolux-erb20;mercadolivre;https://meli.la/1wGSkYV
+electrolux-erb20;shopee;
+electrolux-erb20;amazon;
+wap-robot-w100;mercadolivre;https://meli.la/2PFVYJh
+wap-robot-w100;shopee;
+wap-robot-w100;amazon;
+nespresso-essenza-mini;mercadolivre;https://meli.la/31PVjLw
+nespresso-essenza-mini;shopee;
+nespresso-essenza-mini;amazon;
+dolce-gusto-genio-s;mercadolivre;https://meli.la/278GfDJ
+dolce-gusto-genio-s;shopee;
+dolce-gusto-genio-s;amazon;
+oster-primalatte;mercadolivre;https://meli.la/1G3ZQTf
+oster-primalatte;shopee;
+oster-primalatte;amazon;
+electrolux-ecm10;mercadolivre;https://meli.la/2bhLABR
+electrolux-ecm10;shopee;
+electrolux-ecm10;amazon;
+mondial-c-08;mercadolivre;https://meli.la/1jggG4E
+mondial-c-08;shopee;
+mondial-c-08;amazon;
+redragon-kumara-k552;mercadolivre;https://meli.la/1vugSCL
+redragon-kumara-k552;shopee;
+redragon-kumara-k552;amazon;
+husky-blizzard;mercadolivre;https://meli.la/1bvq4ye
+husky-blizzard;shopee;
+husky-blizzard;amazon;
+machenike-k500;mercadolivre;https://meli.la/1Fy8LUo
+machenike-k500;shopee;
+machenike-k500;amazon;
+hyperx-alloy-mkw100;mercadolivre;https://meli.la/2FkDaPf
+hyperx-alloy-mkw100;shopee;
+hyperx-alloy-mkw100;amazon;
+logitech-g305-lightspeed;mercadolivre;https://meli.la/14Fhfu1
+logitech-g305-lightspeed;shopee;
+logitech-g305-lightspeed;amazon;
+razer-cobra;mercadolivre;https://meli.la/2zNunZP
+razer-cobra;shopee;
+razer-cobra;amazon;
+logitech-g203-lightsync;mercadolivre;https://meli.la/2hzt4uj
+logitech-g203-lightsync;shopee;
+logitech-g203-lightsync;amazon;
+razer-deathadder-essential;mercadolivre;https://meli.la/2UGFKpW
+razer-deathadder-essential;shopee;
+razer-deathadder-essential;amazon;
+havit-h2002d;mercadolivre;https://meli.la/24TEAyd
+havit-h2002d;shopee;
+havit-h2002d;amazon;
+hyperx-cloud-stinger-2;mercadolivre;https://meli.la/1zAkq8V
+hyperx-cloud-stinger-2;shopee;
+hyperx-cloud-stinger-2;amazon;
+redragon-zeus-h510;mercadolivre;https://meli.la/2zYBJ91
+redragon-zeus-h510;shopee;
+redragon-zeus-h510;amazon;
+jbl-quantum-100;mercadolivre;https://meli.la/1b78qXz
+jbl-quantum-100;shopee;
+jbl-quantum-100;amazon;
+emma-original-colchao;mercadolivre;https://meli.la/27UZspp
+emma-original-colchao;shopee;
+emma-original-colchao;amazon;
+ortobom-physical-spring;mercadolivre;https://meli.la/2sFaxyM
+ortobom-physical-spring;shopee;
+ortobom-physical-spring;amazon;
+castor-silver-star-d33;mercadolivre;https://meli.la/15iPp26
+castor-silver-star-d33;shopee;
+castor-silver-star-d33;amazon;
+intelbras-im3-c;mercadolivre;https://meli.la/2i8XTcC
+intelbras-im3-c;shopee;
+intelbras-im3-c;amazon;
+tp-link-tapo-c200;mercadolivre;https://meli.la/1HsKfjC
+tp-link-tapo-c200;shopee;
+tp-link-tapo-c200;amazon;
+intelbras-im5-sc;mercadolivre;https://meli.la/2rrPYTk
+intelbras-im5-sc;shopee;
+intelbras-im5-sc;amazon;
+elements-astra-pro;mercadolivre;https://meli.la/2gtC4Hh
+elements-astra-pro;shopee;
+elements-astra-pro;amazon;
+flexform-uni-pro;mercadolivre;https://meli.la/2ffSica
+flexform-uni-pro;shopee;
+flexform-uni-pro;amazon;
+dt3-moira;mercadolivre;https://meli.la/1MbhH2T
+dt3-moira;shopee;
+dt3-moira;amazon;
+taiff-style-2000w;mercadolivre;https://meli.la/25Pb2MN
+taiff-style-2000w;shopee;
+taiff-style-2000w;amazon;
+philips-essential-care-bhc010;mercadolivre;https://meli.la/2oVAWB7
+philips-essential-care-bhc010;shopee;
+philips-essential-care-bhc010;amazon;
+gama-iq-perfetto;mercadolivre;https://meli.la/14gRNtR
+gama-iq-perfetto;shopee;
+gama-iq-perfetto;amazon;
+omron-hem-7122;mercadolivre;https://meli.la/1xPqLsb
+omron-hem-7122;shopee;
+omron-hem-7122;amazon;
+g-tech-bsp11;mercadolivre;https://meli.la/2cqioSh
+g-tech-bsp11;shopee;
+g-tech-bsp11;amazon;
+omron-ne-c801;mercadolivre;https://meli.la/2v7yubN
+omron-ne-c801;shopee;
+omron-ne-c801;amazon;
+insider-tech-t-shirt;mercadolivre;https://meli.la/2JxWNV7
+insider-tech-t-shirt;shopee;
+insider-tech-t-shirt;amazon;
+track-field-thermodry;mercadolivre;https://meli.la/1cPg47C
+track-field-thermodry;shopee;
+track-field-thermodry;amazon;
+nike-dri-fit-legend;mercadolivre;https://meli.la/2fZ4U74
+nike-dri-fit-legend;shopee;
+nike-dri-fit-legend;amazon;
+olympikus-corre-3;mercadolivre;https://meli.la/2hKANZg
+olympikus-corre-3;shopee;
+olympikus-corre-3;amazon;
+asics-gel-nimbus-26;mercadolivre;https://meli.la/1XHKHaA
+asics-gel-nimbus-26;shopee;
+asics-gel-nimbus-26;amazon;
+olympikus-corre-grafeno-2;mercadolivre;https://meli.la/1BtSiCM
+olympikus-corre-grafeno-2;shopee;
+olympikus-corre-grafeno-2;amazon;
+caloi-vulcan-aro-29;mercadolivre;https://meli.la/2yxWcGo
+caloi-vulcan-aro-29;shopee;
+caloi-vulcan-aro-29;amazon;
+oggi-hacker-hds-29;mercadolivre;https://meli.la/1iXe5Vx
+oggi-hacker-hds-29;shopee;
+oggi-hacker-hds-29;amazon;
+xiaomi-portable-electric-air-compressor-2;mercadolivre;https://meli.la/1LY3LH2
+xiaomi-portable-electric-air-compressor-2;shopee;
+xiaomi-portable-electric-air-compressor-2;amazon;
+intelbras-dc-3102;mercadolivre;https://meli.la/11BzhG3
+intelbras-dc-3102;shopee;
+intelbras-dc-3102;amazon;
+vonixx-v-floc-1-5l;mercadolivre;https://meli.la/1byBwpm
+vonixx-v-floc-1-5l;shopee;
+vonixx-v-floc-1-5l;amazon;
+bosch-gsr-120-li;mercadolivre;https://meli.la/17VNu45
+bosch-gsr-120-li;shopee;
+bosch-gsr-120-li;amazon;
+wap-bpfi-12k4;mercadolivre;https://meli.la/1pqd5ko
+wap-bpfi-12k4;shopee;
+wap-bpfi-12k4;amazon;
+dewalt-dcd7781-20v;mercadolivre;https://meli.la/19E97xu
+dewalt-dcd7781-20v;shopee;
+dewalt-dcd7781-20v;amazon;
+furacao-pet-bebedouro-fonte;mercadolivre;https://meli.la/1u2eUxP
+furacao-pet-bebedouro-fonte;shopee;
+furacao-pet-bebedouro-fonte;amazon;
+chalesco-comedouro-duplo-inox;mercadolivre;https://meli.la/2ADzpTD
+chalesco-comedouro-duplo-inox;shopee;
+chalesco-comedouro-duplo-inox;amazon;
+furacao-pet-caixa-transporte-n3;mercadolivre;https://meli.la/1Lm2NgS
+furacao-pet-caixa-transporte-n3;shopee;
+furacao-pet-caixa-transporte-n3;amazon;
+burigotto-matrix-evolution-k;mercadolivre;https://meli.la/29nYPPX
+burigotto-matrix-evolution-k;shopee;
+burigotto-matrix-evolution-k;amazon;
+cosco-unique-2-isofix;mercadolivre;https://meli.la/2tKurMG
+cosco-unique-2-isofix;shopee;
+cosco-unique-2-isofix;amazon;
+maxi-cosi-spinel-360;mercadolivre;https://meli.la/1iZaoCj
+maxi-cosi-spinel-360;shopee;
+maxi-cosi-spinel-360;amazon;
+sestini-360-ultra-light-p;mercadolivre;https://meli.la/33xibbw
+sestini-360-ultra-light-p;shopee;
+sestini-360-ultra-light-p;amazon;
+samsonite-fiero-2-bordo;mercadolivre;https://meli.la/28oztah
+samsonite-fiero-2-bordo;shopee;
+samsonite-fiero-2-bordo;amazon;
+swiss-move-bordo-abs-p;mercadolivre;https://meli.la/2uVDNMB
+swiss-move-bordo-abs-p;shopee;
+swiss-move-bordo-abs-p;amazon;
+wacom-one-ctl472;mercadolivre;https://meli.la/1Eh58X1
+wacom-one-ctl472;shopee;
+wacom-one-ctl472;amazon;
+fifine-ampligame-a8;mercadolivre;https://meli.la/1mJY2bX
+fifine-ampligame-a8;shopee;
+fifine-ampligame-a8;amazon;
+yamaha-c40m-violao;mercadolivre;https://meli.la/22gnity
+yamaha-c40m-violao;shopee;
+yamaha-c40m-violao;amazon;
+stanley-quencher-1-18l;mercadolivre;https://meli.la/1zphZzV
+stanley-quencher-1-18l;shopee;
+stanley-quencher-1-18l;amazon;
+orfeu-classico-graos-1kg;mercadolivre;https://meli.la/2ahGkcW
+orfeu-classico-graos-1kg;shopee;
+orfeu-classico-graos-1kg;amazon;
+termolar-garrafa-magic-pump-1l;mercadolivre;https://meli.la/1BbL9dj
+termolar-garrafa-magic-pump-1l;shopee;
+termolar-garrafa-magic-pump-1l;amazon;
+kindle-11-geracao-16gb;mercadolivre;https://meli.la/2YphZC3
+kindle-11-geracao-16gb;shopee;
+kindle-11-geracao-16gb;amazon;
+brother-dcp-l2540dw;mercadolivre;https://meli.la/2vEm3Qm
+brother-dcp-l2540dw;shopee;
+brother-dcp-l2540dw;amazon;
+elgin-i9-impressora-termica;mercadolivre;https://meli.la/2afLVrC
+elgin-i9-impressora-termica;shopee;
+elgin-i9-impressora-termica;amazon;
+samsung-crystal-uhd-du7700-50;mercadolivre;https://meli.la/2oA3SLd
+samsung-crystal-uhd-du7700-50;shopee;
+samsung-crystal-uhd-du7700-50;amazon;
+lg-ut8050-4k-50;mercadolivre;https://meli.la/1aKVDtx
+lg-ut8050-4k-50;shopee;
+lg-ut8050-4k-50;amazon;
+tcl-p755-4k-50;mercadolivre;https://meli.la/1J5u4Lw
+tcl-p755-4k-50;shopee;
+tcl-p755-4k-50;amazon;
+jbl-flip-6;mercadolivre;https://meli.la/2sjjasC
+jbl-flip-6;shopee;
+jbl-flip-6;amazon;
+jbl-go-4;mercadolivre;https://meli.la/1kLvsYg
+jbl-go-4;shopee;
+jbl-go-4;amazon;
+anker-soundcore-motion-300;mercadolivre;https://meli.la/2UKJS7T
+anker-soundcore-motion-300;shopee;
+anker-soundcore-motion-300;amazon;
+samsung-galaxy-tab-s6-lite-2024;mercadolivre;https://meli.la/1dRVUug
+samsung-galaxy-tab-s6-lite-2024;shopee;
+samsung-galaxy-tab-s6-lite-2024;amazon;
+samsung-galaxy-tab-a9-plus;mercadolivre;https://meli.la/2AS9Qr2
+samsung-galaxy-tab-a9-plus;shopee;
+samsung-galaxy-tab-a9-plus;amazon;
+redmi-pad-se-11;mercadolivre;https://meli.la/1RmC7a9
+redmi-pad-se-11;shopee;
+redmi-pad-se-11;amazon;
+lg-24ms500-ips-100hz;mercadolivre;https://meli.la/1GUkFTg
+lg-24ms500-ips-100hz;shopee;
+lg-24ms500-ips-100hz;amazon;
+samsung-t350-24-ips;mercadolivre;https://meli.la/1hD8obe
+samsung-t350-24-ips;shopee;
+samsung-t350-24-ips;amazon;
+dell-se2422h-24;mercadolivre;https://meli.la/348xrkP
+dell-se2422h-24;shopee;
+dell-se2422h-24;amazon;
+xiaomi-smart-band-9;mercadolivre;https://meli.la/1MqcomF
+xiaomi-smart-band-9;shopee;
+xiaomi-smart-band-9;amazon;
+amazfit-bip-5;mercadolivre;https://meli.la/1xRWGWG
+amazfit-bip-5;shopee;
+amazfit-bip-5;amazon;
+samsung-galaxy-fit3;mercadolivre;https://meli.la/1jYiTwr
+samsung-galaxy-fit3;shopee;
+samsung-galaxy-fit3;amazon;
+electrolux-pcc20;mercadolivre;https://meli.la/1SEAepu
+electrolux-pcc20;shopee;
+electrolux-pcc20;amazon;
+mondial-pratic-cook-pe-49;mercadolivre;https://meli.la/2fj7DBL
+mondial-pratic-cook-pe-49;shopee;
+mondial-pratic-cook-pe-49;amazon;
+philco-digital-ppp01p;mercadolivre;https://meli.la/2bbyRq4
+philco-digital-ppp01p;shopee;
+philco-digital-ppp01p;amazon;
+consul-cpb34as;mercadolivre;https://meli.la/2oA5eTX
+consul-cpb34as;shopee;
+consul-cpb34as;amazon;
+electrolux-pe12b;mercadolivre;https://meli.la/25L6i7X
+electrolux-pe12b;shopee;
+electrolux-pe12b;amazon;
+ibbl-fr600-speciale;mercadolivre;https://meli.la/2AkdTRT
+ibbl-fr600-speciale;shopee;
+ibbl-fr600-speciale;amazon;
+oster-oliq610-1400w;mercadolivre;https://meli.la/1fCbv7s
+oster-oliq610-1400w;shopee;
+oster-oliq610-1400w;amazon;
+mondial-turbo-power-l-99;mercadolivre;https://meli.la/1xGWaEw
+mondial-turbo-power-l-99;shopee;
+mondial-turbo-power-l-99;amazon;
+philips-walita-problend-ri2240;mercadolivre;https://meli.la/17qfHaC
+philips-walita-problend-ri2240;shopee;
+philips-walita-problend-ri2240;amazon;
+xbox-wireless-controller-carbon;mercadolivre;https://meli.la/2eeFdLz
+xbox-wireless-controller-carbon;shopee;
+xbox-wireless-controller-carbon;amazon;
+8bitdo-ultimate-2c-wireless;mercadolivre;https://meli.la/1dY7vKM
+8bitdo-ultimate-2c-wireless;shopee;
+8bitdo-ultimate-2c-wireless;amazon;
+dualsense-ps5-branco;mercadolivre;https://meli.la/1TVKyVz
+dualsense-ps5-branco;shopee;
+dualsense-ps5-branco;amazon;
+logitech-c920s-pro-hd;mercadolivre;
+logitech-c920s-pro-hd;shopee;
+logitech-c920s-pro-hd;amazon;
+logitech-brio-100;mercadolivre;
+logitech-brio-100;shopee;
+logitech-brio-100;amazon;
+hyperx-solocast-usb;mercadolivre;
+hyperx-solocast-usb;shopee;
+hyperx-solocast-usb;amazon;
+duoflex-nasa-viscoelastico;mercadolivre;
+duoflex-nasa-viscoelastico;shopee;
+duoflex-nasa-viscoelastico;amazon;
+emma-antistress-travesseiro;mercadolivre;
+emma-antistress-travesseiro;shopee;
+emma-antistress-travesseiro;amazon;
+altenburg-suporte-firme;mercadolivre;
+altenburg-suporte-firme;shopee;
+altenburg-suporte-firme;amazon;
+arno-ultra-silence-force-40cm;mercadolivre;
+arno-ultra-silence-force-40cm;shopee;
+arno-ultra-silence-force-40cm;amazon;
+mondial-super-power-vsp-40;mercadolivre;
+mondial-super-power-vsp-40;shopee;
+mondial-super-power-vsp-40;amazon;
+wap-flow-turbo-8-pas;mercadolivre;
+wap-flow-turbo-8-pas;shopee;
+wap-flow-turbo-8-pas;amazon;
+intelbras-fr-101;mercadolivre;
+intelbras-fr-101;shopee;
+intelbras-fr-101;amazon;
+intelbras-ifr-1001;mercadolivre;
+intelbras-ifr-1001;shopee;
+intelbras-ifr-1001;amazon;
+elsys-esf-de4000b;mercadolivre;
+elsys-esf-de4000b;shopee;
+elsys-esf-de4000b;amazon;
+echo-dot-5-geracao;mercadolivre;
+echo-dot-5-geracao;shopee;
+echo-dot-5-geracao;amazon;
+positivo-smart-plug-wifi-16a;mercadolivre;
+positivo-smart-plug-wifi-16a;shopee;
+positivo-smart-plug-wifi-16a;amazon;
+intelbras-ews-410-lampada-smart;mercadolivre;
+intelbras-ews-410-lampada-smart;shopee;
+intelbras-ews-410-lampada-smart;amazon;
+elg-f80n-suporte-pistao;mercadolivre;
+elg-f80n-suporte-pistao;shopee;
+elg-f80n-suporte-pistao;amazon;
+elg-f160n-duplo-pistao;mercadolivre;
+elg-f160n-duplo-pistao;shopee;
+elg-f160n-duplo-pistao;amazon;
+reliza-suporte-notebook-aluminio;mercadolivre;
+reliza-suporte-notebook-aluminio;shopee;
+reliza-suporte-notebook-aluminio;amazon;
+logitech-mk235-combo-sem-fio;mercadolivre;
+logitech-mk235-combo-sem-fio;shopee;
+logitech-mk235-combo-sem-fio;amazon;
+xiaomi-mi-computer-monitor-light-bar;mercadolivre;
+xiaomi-mi-computer-monitor-light-bar;shopee;
+xiaomi-mi-computer-monitor-light-bar;amazon;
+iclamper-energia-5-tomadas;mercadolivre;
+iclamper-energia-5-tomadas;shopee;
+iclamper-energia-5-tomadas;amazon;
+mondial-black-rose-es-14;mercadolivre;
+mondial-black-rose-es-14;shopee;
+mondial-black-rose-es-14;amazon;
+taiff-ceramica-chapa-180;mercadolivre;
+taiff-ceramica-chapa-180;shopee;
+taiff-ceramica-chapa-180;amazon;
+britania-soft-bec02;mercadolivre;
+britania-soft-bec02;shopee;
+britania-soft-bec02;amazon;
+philips-oneblade-qp2724;mercadolivre;
+philips-oneblade-qp2724;shopee;
+philips-oneblade-qp2724;amazon;
+philips-multigroom-mg3711;mercadolivre;
+philips-multigroom-mg3711;shopee;
+philips-multigroom-mg3711;amazon;
+wahl-home-cut-basic;mercadolivre;
+wahl-home-cut-basic;shopee;
+wahl-home-cut-basic;amazon;
+xiaomi-mi-body-composition-scale-2;mercadolivre;
+xiaomi-mi-body-composition-scale-2;shopee;
+xiaomi-mi-body-composition-scale-2;amazon;
+omron-hbf-222t-bioimpedancia;mercadolivre;
+omron-hbf-222t-bioimpedancia;shopee;
+omron-hbf-222t-bioimpedancia;amazon;
+relaxmedic-balanca-bioimpedancia;mercadolivre;
+relaxmedic-balanca-bioimpedancia;shopee;
+relaxmedic-balanca-bioimpedancia;amazon;
+g-tech-oximetro-oled-graph;mercadolivre;
+g-tech-oximetro-oled-graph;shopee;
+g-tech-oximetro-oled-graph;amazon;
+g-tech-termometro-infravermelho-fr1dz1;mercadolivre;
+g-tech-termometro-infravermelho-fr1dz1;shopee;
+g-tech-termometro-infravermelho-fr1dz1;amazon;
+wap-pistola-massageadora-wp-mp01;mercadolivre;
+wap-pistola-massageadora-wp-mp01;shopee;
+wap-pistola-massageadora-wp-mp01;amazon;
+casio-vintage-a168wa;mercadolivre;
+casio-vintage-a168wa;shopee;
+casio-vintage-a168wa;amazon;
+casio-g-shock-dw-5600e;mercadolivre;
+casio-g-shock-dw-5600e;shopee;
+casio-g-shock-dw-5600e;amazon;
+orient-mbss1155a-aco;mercadolivre;
+orient-mbss1155a-aco;shopee;
+orient-mbss1155a-aco;amazon;
+adidas-grand-court-base-2;mercadolivre;
+adidas-grand-court-base-2;shopee;
+adidas-grand-court-base-2;amazon;
+nike-court-vision-low;mercadolivre;
+nike-court-vision-low;shopee;
+nike-court-vision-low;amazon;
+vans-old-skool-classico;mercadolivre;
+vans-old-skool-classico;shopee;
+vans-old-skool-classico;amazon;
+acte-sports-kit-faixas-elasticas;mercadolivre;
+acte-sports-kit-faixas-elasticas;shopee;
+acte-sports-kit-faixas-elasticas;amazon;
+vollo-corda-pular-rolamento;mercadolivre;
+vollo-corda-pular-rolamento;shopee;
+vollo-corda-pular-rolamento;amazon;
+acte-sports-tapete-yoga-tpe;mercadolivre;
+acte-sports-tapete-yoga-tpe;shopee;
+acte-sports-tapete-yoga-tpe;amazon;
+wap-car-12v2-aspirador;mercadolivre;
+wap-car-12v2-aspirador;shopee;
+wap-car-12v2-aspirador;amazon;
+vonixx-blend-ceramic-spray;mercadolivre;
+vonixx-blend-ceramic-spray;shopee;
+vonixx-blend-ceramic-spray;amazon;
+vonixx-sintra-fast-500ml;mercadolivre;
+vonixx-sintra-fast-500ml;shopee;
+vonixx-sintra-fast-500ml;amazon;
+ls2-ff358-capacete-fechado;mercadolivre;
+ls2-ff358-capacete-fechado;shopee;
+ls2-ff358-capacete-fechado;amazon;
+pro-tork-r8-capacete;mercadolivre;
+pro-tork-r8-capacete;shopee;
+pro-tork-r8-capacete;amazon;
+baseus-suporte-celular-carro-gravidade;mercadolivre;
+baseus-suporte-celular-carro-gravidade;shopee;
+baseus-suporte-celular-carro-gravidade;amazon;
+wap-atacama-smart-2200;mercadolivre;
+wap-atacama-smart-2200;shopee;
+wap-atacama-smart-2200;amazon;
+karcher-k2-plus-turbo;mercadolivre;
+karcher-k2-plus-turbo;shopee;
+karcher-k2-plus-turbo;amazon;
+electrolux-ews30-powerwash;mercadolivre;
+electrolux-ews30-powerwash;shopee;
+electrolux-ews30-powerwash;amazon;
+bosch-glm-40-trena-laser;mercadolivre;
+bosch-glm-40-trena-laser;shopee;
+bosch-glm-40-trena-laser;amazon;
+tramontina-maleta-ferramentas-110-pecas;mercadolivre;
+tramontina-maleta-ferramentas-110-pecas;shopee;
+tramontina-maleta-ferramentas-110-pecas;amazon;
+vonder-jogo-chaves-catraca-46-pecas;mercadolivre;
+vonder-jogo-chaves-catraca-46-pecas;shopee;
+vonder-jogo-chaves-catraca-46-pecas;amazon;
+super-secao-tapete-higienico-30un;mercadolivre;
+super-secao-tapete-higienico-30un;shopee;
+super-secao-tapete-higienico-30un;amazon;
+pipicat-classic-areia-12kg;mercadolivre;
+pipicat-classic-areia-12kg;shopee;
+pipicat-classic-areia-12kg;amazon;
+chalesco-rasqueadeira-autolimpante;mercadolivre;
+chalesco-rasqueadeira-autolimpante;shopee;
+chalesco-rasqueadeira-autolimpante;amazon;
+zeedog-peitoral-mesh-plus;mercadolivre;
+zeedog-peitoral-mesh-plus;shopee;
+zeedog-peitoral-mesh-plus;amazon;
+pickorruchos-cama-impermeavel-g;mercadolivre;
+pickorruchos-cama-impermeavel-g;shopee;
+pickorruchos-cama-impermeavel-g;amazon;
+furacao-pet-arranhador-rampa-gatos;mercadolivre;
+furacao-pet-arranhador-rampa-gatos;shopee;
+furacao-pet-arranhador-rampa-gatos;amazon;
+galzerano-olympus-carrinho;mercadolivre;
+galzerano-olympus-carrinho;shopee;
+galzerano-olympus-carrinho;amazon;
+cosco-reverse-carrinho-berco;mercadolivre;
+cosco-reverse-carrinho-berco;shopee;
+cosco-reverse-carrinho-berco;amazon;
+burigotto-up-carrinho-compacto;mercadolivre;
+burigotto-up-carrinho-compacto;shopee;
+burigotto-up-carrinho-compacto;amazon;
+motorola-vm481-baba-eletronica;mercadolivre;
+motorola-vm481-baba-eletronica;shopee;
+motorola-vm481-baba-eletronica;amazon;
+philips-avent-mamadeira-petala-3;mercadolivre;
+philips-avent-mamadeira-petala-3;shopee;
+philips-avent-mamadeira-petala-3;amazon;
+fisher-price-tapete-atividades-piano;mercadolivre;
+fisher-price-tapete-atividades-piano;shopee;
+fisher-price-tapete-atividades-piano;amazon;
+dell-essential-backpack-15;mercadolivre;
+dell-essential-backpack-15;shopee;
+dell-essential-backpack-15;amazon;
+samsonite-ikonn-mochila-notebook;mercadolivre;
+samsonite-ikonn-mochila-notebook;shopee;
+samsonite-ikonn-mochila-notebook;amazon;
+swissport-mochila-executiva-impermeavel;mercadolivre;
+swissport-mochila-executiva-impermeavel;shopee;
+swissport-mochila-executiva-impermeavel;amazon;
+anker-powercore-10000-powerbank;mercadolivre;
+anker-powercore-10000-powerbank;shopee;
+anker-powercore-10000-powerbank;amazon;
+baseus-carregador-gan-65w;mercadolivre;
+baseus-carregador-gan-65w;shopee;
+baseus-carregador-gan-65w;amazon;
+jacki-design-kit-organizador-mala-6p;mercadolivre;
+jacki-design-kit-organizador-mala-6p;shopee;
+jacki-design-kit-organizador-mala-6p;amazon;
+casio-ct-s100-teclado-61;mercadolivre;
+casio-ct-s100-teclado-61;shopee;
+casio-ct-s100-teclado-61;amazon;
+tagima-memphis-ac39-violao;mercadolivre;
+tagima-memphis-ac39-violao;shopee;
+tagima-memphis-ac39-violao;amazon;
+fender-afinador-clipe-ft-1;mercadolivre;
+fender-afinador-clipe-ft-1;shopee;
+fender-afinador-clipe-ft-1;amazon;
+boya-by-m1-lapela;mercadolivre;
+boya-by-m1-lapela;shopee;
+boya-by-m1-lapela;amazon;
+ulanzi-vl49-led-rgb-portatil;mercadolivre;
+ulanzi-vl49-led-rgb-portatil;shopee;
+ulanzi-vl49-led-rgb-portatil;amazon;
+sandisk-extreme-pro-128gb-sdxc;mercadolivre;
+sandisk-extreme-pro-128gb-sdxc;shopee;
+sandisk-extreme-pro-128gb-sdxc;amazon;
+hamilton-beach-moedor-cafe-80335;mercadolivre;
+hamilton-beach-moedor-cafe-80335;shopee;
+hamilton-beach-moedor-cafe-80335;amazon;
+hario-v60-02-coador-acrilico;mercadolivre;
+hario-v60-02-coador-acrilico;shopee;
+hario-v60-02-coador-acrilico;amazon;
+bialetti-moka-express-3-xicaras;mercadolivre;
+bialetti-moka-express-3-xicaras;shopee;
+bialetti-moka-express-3-xicaras;amazon;
+stanley-classic-bottle-950ml;mercadolivre;
+stanley-classic-bottle-950ml;shopee;
+stanley-classic-bottle-950ml;amazon;
+kouda-garrafa-termica-660ml;mercadolivre;
+kouda-garrafa-termica-660ml;shopee;
+kouda-garrafa-termica-660ml;amazon;
+electrolux-potes-hermeticos-vidro-kit;mercadolivre;
+electrolux-potes-hermeticos-vidro-kit;shopee;
+electrolux-potes-hermeticos-vidro-kit;amazon;
+intelbras-attive-600va-nobreak;mercadolivre;
+intelbras-attive-600va-nobreak;shopee;
+intelbras-attive-600va-nobreak;amazon;
+apc-bz600-br-nobreak;mercadolivre;
+apc-bz600-br-nobreak;shopee;
+apc-bz600-br-nobreak;amazon;
+iclamper-energia-8-tomadas;mercadolivre;
+iclamper-energia-8-tomadas;shopee;
+iclamper-energia-8-tomadas;amazon;
+kindle-paperwhite-16gb;mercadolivre;
+kindle-paperwhite-16gb;shopee;
+kindle-paperwhite-16gb;amazon;
+echo-pop-smart-speaker;mercadolivre;
+echo-pop-smart-speaker;shopee;
+echo-pop-smart-speaker;amazon;
+jbl-clip-5-portatil;mercadolivre;
+jbl-clip-5-portatil;shopee;
+jbl-clip-5-portatil;amazon;
+samsung-galaxy-a15-5g;mercadolivre;
+samsung-galaxy-a15-5g;shopee;
+samsung-galaxy-a15-5g;amazon;
+motorola-moto-g34-5g;mercadolivre;
+motorola-moto-g34-5g;shopee;
+motorola-moto-g34-5g;amazon;
+xiaomi-redmi-note-13-pro-5g;mercadolivre;
+xiaomi-redmi-note-13-pro-5g;shopee;
+xiaomi-redmi-note-13-pro-5g;amazon;
+poco-x6-5g;mercadolivre;
+poco-x6-5g;shopee;
+poco-x6-5g;amazon;
+motorola-edge-50-fusion;mercadolivre;
+motorola-edge-50-fusion;shopee;
+motorola-edge-50-fusion;amazon;
+samsung-galaxy-s24-fe;mercadolivre;
+samsung-galaxy-s24-fe;shopee;
+samsung-galaxy-s24-fe;amazon;
+samsung-galaxy-s24;mercadolivre;
+samsung-galaxy-s24;shopee;
+samsung-galaxy-s24;amazon;
+apple-iphone-15-128gb;mercadolivre;
+apple-iphone-15-128gb;shopee;
+apple-iphone-15-128gb;amazon;
+apple-iphone-13-128gb;mercadolivre;
+apple-iphone-13-128gb;shopee;
+apple-iphone-13-128gb;amazon;
+huawei-band-9;mercadolivre;
+huawei-band-9;shopee;
+huawei-band-9;amazon;
+xiaomi-redmi-watch-4;mercadolivre;
+xiaomi-redmi-watch-4;shopee;
+xiaomi-redmi-watch-4;amazon;
+amazfit-active;mercadolivre;
+amazfit-active;shopee;
+amazfit-active;amazon;
+garmin-forerunner-55;mercadolivre;
+garmin-forerunner-55;shopee;
+garmin-forerunner-55;amazon;
+apple-watch-se-2;mercadolivre;
+apple-watch-se-2;shopee;
+apple-watch-se-2;amazon;
+samsung-galaxy-watch-7;mercadolivre;
+samsung-galaxy-watch-7;shopee;
+samsung-galaxy-watch-7;amazon;
+lenovo-loq-15;mercadolivre;
+lenovo-loq-15;shopee;
+lenovo-loq-15;amazon;
+acer-nitro-v15;mercadolivre;
+acer-nitro-v15;shopee;
+acer-nitro-v15;amazon;
+dell-latitude-3540;mercadolivre;
+dell-latitude-3540;shopee;
+dell-latitude-3540;amazon;
+apple-macbook-air-m2-13;mercadolivre;
+apple-macbook-air-m2-13;shopee;
+apple-macbook-air-m2-13;amazon;
+samsung-galaxy-book4-pro-14;mercadolivre;
+samsung-galaxy-book4-pro-14;shopee;
+samsung-galaxy-book4-pro-14;amazon;
+apple-ipad-10-geracao;mercadolivre;
+apple-ipad-10-geracao;shopee;
+apple-ipad-10-geracao;amazon;
+samsung-galaxy-tab-s9-fe;mercadolivre;
+samsung-galaxy-tab-s9-fe;shopee;
+samsung-galaxy-tab-s9-fe;amazon;
+lenovo-tab-m11;mercadolivre;
+lenovo-tab-m11;shopee;
+lenovo-tab-m11;amazon;
+vaio-tl10;mercadolivre;
+vaio-tl10;shopee;
+vaio-tl10;amazon;
+lg-ultragear-24gn60r;mercadolivre;
+lg-ultragear-24gn60r;shopee;
+lg-ultragear-24gn60r;amazon;
+aoc-hero-24g2;mercadolivre;
+aoc-hero-24g2;shopee;
+aoc-hero-24g2;amazon;
+dell-p2422h;mercadolivre;
+dell-p2422h;shopee;
+dell-p2422h;amazon;
+samsung-odyssey-g30-24;mercadolivre;
+samsung-odyssey-g30-24;shopee;
+samsung-odyssey-g30-24;amazon;
+kingston-a400-480gb;mercadolivre;
+kingston-a400-480gb;shopee;
+kingston-a400-480gb;amazon;
+kingston-nv2-1tb;mercadolivre;
+kingston-nv2-1tb;shopee;
+kingston-nv2-1tb;amazon;
+wd-black-sn770-1tb;mercadolivre;
+wd-black-sn770-1tb;shopee;
+wd-black-sn770-1tb;amazon;
+sandisk-extreme-portable-1tb;mercadolivre;
+sandisk-extreme-portable-1tb;shopee;
+sandisk-extreme-portable-1tb;amazon;
+tp-link-archer-c6;mercadolivre;
+tp-link-archer-c6;shopee;
+tp-link-archer-c6;amazon;
+tp-link-archer-ax12;mercadolivre;
+tp-link-archer-ax12;shopee;
+tp-link-archer-ax12;amazon;
+intelbras-twibi-force-ax;mercadolivre;
+intelbras-twibi-force-ax;shopee;
+intelbras-twibi-force-ax;amazon;
+tp-link-deco-x50;mercadolivre;
+tp-link-deco-x50;shopee;
+tp-link-deco-x50;amazon;
+epson-ecotank-l3250;mercadolivre;
+epson-ecotank-l3250;shopee;
+epson-ecotank-l3250;amazon;
+hp-smart-tank-581;mercadolivre;
+hp-smart-tank-581;shopee;
+hp-smart-tank-581;amazon;
+canon-mega-tank-g3110;mercadolivre;
+canon-mega-tank-g3110;shopee;
+canon-mega-tank-g3110;amazon;
+hp-laserjet-m111w;mercadolivre;
+hp-laserjet-m111w;shopee;
+hp-laserjet-m111w;amazon;
+samsung-43du7700;mercadolivre;
+samsung-43du7700;shopee;
+samsung-43du7700;amazon;
+lg-43ut8050;mercadolivre;
+lg-43ut8050;shopee;
+lg-43ut8050;amazon;
+philips-50pug7908;mercadolivre;
+philips-50pug7908;shopee;
+philips-50pug7908;amazon;
+tcl-55c655;mercadolivre;
+tcl-55c655;shopee;
+tcl-55c655;amazon;
+samsung-qn55q65d;mercadolivre;
+samsung-qn55q65d;shopee;
+samsung-qn55q65d;amazon;
+lg-oled55c4;mercadolivre;
+lg-oled55c4;shopee;
+lg-oled55c4;amazon;
+jbl-wave-buds;mercadolivre;
+jbl-wave-buds;shopee;
+jbl-wave-buds;amazon;
+edifier-w800bt-plus;mercadolivre;
+edifier-w800bt-plus;shopee;
+edifier-w800bt-plus;amazon;
+jbl-tune-720bt;mercadolivre;
+jbl-tune-720bt;shopee;
+jbl-tune-720bt;amazon;
+anker-soundcore-space-one;mercadolivre;
+anker-soundcore-space-one;shopee;
+anker-soundcore-space-one;amazon;
+xiaomi-redmi-buds-5-pro;mercadolivre;
+xiaomi-redmi-buds-5-pro;shopee;
+xiaomi-redmi-buds-5-pro;amazon;
+apple-airpods-4;mercadolivre;
+apple-airpods-4;shopee;
+apple-airpods-4;amazon;
+audio-technica-ath-m20xbt;mercadolivre;
+audio-technica-ath-m20xbt;shopee;
+audio-technica-ath-m20xbt;amazon;
+sony-wh-1000xm5;mercadolivre;
+sony-wh-1000xm5;shopee;
+sony-wh-1000xm5;amazon;
+sony-srs-xb100;mercadolivre;
+sony-srs-xb100;shopee;
+sony-srs-xb100;amazon;
+edifier-mp230;mercadolivre;
+edifier-mp230;shopee;
+edifier-mp230;amazon;
+bose-soundlink-flex;mercadolivre;
+bose-soundlink-flex;shopee;
+bose-soundlink-flex;amazon;
+marshall-emberton-ii;mercadolivre;
+marshall-emberton-ii;shopee;
+marshall-emberton-ii;amazon;
+jbl-charge-5;mercadolivre;
+jbl-charge-5;shopee;
+jbl-charge-5;amazon;
+jbl-xtreme-4;mercadolivre;
+jbl-xtreme-4;shopee;
+jbl-xtreme-4;amazon;
+mondial-afn-80-bi;mercadolivre;
+mondial-afn-80-bi;shopee;
+mondial-afn-80-bi;amazon;
+philips-walita-ri9270-xl;mercadolivre;
+philips-walita-ri9270-xl;shopee;
+philips-walita-ri9270-xl;amazon;
+oster-black-inox-ofrt660;mercadolivre;
+oster-black-inox-ofrt660;shopee;
+oster-black-inox-ofrt660;amazon;
+arno-airfry-super-ey2018b2;mercadolivre;
+arno-airfry-super-ey2018b2;shopee;
+arno-airfry-super-ey2018b2;amazon;
+britania-air-fryer-oven-bfr2100p;mercadolivre;
+britania-air-fryer-oven-bfr2100p;shopee;
+britania-air-fryer-oven-bfr2100p;amazon;
+tres-coracoes-passione;mercadolivre;
+tres-coracoes-passione;shopee;
+tres-coracoes-passione;amazon;
+nespresso-inissia;mercadolivre;
+nespresso-inissia;shopee;
+nespresso-inissia;amazon;
+philco-coffee-express-pcf24;mercadolivre;
+philco-coffee-express-pcf24;shopee;
+philco-coffee-express-pcf24;amazon;
+mondial-dolce-arome-c-32;mercadolivre;
+mondial-dolce-arome-c-32;shopee;
+mondial-dolce-arome-c-32;amazon;
+delonghi-dedica-ec685;mercadolivre;
+delonghi-dedica-ec685;shopee;
+delonghi-dedica-ec685;amazon;
+arno-panela-pressao-pp01;mercadolivre;
+arno-panela-pressao-pp01;shopee;
+arno-panela-pressao-pp01;amazon;
+oster-panela-pressao-opan920;mercadolivre;
+oster-panela-pressao-opan920;shopee;
+oster-panela-pressao-opan920;amazon;
+midea-panela-pressao-ppa71;mercadolivre;
+midea-panela-pressao-ppa71;shopee;
+midea-panela-pressao-ppa71;amazon;
+philips-walita-panela-ri3105;mercadolivre;
+philips-walita-panela-ri3105;shopee;
+philips-walita-panela-ri3105;amazon;
+arno-planetaria-deluxe-sx83;mercadolivre;
+arno-planetaria-deluxe-sx83;shopee;
+arno-planetaria-deluxe-sx83;amazon;
+oster-planetaria-inox-obat641;mercadolivre;
+oster-planetaria-inox-obat641;shopee;
+oster-planetaria-inox-obat641;amazon;
+mondial-planetaria-bp-03;mercadolivre;
+mondial-planetaria-bp-03;shopee;
+mondial-planetaria-bp-03;amazon;
+philips-walita-powerchop-ri7302;mercadolivre;
+philips-walita-powerchop-ri7302;shopee;
+philips-walita-powerchop-ri7302;amazon;
+philco-multiprocessador-pmp1600p;mercadolivre;
+philco-multiprocessador-pmp1600p;shopee;
+philco-multiprocessador-pmp1600p;amazon;
+oster-mixer-3em1-omix570;mercadolivre;
+oster-mixer-3em1-omix570;shopee;
+oster-mixer-3em1-omix570;amazon;
+liectroux-xr500;mercadolivre;
+liectroux-xr500;shopee;
+liectroux-xr500;amazon;
+roborock-q7-max;mercadolivre;
+roborock-q7-max;shopee;
+roborock-q7-max;amazon;
+wap-robot-w90;mercadolivre;
+wap-robot-w90;shopee;
+wap-robot-w90;amazon;
+ropo-glass-4;mercadolivre;
+ropo-glass-4;shopee;
+ropo-glass-4;amazon;
+electrolux-erb40;mercadolivre;
+electrolux-erb40;shopee;
+electrolux-erb40;amazon;
+electrolux-meo44;mercadolivre;
+electrolux-meo44;shopee;
+electrolux-meo44;amazon;
+brastemp-bms46ar;mercadolivre;
+brastemp-bms46ar;shopee;
+brastemp-bms46ar;amazon;
+consul-cm020bf;mercadolivre;
+consul-cm020bf;shopee;
+consul-cm020bf;amazon;
+panasonic-nn-st67lsruk;mercadolivre;
+panasonic-nn-st67lsruk;shopee;
+panasonic-nn-st67lsruk;amazon;
+philco-pmo23eb;mercadolivre;
+philco-pmo23eb;shopee;
+philco-pmo23eb;amazon;
+consul-cpb34af;mercadolivre;
+consul-cpb34af;shopee;
+consul-cpb34af;amazon;
+electrolux-pa21g;mercadolivre;
+electrolux-pa21g;shopee;
+electrolux-pa21g;amazon;
+soft-everest-slim;mercadolivre;
+soft-everest-slim;shopee;
+soft-everest-slim;amazon;
+latina-pa355;mercadolivre;
+latina-pa355;shopee;
+latina-pa355;amazon;
+ibbl-fr600-exclusive;mercadolivre;
+ibbl-fr600-exclusive;shopee;
+ibbl-fr600-exclusive;amazon;
+arno-power-max-ln55;mercadolivre;
+arno-power-max-ln55;shopee;
+arno-power-max-ln55;amazon;
+oster-osterizer-blst4655;mercadolivre;
+oster-osterizer-blst4655;shopee;
+oster-osterizer-blst4655;amazon;
+electrolux-experience-ebs30;mercadolivre;
+electrolux-experience-ebs30;shopee;
+electrolux-experience-ebs30;amazon;
+philco-ph900;mercadolivre;
+philco-ph900;shopee;
+philco-ph900;amazon;
+britania-diamante-800;mercadolivre;
+britania-diamante-800;shopee;
+britania-diamante-800;amazon;
+guldi-original-colchao;mercadolivre;
+guldi-original-colchao;shopee;
+guldi-original-colchao;amazon;
+luuna-blue-colchao;mercadolivre;
+luuna-blue-colchao;shopee;
+luuna-blue-colchao;amazon;
+ortobom-light-d33;mercadolivre;
+ortobom-light-d33;shopee;
+ortobom-light-d33;amazon;
+fibrasca-toque-de-pluma;mercadolivre;
+fibrasca-toque-de-pluma;shopee;
+fibrasca-toque-de-pluma;amazon;
+duoflex-altura-regulavel;mercadolivre;
+duoflex-altura-regulavel;shopee;
+duoflex-altura-regulavel;amazon;
+arno-silence-force-vf40;mercadolivre;
+arno-silence-force-vf40;shopee;
+arno-silence-force-vf40;amazon;
+mallory-neo-air-15-40cm;mercadolivre;
+mallory-neo-air-15-40cm;shopee;
+mallory-neo-air-15-40cm;amazon;
+mondial-super-turbo-vtx-40;mercadolivre;
+mondial-super-turbo-vtx-40;shopee;
+mondial-super-turbo-vtx-40;amazon;
+tp-link-tapo-c210;mercadolivre;
+tp-link-tapo-c210;shopee;
+tp-link-tapo-c210;amazon;
+intelbras-im4-c;mercadolivre;
+intelbras-im4-c;shopee;
+intelbras-im4-c;amazon;
+tp-link-tapo-c310;mercadolivre;
+tp-link-tapo-c310;shopee;
+tp-link-tapo-c310;amazon;
+intelbras-ifr-7000;mercadolivre;
+intelbras-ifr-7000;shopee;
+intelbras-ifr-7000;amazon;
+yale-ymf-40a;mercadolivre;
+yale-ymf-40a;shopee;
+yale-ymf-40a;amazon;
+amazon-echo-show-5-3ger;mercadolivre;
+amazon-echo-show-5-3ger;shopee;
+amazon-echo-show-5-3ger;amazon;
+ekaza-smart-plug-wifi-16a;mercadolivre;
+ekaza-smart-plug-wifi-16a;shopee;
+ekaza-smart-plug-wifi-16a;amazon;
+redragon-fizz-k617;mercadolivre;
+redragon-fizz-k617;shopee;
+redragon-fizz-k617;amazon;
+hyperx-alloy-origins-core;mercadolivre;
+hyperx-alloy-origins-core;shopee;
+hyperx-alloy-origins-core;amazon;
+keychron-k2-v2;mercadolivre;
+keychron-k2-v2;shopee;
+keychron-k2-v2;amazon;
+logitech-g-pro-x-tkl;mercadolivre;
+logitech-g-pro-x-tkl;shopee;
+logitech-g-pro-x-tkl;amazon;
+akko-3068b-plus;mercadolivre;
+akko-3068b-plus;shopee;
+akko-3068b-plus;amazon;
+nintendo-switch-pro-controller;mercadolivre;
+nintendo-switch-pro-controller;shopee;
+nintendo-switch-pro-controller;amazon;
+gamesir-g7-se;mercadolivre;
+gamesir-g7-se;shopee;
+gamesir-g7-se;amazon;
+8bitdo-pro-2;mercadolivre;
+8bitdo-pro-2;shopee;
+8bitdo-pro-2;amazon;
+logitech-f710-wireless;mercadolivre;
+logitech-f710-wireless;shopee;
+logitech-f710-wireless;amazon;
+logitech-g-pro-x-superlight-2;mercadolivre;
+logitech-g-pro-x-superlight-2;shopee;
+logitech-g-pro-x-superlight-2;amazon;
+razer-viper-v3-hyperspeed;mercadolivre;
+razer-viper-v3-hyperspeed;shopee;
+razer-viper-v3-hyperspeed;amazon;
+hyperx-pulsefire-haste-2;mercadolivre;
+hyperx-pulsefire-haste-2;shopee;
+hyperx-pulsefire-haste-2;amazon;
+attack-shark-x3;mercadolivre;
+attack-shark-x3;shopee;
+attack-shark-x3;amazon;
+logitech-mx-master-3s;mercadolivre;
+logitech-mx-master-3s;shopee;
+logitech-mx-master-3s;amazon;
+logitech-streamcam;mercadolivre;
+logitech-streamcam;shopee;
+logitech-streamcam;amazon;
+elgato-wave-3;mercadolivre;
+elgato-wave-3;shopee;
+elgato-wave-3;amazon;
+hyperx-quadcast-s;mercadolivre;
+hyperx-quadcast-s;shopee;
+hyperx-quadcast-s;amazon;
+razer-kiyo-pro;mercadolivre;
+razer-kiyo-pro;shopee;
+razer-kiyo-pro;amazon;
+hyperx-cloud-iii;mercadolivre;
+hyperx-cloud-iii;shopee;
+hyperx-cloud-iii;amazon;
+logitech-g435-lightspeed;mercadolivre;
+logitech-g435-lightspeed;shopee;
+logitech-g435-lightspeed;amazon;
+razer-blackshark-v2-x;mercadolivre;
+razer-blackshark-v2-x;shopee;
+razer-blackshark-v2-x;amazon;
+steelseries-arctis-nova-1;mercadolivre;
+steelseries-arctis-nova-1;shopee;
+steelseries-arctis-nova-1;amazon;
+corsair-hs55-stereo;mercadolivre;
+corsair-hs55-stereo;shopee;
+corsair-hs55-stereo;amazon;
+astro-a10-gen-2;mercadolivre;
+astro-a10-gen-2;shopee;
+astro-a10-gen-2;amazon;
+logitech-g733-lightspeed;mercadolivre;
+logitech-g733-lightspeed;shopee;
+logitech-g733-lightspeed;amazon;
+flexform-tecton;mercadolivre;
+flexform-tecton;shopee;
+flexform-tecton;amazon;
+elements-vertta;mercadolivre;
+elements-vertta;shopee;
+elements-vertta;amazon;
+comfy-ergopro;mercadolivre;
+comfy-ergopro;shopee;
+comfy-ergopro;amazon;
+dt3-vita;mercadolivre;
+dt3-vita;shopee;
+dt3-vita;amazon;
+nb-north-bayou-f80;mercadolivre;
+nb-north-bayou-f80;shopee;
+nb-north-bayou-f80;amazon;
+octoo-uptable;mercadolivre;
+octoo-uptable;shopee;
+octoo-uptable;amazon;
+elg-f90n-suporte-pistao;mercadolivre;
+elg-f90n-suporte-pistao;shopee;
+elg-f90n-suporte-pistao;amazon;
+logitech-mx-keys-mini;mercadolivre;
+logitech-mx-keys-mini;shopee;
+logitech-mx-keys-mini;amazon;
+logitech-lift-vertical;mercadolivre;
+logitech-lift-vertical;shopee;
+logitech-lift-vertical;amazon;
+baseus-i-wok-screenbar;mercadolivre;
+baseus-i-wok-screenbar;shopee;
+baseus-i-wok-screenbar;amazon;
+sms-lite-600va-nobreak;mercadolivre;
+sms-lite-600va-nobreak;shopee;
+sms-lite-600va-nobreak;amazon;
+intelbras-xnb-720va-nobreak;mercadolivre;
+intelbras-xnb-720va-nobreak;shopee;
+intelbras-xnb-720va-nobreak;amazon;
+ts-shara-ups-mini-600va;mercadolivre;
+ts-shara-ups-mini-600va;shopee;
+ts-shara-ups-mini-600va;amazon;
+intelbras-epe-205-dps;mercadolivre;
+intelbras-epe-205-dps;shopee;
+intelbras-epe-205-dps;amazon;
+iclamper-pocket-fit-3p;mercadolivre;
+iclamper-pocket-fit-3p;shopee;
+iclamper-pocket-fit-3p;amazon;
+brother-hl-1212w;mercadolivre;
+brother-hl-1212w;shopee;
+brother-hl-1212w;amazon;
+epson-tm-t20x;mercadolivre;
+epson-tm-t20x;shopee;
+epson-tm-t20x;amazon;
+honeywell-voyager-1250g;mercadolivre;
+honeywell-voyager-1250g;shopee;
+honeywell-voyager-1250g;amazon;
+kobo-clara-bw;mercadolivre;
+kobo-clara-bw;shopee;
+kobo-clara-bw;amazon;
+kindle-colorsoft;mercadolivre;
+kindle-colorsoft;shopee;
+kindle-colorsoft;amazon;
+taiff-vulcan-2500w;mercadolivre;
+taiff-vulcan-2500w;shopee;
+taiff-vulcan-2500w;amazon;
+dyson-supersonic-hd08;mercadolivre;
+dyson-supersonic-hd08;shopee;
+dyson-supersonic-hd08;amazon;
+gama-eleganza-plus-2100w;mercadolivre;
+gama-eleganza-plus-2100w;shopee;
+gama-eleganza-plus-2100w;amazon;
+philco-escova-secadora-pes09;mercadolivre;
+philco-escova-secadora-pes09;shopee;
+philco-escova-secadora-pes09;amazon;
+lizze-extreme-prancha;mercadolivre;
+lizze-extreme-prancha;shopee;
+lizze-extreme-prancha;amazon;
+wahl-super-taper-com-fio;mercadolivre;
+wahl-super-taper-com-fio;shopee;
+wahl-super-taper-com-fio;amazon;
+wahl-magic-clip-cordless;mercadolivre;
+wahl-magic-clip-cordless;shopee;
+wahl-magic-clip-cordless;amazon;
+philips-series-3000-s3134;mercadolivre;
+philips-series-3000-s3134;shopee;
+philips-series-3000-s3134;amazon;
+mondial-super-groom-bg-03;mercadolivre;
+mondial-super-groom-bg-03;shopee;
+mondial-super-groom-bg-03;amazon;
+braun-series-3-300s;mercadolivre;
+braun-series-3-300s;shopee;
+braun-series-3-300s;amazon;
+oral-b-vitality-100;mercadolivre;
+oral-b-vitality-100;shopee;
+oral-b-vitality-100;amazon;
+oral-b-io-series-3;mercadolivre;
+oral-b-io-series-3;shopee;
+oral-b-io-series-3;amazon;
+oral-b-pro-2000;mercadolivre;
+oral-b-pro-2000;shopee;
+oral-b-pro-2000;amazon;
+philips-sonicare-1100;mercadolivre;
+philips-sonicare-1100;shopee;
+philips-sonicare-1100;amazon;
+oral-b-advance-power-aa;mercadolivre;
+oral-b-advance-power-aa;shopee;
+oral-b-advance-power-aa;amazon;
+omron-hem-7142;mercadolivre;
+omron-hem-7142;shopee;
+omron-hem-7142;amazon;
+omron-hem-7320;mercadolivre;
+omron-hem-7320;shopee;
+omron-hem-7320;amazon;
+g-tech-la800;mercadolivre;
+g-tech-la800;shopee;
+g-tech-la800;amazon;
+g-tech-nebcom-v;mercadolivre;
+g-tech-nebcom-v;shopee;
+g-tech-nebcom-v;amazon;
+omron-ne-c803;mercadolivre;
+omron-ne-c803;shopee;
+omron-ne-c803;amazon;
+xiaomi-body-composition-scale-s400;mercadolivre;
+xiaomi-body-composition-scale-s400;shopee;
+xiaomi-body-composition-scale-s400;amazon;
+withings-body-smart;mercadolivre;
+withings-body-smart;shopee;
+withings-body-smart;amazon;
+omron-hbf-514c;mercadolivre;
+omron-hbf-514c;shopee;
+omron-hbf-514c;amazon;
+g-tech-glass-pro;mercadolivre;
+g-tech-glass-pro;shopee;
+g-tech-glass-pro;amazon;
+multilaser-saude-hc060;mercadolivre;
+multilaser-saude-hc060;shopee;
+multilaser-saude-hc060;amazon;
+bioland-oximetro-at101c;mercadolivre;
+bioland-oximetro-at101c;shopee;
+bioland-oximetro-at101c;amazon;
+dellamed-oximetro-md300cf3;mercadolivre;
+dellamed-oximetro-md300cf3;shopee;
+dellamed-oximetro-md300cf3;amazon;
+dellamed-termometro-kf-hw-005;mercadolivre;
+dellamed-termometro-kf-hw-005;shopee;
+dellamed-termometro-kf-hw-005;amazon;
+relaxmedic-mini-deep-therapy;mercadolivre;
+relaxmedic-mini-deep-therapy;shopee;
+relaxmedic-mini-deep-therapy;amazon;
+acte-sports-massage-gun-r45;mercadolivre;
+acte-sports-massage-gun-r45;shopee;
+acte-sports-massage-gun-r45;amazon;
+under-armour-tech-2-0;mercadolivre;
+under-armour-tech-2-0;shopee;
+under-armour-tech-2-0;amazon;
+mizuno-run-spark-camiseta;mercadolivre;
+mizuno-run-spark-camiseta;shopee;
+mizuno-run-spark-camiseta;amazon;
+puma-essentials-tee-cotton;mercadolivre;
+puma-essentials-tee-cotton;shopee;
+puma-essentials-tee-cotton;amazon;
+live-run-uv50-camiseta;mercadolivre;
+live-run-uv50-camiseta;shopee;
+live-run-uv50-camiseta;amazon;
+hering-sports-easy-dry;mercadolivre;
+hering-sports-easy-dry;shopee;
+hering-sports-easy-dry;amazon;
+adidas-stan-smith;mercadolivre;
+adidas-stan-smith;shopee;
+adidas-stan-smith;amazon;
+puma-suede-classic;mercadolivre;
+puma-suede-classic;shopee;
+puma-suede-classic;amazon;
+new-balance-574;mercadolivre;
+new-balance-574;shopee;
+new-balance-574;amazon;
+converse-chuck-taylor-all-star;mercadolivre;
+converse-chuck-taylor-all-star;shopee;
+converse-chuck-taylor-all-star;amazon;
+vans-authentic-classico;mercadolivre;
+vans-authentic-classico;shopee;
+vans-authentic-classico;amazon;
+casio-mtp-v002d;mercadolivre;
+casio-mtp-v002d;shopee;
+casio-mtp-v002d;amazon;
+casio-g-shock-ga-2100;mercadolivre;
+casio-g-shock-ga-2100;shopee;
+casio-g-shock-ga-2100;amazon;
+seiko-5-sports-srpd55;mercadolivre;
+seiko-5-sports-srpd55;shopee;
+seiko-5-sports-srpd55;amazon;
+technos-classic-steel-2035;mercadolivre;
+technos-classic-steel-2035;shopee;
+technos-classic-steel-2035;amazon;
+casio-w-218h;mercadolivre;
+casio-w-218h;shopee;
+casio-w-218h;amazon;
+asics-gel-kayano-31;mercadolivre;
+asics-gel-kayano-31;shopee;
+asics-gel-kayano-31;amazon;
+nike-pegasus-41;mercadolivre;
+nike-pegasus-41;shopee;
+nike-pegasus-41;amazon;
+adidas-ultraboost-light;mercadolivre;
+adidas-ultraboost-light;shopee;
+adidas-ultraboost-light;amazon;
+new-balance-fuelcell-rebel-v4;mercadolivre;
+new-balance-fuelcell-rebel-v4;shopee;
+new-balance-fuelcell-rebel-v4;amazon;
+fila-float-maxxi-2;mercadolivre;
+fila-float-maxxi-2;shopee;
+fila-float-maxxi-2;amazon;
+mizuno-wave-rider-27;mercadolivre;
+mizuno-wave-rider-27;shopee;
+mizuno-wave-rider-27;amazon;
+caloi-explorer-comp-29;mercadolivre;
+caloi-explorer-comp-29;shopee;
+caloi-explorer-comp-29;amazon;
+sense-fun-comp-29;mercadolivre;
+sense-fun-comp-29;shopee;
+sense-fun-comp-29;amazon;
+oggi-big-wheel-7-0-29;mercadolivre;
+oggi-big-wheel-7-0-29;shopee;
+oggi-big-wheel-7-0-29;amazon;
+ksw-xlt-aro-29;mercadolivre;
+ksw-xlt-aro-29;shopee;
+ksw-xlt-aro-29;amazon;
+muvin-colchonete-eva;mercadolivre;
+muvin-colchonete-eva;shopee;
+muvin-colchonete-eva;amazon;
+yangfit-kit-mini-bands-tecido;mercadolivre;
+yangfit-kit-mini-bands-tecido;shopee;
+yangfit-kit-mini-bands-tecido;amazon;
+polimet-barra-fixa-porta;mercadolivre;
+polimet-barra-fixa-porta;shopee;
+polimet-barra-fixa-porta;amazon;
+acte-sports-roda-abdominal;mercadolivre;
+acte-sports-roda-abdominal;shopee;
+acte-sports-roda-abdominal;amazon;
+vollo-bola-suica-65cm;mercadolivre;
+vollo-bola-suica-65cm;shopee;
+vollo-bola-suica-65cm;amazon;
+70mai-dash-cam-m300;mercadolivre;
+70mai-dash-cam-m300;shopee;
+70mai-dash-cam-m300;amazon;
+baseus-carregador-veicular-65w;mercadolivre;
+baseus-carregador-veicular-65w;shopee;
+baseus-carregador-veicular-65w;amazon;
+tramontina-aspirador-automotivo-12v;mercadolivre;
+tramontina-aspirador-automotivo-12v;shopee;
+tramontina-aspirador-automotivo-12v;amazon;
+vonixx-delet-500ml;mercadolivre;
+vonixx-delet-500ml;shopee;
+vonixx-delet-500ml;amazon;
+vonixx-native-cera-carnauba;mercadolivre;
+vonixx-native-cera-carnauba;shopee;
+vonixx-native-cera-carnauba;amazon;
+vonixx-restaurax-500ml;mercadolivre;
+vonixx-restaurax-500ml;shopee;
+vonixx-restaurax-500ml;amazon;
+black-decker-compressor-asi400;mercadolivre;
+black-decker-compressor-asi400;shopee;
+black-decker-compressor-asi400;amazon;
+noco-boost-plus-gb40;mercadolivre;
+noco-boost-plus-gb40;shopee;
+noco-boost-plus-gb40;amazon;
+peels-spike-ii-capacete;mercadolivre;
+peels-spike-ii-capacete;shopee;
+peels-spike-ii-capacete;amazon;
+norisk-ff302-soul-capacete;mercadolivre;
+norisk-ff302-soul-capacete;shopee;
+norisk-ff302-soul-capacete;amazon;
+bieffe-b12-capacete;mercadolivre;
+bieffe-b12-capacete;shopee;
+bieffe-b12-capacete;amazon;
+taurus-san-marino-capacete;mercadolivre;
+taurus-san-marino-capacete;shopee;
+taurus-san-marino-capacete;amazon;
+i2go-suporte-veicular-magnetico;mercadolivre;
+i2go-suporte-veicular-magnetico;shopee;
+i2go-suporte-veicular-magnetico;amazon;
+ugreen-suporte-veicular-gravidade;mercadolivre;
+ugreen-suporte-veicular-gravidade;shopee;
+ugreen-suporte-veicular-gravidade;amazon;
+bosch-gsb-180-li;mercadolivre;
+bosch-gsb-180-li;shopee;
+bosch-gsb-180-li;amazon;
+makita-hp333dwye-12v;mercadolivre;
+makita-hp333dwye-12v;shopee;
+makita-hp333dwye-12v;amazon;
+black-decker-cd121k-12v;mercadolivre;
+black-decker-cd121k-12v;shopee;
+black-decker-cd121k-12v;amazon;
+vonder-pfv-012-12v;mercadolivre;
+vonder-pfv-012-12v;shopee;
+vonder-pfv-012-12v;amazon;
+dewalt-dcd996b-20v-xr;mercadolivre;
+dewalt-dcd996b-20v-xr;shopee;
+dewalt-dcd996b-20v-xr;amazon;
+karcher-compacta-1500;mercadolivre;
+karcher-compacta-1500;shopee;
+karcher-compacta-1500;amazon;
+wap-ousada-plus-2200;mercadolivre;
+wap-ousada-plus-2200;shopee;
+wap-ousada-plus-2200;amazon;
+electrolux-powerwash-ews10;mercadolivre;
+electrolux-powerwash-ews10;shopee;
+electrolux-powerwash-ews10;amazon;
+bosch-easyaquatak-110;mercadolivre;
+bosch-easyaquatak-110;shopee;
+bosch-easyaquatak-110;amazon;
+bosch-gll-2-12-nivel-laser;mercadolivre;
+bosch-gll-2-12-nivel-laser;shopee;
+bosch-gll-2-12-nivel-laser;amazon;
+bosch-gms-120-detector;mercadolivre;
+bosch-gms-120-detector;shopee;
+bosch-gms-120-detector;amazon;
+stanley-trena-global-plus-5m;mercadolivre;
+stanley-trena-global-plus-5m;shopee;
+stanley-trena-global-plus-5m;amazon;
+minipa-multimetro-et-1002;mercadolivre;
+minipa-multimetro-et-1002;shopee;
+minipa-multimetro-et-1002;amazon;
+gedore-jogo-chaves-combinadas;mercadolivre;
+gedore-jogo-chaves-combinadas;shopee;
+gedore-jogo-chaves-combinadas;amazon;
+tramontina-jogo-alicates-3-pecas;mercadolivre;
+tramontina-jogo-alicates-3-pecas;shopee;
+tramontina-jogo-alicates-3-pecas;amazon;
+petkit-eversweet-solo-se-fonte;mercadolivre;
+petkit-eversweet-solo-se-fonte;shopee;
+petkit-eversweet-solo-se-fonte;amazon;
+furacao-pet-comedouro-lento;mercadolivre;
+furacao-pet-comedouro-lento;shopee;
+furacao-pet-comedouro-lento;amazon;
+zeedog-guia-rope-leash;mercadolivre;
+zeedog-guia-rope-leash;shopee;
+zeedog-guia-rope-leash;amazon;
+pet-games-brinquedo-redondog;mercadolivre;
+pet-games-brinquedo-redondog;shopee;
+pet-games-brinquedo-redondog;amazon;
+furacao-pet-banheiro-fechado-gatos;mercadolivre;
+furacao-pet-banheiro-fechado-gatos;shopee;
+furacao-pet-banheiro-fechado-gatos;amazon;
+chalesco-bebedouro-portatil-passeio;mercadolivre;
+chalesco-bebedouro-portatil-passeio;shopee;
+chalesco-bebedouro-portatil-passeio;amazon;
+ferplast-atlas-10-caixa-transporte;mercadolivre;
+ferplast-atlas-10-caixa-transporte;shopee;
+ferplast-atlas-10-caixa-transporte;amazon;
+petmate-vari-kennel-transporte;mercadolivre;
+petmate-vari-kennel-transporte;shopee;
+petmate-vari-kennel-transporte;amazon;
+zeebed-cama-pet-espuma-viscoelastica;mercadolivre;
+zeebed-cama-pet-espuma-viscoelastica;shopee;
+zeebed-cama-pet-espuma-viscoelastica;amazon;
+chalesco-comedouro-inox-antiderrapante;mercadolivre;
+chalesco-comedouro-inox-antiderrapante;shopee;
+chalesco-comedouro-inox-antiderrapante;amazon;
+cosco-progress-cadeirinha;mercadolivre;
+cosco-progress-cadeirinha;shopee;
+cosco-progress-cadeirinha;amazon;
+burigotto-protege-reclinavel;mercadolivre;
+burigotto-protege-reclinavel;shopee;
+burigotto-protege-reclinavel;amazon;
+chicco-unico-plus-360;mercadolivre;
+chicco-unico-plus-360;shopee;
+chicco-unico-plus-360;amazon;
+joie-every-stage-fx-isofix;mercadolivre;
+joie-every-stage-fx-isofix;shopee;
+joie-every-stage-fx-isofix;amazon;
+chicco-ohlala-3-carrinho;mercadolivre;
+chicco-ohlala-3-carrinho;shopee;
+chicco-ohlala-3-carrinho;amazon;
+safety-1st-mobi-travel-system;mercadolivre;
+safety-1st-mobi-travel-system;shopee;
+safety-1st-mobi-travel-system;amazon;
+chicco-goody-plus-compacto;mercadolivre;
+chicco-goody-plus-compacto;shopee;
+chicco-goody-plus-compacto;amazon;
+medela-harmony-bomba-manual;mercadolivre;
+medela-harmony-bomba-manual;shopee;
+medela-harmony-bomba-manual;amazon;
+philips-avent-esterilizador-scf281;mercadolivre;
+philips-avent-esterilizador-scf281;shopee;
+philips-avent-esterilizador-scf281;amazon;
+fisher-price-cadeira-descanso-bebe;mercadolivre;
+fisher-price-cadeira-descanso-bebe;shopee;
+fisher-price-cadeira-descanso-bebe;amazon;
+american-tourister-curio-bordo;mercadolivre;
+american-tourister-curio-bordo;shopee;
+american-tourister-curio-bordo;amazon;
+samsonite-octolite-bordo;mercadolivre;
+samsonite-octolite-bordo;shopee;
+samsonite-octolite-bordo;amazon;
+osprey-daylite-plus-20l;mercadolivre;
+osprey-daylite-plus-20l;shopee;
+osprey-daylite-plus-20l;amazon;
+thule-accent-23l-notebook;mercadolivre;
+thule-accent-23l-notebook;shopee;
+thule-accent-23l-notebook;amazon;
+ugreen-nexode-65w-gan;mercadolivre;
+ugreen-nexode-65w-gan;shopee;
+ugreen-nexode-65w-gan;amazon;
+samsung-eb-p3400-powerbank-10000;mercadolivre;
+samsung-eb-p3400-powerbank-10000;shopee;
+samsung-eb-p3400-powerbank-10000;amazon;
+yamaha-psr-e373-teclado-61;mercadolivre;
+yamaha-psr-e373-teclado-61;shopee;
+yamaha-psr-e373-teclado-61;amazon;
+huion-inspiroy-h640p-mesa;mercadolivre;
+huion-inspiroy-h640p-mesa;shopee;
+huion-inspiroy-h640p-mesa;amazon;
+giannini-start-n14-violao;mercadolivre;
+giannini-start-n14-violao;shopee;
+giannini-start-n14-violao;amazon;
+samson-c01u-pro-microfone-usb;mercadolivre;
+samson-c01u-pro-microfone-usb;shopee;
+samson-c01u-pro-microfone-usb;amazon;
+rode-smartlav-plus-lapela;mercadolivre;
+rode-smartlav-plus-lapela;shopee;
+rode-smartlav-plus-lapela;amazon;
+ulanzi-vl120-led-rgb;mercadolivre;
+ulanzi-vl120-led-rgb;shopee;
+ulanzi-vl120-led-rgb;amazon;
+kingston-canvas-go-plus-128gb-sdxc;mercadolivre;
+kingston-canvas-go-plus-128gb-sdxc;shopee;
+kingston-canvas-go-plus-128gb-sdxc;amazon;
+cuisinart-dbm-8-moedor-eletrico;mercadolivre;
+cuisinart-dbm-8-moedor-eletrico;shopee;
+cuisinart-dbm-8-moedor-eletrico;amazon;
+hario-v60-02-coador-ceramica;mercadolivre;
+hario-v60-02-coador-ceramica;shopee;
+hario-v60-02-coador-ceramica;amazon;
+bialetti-moka-induction-4-xicaras;mercadolivre;
+bialetti-moka-induction-4-xicaras;shopee;
+bialetti-moka-induction-4-xicaras;amazon;
+stanley-quick-flip-710ml;mercadolivre;
+stanley-quick-flip-710ml;shopee;
+stanley-quick-flip-710ml;amazon;
+soprano-exata-garrafa-termica-1l;mercadolivre;
+soprano-exata-garrafa-termica-1l;shopee;
+soprano-exata-garrafa-termica-1l;amazon;
+baggio-bourbon-graos-1kg;mercadolivre;
+baggio-bourbon-graos-1kg;shopee;
+baggio-bourbon-graos-1kg;amazon;
+marinex-potes-hermeticos-vidro-kit;mercadolivre;
+marinex-potes-hermeticos-vidro-kit;shopee;
+marinex-potes-hermeticos-vidro-kit;amazon;

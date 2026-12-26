@@ -1,11 +1,17 @@
 import { classificacoesExpansao } from "@/data/classificacao-expansao"
 import { classificacoesExpansaoV2A } from "@/data/classificacao-expansao-v2-a"
 import { classificacoesExpansaoV2B } from "@/data/classificacao-expansao-v2-b"
+import { classificacoesV3Casa } from "@/data/classificacao-v3-casa"
+import { classificacoesV3EsporteAutoFerr } from "@/data/classificacao-v3-esporte-auto-ferr"
+import { classificacoesV3EstiloSaude } from "@/data/classificacao-v3-estilo-saude"
+import { classificacoesV3FamiliaHobbies } from "@/data/classificacao-v3-familia-hobbies"
+import { classificacoesV3GamesOffice } from "@/data/classificacao-v3-games-office"
+import { classificacoesV3Tech } from "@/data/classificacao-v3-tech"
 import type { ClassificacaoProduto } from "@/lib/validators/taxonomia"
 
 /**
  * Classificação multidimensional, níveis contextuais, atributos estruturados
- * e variantes reais para TODOS os 211 produtos verificados em data/produtos.ts.
+ * e variantes reais para TODOS os 500 produtos verificados em data/produtos.ts.
  *
  * REGRA DE HONESTIDADE:
  * - Zero valores fabricados: cada atributo reflete estritamente a ficha oficial
@@ -1237,4 +1243,10 @@ export const classificacoesProdutos: ClassificacaoProduto[] = [
   ...classificacoesExpansao,
   ...classificacoesExpansaoV2A,
   ...classificacoesExpansaoV2B,
+  ...classificacoesV3Tech,
+  ...classificacoesV3Casa,
+  ...classificacoesV3GamesOffice,
+  ...classificacoesV3EstiloSaude,
+  ...classificacoesV3EsporteAutoFerr,
+  ...classificacoesV3FamiliaHobbies,
 ]

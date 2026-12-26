@@ -840,4 +840,166 @@ export const tiposProdutoExpansao: TipoProduto[] = [
       "Voltagem de entrada e saída (120V vs. bivolt)",
     ],
   },
+
+  // 33. SSD / ARMAZENAMENTO
+  {
+    slug: "ssd-armazenamento",
+    nome: "SSD e Armazenamento",
+    nomePlural: "SSDs e Armazenamento",
+    departamentoSlug: "tecnologia-e-eletronicos",
+    categoriaSlug: "informatica",
+    subcategoriaSlug: "redes-e-armazenamento",
+    descricao:
+      "SSDs internos SATA/NVMe e SSDs externos portáteis avaliados por interface, leitura sequencial e capacidade.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "sata_upgrade", rotulo: "SATA III (Upgrade PC/Notebook)", descricao: "Substitui HDs antigos com grande ganho de resposta no sistema.", ordem: 1, criterioVerificavel: "Interface SATA III 2,5\" até 560 MB/s." },
+      { slug: "nvme_portatil", rotulo: "NVMe PCIe / SSD Externo", descricao: "Altas taxas de leitura acima de 1.000 MB/s para projetos e backups rápidos.", ordem: 2, criterioVerificavel: "Interface NVMe PCIe 3.0/4.0 ou USB-C 3.2 Gen 2." },
+    ],
+    atributosDefinidos: [
+      { codigo: "interface_ssd", rotulo: "Interface", tipo: "enum", opcoesPermitidas: ["SATA III", "NVMe PCIe 3.0", "NVMe PCIe 4.0", "USB-C Externo"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "capacidade_gb", rotulo: "Capacidade (GB)", tipo: "numero", unidade: "GB", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "leitura_mbs", rotulo: "Leitura até (MB/s)", tipo: "numero", unidade: "MB/s", filtravel: false, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Compatibilidade da placa-mãe ou porta USB-C com o padrão de interface",
+      "Capacidade em GB e taxa de leitura sequencial oficial",
+      "Durabilidade declarada (TBW) e garantia do fabricante",
+    ],
+  },
+
+  // 34. ROTEADOR WI-FI
+  {
+    slug: "roteador-wifi",
+    nome: "Roteador Wi-Fi",
+    nomePlural: "Roteadores Wi-Fi e Mesh",
+    departamentoSlug: "tecnologia-e-eletronicos",
+    categoriaSlug: "informatica",
+    subcategoriaSlug: "redes-e-armazenamento",
+    descricao:
+      "Roteadores Wi-Fi 5, Wi-Fi 6 e sistemas Mesh avaliados por portas Gigabit, velocidade combinada e cobertura.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "dual_band_ac", rotulo: "Dual Band AC Gigabit", descricao: "Atende planos de fibra até 300–500 Mbps em apartamentos compactos.", ordem: 1, criterioVerificavel: "Wi-Fi 5 Dual Band com portas Gigabit." },
+      { slug: "wifi6_mesh", rotulo: "Wi-Fi 6 / Sistema Mesh", descricao: "Menor latência com vários aparelhos conectados ou cobertura multi-ambientes.", ordem: 2, criterioVerificavel: "Padrão Wi-Fi 6 (AX) ou kits Mesh de 2+ nós." },
+    ],
+    atributosDefinidos: [
+      { codigo: "padrao_wifi", rotulo: "Padrão Wi-Fi", tipo: "enum", opcoesPermitidas: ["Wi-Fi 5 (AC)", "Wi-Fi 6 (AX)"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "portas_gigabit", rotulo: "Portas Gigabit", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "suporta_mesh", rotulo: "Compatível com Mesh", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Presença de portas Ethernet Gigabit para não limitar planos de fibra",
+      "Wi-Fi 6 vs. Wi-Fi 5 em casas com muitos celulares e TVs",
+      "Possibilidade de expansão em rede Mesh",
+    ],
+  },
+
+  // 35. IMPRESSORA DOMÉSTICA
+  {
+    slug: "impressora-domestica",
+    nome: "Impressora",
+    nomePlural: "Impressoras e Multifuncionais",
+    departamentoSlug: "tecnologia-e-eletronicos",
+    categoriaSlug: "informatica",
+    subcategoriaSlug: "redes-e-armazenamento",
+    descricao:
+      "Impressoras tanque de tinta e laser monocromáticas avaliadas por conectividade Wi-Fi, duplex e tipo de insumo.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "tanque_tinta", rotulo: "Tanque de Tinta (Colorida)", descricao: "Baixo custo por página para trabalhos escolares e fotos ocasionais.", ordem: 1, criterioVerificavel: "Sistema de reservatórios recarregáveis com Wi-Fi." },
+      { slug: "laser_mono", rotulo: "Laser Monocromática (Escritório)", descricao: "Velocidade alta em texto P&B e toner sem ressecamento.", ordem: 2, criterioVerificavel: "Tecnologia laser P&B com toner de alto rendimento." },
+    ],
+    atributosDefinidos: [
+      { codigo: "tecnologia_impressao", rotulo: "Tecnologia", tipo: "enum", opcoesPermitidas: ["Tanque de Tinta", "Laser Monocromática"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "wifi_integrado", rotulo: "Conectividade Wi-Fi", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "multifuncional", rotulo: "Multifuncional (scanner)", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Impressão colorida frequente (tanque) vs. texto esporádico/intenso (laser)",
+      "Presença de scanner integrado e conexão Wi-Fi Direct",
+      "Disponibilidade e rendimento oficial dos refis de tinta/toner",
+    ],
+  },
+
+  // 36. MICRO-ONDAS
+  {
+    slug: "micro-ondas",
+    nome: "Micro-ondas",
+    nomePlural: "Micro-ondas",
+    departamentoSlug: "casa-e-cozinha",
+    categoriaSlug: "eletrodomesticos",
+    subcategoriaSlug: "micro-ondas-e-tratamento-agua",
+    descricao:
+      "Fornos de micro-ondas residenciais de 20 L a 34 L avaliados por litragem, potência útil, eficiência energética e acabamento.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "compacto_20l", rotulo: "Compacto (20 L a 23 L)", descricao: "Atende casais, estúdios e aquecimento diário de pratos padrão.", ordem: 1, criterioVerificavel: "Capacidade até 23 L e selo Procel." },
+      { slug: "familia_30l", rotulo: "Família (30 L a 34 L)", descricao: "Comporta travessas maiores com potência entre 900 W e 1400 W.", ordem: 2, criterioVerificavel: "Capacidade ≥ 30 L com trava de segurança e modos pré-programados." },
+    ],
+    atributosDefinidos: [
+      { codigo: "capacidade_litros", rotulo: "Capacidade (L)", tipo: "numero", unidade: "L", filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "potencia_w", rotulo: "Potência (W)", tipo: "numero", unidade: "W", filtravel: false, comparavel: true, ordemComparacao: 2 },
+      { codigo: "acabamento", rotulo: "Acabamento", tipo: "enum", opcoesPermitidas: ["Branco", "Espelhado / Inox", "Preto"], filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Medidas internas e externas para nichos de marcenaria",
+      "Potência real de micro-ondas vs. potência de consumo",
+      "Voltagem (127V ou 220V) e classe energética Procel",
+    ],
+  },
+
+  // 37. BATEDEIRA / MULTIPROCESSADOR
+  {
+    slug: "batedeira-multiprocessador",
+    nome: "Batedeira e Processador",
+    nomePlural: "Batedeiras e Processadores",
+    departamentoSlug: "casa-e-cozinha",
+    categoriaSlug: "casa-e-cozinha",
+    subcategoriaSlug: "preparo-e-batedeiras",
+    descricao:
+      "Batedeiras planetárias e multiprocessadores de alimentos avaliados por potência, capacidade da tigela e acessórios.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "essencial", rotulo: "Uso Doméstico", descricao: "Bolos, cremes e cortes cotidianos com tigela de 2 L a 4,5 L.", ordem: 1, criterioVerificavel: "Potência entre 400 W e 750 W para preparos diários." },
+      { slug: "pesado", rotulo: "Massas Pesadas / Multifuncional", descricao: "Planetárias de 700 W+ ou multiprocessadores 3 em 1 acima de 1000 W.", ordem: 2, criterioVerificavel: "Potência ≥ 700 W e batedores metálicos ou múltiplos discos." },
+    ],
+    atributosDefinidos: [
+      { codigo: "categoria_preparo", rotulo: "Tipo", tipo: "enum", opcoesPermitidas: ["Batedeira Planetária", "Multiprocessador", "Mixer / Mini Processador"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "potencia_w", rotulo: "Potência (W)", tipo: "numero", unidade: "W", filtravel: false, comparavel: true, ordemComparacao: 2 },
+      { codigo: "capacidade_litros", rotulo: "Tigela (L)", tipo: "numero", unidade: "L", filtravel: false, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Capacidade e material da tigela (plástico vs. aço inox)",
+      "Variedade de velocidades e estabilidade na bancada (ventosas)",
+      "Voltagem compatível (127V ou 220V)",
+    ],
+  },
+
+  // 38. ESCOVA DE DENTES ELÉTRICA
+  {
+    slug: "escova-dente-eletrica",
+    nome: "Escova Dental Elétrica",
+    nomePlural: "Escovas de Dentes Elétricas",
+    departamentoSlug: "beleza-e-cuidados-pessoais",
+    categoriaSlug: "beleza",
+    subcategoriaSlug: "cabelo-barba-e-higiene",
+    descricao:
+      "Escovas elétricas oscilantes e sônicas avaliadas por temporizador de 2 minutos, sensor de pressão e bateria.",
+    status: "ativo",
+    escalaNiveis: [
+      { slug: "entrada_pilha", rotulo: "Essencial (Pilha/Básica)", descricao: "Primeiro contato com escovação oscilante ou sônica.", ordem: 1, criterioVerificavel: "Cabeça substituível e proteção contra respingos." },
+      { slug: "recarregavel", rotulo: "Recarregável com Sensor", descricao: "Base indutiva/USB, timer de quadrantes e alerta de pressão.", ordem: 2, criterioVerificavel: "Bateria recarregável e timer de 2 minutos integrado." },
+    ],
+    atributosDefinidos: [
+      { codigo: "tecnologia_escova", rotulo: "Movimento", tipo: "enum", opcoesPermitidas: ["Oscilante-Rotatória", "Sônica"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "sensor_pressao", rotulo: "Sensor de pressão", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "alimentacao_escova", rotulo: "Alimentação", tipo: "enum", opcoesPermitidas: ["Recarregável", "Pilhas AA"], filtravel: true, comparavel: true, ordemComparacao: 3 },
+    ],
+    criteriosComparacao: [
+      "Disponibilidade e preço dos refis oficiais no Brasil",
+      "Sensor de pressão para proteger a gengiva",
+      "Duração da bateria e facilidade em viagens",
+    ],
+  },
 ]

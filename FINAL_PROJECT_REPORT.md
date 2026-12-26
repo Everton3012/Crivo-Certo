@@ -1,8 +1,11 @@
 # FINAL_PROJECT_REPORT.md — Relatório Final (Missão Master 4.0)
 
-> **Data da atualização**: 24/12/2026  
+> **Data da atualização**: 26/12/2026 (atualizado com **Missão Master 6.0** — `D-020` / *500 produtos, 54 guias, 129 rankings, 121/500 links ML `crivocerto`, 304 rotas SSG, 0 vulnerabilidades*)  
 > **Marca editorial recomendada**: **Crivo Certo** (configurável via `NEXT_PUBLIC_SITE_NAME`; verificação oficial INPI e Registro.br pendente)  
-> **Repositório**: `c:\repositorios\afiliado-ml` (Next.js `16.2.4` App Router, React `19.2.4`, TypeScript strict, Tailwind CSS `v4`)
+> **Repositório**: `c:\repositorios\afiliado-ml` (Next.js `16.5.3` App Router, React `19.2.4`, TypeScript strict, Tailwind CSS `v4`)
+
+> [!NOTE]
+> **Atualização Missão Master 6.0 (`2026-12-26`)**: consulte os relatórios específicos [`LAUNCH_EXECUTION_TRACKER.md`](file:///c:/repositorios/afiliado-ml/LAUNCH_EXECUTION_TRACKER.md), [`CATALOG_EXPANSION_REPORT.md`](file:///c:/repositorios/afiliado-ml/CATALOG_EXPANSION_REPORT.md), [`AFFILIATE_LINK_MIGRATION.md`](file:///c:/repositorios/afiliado-ml/AFFILIATE_LINK_MIGRATION.md), [`CONTENT_EXPANSION_REPORT.md`](file:///c:/repositorios/afiliado-ml/CONTENT_EXPANSION_REPORT.md) e [`LAUNCH_READINESS_REPORT.md`](file:///c:/repositorios/afiliado-ml/LAUNCH_READINESS_REPORT.md). Totais verificados: **500 produtos**, **18/18 departamentos ativos**, **23 categorias**, **27 subcategorias**, **63 `TipoProduto`**, **129 rankings publicados** (+1 rascunho), **54 guias publicados** (9 por tema), **168 listas/experiências**, **121/500** links `meli.la/...` ativos sob etiqueta **`crivocerto`**, `npm test 57/57`, `npm audit --omit=dev: 0 vulnerabilities`, `npm run build 304/304`, `283` URLs no sitemap e `smoke-test.ps1 FAILURES COUNT: 0`.
 
 ---
 

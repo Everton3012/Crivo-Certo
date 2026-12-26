@@ -8,7 +8,7 @@
 
 | Item | Status | Detalhes reais |
 | :--- | :--- | :--- |
-| Conteúdo original e útil em `pt-BR` | Implementado | 9 rankings (47 produtos reais), 5 guias de compra e 3 comparativos com texto original e critérios claros |
+| Conteúdo original e útil em `pt-BR` | Implementado | **129 rankings publicados (500 produtos reais)**, **54 guias de compra** (9 por tema editorial) e **39 páginas de comparativos/formatos especiais** (`168` listas/experiências, `283` URLs no sitemap) com texto original e critérios claros |
 | Zero páginas vazias / thin content | Implementado e testado | Todas as 8 categorias ativas possuem conteúdo publicado; rascunhos retornam HTTP 404 |
 | Navegação funcional e responsiva | Implementado e testado | Header com menu mobile, busca SSR, breadcrumbs e footer completo |
 | Páginas institucionais e legais | Implementado | `/sobre`, `/contato`, `/politica-de-privacidade`, `/politica-de-cookies`, `/termos-de-uso`, `/divulgacao-de-afiliados`, `/politica-editorial` |

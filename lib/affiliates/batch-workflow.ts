@@ -22,6 +22,7 @@ export type LotePendentesResult = {
   lojaId: LojaId
   totalPendentes: number
   tamanhoBloco: number
+  incluirConfigurados: boolean
   itens: ItemLotePendente[]
   blocos: BlocoLotePendente[]
 }
@@ -46,9 +47,11 @@ export type ResultadoRetornoLote = {
 
 export function gerarLotePendentesLoja(
   lojaId: LojaId,
-  tamanhoBloco = 25
+  tamanhoBloco = 25,
+  opcoes?: { incluirConfigurados?: boolean }
 ): LotePendentesResult {
   const safeSize = Math.max(1, Math.min(100, Math.floor(tamanhoBloco)))
+  const incluirConfigurados = Boolean(opcoes?.incluirConfigurados)
   const itens: ItemLotePendente[] = []
 
   for (const produto of produtos) {
@@ -57,7 +60,7 @@ export function gerarLotePendentesLoja(
       oferta &&
       oferta.statusLink === "afiliado_configurado" &&
       Boolean(oferta.urlAfiliado?.trim())
-    if (jaConfigurado) continue
+    if (jaConfigurado && !incluirConfigurados) continue
 
     const termo =
       oferta?.termoBusca ?? produto.ofertas[0]?.termoBusca ?? produto.nome
@@ -86,9 +89,19 @@ export function gerarLotePendentesLoja(
     lojaId,
     totalPendentes: itens.length,
     tamanhoBloco: safeSize,
+    incluirConfigurados,
     itens,
     blocos,
   }
+}
+
+export function gerarLoteMigracaoLoja(
+  lojaId: LojaId,
+  tamanhoBloco = 25
+): LotePendentesResult {
+  return gerarLotePendentesLoja(lojaId, tamanhoBloco, {
+    incluirConfigurados: true,
+  })
 }
 
 export function processarRetornoLoteLinks(

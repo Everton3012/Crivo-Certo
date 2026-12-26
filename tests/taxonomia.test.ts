@@ -14,7 +14,16 @@ import {
   validarIntegridadeTaxonomia,
 } from "../lib/discovery"
 import { produtos } from "../data/produtos"
-import { getRankingsPublicados } from "../lib/catalogo"
+import { comparativos } from "../data/comparativos"
+import {
+  alternativasProdutos,
+  analisesIndividuais,
+  comparacoesMultiplas,
+  selecoesNecessidade,
+  selecoesOrcamento,
+} from "../data/experiencias"
+import { getGuiasPublicados, getRankingsPublicados } from "../lib/catalogo"
+import { TEMAS_EDITORIAIS } from "../lib/editorial-themes"
 
 test("taxonomia universal inteira passa na validação Zod e integridade referencial", () => {
   const res = validarIntegridadeTaxonomia()
@@ -47,10 +56,10 @@ test("cobre 18 departamentos ativos com no mínimo 3 rankings publicados em cada
   }
 })
 
-test("todos os 211 produtos possuem classificação multidimensional (incl. intensidadeUso), nível contextual e atributos estruturados", () => {
+test("todos os 500 produtos possuem classificação multidimensional (incl. intensidadeUso), nível contextual e atributos estruturados", () => {
   const enriquecidos = getProdutosEnriquecidos()
   assert.equal(enriquecidos.length, produtos.length)
-  assert.equal(enriquecidos.length, 211)
+  assert.equal(enriquecidos.length, 500)
 
   for (const item of enriquecidos) {
     assert.ok(item.classificacao.intensidadeUso)
@@ -81,14 +90,14 @@ test("filtro por intensidadeUso e facetas funcionam sem opções vazias", () => 
 
 test("filtros dinâmicos nunca retornam opções vazias e exibem atributos específicos apenas para o tipo ativo", () => {
   const geral = filtrarCatalogo({})
-  assert.equal(geral.total, 211)
+  assert.equal(geral.total, 500)
   assert.equal(geral.facetas.atributosDinamicos.length, 0)
   for (const d of geral.facetas.departamentos) {
     assert.ok(d.contagem > 0)
   }
 
   const airFryers = filtrarCatalogo({ tipoProduto: "air-fryer" })
-  assert.equal(airFryers.total, 10)
+  assert.equal(airFryers.total, 15)
   assert.ok(airFryers.facetas.niveisContextuais.length >= 3)
   assert.ok(
     airFryers.facetas.atributosDinamicos.some((a) => a.codigo === "painel")
@@ -102,7 +111,7 @@ test("filtros dinâmicos nunca retornam opções vazias e exibem atributos espec
     tipoProduto: "air-fryer",
     atributos: { formato: "Oven (Forno)" },
   })
-  assert.equal(oven.total, 3)
+  assert.equal(oven.total, 4)
 
   const robosSlim = filtrarCatalogo({
     tipoProduto: "aspirador-robo",
@@ -162,5 +171,34 @@ test("gerador de blueprint de expansão valida novo TipoProduto e o cria em stat
   })
   assert.equal(bp.valido, true)
   assert.ok(bp.snippetTs?.includes('"status": "em_expansao"'))
-  assert.equal(getTodosTiposProduto().length, 57)
+  assert.equal(getTodosTiposProduto().length, 63)
+})
+
+test("todos os 6 temas editoriais possuem no mínimo 9 guias publicados e 9 listas distintas", () => {
+  const guiasPub = getGuiasPublicados()
+  const ranksPub = getRankingsPublicados()
+
+  assert.equal(guiasPub.length, 54)
+  for (const tema of TEMAS_EDITORIAIS) {
+    const belongs = (x: { categoriaSlug: string }) =>
+      tema.categoriasSlugs.includes(x.categoriaSlug)
+    const guiasCount = guiasPub.filter(belongs).length
+    const listasCount =
+      ranksPub.filter(belongs).length +
+      comparativos.filter(belongs).length +
+      comparacoesMultiplas.filter(belongs).length +
+      selecoesNecessidade.filter(belongs).length +
+      selecoesOrcamento.filter(belongs).length +
+      alternativasProdutos.filter(belongs).length +
+      analisesIndividuais.filter(belongs).length
+
+    assert.ok(
+      guiasCount >= 9,
+      `Tema "${tema.slug}" tem apenas ${guiasCount} guias (mínimo: 9)`
+    )
+    assert.ok(
+      listasCount >= 9,
+      `Tema "${tema.slug}" tem apenas ${listasCount} listas (mínimo: 9)`
+    )
+  }
 })
