@@ -18,6 +18,14 @@ declare global {
   }
 }
 
+let atOptionsQueue: Promise<void> = Promise.resolve()
+
+function enqueueDisplayScript(run: () => Promise<void>): Promise<void> {
+  const next = atOptionsQueue.then(run, run)
+  atOptionsQueue = next.catch(() => {})
+  return next
+}
+
 export function AdsterraUnit({
   unit,
 }: {
@@ -29,10 +37,11 @@ export function AdsterraUnit({
     const container = containerRef.current
     if (!container) return
 
+    let cancelled = false
     container.innerHTML = ""
 
-    try {
-      if (unit.format === "native") {
+    if (unit.format === "native") {
+      try {
         const div = document.createElement("div")
         div.id = unit.containerId
         container.appendChild(div)
@@ -42,27 +51,61 @@ export function AdsterraUnit({
         script.setAttribute("data-cfasync", "false")
         script.src = unit.scriptUrl
         container.appendChild(script)
-      } else {
-        window.atOptions = {
-          key: unit.key,
-          format: "iframe",
-          height: unit.height,
-          width: unit.width,
-          params: {},
-        }
-
-        const script = document.createElement("script")
-        script.type = "text/javascript"
-        script.async = true
-        script.setAttribute("data-cfasync", "false")
-        script.src = unit.scriptUrl
-        container.appendChild(script)
+      } catch {
+        // Falha silenciosa em caso de bloqueador de anúncios ou erro externo
       }
-    } catch {
-      // Falha silenciosa em caso de bloqueador de anúncios ou erro externo
+    } else {
+      void enqueueDisplayScript(
+        () =>
+          new Promise<void>((resolve) => {
+            if (cancelled || !containerRef.current) {
+              resolve()
+              return
+            }
+
+            let settled = false
+            const finish = () => {
+              if (!settled) {
+                settled = true
+                resolve()
+              }
+            }
+
+            const timer = window.setTimeout(finish, 3000)
+
+            try {
+              window.atOptions = {
+                key: unit.key,
+                format: "iframe",
+                height: unit.height,
+                width: unit.width,
+                params: {},
+              }
+
+              const script = document.createElement("script")
+              script.type = "text/javascript"
+              script.async = true
+              script.setAttribute("data-cfasync", "false")
+              script.src = unit.scriptUrl
+              script.onload = () => {
+                window.clearTimeout(timer)
+                finish()
+              }
+              script.onerror = () => {
+                window.clearTimeout(timer)
+                finish()
+              }
+              container.appendChild(script)
+            } catch {
+              window.clearTimeout(timer)
+              finish()
+            }
+          })
+      )
     }
 
     return () => {
+      cancelled = true
       container.innerHTML = ""
     }
   }, [unit])

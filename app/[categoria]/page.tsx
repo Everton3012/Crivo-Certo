@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight, BookOpen, Scale, SlidersHorizontal } from "lucide-react"
 import { AdBanner } from "@/components/ads/AdBanner"
+import { AdSidebar } from "@/components/ads/AdSidebar"
 import { RankingCard } from "@/components/rankings/RankingCard"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
@@ -69,7 +70,7 @@ export default async function CategoriaPage({
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
@@ -95,8 +96,10 @@ export default async function CategoriaPage({
         </Link>
       </header>
 
-      {rankings.length > 0 && (
-        <section className="mt-10">
+      <div className="mt-10 grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_200px] xl:items-start">
+        <div className="min-w-0">
+          {rankings.length > 0 && (
+            <section>
           <div className="flex items-end justify-between gap-2">
             <h2 className="font-heading text-2xl font-extrabold text-foreground">
               Rankings em {categoria.nome}
@@ -188,6 +191,12 @@ export default async function CategoriaPage({
           )}
         </section>
       )}
+        </div>
+
+        <aside className="hidden xl:block">
+          <AdSidebar className="xl:block" />
+        </aside>
+      </div>
     </div>
   )
 }

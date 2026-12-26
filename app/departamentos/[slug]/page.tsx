@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight, SlidersHorizontal } from "lucide-react"
 import { AdBanner } from "@/components/ads/AdBanner"
+import { AdSidebar } from "@/components/ads/AdSidebar"
 import { RankingCard } from "@/components/rankings/RankingCard"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { JsonLd } from "@/components/seo/JsonLd"
@@ -74,7 +75,7 @@ export default async function DepartamentoDetailPage({
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
@@ -100,8 +101,10 @@ export default async function DepartamentoDetailPage({
         </Link>
       </header>
 
-      {/* TIPOS DE PRODUTO */}
-      <section className="mt-10">
+      <div className="mt-10 grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_200px] xl:items-start">
+        <div className="min-w-0">
+          {/* TIPOS DE PRODUTO */}
+          <section>
         <div>
           <span className="inline-flex rounded-full bg-positive-soft px-3 py-1 text-xs font-bold text-positive">
             Escolha por tipo e nível
@@ -208,6 +211,12 @@ export default async function DepartamentoDetailPage({
           </div>
         </section>
       )}
+        </div>
+
+        <aside className="hidden xl:block">
+          <AdSidebar className="xl:block" />
+        </aside>
+      </div>
     </div>
   )
 }

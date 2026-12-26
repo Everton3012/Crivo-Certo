@@ -1,8 +1,9 @@
 import { AdSlot } from "@/components/ads/AdSlot"
+import { cn } from "@/lib/utils"
 
-export function AdSidebar() {
+export function AdSidebar({ className }: { className?: string }) {
   return (
-    <div id="ad-container-sidebar" className="hidden lg:block">
+    <div className={cn("hidden lg:block", className)}>
       <div className="sticky top-24">
         <AdSlot
           slotKey="sidebar"

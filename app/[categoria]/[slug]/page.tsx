@@ -11,6 +11,7 @@ import {
 } from "lucide-react"
 import { AdBanner } from "@/components/ads/AdBanner"
 import { AdInFeed } from "@/components/ads/AdInFeed"
+import { AdSidebar } from "@/components/ads/AdSidebar"
 import { AffiliateButton } from "@/components/affiliates/AffiliateButton"
 import { AffiliateDisclosureBanner } from "@/components/affiliates/AffiliateDisclosureBanner"
 import { ComparisonTable } from "@/components/rankings/ComparisonTable"
@@ -120,7 +121,7 @@ export default async function RankingPage({
     .filter((r) => r !== undefined)
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <JsonLd
         data={buildArticleJsonLd({
@@ -420,8 +421,10 @@ export default async function RankingPage({
         </div>
       </section>
 
-      {/* TABELA COMPARATIVA INTERATIVA */}
-      <section id="comparativo" className="mt-10 scroll-mt-32">
+      <div className="mt-10 grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_200px] xl:items-start">
+        <div className="min-w-0">
+          {/* TABELA COMPARATIVA INTERATIVA */}
+          <section id="comparativo" className="scroll-mt-32">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-positive-soft px-2.5 py-0.5 text-xs font-bold text-positive">
@@ -608,6 +611,12 @@ export default async function RankingPage({
           </div>
         </section>
       )}
+        </div>
+
+        <aside className="hidden xl:block">
+          <AdSidebar className="xl:block" />
+        </aside>
+      </div>
     </div>
   )
 }

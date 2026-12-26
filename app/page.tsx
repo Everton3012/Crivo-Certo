@@ -33,6 +33,7 @@ import {
   Wrench,
 } from "lucide-react"
 import { AdBanner } from "@/components/ads/AdBanner"
+import { AdSidebar } from "@/components/ads/AdSidebar"
 import { RankingCard } from "@/components/rankings/RankingCard"
 import { SearchForm } from "@/components/search/SearchForm"
 import { JsonLd } from "@/components/seo/JsonLd"
@@ -511,32 +512,40 @@ export default function HomePage() {
       </section>
 
       {/* 3. RANKINGS EM DESTAQUE */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
-              Curadoria por ficha oficial
-            </span>
-            <h2 className="font-heading mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Rankings mais procurados
-            </h2>
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_200px] xl:items-start">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+                  Curadoria por ficha oficial
+                </span>
+                <h2 className="font-heading mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  Rankings mais procurados
+                </h2>
+              </div>
+              <Link
+                href="/rankings"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
+              >
+                Ver todos os {rankingsPublicados.length} rankings
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {rankingsDestaque.map((ranking) => (
+                <RankingCard key={ranking.id} ranking={ranking} />
+              ))}
+            </div>
+
+            <AdBanner slotKey="home_mid" />
           </div>
-          <Link
-            href="/rankings"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
-          >
-            Ver todos os {rankingsPublicados.length} rankings
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {rankingsDestaque.map((ranking) => (
-            <RankingCard key={ranking.id} ranking={ranking} />
-          ))}
+          <aside className="hidden xl:block">
+            <AdSidebar className="xl:block" />
+          </aside>
         </div>
-
-        <AdBanner slotKey="home_mid" />
       </section>
 
       {/* 4. DESCOBERTA POR NECESSIDADE (FAIXA TONAL SUTIL) */}
