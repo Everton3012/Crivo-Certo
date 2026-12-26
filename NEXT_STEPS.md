@@ -1,6 +1,6 @@
 # NEXT_STEPS.md — Próximos Passos Priorizados (Crivo Certo)
 
-> **Próxima tarefa recomendada**: concluir a geração dos **`379` links curtos pendentes do Mercado Livre** (`NS-005`) via `data/ml-lote-pendentes.txt` (16 blocos sob etiqueta **`crivocerto`**), conferir visualmente `320/390/768/1023/1440px` em `npm run dev` ou Vercel Preview (`NS-003`), e autorizar commit/push/deploy na Vercel (`NS-008`).
+> **Próxima tarefa recomendada**: conferir visualmente `320/390/768/1023/1440px` em `npm run dev` ou Vercel Preview (`NS-003`), revisar opcionalmente o único link ML restante (`marinex-potes-hermeticos-vidro-kit` — **499/500 já concluídos sob `crivocerto`**) e autorizar commit/push/deploy na Vercel (`NS-008`).
 
 ---
 
@@ -18,13 +18,13 @@
 
 ### NS-005 — Ativação de credenciais reais de afiliados (Amazon/Magalu/Shopee) e lote Mercado Livre
 - **Prioridade**: P1
-- **Status**: EM ANDAMENTO (`ML 121/500` SOB `crivocerto`; `379` EXPORTADOS EM 16 BLOCOS)
+- **Status**: QUASE CONCLUÍDO (`ML 499/500` — 99,8% SOB `crivocerto`; `1` EM REVISÃO)
 - **Dependências**: Contas aprovadas pelo proprietário (Mercado Livre com etiqueta ativa **`crivocerto`**, Amazon Associados e Parceiro Magalu já aprovados; Shopee oculta até aprovação).
-- **Arquivos relevantes**: `AFFILIATE_LINK_MIGRATION.md`, `AFFILIATE_LINK_MAP.md`, `ENV_SETUP_GUIDE.md`, `data/links-afiliados.ts`, `data/ml-lote-pendentes.txt`, `lib/affiliates/batch-workflow.ts`, `scripts/affiliates-*.ts`, `data/affiliate-links-template.csv`
+- **Arquivos relevantes**: `AFFILIATE_BATCH_CONVERSION_REPORT.md`, `AFFILIATE_LINK_MIGRATION.md`, `AFFILIATE_LINK_MAP.md`, `ENV_SETUP_GUIDE.md`, `data/links-afiliados.ts`, `data/ml-lote-pendentes.txt`, `lib/affiliates/batch-workflow.ts`, `scripts/affiliates-*.ts`, `data/affiliate-links-template.csv`
 - **Critérios de aceitação**:
   - [x] Automação oficial pronta (`D-018`): Amazon (`crivocerto06-20`) e Magalu (`magazinecrivocerto`) cobrem automaticamente todos os **500 produtos** via `.env.local`/Vercel.
-  - [x] Etiqueta ativa **`crivocerto`** confirmada no Link Builder oficial; **46/46** links antigos migrados + **75** novos = **`121/500`** links curtos `https://meli.la/...` gravados e validados em `data/links-afiliados.ts`.
-  - [ ] Gerar e importar os **379 links pendentes do Mercado Livre** via Link Builder oficial (`npm run affiliates:ml-import`).
+  - [x] Etiqueta ativa **`crivocerto`** confirmada no Link Builder oficial; **46/46** links antigos migrados + **453** novos = **`499/500` (99,8%)** links curtos `https://meli.la/...` únicos gravados e validados em `data/links-afiliados.ts`.
+  - [ ] (Opcional) Substituir `marinex-potes-hermeticos-vidro-kit` por anúncio específico `/p/MLB...` caso desejado (hoje opera com busca oficial transparente).
   - [ ] Confirmar as 3 variáveis de Amazon e Magalu na Vercel (+ Redeploy) e manter Shopee oculta até aprovação.
 
 ### NS-003 — QA visual real em navegador (`320px`, `390px`, `768px`, `1023px`, `1440px` — Dark + Light)

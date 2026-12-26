@@ -1,6 +1,6 @@
 # PROJECT_STATE.md — Estado Atual do Crivo Certo
 
-> **Última atualização**: 2026-12-26 (sessão: **Missão Master 6.0** — **500 produtos reais verificáveis**, **18/18 departamentos ativos**, **23 categorias**, **27 subcategorias**, **63 tipos de produto**, **129 rankings publicados** (+1 rascunho), **54 guias publicados** (9 em cada um dos 6 temas), **168 listas/experiências**, **121/500 links ML migrados/ativos sob etiqueta `crivocerto`**, **304/304 rotas estáticas/SSG**, **283 URLs no sitemap**, **`0` vulnerabilidades em produção** + Rebranding Dark-First *Revista Noturna* `D-019`)  
+> **Última atualização**: 2026-12-26 (sessão: **Missão Master 6.0 + Conversão Massiva P0 ML** — **500 produtos reais verificáveis**, **18/18 departamentos ativos**, **23 categorias**, **27 subcategorias**, **63 tipos de produto**, **129 rankings publicados** (+1 rascunho), **54 guias publicados** (9 por tema), **168 listas/experiências**, **`499/500` (99,8%) links ML ativos sob etiqueta `crivocerto`**, **304/304 rotas estáticas/SSG**, **283 URLs no sitemap**, **`0` vulnerabilidades em produção** + Rebranding Dark-First *Revista Noturna* `D-019`)  
 > **Nota**: este arquivo resume o estado conhecido, mas **não substitui** a verificação real no código, no Git e nos testes. Em caso de divergência, o código e os testes vencem.
 
 ---
@@ -36,7 +36,7 @@
 
 | Área | Status | Detalhe |
 | :--- | :--- | :--- |
-| Links reais de afiliados (`data/links-afiliados.ts`) | `EM ANDAMENTO (ML 121/500)` | **Mercado Livre**: etiqueta ativa **`crivocerto`** confirmada no Link Builder oficial (`matt_word=crivocerto&matt_tool=83019503`); **46/46** links antigos migrados + **75** novos = **`121/500`** `https://meli.la/...` ativos; **`379` pendentes** prontos em `data/ml-lote-pendentes.txt` (16 blocos). **Amazon** (`crivocerto06-20`) e **Magalu** (`magazinecrivocerto`): automáticos em todos os **500 produtos** via `.env.local`/Vercel. **Shopee**: oculta em stand-by (`ativo: false` até `NEXT_PUBLIC_SHOPEE_ENABLED=true`). |
+| Links reais de afiliados (`data/links-afiliados.ts`) | `QUASE COMPLETO (ML 499/500)` | **Mercado Livre**: etiqueta ativa **`crivocerto`** (`matt_word=crivocerto&matt_tool=83019503`); **46/46** antigos migrados + **453** novos = **`499/500` (99,8%)** `https://meli.la/...` únicos validados (`0` duplicatas, `0` inválidos). Apenas **`marinex-potes-hermeticos-vidro-kit`** em `REQUER REVISÃO` (busca oficial transparente). **Amazon** (`crivocerto06-20`) e **Magalu** (`magazinecrivocerto`): automáticos em todos os **500 produtos** via `.env.local`/Vercel. **Shopee**: oculta em stand-by (`ativo: false`). |
 | Shopee Affiliate Open API / Amazon Creators API | `PENDENTE DE CREDENCIAIS` | Adaptadores prontos em `lib/affiliates/providers/`; aguardam credenciais reais |
 | Google AdSense (8 slots + `/ads.txt`) | `PENDENTE DE APROVAÇÃO` | Travado em produção sem `NEXT_PUBLIC_ADSENSE_ENABLED=true` e IDs reais (`ca-pub-*` + slots) |
 | QA visual em navegador real (`NS-003`) | `BLOQUEADO` | `DevToolsActivePort` ausente (`False`); validar visualmente em `npm run dev` ou Preview Deploy |

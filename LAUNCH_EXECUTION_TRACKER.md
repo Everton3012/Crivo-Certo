@@ -7,8 +7,8 @@
 
 | Frente | Meta | Realizado (Verificado) | Status | Evidência |
 | :--- | :--- | :--- | :---: | :--- |
-| **Etiqueta Mercado Livre** | Verificar tag ativa e migrar 46 links antigos sem apagar antes | Etiqueta ativa **`crivocerto`** confirmada no Link Builder oficial; **46/46 migrados** + **75 novos** = **`121/500`** links `meli.la/...` ativos | `CONCLUÍDO (121/500)` | [`AFFILIATE_LINK_MIGRATION.md`](file:///c:/repositorios/afiliado-ml/AFFILIATE_LINK_MIGRATION.md) |
-| **Lote ML restante** | Exportar pendentes prontos para importação | **`379` pendentes** em 16 blocos | `PRONTO` | `data/ml-lote-pendentes.txt` + `data/ml-lote-ordem.json` |
+| **Etiqueta Mercado Livre** | Verificar tag ativa, migrar 46 links antigos e converter catálogo | Etiqueta ativa **`crivocerto`** confirmada no Link Builder oficial; **46/46 migrados** + **453 novos** = **`499/500` (99,8%)** links `meli.la/...` únicos ativos | `CONCLUÍDO (499/500)` | [`AFFILIATE_BATCH_CONVERSION_REPORT.md`](file:///c:/repositorios/afiliado-ml/AFFILIATE_BATCH_CONVERSION_REPORT.md) |
+| **Lote ML restante** | Exportar pendentes prontos para importação | **`1` item em revisão** (`marinex-potes-hermeticos-vidro-kit`, redirect vazio no ML) | `REQUER REVISÃO (1)` | `data/ml-lote-pendentes.txt` + `data/ml-lote-ordem.json` |
 | **Catálogo real verificável** | ~500 produtos distintos sem fabricação | **`500/500`** produtos + classificações 7 eixos (`100%` em rankings publicados) | `CONCLUÍDO` | [`CATALOG_EXPANSION_REPORT.md`](file:///c:/repositorios/afiliado-ml/CATALOG_EXPANSION_REPORT.md) |
 | **Guias de compra por tema** | ≥ 9 guias por tema ativo | **`54` guias publicados** (`9/9` em cada um dos 6 temas) + `/guias` agrupado por tema | `CONCLUÍDO` | [`CONTENT_EXPANSION_REPORT.md`](file:///c:/repositorios/afiliado-ml/CONTENT_EXPANSION_REPORT.md) |
 | **Listas/rankings por tema** | ≥ 9 listas distintas por tema ativo | **`129` rankings publicados** (+1 rascunho) · **`168` listas/experiências** (`21–35` por tema) | `CONCLUÍDO` | [`CONTENT_EXPANSION_REPORT.md`](file:///c:/repositorios/afiliado-ml/CONTENT_EXPANSION_REPORT.md) |

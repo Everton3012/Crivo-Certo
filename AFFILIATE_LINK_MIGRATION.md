@@ -9,7 +9,7 @@
 
 | Loja | Status no Catálogo (500 produtos) | Observações Reais |
 | :--- | :--- | :--- |
-| **Mercado Livre** | **`121 / 500` links curtos `meli.la/...` ativos** (`379` pendentes) | **46/46** links antigos migrados + **75** produtos antes pendentes gerados no Link Builder oficial sob a nova etiqueta **`crivocerto`**. |
+| **Mercado Livre** | **`499 / 500` (99,8%) links curtos `meli.la/...` ativos** (`1` em revisão) | **46/46** links antigos migrados + **453** novos gerados no Link Builder oficial sob a nova etiqueta **`crivocerto`**. Único item em revisão: `marinex-potes-hermeticos-vidro-kit` (mantido em busca oficial transparente). |
 | **Amazon Brasil** | **Automático via env (`500 / 500` buscas com tag)** | Utiliza `AMAZON_ASSOCIATE_TAG` / `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG` (`crivocerto06-20` no ambiente do proprietário). Nenhum segredo foi gravado no repositório. |
 | **Magalu (Magazine Você)** | **Automático via env (`500 / 500` vitrine)** | Utiliza `NEXT_PUBLIC_MAGALU_STORE_SLUG` (`magazinecrivocerto` no ambiente do proprietário). |
 | **Shopee Brasil** | **Oculta em stand-by (`ativo: false`)** | Permanece oculta até aprovação externa e ativação explícita de `NEXT_PUBLIC_SHOPEE_ENABLED=true`. |
@@ -33,8 +33,8 @@
 
 - [`lib/affiliates/batch-workflow.ts`](file:///c:/repositorios/afiliado-ml/lib/affiliates/batch-workflow.ts): adicionado suporte a `{ incluirConfigurados?: boolean }` em `gerarLotePendentesLoja()` e helper `gerarLoteMigracaoLoja()`.
 - [`scripts/affiliates-ml-export.ts`](file:///c:/repositorios/afiliado-ml/scripts/affiliates-ml-export.ts): adicionada flag `--all` para exportar todo o catálogo sem apagar links existentes antes da validação.
-- [`data/ml-lote-pendentes.txt`](file:///c:/repositorios/afiliado-ml/data/ml-lote-pendentes.txt) e [`data/ml-lote-ordem.json`](file:///c:/repositorios/afiliado-ml/data/ml-lote-ordem.json): regenerados ao final com os **`379` produtos restantes** divididos em **16 blocos** (até 25 URLs/bloco).
-- [`data/affiliate-links-template.csv`](file:///c:/repositorios/afiliado-ml/data/affiliate-links-template.csv): regenerado com **`1.500` linhas** (`500 × 3` lojas base), já contendo os **121** links `meli.la/...` atualizados.
+- [`data/ml-lote-pendentes.txt`](file:///c:/repositorios/afiliado-ml/data/ml-lote-pendentes.txt) e [`data/ml-lote-ordem.json`](file:///c:/repositorios/afiliado-ml/data/ml-lote-ordem.json): regenerados ao final com apenas **`1` produto restante** (`marinex-potes-hermeticos-vidro-kit`).
+- [`data/affiliate-links-template.csv`](file:///c:/repositorios/afiliado-ml/data/affiliate-links-template.csv): regenerado com **`1.500` linhas** (`500 × 3` lojas base), já contendo os **499** links `meli.la/...` atualizados.
 
 ---
 
@@ -89,7 +89,7 @@
 | 45 | `redragon-zeus-h510` | `https://meli.la/2zYBJ91` |
 | 46 | `jbl-quantum-100` | `https://meli.la/1b78qXz` |
 
-Além destes 46, foram gerados e aplicados **3 lotes extras de 25 produtos** (`+75` links novos, de `motorola-moto-g54-5g` até `dualsense-ps5-branco`), somando **`121 / 500`** links curtos oficiais ativos sob **`crivocerto`**.
+Além destes 46, foram gerados e aplicados **453 links adicionais** (lotes iniciais + 4 rodadas P0 em lote de 25), somando **`499 / 500` (99,8%)** links curtos oficiais únicos ativos sob **`crivocerto`**. Relatório completo em [`AFFILIATE_BATCH_CONVERSION_REPORT.md`](file:///c:/repositorios/afiliado-ml/AFFILIATE_BATCH_CONVERSION_REPORT.md).
 
 ---
 
