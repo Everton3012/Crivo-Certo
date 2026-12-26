@@ -54,6 +54,7 @@ export function AdsterraUnit({
         const script = document.createElement("script")
         script.type = "text/javascript"
         script.async = true
+        script.setAttribute("data-cfasync", "false")
         script.src = unit.scriptUrl
         container.appendChild(script)
       }

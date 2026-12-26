@@ -25,6 +25,7 @@ export type AdsterraConfig = {
   enabled: boolean
   isConfigured: boolean
   display: AdsterraDisplayConfig | null
+  sidebar: AdsterraDisplayConfig | null
   native: AdsterraNativeConfig | null
   blockedFormats: readonly string[]
 }
@@ -34,7 +35,7 @@ export type AdSlotPolicy = {
   pageType: "home" | "categoria" | "ranking" | "editorial"
   launchEnabled: boolean
   requiresConsent: boolean
-  adsterraFormat: "display" | "native"
+  adsterraFormat: "display" | "sidebar" | "native"
   minHeightClass: string
   descricao: string
 }
@@ -50,6 +51,7 @@ export const ADSTERRA_BLOCKED_FORMATS = [
 const HEX_32_REGEX = /^[a-f0-9]{32}$/i
 const CONTAINER_ID_REGEX = /^container-[a-zA-Z0-9_-]{8,80}$/
 const ALLOWED_ADSTERRA_HOST_SUFFIXES = [
+  "bauval.org",
   "effectivegatecpm.com",
   "highperformanceformat.com",
   "profitabledisplaynetwork.com",
@@ -108,6 +110,35 @@ export function getAdsterraConfig(
         }
       : null
 
+  const sidebarKeyRaw = env.NEXT_PUBLIC_ADSTERRA_SIDEBAR_KEY?.trim()
+  const sidebarScriptUrl = isAllowedAdsterraScriptUrl(
+    env.NEXT_PUBLIC_ADSTERRA_SIDEBAR_SCRIPT_URL
+  )
+  const sidebarWidth = Number(env.NEXT_PUBLIC_ADSTERRA_SIDEBAR_WIDTH || "160")
+  const sidebarHeight = Number(env.NEXT_PUBLIC_ADSTERRA_SIDEBAR_HEIGHT || "600")
+  const validSidebarSize =
+    Number.isInteger(sidebarWidth) &&
+    sidebarWidth >= 120 &&
+    sidebarWidth <= 970 &&
+    Number.isInteger(sidebarHeight) &&
+    sidebarHeight >= 50 &&
+    sidebarHeight <= 700
+
+  const sidebar: AdsterraDisplayConfig | null =
+    enabled &&
+    sidebarKeyRaw &&
+    HEX_32_REGEX.test(sidebarKeyRaw) &&
+    sidebarScriptUrl &&
+    validSidebarSize
+      ? {
+          format: "display",
+          key: sidebarKeyRaw,
+          scriptUrl: sidebarScriptUrl,
+          width: sidebarWidth,
+          height: sidebarHeight,
+        }
+      : null
+
   const nativeContainerRaw = env.NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID?.trim()
   const nativeScriptUrl = isAllowedAdsterraScriptUrl(
     env.NEXT_PUBLIC_ADSTERRA_NATIVE_SCRIPT_URL
@@ -127,8 +158,9 @@ export function getAdsterraConfig(
 
   return {
     enabled,
-    isConfigured: Boolean(display || native),
+    isConfigured: Boolean(display || sidebar || native),
     display,
+    sidebar,
     native,
     blockedFormats: ADSTERRA_BLOCKED_FORMATS,
   }
@@ -212,7 +244,7 @@ export const AD_SLOT_POLICY: Record<AdSlotKey, AdSlotPolicy> = {
     pageType: "editorial",
     launchEnabled: true,
     requiresConsent: true,
-    adsterraFormat: "display",
+    adsterraFormat: "sidebar",
     minHeightClass: "min-h-[250px]",
     descricao: "Barra lateral desktop (lg+) em guias/artigos.",
   },
@@ -303,7 +335,9 @@ export function resolveAdSlot(
   const unit =
     policy.adsterraFormat === "native"
       ? adsterra.native ?? adsterra.display
-      : adsterra.display ?? adsterra.native
+      : policy.adsterraFormat === "sidebar"
+        ? adsterra.sidebar ?? adsterra.display ?? adsterra.native
+        : adsterra.display ?? adsterra.native
 
   if (!unit) {
     return { network: "none", reason: "slot_not_configured", policy }

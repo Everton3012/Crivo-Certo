@@ -12,9 +12,11 @@ import {
 } from "../lib/ads/engine"
 
 const VALID_HEX = "0123456789abcdef0123456789abcdef"
-const VALID_DISPLAY_URL = "https://www.highperformanceformat.com/abc/invoke.js"
+const VALID_SIDEBAR_HEX = "abcdef0123456789abcdef0123456789"
+const VALID_DISPLAY_URL = "https://bauval.org/22/0123456789abcdef0123456789abcdef"
+const VALID_SIDEBAR_URL = "https://bauval.org/22/abcdef0123456789abcdef0123456789"
 const VALID_NATIVE_URL =
-  "https://pl2.highperformanceformat.com/native/invoke.js"
+  "https://bauval.org/21/0123456789abcdef0123456789abcdef"
 
 test("Adsterra rejeita hosts fora da allowlist, HTTP e formatos intrusivos permanecem bloqueados", () => {
   const empty = getAdsterraConfig({ NODE_ENV: "production" })
@@ -66,6 +68,8 @@ test("política inicial de lançamento (launch) limita posições conservadorame
     NEXT_PUBLIC_ADSTERRA_ENABLED: "true",
     NEXT_PUBLIC_ADSTERRA_DISPLAY_KEY: VALID_HEX,
     NEXT_PUBLIC_ADSTERRA_DISPLAY_SCRIPT_URL: VALID_DISPLAY_URL,
+    NEXT_PUBLIC_ADSTERRA_SIDEBAR_KEY: VALID_SIDEBAR_HEX,
+    NEXT_PUBLIC_ADSTERRA_SIDEBAR_SCRIPT_URL: VALID_SIDEBAR_URL,
     NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID: "container-abcdef1234",
     NEXT_PUBLIC_ADSTERRA_NATIVE_SCRIPT_URL: VALID_NATIVE_URL,
   }
@@ -74,7 +78,14 @@ test("política inicial de lançamento (launch) limita posições conservadorame
   assert.equal(resolveAdSlot("category_mid", env).network, "adsterra")
   assert.equal(resolveAdSlot("ranking_bottom", env).network, "adsterra")
   assert.equal(resolveAdSlot("article_inarticle", env).network, "adsterra")
-  assert.equal(resolveAdSlot("sidebar", env).network, "adsterra")
+  const sidebarSlot = resolveAdSlot("sidebar", env)
+  assert.equal(sidebarSlot.network, "adsterra")
+  if (sidebarSlot.network === "adsterra") {
+    assert.equal(sidebarSlot.unit.format, "display")
+    if (sidebarSlot.unit.format === "display") {
+      assert.equal(sidebarSlot.unit.key, VALID_SIDEBAR_HEX)
+    }
+  }
 
   const blockedHomeFeed = resolveAdSlot("home_feed", env)
   assert.equal(blockedHomeFeed.network, "none")
