@@ -83,18 +83,70 @@ export function getSlotConfig(
   return { publisherId: config.publisherId, slotId }
 }
 
+const ADS_TXT_RECORD_REGEX =
+  /^[a-z0-9.-]+,\s*[a-zA-Z0-9_-]+,\s*(DIRECT|RESELLER)(,\s*[a-zA-Z0-9]+)?$/
+
+export function parseExtraAdsTxtLines(
+  raw?: string
+): { validas: string[]; invalidas: string[] } {
+  if (!raw?.trim()) return { validas: [], invalidas: [] }
+
+  const validas: string[] = []
+  const invalidas: string[] = []
+  const seen = new Set<string>()
+
+  const entries = raw
+    .split(/\r?\n|\|/)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0 && !l.startsWith("#"))
+
+  for (const line of entries) {
+    if (!ADS_TXT_RECORD_REGEX.test(line)) {
+      invalidas.push(line)
+      continue
+    }
+    const normalized = line
+      .split(",")
+      .map((part) => part.trim())
+      .join(", ")
+    if (!seen.has(normalized)) {
+      seen.add(normalized)
+      validas.push(normalized)
+    }
+  }
+
+  return { validas, invalidas }
+}
+
 export function gerarConteudoAdsTxt(
   env: Record<string, string | undefined> = process.env
 ): string {
   const config = getAdSenseConfig(env)
+  const lines: string[] = []
+  const seen = new Set<string>()
+
   if (config.adsTxtPublisherId) {
-    return `google.com, ${config.adsTxtPublisherId}, DIRECT, f08c47fec0942fa0\n`
+    const googleLine = `google.com, ${config.adsTxtPublisherId}, DIRECT, f08c47fec0942fa0`
+    lines.push(googleLine)
+    seen.add(googleLine)
+  }
+
+  const extras = parseExtraAdsTxtLines(env.ADS_TXT_EXTRA_LINES)
+  for (const line of extras.validas) {
+    if (!seen.has(line)) {
+      lines.push(line)
+      seen.add(line)
+    }
+  }
+
+  if (lines.length > 0) {
+    return `${lines.join("\n")}\n`
   }
 
   return [
     `# ${SITE_NAME} — ads.txt ainda não configurado.`,
-    "# Defina NEXT_PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-XXXXXXXXXXXXXXXX nas variáveis de ambiente.",
-    "# Após a configuração, este endpoint publicará automaticamente a linha autorizada do Google AdSense.",
+    "# Defina NEXT_PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-XXXXXXXXXXXXXXXX e/ou ADS_TXT_EXTRA_LINES nas variáveis de ambiente.",
+    "# Somente registros oficiais de redes aprovadas devem ser publicados aqui.",
     "",
   ].join("\n")
 }

@@ -1,7 +1,10 @@
 import { getAdSenseConfig } from "@/lib/ads/config"
+import { getActiveAdNetwork, getAdsterraConfig } from "@/lib/ads/engine"
 import { getProvidersStatusReport } from "@/lib/affiliates/providers/registry"
+import { getBingSiteVerification } from "@/lib/analytics/config"
 import { getGoogleApisStatusReport } from "@/lib/integrations/analytics/google-apis"
 import { getEditorialMediaStatusReport } from "@/lib/integrations/media/editorial-images"
+import { getIndexNowConfig } from "@/lib/seo/indexnow"
 import type {
   IntegrationState,
   IntegrationStatusItem,
@@ -71,9 +74,71 @@ export function getAllIntegrationsStatus(
     observacao: "NÃO envolve campanhas pagas do Google Ads.",
   }
 
+  const activeNetwork = getActiveAdNetwork(env)
+  const adsterraConfig = getAdsterraConfig(env)
+  const indexNow = getIndexNowConfig(env)
+  const bingVerified = Boolean(getBingSiteVerification(env))
+
+  const adsterraItem: IntegrationStatusItem = {
+    id: "adsterra-display",
+    nome: "Adsterra (Display & Native — Alternativa Imediata)",
+    categoria: "monetizacao",
+    prioridade: "ESSENCIAL",
+    status: adsterraConfig.isConfigured
+      ? activeNetwork === "adsterra"
+        ? "ativo"
+        : "ativo_parcial"
+      : adsterraConfig.enabled
+        ? "pending_credentials"
+        : "desativado",
+    custo: "Gratuito (CPM / CPC compartilhado, sem mínimo de tráfego)",
+    autenticacao: "Aprovação de domínio + códigos oficiais Display/Native",
+    resumo: adsterraConfig.isConfigured
+      ? `Configurado (Display: ${adsterraConfig.display ? "sim" : "não"}, Native: ${adsterraConfig.native ? "sim" : "não"}). Rede ativa: ${activeNetwork}.`
+      : "Desativado até cadastro/aprovação de domínio na Adsterra. Popunders, redirects e push ads são bloqueados.",
+    variaveisEnv: [
+      "NEXT_PUBLIC_ADSTERRA_ENABLED",
+      "NEXT_PUBLIC_ADSTERRA_DISPLAY_KEY",
+      "NEXT_PUBLIC_ADSTERRA_DISPLAY_SCRIPT_URL",
+      "NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID",
+      "NEXT_PUBLIC_ADSTERRA_NATIVE_SCRIPT_URL",
+    ],
+  }
+
+  const bingItem: IntegrationStatusItem = {
+    id: "bing-webmaster",
+    nome: "Bing Webmaster Tools",
+    categoria: "analytics_seo",
+    prioridade: "RECOMENDADA",
+    status: bingVerified ? "ativo" : "pending_credentials",
+    custo: "Gratuito",
+    autenticacao: "Meta tag msvalidate.01 ou importação do Search Console",
+    resumo: bingVerified
+      ? "Meta tag de verificação Bing configurada."
+      : "Aguarda código real em NEXT_PUBLIC_BING_SITE_VERIFICATION.",
+    variaveisEnv: ["NEXT_PUBLIC_BING_SITE_VERIFICATION"],
+  }
+
+  const indexNowItem: IntegrationStatusItem = {
+    id: "indexnow-protocol",
+    nome: "IndexNow (Bing, Yandex, Naver, Seznam)",
+    categoria: "analytics_seo",
+    prioridade: "RECOMENDADA",
+    status: indexNow.configured ? "ativo" : "pending_credentials",
+    custo: "Gratuito (protocolo aberto)",
+    autenticacao: "INDEXNOW_KEY servida em /indexnow-key.txt",
+    resumo: indexNow.configured
+      ? `Pronto para submissão em ${indexNow.keyLocation}.`
+      : "Aguarda definição de INDEXNOW_KEY (8–128 chars).",
+    variaveisEnv: ["INDEXNOW_KEY"],
+  }
+
   return [
     ...affiliateProviders,
+    adsterraItem,
     adsenseItem,
+    bingItem,
+    indexNowItem,
     ...getGoogleApisStatusReport(env),
     ...getEditorialMediaStatusReport(env),
   ]

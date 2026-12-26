@@ -6,7 +6,10 @@ import { SiteFooter } from "@/components/layout/SiteFooter"
 import { SiteHeader } from "@/components/layout/SiteHeader"
 import { CookieConsentManager } from "@/components/privacy/CookieConsentManager"
 import type { SearchIndexItem } from "@/components/search/SearchOverlay"
-import { getGoogleSiteVerification } from "@/lib/analytics/config"
+import {
+  getBingSiteVerification,
+  getGoogleSiteVerification,
+} from "@/lib/analytics/config"
 import {
   getAlternativasPublicadas,
   getAnalisesPublicadas,
@@ -46,6 +49,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 const googleVerification = getGoogleSiteVerification()
+const bingVerification = getBingSiteVerification()
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("crivo-theme");if(t==="light"){document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light";}else{document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}}catch(e){}})();`
 
@@ -71,10 +75,13 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} — Descubra, Compare e Escolha Produtos`,
     description: SITE_DESCRIPTION,
   },
-  ...(googleVerification
+  ...(googleVerification || bingVerification
     ? {
         verification: {
-          google: googleVerification,
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification
+            ? { other: { "msvalidate.01": bingVerification } }
+            : {}),
         },
       }
     : {}),

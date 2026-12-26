@@ -1,6 +1,6 @@
 # PROJECT_STATE.md — Estado Atual do Crivo Certo
 
-> **Última atualização**: 2026-12-26 (sessão: **Missão Master 6.0 + Conversão Massiva P0 ML** — **500 produtos reais verificáveis**, **18/18 departamentos ativos**, **23 categorias**, **27 subcategorias**, **63 tipos de produto**, **129 rankings publicados** (+1 rascunho), **54 guias publicados** (9 por tema), **168 listas/experiências**, **`499/500` (99,8%) links ML ativos sob etiqueta `crivocerto`**, **304/304 rotas estáticas/SSG**, **283 URLs no sitemap**, **`0` vulnerabilidades em produção** + Rebranding Dark-First *Revista Noturna* `D-019`)  
+> **Última atualização**: 2026-12-26 (sessão: **Master 9.0 — Finalização Pré-Lançamento** — motor publicitário unificado **Adsterra Display/Native + AdSense** com exclusividade mútua e gating LGPD, `/ads.txt` extensível IAB, **Bing `msvalidate.01`**, protocolo **IndexNow**, **64/64 testes**, **305/305 rotas SSG**, **888 JSON-LD com 0 erros**, **499/500 links ML `crivocerto`**, **500 produtos**, **54 guias**, **129 rankings**, **`0` vulnerabilidades em produção**)  
 > **Nota**: este arquivo resume o estado conhecido, mas **não substitui** a verificação real no código, no Git e nos testes. Em caso de divergência, o código e os testes vencem.
 
 ---
@@ -47,7 +47,17 @@
 
 ## 4. Últimas Evidências de Testes e Validação
 
-### Evidências atuais — Missão Master 6.0 (500 Produtos / 54 Guias / 129 Rankings / 121 Links ML `crivocerto`, `2026-12-26`)
+### Evidências atuais — Master 9.0 (Motor Publicitário + Bing + IndexNow + LGPD Gating, `2026-12-26`)
+| Verificação | Comando | Resultado | Data |
+| :--- | :--- | :--- | :--- |
+| TypeScript | `npx tsc --noEmit` | **`EXIT 0`** | `2026-12-26` |
+| ESLint | `npm run lint` | **`EXIT 0` (0 erros, 0 warnings)** | `2026-12-26` |
+| Testes automatizados (15 suítes) | `npm test` | **`64/64` pass (`0` fail — inclui `ads-engine.test.ts` e `indexnow.test.ts`)** | `2026-12-26` |
+| Build produção (`Next.js 16.5.3`) | `npm run build` | **`EXIT 0` (`305/305` rotas estáticas/SSG em 15,4s)** | `2026-12-26` |
+| Auditoria HTML/JSON-LD/SEO | `audit-master9.mjs` (`283` HTMLs) | **`888` JSON-LD (`0` erros, `0` preços/ratings falsos), `0` ad scripts sem consentimento, `283` URLs no sitemap** | `2026-12-26` |
+| Smoke test produção | `smoke-test.ps1 -Port 3015` | **`FAILURES COUNT: 0` (`54×200`, `9×404`, Cron `503`)** | `2026-12-26` |
+
+### Evidências anteriores — Missão Master 6.0 (500 Produtos / 54 Guias / 129 Rankings / 121 Links ML `crivocerto`, `2026-12-26`)
 | Verificação | Comando | Resultado | Data |
 | :--- | :--- | :--- | :--- |
 | TypeScript | `npx tsc --noEmit` | **`EXIT 0`** | `2026-12-26` |

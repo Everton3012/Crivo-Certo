@@ -1,6 +1,6 @@
 # NEXT_STEPS.md — Próximos Passos Priorizados (Crivo Certo)
 
-> **Próxima tarefa recomendada**: conferir visualmente `320/390/768/1023/1440px` em `npm run dev` ou Vercel Preview (`NS-003`), revisar opcionalmente o único link ML restante (`marinex-potes-hermeticos-vidro-kit` — **499/500 já concluídos sob `crivocerto`**) e autorizar commit/push/deploy na Vercel (`NS-008`).
+> **Próxima tarefa recomendada**: autorizar `git commit` / `git push` e deploy na Vercel (`NS-008`), configurar envs (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `AMAZON_*`, `NEXT_PUBLIC_MAGALU_STORE_SLUG`, `ADMIN_*`, `CRON_SECRET`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`, `INDEXNOW_KEY`), solicitar aprovação **Adsterra** (Display/Native para Dia 1) e **Google AdSense** (futuro), e conferir visualmente Dark/Light (`NS-003`). Relatórios Master 9.0 em `FINAL_LAUNCH_CHECKLIST.md`, `PRE_LAUNCH_AUDIT.md`, `AD_MONETIZATION_READINESS.md` e `SEO_LAUNCH_AUDIT.md`.
 
 ---
 

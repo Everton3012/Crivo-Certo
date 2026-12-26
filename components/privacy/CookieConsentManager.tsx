@@ -1,57 +1,18 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState, useSyncExternalStore } from "react"
+import { useEffect, useState } from "react"
 import { Cookie, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
-const STORAGE_KEY = "afiliados_ml_consent_v1"
-const OPEN_SETTINGS_EVENT = "afiliados-ml:open-cookie-settings"
-const CONSENT_CHANGED_EVENT = "afiliados-ml:consent-changed"
-
-type ConsentPreferences = {
-  analytics: boolean
-  advertising: boolean
-  updatedAt: string
-}
-
-function subscribe(callback: () => void) {
-  window.addEventListener("storage", callback)
-  window.addEventListener(CONSENT_CHANGED_EVENT, callback)
-  return () => {
-    window.removeEventListener("storage", callback)
-    window.removeEventListener(CONSENT_CHANGED_EVENT, callback)
-  }
-}
-
-function getClientSnapshot(): string | null {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY)
-  } catch {
-    return null
-  }
-}
-
-function getServerSnapshot(): string {
-  return "SERVER_HYDRATING"
-}
-
-function parseConsent(raw: string | null): ConsentPreferences | null {
-  if (!raw || raw === "SERVER_HYDRATING") return null
-  try {
-    const parsed = JSON.parse(raw) as Partial<ConsentPreferences>
-    return {
-      analytics: Boolean(parsed.analytics),
-      advertising: Boolean(parsed.advertising),
-      updatedAt:
-        typeof parsed.updatedAt === "string"
-          ? parsed.updatedAt
-          : new Date().toISOString(),
-    }
-  } catch {
-    return null
-  }
-}
+import {
+  CONSENT_CHANGED_EVENT,
+  CONSENT_STORAGE_KEY,
+  getConsentClientSnapshot,
+  OPEN_SETTINGS_EVENT,
+  parseConsentPreferences,
+  useConsentPreferences,
+  type ConsentPreferences,
+} from "@/lib/privacy/consent"
 
 function applyGtagConsent(prefs: ConsentPreferences) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") {
@@ -66,12 +27,7 @@ function applyGtagConsent(prefs: ConsentPreferences) {
 }
 
 export function CookieConsentManager() {
-  const raw = useSyncExternalStore(
-    subscribe,
-    getClientSnapshot,
-    getServerSnapshot
-  )
-  const stored = parseConsent(raw)
+  const { hydrated, preferences: stored } = useConsentPreferences()
   const [modalOpen, setModalOpen] = useState(false)
   const [analytics, setAnalytics] = useState(true)
   const [advertising, setAdvertising] = useState(true)
@@ -84,7 +40,7 @@ export function CookieConsentManager() {
 
   useEffect(() => {
     const handleOpen = () => {
-      const current = parseConsent(getClientSnapshot())
+      const current = parseConsentPreferences(getConsentClientSnapshot())
       setAnalytics(current ? current.analytics : true)
       setAdvertising(current ? current.advertising : true)
       setModalOpen(true)
@@ -104,7 +60,7 @@ export function CookieConsentManager() {
       updatedAt: new Date().toISOString(),
     }
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload))
+      window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(payload))
     } catch {
       // Armazenamento indisponível
     }
@@ -113,7 +69,7 @@ export function CookieConsentManager() {
     setModalOpen(false)
   }
 
-  const showBanner = raw !== "SERVER_HYDRATING" && stored === null && !modalOpen
+  const showBanner = hydrated && stored === null && !modalOpen
 
   if (!showBanner && !modalOpen) {
     return null
@@ -200,11 +156,12 @@ export function CookieConsentManager() {
             <label className="flex cursor-pointer items-start justify-between gap-4 py-3.5">
               <div>
                 <span className="block text-sm font-bold text-foreground">
-                  Publicidade (Google AdSense)
+                  Publicidade (Adsterra / Google AdSense, quando ativos)
                 </span>
                 <span className="mt-0.5 block text-xs text-muted-foreground">
-                  Anúncios de terceiros que ajudam a manter o portal gratuito,
-                  quando habilitado.
+                  Anúncios display ou nativos não intrusivos que ajudam a manter
+                  o portal gratuito. Nenhum script publicitário carrega sem sua
+                  autorização.
                 </span>
               </div>
               <input

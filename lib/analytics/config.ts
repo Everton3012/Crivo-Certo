@@ -14,3 +14,10 @@ export function getGoogleSiteVerification(
   const raw = env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim()
   return raw ? raw : undefined
 }
+
+export function getBingSiteVerification(
+  env: Record<string, string | undefined> = process.env
+): string | undefined {
+  const raw = env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim()
+  return raw ? raw : undefined
+}

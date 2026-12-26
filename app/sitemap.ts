@@ -28,10 +28,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const selecoes = getSelecoesEditoriaisPublicadas()
 
   const latestDate =
-    rankings
-      .map((r) => r.atualizadoEm)
+    [
+      ...rankings.map((r) => r.atualizadoEm),
+      ...guias.map((g) => g.atualizadoEm),
+      ...comparativos.map((c) => c.atualizadoEm),
+    ]
       .sort()
-      .at(-1) ?? "2026-12-24"
+      .at(-1) ?? "2026-12-26"
 
   return [
     {

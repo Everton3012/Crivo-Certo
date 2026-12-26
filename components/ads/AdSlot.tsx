@@ -1,7 +1,10 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { getAdSenseConfig, getSlotConfig, type AdSlotKey } from "@/lib/ads/config"
+import { AdsterraUnit } from "@/components/ads/AdsterraUnit"
+import { getAdSenseConfig, type AdSlotKey } from "@/lib/ads/config"
+import { resolveAdSlot } from "@/lib/ads/engine"
+import { useConsentPreferences } from "@/lib/privacy/consent"
 import { cn } from "@/lib/utils"
 
 type AdSlotProps = {
@@ -20,11 +23,15 @@ export function AdSlot({
   className,
 }: AdSlotProps) {
   const pushedRef = useRef(false)
-  const config = getAdSenseConfig()
-  const slotConfig = getSlotConfig(slotKey)
+  const { hydrated, preferences } = useConsentPreferences()
+  const adsenseConfig = getAdSenseConfig()
+  const resolved = resolveAdSlot(slotKey)
+  const hasAdConsent = hydrated && preferences?.advertising === true
 
   useEffect(() => {
-    if (!slotConfig || pushedRef.current) return
+    if (resolved.network !== "adsense" || !hasAdConsent || pushedRef.current) {
+      return
+    }
     try {
       window.adsbygoogle = window.adsbygoogle || []
       window.adsbygoogle.push({})
@@ -32,10 +39,10 @@ export function AdSlot({
     } catch {
       // Falha silenciosa caso bloqueador de anúncios impeça o carregamento
     }
-  }, [slotConfig])
+  }, [resolved.network, hasAdConsent])
 
-  if (!slotConfig) {
-    if (config.devPreview) {
+  if (resolved.network === "none") {
+    if (adsenseConfig.devPreview) {
       return (
         <aside
           aria-label="Espaço reservado para publicidade (modo desenvolvimento)"
@@ -49,12 +56,17 @@ export function AdSlot({
             Publicidade · Preview Dev
           </span>
           <span className="mt-1.5 font-mono text-[11px] text-muted-foreground">
-            slotKey: {slotKey}
+            slotKey: {slotKey} ({resolved.reason})
           </span>
         </aside>
       )
     }
 
+    return null
+  }
+
+  // Sem consentimento explícito de publicidade (LGPD), nenhum anúncio carrega
+  if (!hasAdConsent) {
     return null
   }
 
@@ -70,15 +82,19 @@ export function AdSlot({
         Publicidade
       </div>
       <div className={cn("flex w-full items-center justify-center", minHeightClass)}>
-        <ins
-          className="adsbygoogle block w-full"
-          style={{ display: "block" }}
-          data-ad-client={slotConfig.publisherId}
-          data-ad-slot={slotConfig.slotId}
-          data-ad-format={format}
-          data-full-width-responsive="true"
-          {...(layout ? { "data-ad-layout": layout } : {})}
-        />
+        {resolved.network === "adsense" ? (
+          <ins
+            className="adsbygoogle block w-full"
+            style={{ display: "block" }}
+            data-ad-client={resolved.publisherId}
+            data-ad-slot={resolved.slotId}
+            data-ad-format={format}
+            data-full-width-responsive="true"
+            {...(layout ? { "data-ad-layout": layout } : {})}
+          />
+        ) : (
+          <AdsterraUnit unit={resolved.unit} />
+        )}
       </div>
     </aside>
   )

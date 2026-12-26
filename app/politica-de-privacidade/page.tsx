@@ -28,7 +28,7 @@ export default function PoliticaPrivacidadePage() {
           Política de Privacidade
         </h1>
         <p className="mt-2 text-xs text-muted-foreground">
-          Última atualização: 24/12/2026
+          Última atualização: 26/12/2026
         </p>
 
         <div className="guide-prose mt-6 space-y-4">
@@ -63,14 +63,15 @@ export default function PoliticaPrivacidadePage() {
           .
         </p>
 
-        <h2>3. Publicidade de terceiros (Google AdSense)</h2>
+        <h2>3. Publicidade de terceiros (Adsterra / Google AdSense)</h2>
         <p>
-          Quando o Google AdSense estiver configurado e ativo no portal, o
-          Google e fornecedores terceiros poderão utilizar cookies para veicular
-          anúncios com base em visitas anteriores a este ou a outros sites,
-          respeitando suas escolhas de privacidade e consentimento. Você pode
-          gerenciar preferências de anúncios personalizados diretamente nas
-          configurações de anúncios da sua conta Google.
+          O portal pode exibir anúncios display ou nativos não intrusivos de
+          apenas uma rede autorizada por vez — como <strong>Adsterra</strong>{" "}
+          (formatos display/nativos, sem popunders nem redirecionamentos) ou{" "}
+          <strong>Google AdSense</strong> (quando aprovado e habilitado). Os
+          scripts publicitários só são carregados após o seu consentimento
+          explícito na categoria &ldquo;Publicidade&rdquo;, e você pode revogar
+          essa escolha a qualquer momento nas preferências de cookies.
         </p>
 
         <h2>4. Links externos e programas de afiliados</h2>

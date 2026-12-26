@@ -201,3 +201,16 @@
   - **Honestidade e segurança mantidas**: zero preços, descontos, estrelas, reviews ou testes físicos inventados; atributos não publicados oficialmente foram omitidos; Shopee mantida em stand-by (`ativo: false`); AdSense e `/admin`/Cron mantidos fail-closed.
 - **Consequências**: Catálogo saltou de `211 → 500` produtos e de `193 → 304` páginas estáticas/SSG (`283` URLs no sitemap) mantendo `tsc EXIT 0`, `lint EXIT 0`, `npm test 57/57`, `npm audit --omit=dev: 0 vulnerabilities` e `smoke-test.ps1 FAILURES COUNT: 0`. Os `379` links pendentes do ML permanecem prontos em `data/ml-lote-pendentes.txt` (16 blocos).
 - **Alternativas consideradas**: Repetir listas trocando apenas títulos ou preencher campos desconhecidos com zeros/estimativas (descartado por violar política anti-fabricação e qualidade editorial).
+
+### D-021 — Master 9.0: Motor Publicitário com Exclusividade Mútua (Adsterra + AdSense), LGPD Estrito, Bing e IndexNow
+- **Data**: 2026-12-26
+- **Status**: Aceita
+- **Contexto**: O portal concluiu catálogo (500 produtos), guias (54), rankings (129), rebranding (`D-019`) e conversão massiva do Mercado Livre (`499/500` sob `crivocerto`), restando apenas preparar monetização display independente do AdSense (para o Dia 1) e maximizar descoberta/indexação nos buscadores sem refazer conteúdo.
+- **Decisão**:
+  - **Alternativa primária de display: Adsterra (Display & Native apenas)**: criada camada unificada [`lib/ads/engine.ts`](file:///c:/repositorios/afiliado-ml/lib/ads/engine.ts) com **exclusividade mútua estrita** (`"none" | "adsterra" | "adsense"`), allowlist HTTPS e bloqueio explícito de popunders, redirects, social bar/pop-ups e push ads. **Monetag** foi avaliada e descartada no lançamento devido ao conflito de MultiTag/popunder/SmartLink com links de afiliados e UX.
+  - **Posicionamento conservador (`NEXT_PUBLIC_AD_DENSITY=launch`)**: Home (`1`), Categoria (`1`), Ranking (`1` após comparativo), Guias/artigos (`1–2`); zero anúncios em páginas institucionais, `/admin`, `/buscar`, `404` e `error`.
+  - **Consentimento LGPD real**: extraído [`lib/privacy/consent.ts`](file:///c:/repositorios/afiliado-ml/lib/privacy/consent.ts); `AdSenseScript` e `AdSlot` (Adsterra e AdSense) só carregam scripts quando `preferences.advertising === true`.
+  - **`/ads.txt` extensível e seguro**: `parseExtraAdsTxtLines()` em `lib/ads/config.ts` valida linhas extras contra sintaxe IAB e deduplica (zero IDs inventados).
+  - **SEO & Indexação multi-buscador**: verificação **Bing Webmaster** (`NEXT_PUBLIC_BING_SITE_VERIFICATION` → `msvalidate.01`), protocolo oficial **IndexNow** (`lib/seo/indexnow.ts`, `/indexnow-key.txt`, `/api/admin/indexnow`, `npm run seo:indexnow`), `lastmod` real em `app/sitemap.ts` e headers adicionais (`X-DNS-Prefetch-Control`, `Cross-Origin-Opener-Policy`).
+- **Consequências**: Portal pronto para monetizar display no Dia 1 via Adsterra (assim que domínio/códigos forem aprovados) e migrar para AdSense via variáveis de ambiente sem tocar páginas. `npm test` subiu para `64/64` (15 suítes) e `npm run build` para `305/305` páginas SSG (`888` JSON-LD com `0` erros e `0` preços/ratings falsos).
+- **Alternativas consideradas**: Ativar MultiTag da Monetag ou rodar AdSense + Adsterra simultaneamente no mesmo espaço (rejeitados por risco de UX, CLS, conflito de políticas e queda de conversão em afiliados).

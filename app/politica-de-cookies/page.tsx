@@ -27,7 +27,7 @@ export default function PoliticaCookiesPage() {
           Política de Cookies
         </h1>
         <p className="mt-2 text-xs text-muted-foreground">
-          Última atualização: 24/12/2026
+          Última atualização: 26/12/2026
         </p>
 
         <div className="guide-prose mt-6 space-y-4">
@@ -51,9 +51,11 @@ export default function PoliticaCookiesPage() {
             páginas populares e cliques em links de lojas parceiras.
           </li>
           <li>
-            <strong>Publicidade (opcionais):</strong> quando o Google AdSense
-            estiver habilitado e autorizado, permite veiculação e medição de
-            anúncios de terceiros dentro do portal.
+            <strong>Publicidade (opcionais):</strong> quando uma rede aprovada
+            (Adsterra display/nativo ou Google AdSense) estiver habilitada e
+            autorizada por você, permite veiculação e medição de anúncios de
+            terceiros dentro do portal. Nunca utilizamos popunders ou
+            notificações push publicitárias.
           </li>
         </ul>
 
