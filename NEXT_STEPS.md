@@ -1,6 +1,6 @@
 # NEXT_STEPS.md — Próximos Passos Priorizados (Crivo Certo)
 
-> **Próxima tarefa recomendada**: **`NS-005`** (colar seus links reais de afiliado em [`data/links-afiliados.ts`](file:///c:/repositorios/afiliado-ml/data/links-afiliados.ts) seguindo [`AFFILIATE_LINK_MAP.md`](file:///c:/repositorios/afiliado-ml/AFFILIATE_LINK_MAP.md)), acompanhada da conferência visual no navegador (`NS-003`) e verificação INPI/Registro.br (`NS-007`) antes do deploy em produção na Vercel (`NS-008`).
+> **Próxima tarefa recomendada**: concluir a geração dos **`165` links curtos pendentes do Mercado Livre** (`NS-005`) liberando a depuração remota no Chrome (`chrome://inspect/#remote-debugging`), seguida de commit/sync (quando autorizado) e deploy na Vercel (`NS-008`).
 
 ---
 
@@ -18,14 +18,14 @@
 
 ### NS-005 — Ativação de credenciais reais de afiliados (Amazon/Magalu/Shopee) e lote Mercado Livre
 - **Prioridade**: P1
-- **Status**: QUASE CONCLUÍDO (`ML 46/47` GRAVADOS; AMAZON & MAGALU PRONTOS PARA `.env`/VERCEL)
-- **Dependências**: Contas aprovadas pelo proprietário (Mercado Livre, Amazon Associados e Parceiro Magalu já aprovados; Shopee Open API após aprovação).
-- **Arquivos relevantes**: `AFFILIATE_LINK_MAP.md`, `ENV_SETUP_GUIDE.md`, `data/links-afiliados.ts`, `lib/affiliates/batch-workflow.ts`, `scripts/affiliates-*.ts`, `data/affiliate-links-template.csv`
+- **Status**: EM ANDAMENTO (`ML 46/211` GRAVADOS; `165` EXPORTADOS EM 7 BLOCOS AGUARDANDO CHROME)
+- **Dependências**: Contas aprovadas pelo proprietário (Mercado Livre, Amazon Associados e Parceiro Magalu já aprovados; Shopee oculta até aprovação) + depuração remota do Chrome habilitada para automação no Link Builder.
+- **Arquivos relevantes**: `AFFILIATE_LINK_MAP.md`, `ENV_SETUP_GUIDE.md`, `data/links-afiliados.ts`, `data/ml-lote-pendentes.txt`, `lib/affiliates/batch-workflow.ts`, `scripts/affiliates-*.ts`, `data/affiliate-links-template.csv`
 - **Critérios de aceitação**:
-  - [x] Automação oficial pronta (`D-018`): Amazon (`AMAZON_ASSOCIATE_TAG` + `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG`), Magalu (`NEXT_PUBLIC_MAGALU_STORE_SLUG`), Shopee CLI (`npm run affiliates:sync-shopee`) e lote ML (`npm run affiliates:ml-export` / `npm run affiliates:ml-import` + `/admin`).
-  - [x] **46/47 links curtos oficiais do Mercado Livre (`https://meli.la/...`)** gerados no Link Builder oficial (`moev56898`), validados e gravados em `data/links-afiliados.ts` (`motorola-moto-g54-5g` mantido em busca oficial por não haver anúncio novo elegível no ML).
-  - [ ] Configurar as 3 variáveis de Amazon (`crivocerto06-20`) e Magalu (`magazinecrivocerto`) em `.env.local` e na Vercel (+ Redeploy).
-  - [x] `auditarLinksAfiliados()` confirma `46` links diretos configurados e `0` links inválidos.
+  - [x] Automação oficial pronta (`D-018`): Amazon (`crivocerto06-20`) e Magalu (`magazinecrivocerto`) cobrem automaticamente todos os **211 produtos** via `.env.local`/Vercel.
+  - [x] **46 links curtos oficiais do Mercado Livre (`https://meli.la/...`)** já gravados e validados em `data/links-afiliados.ts`.
+  - [ ] Gerar e importar os **165 links pendentes do Mercado Livre** via Link Builder oficial (`npm run affiliates:ml-import`).
+  - [ ] Confirmar as 3 variáveis de Amazon e Magalu na Vercel (+ Redeploy) e manter Shopee oculta até aprovação.
 
 ### NS-003 — QA visual real em navegador (`320px`, `390px`, `768px`, `1023px`, `1440px` — Dark + Light)
 - **Prioridade**: P1
@@ -66,12 +66,13 @@
 
 ### NS-011 — Curadoria de Produtos Reais para Departamentos em Expansão
 - **Prioridade**: P2
-- **Status**: PENDENTE DE DADOS (CURADORIA EDITORIAL)
-- **Dependências**: Priorizar após links reais (`NS-005`) e lançamento (`NS-008`).
-- **Arquivos relevantes**: `CATALOG_EXPANSION.md`, `data/taxonomia.ts`, `data/produtos.ts`, `data/classificacao-produtos.ts`, `data/links-afiliados.ts`
+- **Status**: CONCLUÍDO (TESTADO — 18/18 DEPARTAMENTOS ATIVOS, 211 PRODUTOS, 64 RANKINGS, 111 LISTAS)
+- **Dependências**: Nenhuma.
+- **Arquivos relevantes**: `CATALOG_EXPANSION.md`, `data/taxonomia.ts`, `data/taxonomia-expansao.ts`, `data/produtos-expansao*.ts`, `data/classificacao-expansao*.ts`, `data/rankings-expansao*.ts`, `data/experiencias-expansao.ts`, `data/links-afiliados.ts`
 - **Critérios de aceitação**:
-  - [ ] Escolher próximos departamentos `em_expansao` (ex.: `escritorio-e-estudos`, `casa-decoracao-e-moveis`, `pets`, `ferramentas-e-construcao`) utilizando os 11 blueprints de `TipoProduto` já prontos.
-  - [ ] Cadastrar apenas produtos reais com ficha técnica oficial verificada antes de promover `status: "ativo"`.
+  - [x] Todos os **18/18 departamentos** promovidos para `status: "ativo"` com `0` páginas vazias.
+  - [x] Mínimo de **3 rankings publicados em cada departamento** (`64` rankings no total) + `47` listas especiais/guias/comparativos (**111 listas publicadas**).
+  - [x] `211` produtos reais com ficha técnica oficial verificada, classificação 7 dimensões e build `193/193` verde (`2026-12-26`).
 
 ---
 

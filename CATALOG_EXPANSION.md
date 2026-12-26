@@ -1,18 +1,18 @@
 # CATALOG_EXPANSION.md — Guia de Expansão do Catálogo (100 → 50.000+ Produtos)
 
-> **Última atualização**: `2026-12-25` · **Arquitetura**: [`data/taxonomia.ts`](file:///c:/repositorios/afiliado-ml/data/taxonomia.ts) · [`db/schema.sql`](file:///c:/repositorios/afiliado-ml/db/schema.sql) · [`lib/storage/types.ts`](file:///c:/repositorios/afiliado-ml/lib/storage/types.ts)
+> **Última atualização**: `2026-12-26` · **Estado atual**: **18/18 departamentos ativos**, **23 categorias**, **57 tipos de produto**, **211 produtos reais**, **64 rankings publicados** (mín. 3 por departamento) e **47 listas especiais/guias/comparativos** (**111 listas publicadas**) · **Arquitetura**: [`data/taxonomia.ts`](file:///c:/repositorios/afiliado-ml/data/taxonomia.ts) · [`data/taxonomia-expansao.ts`](file:///c:/repositorios/afiliado-ml/data/taxonomia-expansao.ts) · [`db/schema.sql`](file:///c:/repositorios/afiliado-ml/db/schema.sql) · [`lib/storage/types.ts`](file:///c:/repositorios/afiliado-ml/lib/storage/types.ts)
 
 ---
 
-## 1. Fluxo Seguro para Ativar um Novo Departamento ou Tipo de Produto
+## 1. Fluxo Seguro para Adicionar Mais Produtos ou Novos Tipos de Produto
 
-Os **15 departamentos `em_expansao`** e **11 `TipoProduto` blueprints** já estão modelados na aplicação e prontos para crescer sem refatoração de código:
+Todos os **18 departamentos** já estão ativos e publicados sem páginas vazias. Para ampliar ainda mais o catálogo sem refatorar código:
 
-1. **Gerar ou usar o schema do tipo**: use um dos 11 tipos já prontos (ex.: `colchao`, `bicicleta`, `acessorio-pet`, `cadeirinha-bebe`, `camera-seguranca-smart`, `cadeira-ergonomica`, `furadeira-parafusadeira`) ou gere um novo blueprint validado no painel `/admin` → aba *Taxonomia & Expansão* (`POST /api/admin/taxonomy-blueprint`).
-2. **Cadastrar produtos reais com ficha oficial**: adicione os produtos em `data/produtos.ts` e classifique-os nas 7 dimensões (incluindo `intensidadeUso` e `atributosEstruturados`) em `data/classificacao-produtos.ts`.
-3. **Configurar links de afiliados**: cadastre as URLs oficiais em `data/links-afiliados.ts` ou importe via CSV (suporta colunas opcionais `departamentoSlug`, `tipoProdutoSlug`, `nivelContextualSlug` sem auto-publicação).
-4. **Criar conteúdo editorial revisado**: publique ranking, guia ou seleção por necessidade antes de promover `status` de `"em_expansao"` para `"ativo"` em `data/taxonomia.ts`.
-5. **Validar gates obrigatórios**: execute `npx tsc --noEmit`, `npm run lint`, `npm test` e `npm run build` — a página `/departamentos/[slug]` e o `sitemap.xml` são atualizados automaticamente.
+1. **Usar ou gerar o schema do tipo**: reutilize um dos **57 `TipoProduto` ativos** ou gere um novo blueprint validado no painel `/admin` → aba *Taxonomia & Expansão* (`POST /api/admin/taxonomy-blueprint`).
+2. **Cadastrar produtos reais com ficha oficial**: adicione os produtos nos módulos de `data/produtos*.ts` e classifique-os nas 7 dimensões (incluindo `intensidadeUso` e `atributosEstruturados`) em `data/classificacao*.ts`.
+3. **Configurar links de afiliados**: cadastre a chave em `data/links-afiliados.ts` e rode `npm run affiliates:ml-export` / `npm run affiliates:ml-import` (Amazon e Magalu são automáticas via variáveis de ambiente).
+4. **Criar conteúdo editorial revisado**: publique ranking (`data/rankings*.ts`), guia (`data/guias.ts`), comparativo (`data/comparativos.ts`) ou lista especial (`data/experiencias*.ts`).
+5. **Validar gates obrigatórios**: execute `npx tsc --noEmit`, `npm run lint`, `npm test` e `npm run build` — páginas estáticas e `sitemap.xml` são atualizados automaticamente.
 
 ---
 

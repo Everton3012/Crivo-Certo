@@ -1,3 +1,4 @@
+import { tiposProdutoExpansao } from "@/data/taxonomia-expansao"
 import type {
   Departamento,
   FaixaMercado,
@@ -1501,7 +1502,7 @@ export const tiposProduto: TipoProduto[] = [
     ],
     atributosDefinidos: [
       { codigo: "porte_pet", rotulo: "Porte indicado", tipo: "enum", opcoesPermitidas: ["Gatos / Pequeno", "Médio", "Grande", "Universal"], filtravel: true, comparavel: true, ordemComparacao: 1 },
-      { codigo: "material_seguro", rotulo: "Material", tipo: "enum", opcoesPermitidas: ["Aço Inox", "Plástico livre de BPA", "Tecido impermeável"], filtravel: true, comparavel: true, ordemComparacao: 2 },
+      { codigo: "material_seguro", rotulo: "Material", tipo: "enum", opcoesPermitidas: ["Aço Inox", "Plástico livre de BPA", "Tecido impermeável", "Higiene / Granulado", "Sisal / Papelão / Mesh"], filtravel: true, comparavel: true, ordemComparacao: 2 },
       { codigo: "facil_lavagem", rotulo: "Desmontável / lavável", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
     ],
     criteriosComparacao: [
@@ -1599,7 +1600,7 @@ export const tiposProduto: TipoProduto[] = [
       { slug: "intermediario", rotulo: "Emergência & Segurança", descricao: "Compressores digitais portáteis 150 PSI e câmeras veiculares Full HD.", ordem: 2, criterioVerificavel: "Operação autônoma digital (150 PSI) ou gravação Full HD em loop." },
     ],
     atributosDefinidos: [
-      { codigo: "aplicacao_auto", rotulo: "Aplicação", tipo: "enum", opcoesPermitidas: ["Calibragem / Emergência", "Segurança / Vídeo", "Estética / Limpeza"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "aplicacao_auto", rotulo: "Aplicação", tipo: "enum", opcoesPermitidas: ["Calibragem / Emergência", "Segurança / Vídeo", "Estética / Limpeza", "Aspiração Veicular"], filtravel: true, comparavel: true, ordemComparacao: 1 },
       { codigo: "uso_carro_moto", rotulo: "Compatível Carro e Moto", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
       { codigo: "alimentacao_auto", rotulo: "Alimentação", tipo: "enum", opcoesPermitidas: ["Bateria USB-C", "Tomada 12V Veicular", "Produto Químico (Sem energia)"], filtravel: true, comparavel: true, ordemComparacao: 3 },
     ],
@@ -1647,9 +1648,9 @@ export const tiposProduto: TipoProduto[] = [
       { slug: "premium", rotulo: "Alta Durabilidade (Inox 18/8)", descricao: "Aço inox parede dupla livre de BPA para anos de reuso.", ordem: 2, criterioVerificavel: "Aço inox 18/8 com isolamento a vácuo de parede dupla." },
     ],
     atributosDefinidos: [
-      { codigo: "subtipo_item", rotulo: "Categoria", tipo: "enum", opcoesPermitidas: ["Copo Térmico Inox", "Garrafa Térmica", "Café em Grãos 100% Arábica"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "subtipo_item", rotulo: "Categoria", tipo: "enum", opcoesPermitidas: ["Copo Térmico Inox", "Garrafa Térmica", "Café em Grãos 100% Arábica", "Potes Herméticos de Vidro"], filtravel: true, comparavel: true, ordemComparacao: 1 },
       { codigo: "reutilizavel_bpa_free", rotulo: "Livre de BPA / Reutilizável", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
-      { codigo: "capacidade_peso", rotulo: "Volume / Peso", tipo: "enum", opcoesPermitidas: ["1 Litro", "1,18 Litros", "1 kg (Grãos)"], filtravel: true, comparavel: true, ordemComparacao: 3 },
+      { codigo: "capacidade_peso", rotulo: "Volume / Peso", tipo: "enum", opcoesPermitidas: ["1 Litro", "1,18 Litros", "1 kg (Grãos)", "660 ml – 950 ml", "Kit Multi-peças"], filtravel: true, comparavel: true, ordemComparacao: 3 },
     ],
     criteriosComparacao: [
       "Qualidade do isolamento térmico e vedação",
@@ -1671,7 +1672,7 @@ export const tiposProduto: TipoProduto[] = [
       { slug: "profissional", rotulo: "Escritório & Comércio (PDV)", descricao: "Impressão laser duplex Wi-Fi ou térmica 80 mm com guilhotina.", ordem: 2, criterioVerificavel: "Ciclo de trabalho comercial com conectividade de rede/USB." },
     ],
     atributosDefinidos: [
-      { codigo: "perfil_aplicacao", rotulo: "Aplicação", tipo: "enum", opcoesPermitidas: ["Leitura / Presente", "Escritório Laser Duplex", "Comércio / PDV Térmico"], filtravel: true, comparavel: true, ordemComparacao: 1 },
+      { codigo: "perfil_aplicacao", rotulo: "Aplicação", tipo: "enum", opcoesPermitidas: ["Leitura / Presente", "Escritório Laser Duplex", "Comércio / PDV Térmico", "Áudio / Smart Presente"], filtravel: true, comparavel: true, ordemComparacao: 1 },
       { codigo: "conectividade_wifi", rotulo: "Wi-Fi integrado", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 2 },
       { codigo: "uso_comercial", rotulo: "Pronto para comércio/escritório", tipo: "booleano", filtravel: true, comparavel: true, ordemComparacao: 3 },
     ],
@@ -1681,6 +1682,7 @@ export const tiposProduto: TipoProduto[] = [
       "Durabilidade e garantia oficial no Brasil",
     ],
   },
+  ...tiposProdutoExpansao,
 ]
 
 // =============================================================================

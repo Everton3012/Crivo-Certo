@@ -331,4 +331,199 @@ export const guias: GuiaCompra[] = [
     rankingsRelacionados: ["melhores-aspiradores-robo", "melhores-air-fryers"],
     comparativosRelacionados: [],
   },
+
+  {
+    slug: "como-escolher-cadeira-ergonomica",
+    categoriaSlug: "escritorio",
+    titulo: "Como Escolher Cadeira Ergonômica NR-17 para Home Office",
+    tituloSeo: "Como Escolher Cadeira Ergonômica NR-17: Guia Prático de Compra",
+    metaDescription:
+      "Aprenda a avaliar cadeira ergonômica para trabalhar 8 horas: tela mesh vs. espuma injetada, braços 3D, pistão classe 4, NR-17 e altura da mesa.",
+    resumo:
+      "Os critérios técnicos reais para evitar dores lombares e comprar a cadeira certa para o clima brasileiro.",
+    tempoLeituraMin: 5,
+    status: "publicado",
+    publicadoEm: "2026-12-25",
+    atualizadoEm: "2026-12-25",
+    introducao: [
+      "Escolher cadeira de escritório apenas pela foto leva a dois erros clássicos: comprar modelos de courino que esquentam no verão brasileiro ou escolher braços fixos que não alinham com a mesa.",
+      "Este guia resume os critérios objetivos da norma NR-17 e das fichas técnicas oficiais para decidir com clareza.",
+    ],
+    secoes: [
+      {
+        id: "tela-mesh-vs-espuma",
+        titulo: "1. Tela mesh no encosto vs. full mesh vs. espuma injetada",
+        paragrafos: [
+          "Encostos em tela mesh respirável (como na Elements Astra Pro e Flexform Uni Pro) são muito mais frescos para quem trabalha horas seguidas no Brasil do que revestimentos fechados em courino sintético.",
+          "No assento, a escolha é pessoal: espuma injetada oferece toque firme tradicional de escritório, enquanto modelos full mesh (como a DT3 Moira) priorizam máxima circulação de ar.",
+        ],
+      },
+      {
+        id: "ajustes-nr17-e-bracos",
+        titulo: "2. Braços 3D, apoio lombar e norma NR-17",
+        paragrafos: [
+          "A conformidade NR-17 garante requisitos essenciais de ergonomia laboral, como regulagem de altura, encosto estável e apoio lombar. Já os braços 3D (altura, profundidade e ângulo) fazem enorme diferença para apoiar os antebraços sem elevar os ombros.",
+        ],
+      },
+      {
+        id: "peso-suportado-e-medidas",
+        titulo: "3. Peso suportado, estatura e altura da mesa",
+        paragrafos: [
+          "Prefira modelos com margem de carga de 130 kg a 140 kg e verifique sempre se a altura mínima/máxima do assento permite apoiar totalmente os pés no chão com os joelhos próximos de 90°.",
+        ],
+      },
+    ],
+    checklist: [
+      "Confirmar conformidade NR-17 e limite de peso suportado.",
+      "Medir a altura livre sob sua escrivaninha para encaixar os braços da cadeira.",
+      "Decidir se precisa de encosto de cabeça (presente na Astra Pro e DT3 Moira).",
+      "Verificar garantia estrutural do fabricante no Brasil.",
+    ],
+    faq: [
+      {
+        pergunta: "Cadeira gamer serve para trabalhar 8 horas por dia?",
+        resposta:
+          "Algumas entregam bom conforto, mas a maioria em material sintético fechado retém mais calor e tem menos ajustes lombares precisos do que cadeiras ergonômicas NR-17 em tela mesh.",
+      },
+      {
+        pergunta: "Preciso de apoio de pés junto com a cadeira ergonômica?",
+        resposta:
+          "Se, ao alinhar seus cotovelos com a mesa, seus pés não ficarem totalmente firmes no chão, um apoio de pés ergonômico melhora muito a circulação nas pernas.",
+      },
+    ],
+    rankingsRelacionados: [
+      "melhores-cadeiras-ergonomicas-home-office",
+      "melhores-suportes-articulados-monitor-e-notebook",
+    ],
+    comparativosRelacionados: [],
+  },
+
+  {
+    slug: "como-escolher-parafusadeira",
+    categoriaSlug: "ferramentas",
+    titulo: "Como Escolher Parafusadeira e Furadeira a Bateria (12V vs. 20V)",
+    tituloSeo: "Como Escolher Parafusadeira a Bateria: Torque Nm, Impacto e Brushless",
+    metaDescription:
+      "Entenda torque em Nm, diferença entre 12V e 20V, função impacto para alvenaria e motor Brushless antes de comprar sua parafusadeira.",
+    resumo:
+      "Guia direto ao ponto para acertar na ferramenta certa para móveis, casa ou oficina sem desperdiçar dinheiro.",
+    tempoLeituraMin: 5,
+    status: "publicado",
+    publicadoEm: "2026-12-25",
+    atualizadoEm: "2026-12-25",
+    introducao: [
+      "Comprar parafusadeira olhando apenas a voltagem impressa na caixa (12V vs. 20V) engana facilmente: o que realmente mostra a força da máquina é o torque máximo em Nm, o tipo de motor e a presença de impacto.",
+    ],
+    secoes: [
+      {
+        id: "torque-e-voltagem",
+        titulo: "1. Torque em Nm e plataforma de bateria (12V vs. 20V)",
+        paragrafos: [
+          "Para montar móveis, apertar dobradiças e reparos leves em casa, modelos de 12V com 17 a 30 Nm (como WAP BPFI 12K4 ou Bosch GSR 120-LI) são leves e muito confortáveis em espaços apertados.",
+          "Já para perfurar alvenaria com frequência, madeira maciça ou parafusos longos estruturais, ferramentas de 20V com 50–65 Nm (como a DeWalt DCD7781) oferecem outra categoria de força.",
+        ],
+      },
+      {
+        id: "impacto-para-parede",
+        titulo: "2. Preciso de função impacto para furar parede?",
+        paragrafos: [
+          "Sim! Sem função impacto, furar tijolo ou concreto desgasta brocas e força o motor. Confira sempre na ficha se o modelo tem seletor de impacto (martelinho) antes de comprar.",
+        ],
+      },
+      {
+        id: "brushless-e-mandril",
+        titulo: "3. Motor Brushless e tamanho do mandril (10 mm vs. 13 mm)",
+        paragrafos: [
+          "Motores Brushless (sem escovas de carvão) entregam mais autonomia de bateria, aquecem menos e duram mais. O mandril de 13 mm (1/2\") amplia a compatibilidade com brocas mais espessas frente ao mandril 10 mm (3/8\").",
+        ],
+      },
+    ],
+    checklist: [
+      "Definir se haverá perfuração frequente em alvenaria (exige função impacto).",
+      "Confirmar se o anúncio inclui 1 ou 2 baterias e carregador bivolt.",
+      "Avaliar o ecossistema de baterias da marca caso planeje comprar outras ferramentas.",
+      "Usar sempre brocas adequadas ao material (madeira, aço rápido ou vídea para parede).",
+    ],
+    faq: [
+      {
+        pergunta: "Posso usar parafusadeira 12V para montar guarda-roupa inteiro?",
+        resposta:
+          "Sim — na verdade, modelos 12V leves como a Bosch GSR 120-LI são os preferidos de montadores porque cansam muito menos o punho e têm controle de embreagem para não estourar o MDF.",
+      },
+      {
+        pergunta: "O que significa 'bare tool' em anúncios de ferramentas 20V?",
+        resposta:
+          "Significa que o anúncio vende apenas o corpo da ferramenta, sem bateria nem carregador — atenção redobrada antes de fechar o carrinho.",
+      },
+    ],
+    rankingsRelacionados: [
+      "melhores-parafusadeiras-e-furadeiras",
+      "melhores-maletas-ferramentas-e-medicao",
+    ],
+    comparativosRelacionados: [],
+  },
+
+  {
+    slug: "como-escolher-smart-tv-4k",
+    categoriaSlug: "tecnologia",
+    titulo: "Como Escolher Smart TV 4K: Tamanho, Sistema (Tizen, webOS, Google TV) e HDR",
+    tituloSeo: "Como Escolher Smart TV 4K no Brasil: Guia Prático de Compra",
+    metaDescription:
+      "Aprenda a escolher sua Smart TV 4K avaliando distância do sofá, Tizen vs. webOS vs. Google TV, portas HDMI eARC, HDR10+/Dolby Vision e taxa em Hz.",
+    resumo:
+      "Os 4 pontos técnicos que realmente fazem diferença na sala — sem se perder em siglas de marketing.",
+    tempoLeituraMin: 5,
+    status: "publicado",
+    publicadoEm: "2026-12-25",
+    atualizadoEm: "2026-12-25",
+    introducao: [
+      "Ao comparar Smart TVs 4K no Brasil, cada fabricante cria siglas próprias de imagem que dificultam a comparação direta. Focar em tamanho proporcional à sala, sistema operacional, entradas HDMI e taxa de atualização resolve 90% da decisão.",
+    ],
+    secoes: [
+      {
+        id: "tamanho-e-distancia",
+        titulo: "1. Tamanho ideal da tela para sua sala",
+        paragrafos: [
+          "Com a nitidez do 4K UHD, você pode sentar mais perto da tela sem ver pixels. Para salas com 1,8 m a 2,6 m de distância entre o sofá e a parede, TVs de 50 polegadas entregam imersão equilibrada.",
+        ],
+      },
+      {
+        id: "tizen-webos-google-tv",
+        titulo: "2. Tizen (Samsung) vs. webOS (LG) vs. Google TV (TCL)",
+        paragrafos: [
+          "Tizen destaca-se pela fluidez, Gaming Hub e controle SolarCell; webOS traz navegação limpa com Modo Filmmaker e compromisso de atualizações; Google TV oferece a maior biblioteca de aplicativos e Chromecast nativo.",
+        ],
+      },
+      {
+        id: "hdmi-hdr-e-60hz",
+        titulo: "3. Portas HDMI eARC, HDR e 60 Hz vs. 120 Hz",
+        paragrafos: [
+          "Priorize modelos com pelo menos 3 portas HDMI (com suporte a eARC para ligar soundbar em um único cabo). Para filmes, séries e jogos casuais, 60 Hz atendem muito bem; apenas jogadores competitivos de PS5/Xbox/PC precisam pagar mais por 120 Hz nativos.",
+        ],
+      },
+    ],
+    checklist: [
+      "Medir a largura do rack (distância entre os pés da TV) ou conferir suporte VESA de parede.",
+      "Verificar se há ao menos 3 portas HDMI e Bluetooth para fones noturnos.",
+      "Confirmar se seu serviço de streaming favorito está presente nativamente no sistema.",
+      "Ligar a TV em filtro de linha com proteção DPS (como iCLAMPER) contra surtos.",
+    ],
+    faq: [
+      {
+        pergunta: "Toda TV 4K tem o mesmo HDR?",
+        resposta:
+          "Não. Modelos Samsung usam HDR10+; modelos LG e TCL costumam suportar HDR10 Pro ou Dolby Vision (como a TCL P755). Além do formato, o brilho real do painel influencia o impacto visual.",
+      },
+      {
+        pergunta: "Vale comprar TV 4K para assistir TV aberta e streaming Full HD?",
+        resposta:
+          "Sim — processadores modernos (Crystal 4K, α5 Gen7) fazem upscaling automático, e quase todos os streamings já oferecem catálogo extenso em 4K.",
+      },
+    ],
+    rankingsRelacionados: [
+      "melhores-smart-tvs-4k-custo-beneficio",
+      "melhores-caixas-de-som-bluetooth",
+    ],
+    comparativosRelacionados: [],
+  },
 ]

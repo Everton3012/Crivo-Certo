@@ -612,7 +612,7 @@ export default function HomePage() {
               </div>
 
               <div className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
-                {comparativos.map((comp) => (
+                {comparativos.slice(0, 4).map((comp) => (
                   <Link
                     key={comp.slug}
                     href={`/comparativos/${comp.slug}`}
@@ -656,7 +656,7 @@ export default function HomePage() {
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {comparacoesMultiplas.map((comp) => (
+                {comparacoesMultiplas.slice(0, 4).map((comp) => (
                   <Link
                     key={comp.slug}
                     href={`/comparar/${comp.slug}`}

@@ -1,6 +1,6 @@
 # PROJECT_STATE.md — Estado Atual do Crivo Certo
 
-> **Última atualização**: 2026-12-25 (sessão: **Rebranding Dark-First "Revista Noturna" (`D-019`)** — Modo Escuro padrão zero-FOUC, botão alternador Claro/Escuro, Carvão Quente `#111113` + Coral Brasa `#FF6B4A`, `Space Grotesk` + `DM Sans` + `JetBrains Mono`, novo logo e 100% de `app/`/`components/` em tokens semânticos)  
+> **Última atualização**: 2026-12-26 (sessão: **Expansão Universal v2** — **18/18 departamentos ativos** com **mínimo de 3 rankings por departamento**, **23 categorias**, **57 tipos de produto**, **211 produtos reais**, **64 rankings publicados**, **47 listas especiais/guias/comparativos** = **111 listas publicadas**, **193/193 rotas estáticas/SSG** + Rebranding Dark-First *Revista Noturna* `D-019`)  
 > **Nota**: este arquivo resume o estado conhecido, mas **não substitui** a verificação real no código, no Git e nos testes. Em caso de divergência, o código e os testes vencem.
 
 ---
@@ -12,7 +12,7 @@
 - **Stack confirmada (`package.json`)**: Next.js `16.5.3` (App Router, Turbopack, `proxy.ts`), React `19.2.4`, TypeScript `^5`, Tailwind CSS `^4`, Zod `^4.6.7`, React Hook Form `^7.73.1`, Lucide React `^1.11.0`, `radix-ui` `^1.4.3`, ESLint `^9` (`eslint-config-next@16.5.3`), `shadcn` em `devDependencies`.
 - **Modelo de receita**: exclusivamente programas de afiliados (Mercado Livre, Shopee, Amazon, Magalu em stand-by) + Google AdSense (sem campanhas pagas do Google Ads).
 - **Persistência no MVP**: módulos TypeScript em `data/` validados por Zod e versionados no Git (sem banco ativo em runtime; blueprint SQL universal em `db/schema.sql` e contrato em `lib/storage/types.ts`).
-- **Catálogo atual**: **18 departamentos modelados** (`3` ativos + `15` `em_expansao` fora do sitemap), **20 tipos de produto configuráveis** (`9` ativos + `11` blueprints cobrindo tech, cozinha, games, escritório, ferramentas, esportes, beleza, viagem, moda, colchão, bicicleta, pet, bebê e casa inteligente), **8 categorias ativas**, **47 produtos reais** classificados em **7 dimensões** (incluindo `intensidadeUso`), 7 jornadas de necessidade (`5` ativas + `2` em expansão), 9 rankings publicados + 1 em `rascunho`, 5 guias de compra, 3 comparativos A vs B, **14 páginas publicadas** nos formatos especiais (`/comparar`, `/para` incl. Top 3, `/orcamento`, `/alternativas`, `/analises`, `/selecoes` incl. Presentes), explorador `/explorar`, 4 lojas cadastradas (Magalu `ativo: false`), mapa central `data/links-afiliados.ts` + planilha `data/affiliate-links-template.csv` (141 ofertas) e 7 páginas institucionais/legais.
+- **Catálogo atual**: **18/18 departamentos ativos** (`0` `em_expansao`), **57 tipos de produto ativos configuráveis**, **23 categorias ativas**, **211 produtos reais verificáveis** classificados em **7 dimensões** (incluindo `intensidadeUso`), 7/7 jornadas de necessidade ativas, **64 rankings publicados** (mínimo 3 por departamento — Tecnologia: 8, Casa e Cozinha: 6, Games: 5, demais 15 departamentos: 3 cada) + 1 em `rascunho`, **8 guias de compra**, **6 comparativos A vs B**, **33 páginas publicadas** nos formatos especiais (`6` `/comparar`, `6` `/para`, `5` `/orcamento`, `5` `/alternativas`, `5` `/analises`, `6` `/selecoes` — **111 listas editoriais publicadas** ao todo), explorador `/explorar`, 4 lojas cadastradas (Shopee `ativo: false` por padrão aguardando aprovação; Amazon e Magalu 100% automáticas via env), mapa central `data/links-afiliados.ts` + planilha `data/affiliate-links-template.csv` (`633` ofertas) e 7 páginas institucionais/legais.
 
 ---
 
@@ -36,7 +36,7 @@
 
 | Área | Status | Detalhe |
 | :--- | :--- | :--- |
-| Links reais de afiliados (`data/links-afiliados.ts`) | `EM ANDAMENTO (ML 46/47)` | **Mercado Livre**: `46/47` (`98%`) com `https://meli.la/...` oficiais ativos (apenas `motorola-moto-g54-5g` em busca oficial por ausência de anúncio novo elegível no ML). **Amazon** (`crivocerto06-20`) e **Magalu** (`magazinecrivocerto`): 100% automáticos via `.env.local`/Vercel. **Shopee**: oculta em stand-by (`ativo: false` até `NEXT_PUBLIC_SHOPEE_ENABLED=true`) aguardando aprovação (`NS-005`). |
+| Links reais de afiliados (`data/links-afiliados.ts`) | `EM ANDAMENTO (ML 46/211)` | **Mercado Livre**: `46/211` com `https://meli.la/...` oficiais ativos; **`165` pendentes** prontos em `data/ml-lote-pendentes.txt` (7 blocos) aguardando liberação de depuração remota no Chrome para conversão pelo Link Builder oficial (`NS-005`). **Amazon** (`crivocerto06-20`) e **Magalu** (`magazinecrivocerto`): 100% automáticos em todos os **211 produtos** via `.env.local`/Vercel. **Shopee**: oculta em stand-by (`ativo: false` até `NEXT_PUBLIC_SHOPEE_ENABLED=true`) aguardando aprovação. |
 | Shopee Affiliate Open API / Amazon Creators API | `PENDENTE DE CREDENCIAIS` | Adaptadores prontos em `lib/affiliates/providers/`; aguardam credenciais reais |
 | Google AdSense (8 slots + `/ads.txt`) | `PENDENTE DE APROVAÇÃO` | Travado em produção sem `NEXT_PUBLIC_ADSENSE_ENABLED=true` e IDs reais (`ca-pub-*` + slots) |
 | QA visual em navegador real (`NS-003`) | `BLOQUEADO` | `DevToolsActivePort` ausente (`False`); validar visualmente em `npm run dev` ou Preview Deploy |
@@ -47,7 +47,18 @@
 
 ## 4. Últimas Evidências de Testes e Validação
 
-### Evidências atuais — Rebranding Dark-First *Revista Noturna* (`D-019`, `2026-12-25`)
+### Evidências atuais — Expansão Universal v2 (211 Produtos / 111 Listas / 18 Departamentos Ativos, `2026-12-26`)
+| Verificação | Comando | Resultado | Data |
+| :--- | :--- | :--- | :--- |
+| TypeScript | `npx tsc --noEmit` | **`EXIT 0`** | `2026-12-26` |
+| ESLint | `npm run lint` | **`EXIT 0` (0 erros, 0 warnings)** | `2026-12-26` |
+| Testes automatizados (13 suítes) | `npm test` | **`56/56` pass (`0` fail — inclui ≥ 3 rankings nos 18 departamentos e CSV `633` linhas)** | `2026-12-26` |
+| Exportação lote ML | `npm run affiliates:ml-export` | **`EXIT 0` (`165` URLs pendentes em 7 blocos)** | `2026-12-26` |
+| Build produção (`Next.js 16.5.3`) | `npm run build` | **`EXIT 0` (`193/193` rotas estáticas/SSG)** | `2026-12-26` |
+| Smoke test produção | `.agents/skills/quality-assurance/scripts/smoke-test.ps1 -Port 3015` | **`FAILURES COUNT: 0` (`54×200`, `9×404`, Cron `503`; `0` botões Shopee em produtos)** | `2026-12-26` |
+| Links ML via Chrome Link Builder | `browser` subagent | **`BLOQUEADO` (aguarda clique "Allow/Permitir" em `chrome://inspect/#remote-debugging`)** | `2026-12-26` |
+
+### Evidências anteriores — Rebranding Dark-First *Revista Noturna* (`D-019`, `2026-12-25`)
 | Verificação | Comando | Resultado | Data |
 | :--- | :--- | :--- | :--- |
 | Auditoria de tokens antigos (`D-017`) | `Select-String` em `app/` e `components/` | **`0` classes legadas** (`1` matte intencional para foto externa em `ProductVisual`) | `2026-12-25` |
@@ -62,6 +73,11 @@
 ---
 
 ## 5. Registro de Sessões Recentes
+
+### 2026-12-26 — Expansão Universal v2: 18/18 Departamentos Ativos, Mínimo 3 Listas em Cada, 211 Produtos e 111 Listas Publicadas (`NS-011`)
+- **Escopo**: ativar todos os **15 departamentos restantes** (`18/18` ativos, `23` categorias ativas, `57` `TipoProduto` ativos, `7/7` jornadas ativas); adicionar **164 novos produtos reais verificáveis** (`data/produtos-expansao.ts`, `data/produtos-expansao-v2-a.ts`, `data/produtos-expansao-v2-b.ts` -> **211 produtos**), **164 classificações de 7 dimensões** (`data/classificacao-expansao*.ts`), **55 novos rankings publicados** (`data/rankings-expansao*.ts` -> **64 rankings**, garantindo mínimo 3 por departamento — Tecnologia: 8, Casa e Cozinha: 6, Games: 5, demais 15 departamentos: 3 cada) e **25 novas listas em formatos especiais/guias/duelos** (`data/experiencias-expansao.ts`, `data/guias.ts`, `data/comparativos.ts` -> **47 listas especiais**, totalizando **111 listas editoriais publicadas**); atualizar `ProductVisual`, `ProductRankingCard`, `SiteHeader`, `app/page.tsx`, `app/departamentos/page.tsx`, `app/categorias/page.tsx`, `lib/affiliates/batch-workflow.ts` (suporte a blocos single-line e multi-line), `data/links-afiliados.ts` (211 chaves preservando os 46 `meli.la` existentes) e `data/affiliate-links-template.csv` (`633` linhas); travar invariante de `>= 3` rankings por departamento em `tests/taxonomia.test.ts`.
+- **Testes / evidências**: `tsc EXIT 0`, `lint EXIT 0`, `npm test 56/56 pass`, `npm run build EXIT 0 (193/193)` (`2026-12-26`).
+- **Pendência ativa**: gerar e importar os `165` links curtos oficiais pendentes do Mercado Livre assim que o usuário autorizar a depuração remota no Chrome (`chrome://inspect/#remote-debugging`).
 
 ### 2026-12-25 — Rebranding Dark-First "Revista Noturna" (`D-019`) + Retirada da Shopee (`34ce437`)
 - **Escopo**: pesquisar 11 portais de comparação/recomendação dark-first (RTINGS, The Verge, Versus.com, NanoReview, PCPartPicker, Canaltech, Tecnoblog, Adrenaline, Escolha Segura, Promobit/Pelando, Buscapé/Zoom); registrar `D-019` (Direção C — *Revista Noturna*, mantendo **Crivo Certo**); implementar Modo Escuro padrão com zero-FOUC (`app/layout.tsx`, `app/globals.css`, `@custom-variant dark`), criar `components/theme/ThemeToggle.tsx` no cabeçalho desktop/mobile, renovar `BrandLogo` + `icon`/`apple-icon`/`opengraph-image`/`manifest` em Carvão `#111113` + Coral Brasa `#FF6B4A` + Dourado `#FBBF24`, redesenhar a Home assimétrica (`app/page.tsx`) e migrar 100% de `app/` e `components/` para tokens semânticos WCAG AA+ tanto no modo escuro quanto no claro; atualizar `BRAND_IDENTITY.md`, `DESIGN_SYSTEM.md`, `REDESIGN_REPORT.md`, `DECISIONS.md`, `PROJECT_STATE.md` e `NEXT_STEPS.md`.

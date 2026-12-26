@@ -1,9 +1,11 @@
 import { classificacoesExpansao } from "@/data/classificacao-expansao"
+import { classificacoesExpansaoV2A } from "@/data/classificacao-expansao-v2-a"
+import { classificacoesExpansaoV2B } from "@/data/classificacao-expansao-v2-b"
 import type { ClassificacaoProduto } from "@/lib/validators/taxonomia"
 
 /**
  * Classificação multidimensional, níveis contextuais, atributos estruturados
- * e variantes reais para TODOS os 94 produtos verificados em data/produtos.ts.
+ * e variantes reais para TODOS os 211 produtos verificados em data/produtos.ts.
  *
  * REGRA DE HONESTIDADE:
  * - Zero valores fabricados: cada atributo reflete estritamente a ficha oficial
@@ -1233,4 +1235,6 @@ export const classificacoesProdutos: ClassificacaoProduto[] = [
     },
   },
   ...classificacoesExpansao,
+  ...classificacoesExpansaoV2A,
+  ...classificacoesExpansaoV2B,
 ]

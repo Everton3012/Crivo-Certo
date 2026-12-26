@@ -1,5 +1,7 @@
 import { linksAfiliados } from "@/data/links-afiliados"
 import { produtosExpansaoBase } from "@/data/produtos-expansao"
+import { produtosExpansaoV2A } from "@/data/produtos-expansao-v2-a"
+import { produtosExpansaoV2B } from "@/data/produtos-expansao-v2-b"
 import type { OfertaAfiliado, ProdutoCatalogo } from "@/lib/validators/catalogo"
 
 function ofertasPadrao(termoBusca: string): OfertaAfiliado[] {
@@ -1471,6 +1473,8 @@ const produtosBase: ProdutoCatalogo[] = [
     atualizadoEm: DATA_CURADORIA,
   },
   ...produtosExpansaoBase,
+  ...produtosExpansaoV2A,
+  ...produtosExpansaoV2B,
 ]
 
 export const produtos: ProdutoCatalogo[] = produtosBase.map((produto) => {

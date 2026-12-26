@@ -14,6 +14,7 @@ import {
   validarIntegridadeTaxonomia,
 } from "../lib/discovery"
 import { produtos } from "../data/produtos"
+import { getRankingsPublicados } from "../lib/catalogo"
 
 test("taxonomia universal inteira passa na validação Zod e integridade referencial", () => {
   const res = validarIntegridadeTaxonomia()
@@ -21,10 +22,11 @@ test("taxonomia universal inteira passa na validação Zod e integridade referen
   assert.equal(res.valido, true)
 })
 
-test("cobre 18 departamentos ativos e nunca expõe slug inexistente como ativo", () => {
+test("cobre 18 departamentos ativos com no mínimo 3 rankings publicados em cada", () => {
   const todos = getTodosDepartamentos()
   const ativos = getDepartamentosAtivos()
   const expansao = getDepartamentosEmExpansao()
+  const pubRanks = getRankingsPublicados()
 
   assert.equal(todos.length, 18)
   assert.equal(ativos.length, 18)
@@ -33,12 +35,22 @@ test("cobre 18 departamentos ativos e nunca expõe slug inexistente como ativo",
   assert.ok(getDepartamentoAtivoBySlug("casa-decoracao-e-moveis"))
   assert.ok(getDepartamentoAtivoBySlug("tecnologia-e-eletronicos"))
   assert.equal(getDepartamentoAtivoBySlug("slug-inexistente"), undefined)
+
+  for (const dept of ativos) {
+    const count = pubRanks.filter((r) =>
+      dept.categoriasSlugs.includes(r.categoriaSlug)
+    ).length
+    assert.ok(
+      count >= 3,
+      `Departamento "${dept.slug}" tem apenas ${count} rankings (mínimo exigido: 3)`
+    )
+  }
 })
 
-test("todos os 94 produtos possuem classificação multidimensional (incl. intensidadeUso), nível contextual e atributos estruturados", () => {
+test("todos os 211 produtos possuem classificação multidimensional (incl. intensidadeUso), nível contextual e atributos estruturados", () => {
   const enriquecidos = getProdutosEnriquecidos()
   assert.equal(enriquecidos.length, produtos.length)
-  assert.equal(enriquecidos.length, 94)
+  assert.equal(enriquecidos.length, 211)
 
   for (const item of enriquecidos) {
     assert.ok(item.classificacao.intensidadeUso)
@@ -69,7 +81,7 @@ test("filtro por intensidadeUso e facetas funcionam sem opções vazias", () => 
 
 test("filtros dinâmicos nunca retornam opções vazias e exibem atributos específicos apenas para o tipo ativo", () => {
   const geral = filtrarCatalogo({})
-  assert.equal(geral.total, 94)
+  assert.equal(geral.total, 211)
   assert.equal(geral.facetas.atributosDinamicos.length, 0)
   for (const d of geral.facetas.departamentos) {
     assert.ok(d.contagem > 0)
@@ -150,5 +162,5 @@ test("gerador de blueprint de expansão valida novo TipoProduto e o cria em stat
   })
   assert.equal(bp.valido, true)
   assert.ok(bp.snippetTs?.includes('"status": "em_expansao"'))
-  assert.equal(getTodosTiposProduto().length, 25)
+  assert.equal(getTodosTiposProduto().length, 57)
 })

@@ -215,7 +215,7 @@ export function aplicarAtualizacoesNoArquivoLinks(
   for (const item of atualizacoes) {
     const escapedId = item.produtoId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
     const blockRegex = new RegExp(
-      `("${escapedId}"\\s*:\\s*\\{[\\s\\S]*?\\n\\s*\\})`,
+      `("${escapedId}"\\s*:\\s*\\{[^}]*\\})`,
       "m"
     )
     const match = conteudo.match(blockRegex)
@@ -231,10 +231,15 @@ export function aplicarAtualizacoesNoArquivoLinks(
     let updatedBlock: string
     if (keyRegex.test(originalBlock)) {
       updatedBlock = originalBlock.replace(keyRegex, `$1${safeUrlLiteral}`)
-    } else {
+    } else if (originalBlock.includes("\n")) {
       updatedBlock = originalBlock.replace(
         /\n(\s*)\}$/,
         `\n    ${item.lojaId}: ${safeUrlLiteral},\n$1}`
+      )
+    } else {
+      updatedBlock = originalBlock.replace(
+        /\s*\}$/,
+        `, ${item.lojaId}: ${safeUrlLiteral} }`
       )
     }
 

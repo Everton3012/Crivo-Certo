@@ -1,3 +1,11 @@
+import {
+  alternativasProdutosExpansao,
+  analisesIndividuaisExpansao,
+  comparacoesMultiplasExpansao,
+  selecoesEditoriaisExpansao,
+  selecoesNecessidadeExpansao,
+  selecoesOrcamentoExpansao,
+} from "@/data/experiencias-expansao"
 import type {
   AlternativasProduto,
   AnaliseIndividual,
@@ -190,6 +198,7 @@ export const comparacoesMultiplas: ComparacaoMultipla[] = [
     rankingsRelacionados: ["melhores-celulares-custo-beneficio"],
     guiasRelacionados: ["como-escolher-celular-custo-beneficio"],
   },
+  ...comparacoesMultiplasExpansao,
 ]
 
 // =============================================================================
@@ -448,6 +457,7 @@ export const selecoesNecessidade: SelecaoNecessidade[] = [
       "como-escolher-fone-bluetooth",
     ],
   },
+  ...selecoesNecessidadeExpansao,
 ]
 
 // =============================================================================
@@ -600,6 +610,7 @@ export const selecoesOrcamento: SelecaoOrcamento[] = [
     rankingsRelacionados: ["melhores-fones-bluetooth"],
     guiasRelacionados: ["como-escolher-fone-bluetooth"],
   },
+  ...selecoesOrcamentoExpansao,
 ]
 
 // =============================================================================
@@ -774,6 +785,7 @@ export const alternativasProdutos: AlternativasProduto[] = [
     rankingsRelacionados: ["melhores-fones-bluetooth"],
     guiasRelacionados: ["como-escolher-fone-bluetooth"],
   },
+  ...alternativasProdutosExpansao,
 ]
 
 // =============================================================================
@@ -916,6 +928,7 @@ export const analisesIndividuais: AnaliseIndividual[] = [
     rankingsRelacionados: ["melhores-aspiradores-robo"],
     guiasRelacionados: ["como-escolher-aspirador-robo"],
   },
+  ...analisesIndividuaisExpansao,
 ]
 
 // =============================================================================
@@ -1159,4 +1172,5 @@ export const selecoesEditoriais: SelecaoEditorial[] = [
       "como-escolher-air-fryer",
     ],
   },
+  ...selecoesEditoriaisExpansao,
 ]

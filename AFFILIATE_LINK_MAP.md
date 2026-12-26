@@ -6,7 +6,10 @@
 
 ## 1. Como o Crivo Certo Resolve os Botões de Compra Hoje
 
-Cada um dos **47 produtos** cadastrados possui **3 botões ativos** (`Mercado Livre`, `Shopee` e `Amazon`) — totalizando **141 ofertas** (Magazine Luiza está preparada em stand-by com `ativo: false` em `data/lojas.ts`).
+Cada um dos **211 produtos** cadastrados possui ofertas estruturadas (`Mercado Livre`, `Amazon`, `Magalu` automática via `NEXT_PUBLIC_MAGALU_STORE_SLUG` e `Shopee` oculta em stand-by até `NEXT_PUBLIC_SHOPEE_ENABLED=true`) — com planilha base `data/affiliate-links-template.csv` de **633 ofertas** (`211 × 3`).
+
+- **Cobertura atual do Mercado Livre**: **46/211** links curtos oficiais (`https://meli.la/...`) ativos + **165 pendentes** exportados em `data/ml-lote-pendentes.txt` (7 blocos de até 25 itens).
+- **Amazon Brasil (`crivocerto06-20`) e Magalu (`magazinecrivocerto`)**: **100% automáticos nos 211 produtos** via variáveis de ambiente (`.env.local` e Vercel).
 
 - **Enquanto o link de afiliado está vazio**: o botão usa `construirUrlBuscaOficial()` (link transparente de busca oficial na loja — nada fica quebrado).
 - **Assim que você cola um link real válido**: o sistema automaticamente muda o status daquela oferta para `afiliado_configurado`, passa a enviar o visitante diretamente para o seu link afiliado (com `rel="noopener noreferrer nofollow sponsored"` e `target="_blank"`) e propaga o link para **todas as páginas onde aquele produto aparece** (Rankings Top 10 / Top 5, Comparações Múltiplas, Por Necessidade, Por Orçamento, Alternativas, Análises Individuais e Seleções Sazonais).

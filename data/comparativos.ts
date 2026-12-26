@@ -235,4 +235,208 @@ export const comparativos: Comparativo[] = [
     rankingsRelacionados: ["melhor-teclado-ate-200", "melhor-mouse-para-fps"],
     guiasRelacionados: ["como-escolher-notebook-para-estudar"],
   },
+
+  {
+    slug: "colchao-molas-ensacadas-ou-espuma-d33",
+    categoriaSlug: "moveis-e-colchoes",
+    titulo: "Colchão de Molas Ensacadas ou Espuma D33: Qual Escolher?",
+    tituloSeo: "Colchão Molas Ensacadas vs. Espuma D33: Diferenças Reais e Escolha",
+    metaDescription:
+      "Compare colchão de molas ensacadas vs. espuma selada D33 por isolamento de movimentos, firmeza, peso suportado Inmetro, ventilação e durabilidade.",
+    resumo:
+      "Entenda qual estrutura se adapta melhor ao seu biótipo, preferência de firmeza e sono em casal.",
+    status: "publicado",
+    publicadoEm: "2026-12-25",
+    atualizadoEm: "2026-12-25",
+    opcaoANome: "Molas Ensacadas Individualmente",
+    opcaoBNome: "Espuma Selada D33",
+    introducao: [
+      "A dúvida entre molas ensacadas e espuma D33 certificada pelo Inmetro divide casais e compradores online. As duas estruturas são seguras quando certificadas, mas entregam sensações corporais e faixas de suporte bem diferentes.",
+    ],
+    tabela: [
+      {
+        criterio: "Isolamento de movimento (casal)",
+        opcaoA: "Excelente — molas independentes reduzem balanço ao lado",
+        opcaoB: "Bom — bloco contínuo de espuma firme",
+      },
+      {
+        criterio: "Sensação de firmeza",
+        opcaoA: "Conforto intermediário a adaptável (com pillow)",
+        opcaoB: "Firme e uniforme sem afundamento acentuado",
+      },
+      {
+        criterio: "Suporte típico de peso",
+        opcaoA: "Frequentemente 110 a 130 kg por lado",
+        opcaoB: "Tabela Inmetro D33 costuma atender até ~90–100 kg/pessoa",
+      },
+      {
+        criterio: "Uso dupla face",
+        opcaoA: "Em geral No Turn (apenas girar cabeça/pés)",
+        opcaoB: "Muitos modelos permitem virar dos dois lados (dupla face)",
+      },
+    ],
+    prosOpcaoA: [
+      "Ótimo isolamento de movimento para casais com pesos diferentes",
+      "Maior ventilação interna e sensação acolhedora no primeiro contato",
+    ],
+    prosOpcaoB: [
+      "Sustentação firme consistente preferida por quem não gosta de afundar",
+      "Construção dupla face ajuda no desgaste uniforme e costuma custar menos",
+    ],
+    quandoEscolherA:
+      "Escolha molas ensacadas (ou espuma multicamadas de alta densidade) se divide a cama com outra pessoa, prefere conforto intermediário e precisa de suporte acima de 100 kg por lado.",
+    quandoEscolherB:
+      "Escolha espuma D33 certificada se prefere superfície firme tradicional, está dentro do limite de peso da densidade D33 e quer praticidade dupla face.",
+    veredito:
+      "Para casais e busca de conforto intermediário com maior suporte de peso, molas ensacadas (como Ortobom Physical Spring) ou multicamadas (Emma Original) levam vantagem; para firmeza clássica até 100 kg, a espuma D33 (Castor Silver Star) continua imbatível.",
+    faq: [
+      {
+        pergunta: "Quem pesa 110 kg pode usar colchão de espuma D33?",
+        resposta:
+          "Não é o mais indicado para uso diário contínuo, pois a D33 tende a ceder mais rápido acima do limite especificado. Prefira espuma D45 ou molas ensacadas com suporte declarado de 120–130 kg.",
+      },
+      {
+        pergunta: "Selo do Inmetro é obrigatório nos dois tipos?",
+        resposta: "Sim! No Brasil, tanto colchões de espuma quanto de molas precisam de certificação compulsória do Inmetro.",
+      },
+    ],
+    rankingsRelacionados: ["melhores-colchoes-para-dormir-bem", "melhores-travesseiros-e-conforto-sono"],
+    guiasRelacionados: [],
+  },
+
+  {
+    slug: "freio-hidraulico-ou-mecanico-bicicleta",
+    categoriaSlug: "esporte-e-corrida",
+    titulo: "Freio a Disco Hidráulico ou Mecânico na Bicicleta Aro 29: Qual Compensa?",
+    tituloSeo: "Freio Hidráulico vs. Mecânico em Bike Aro 29: Diferenças na Prática",
+    metaDescription:
+      "Compare freio a disco hidráulico vs. mecânico em bicicletas aro 29: força na mão, frenagem na chuva, regulagem e manutenção em bicicletaria.",
+    resumo:
+      "Descubra quando vale investir um pouco mais na MTB com freio hidráulico e quando o mecânico atende seu pedal.",
+    status: "publicado",
+    publicadoEm: "2026-12-25",
+    atualizadoEm: "2026-12-25",
+    opcaoANome: "Freio a Disco Hidráulico",
+    opcaoBNome: "Freio a Disco Mecânico (Cabo)",
+    introducao: [
+      "Ao comparar bicicletas aro 29 de alumínio (como Oggi Hacker HDS vs. Caloi Vulcan), a diferença mais sentida na segurança do primeiro pedal em descidas ou chuva está no sistema de acionamento do freio: óleo hidráulico vs. cabo de aço.",
+    ],
+    tabela: [
+      {
+        criterio: "Força necessária nos dedos",
+        opcaoA: "Muito leve — 1 ou 2 dedos já modulam a frenagem",
+        opcaoB: "Exige apertar a manete com mais força",
+      },
+      {
+        criterio: "Consistência em descidas e chuva",
+        opcaoA: "Superior e progressiva, cansa menos as mãos",
+        opcaoB: "Boa para passeios planos, menos modulável em descidas longas",
+      },
+      {
+        criterio: "Ajuste / Desregulagem",
+        opcaoA: "Autoajusta o desgaste das pastilhas com pouca intervenção",
+        opcaoB: "Cabo de aço estica e pede regulagens periódicas simples",
+      },
+      {
+        criterio: "Manutenção de emergência",
+        opcaoA: "Sangria de óleo exige kit específico ou bicicletaria",
+        opcaoB: "Cabo de aço barato e fácil de ajustar em casa com chave Allen",
+      },
+    ],
+    prosOpcaoA: [
+      "Frenagem muito mais precisa, segura e confortável em descidas e piso molhado",
+      "Desregula bem menos no uso semanal frequente",
+    ],
+    prosOpcaoB: [
+      "Menor custo inicial da bicicleta",
+      "Reparo de emergência muito simples e barato com cabo de aço",
+    ],
+    quandoEscolherA:
+      "Escolha freio hidráulico (ex.: Oggi Hacker HDS) se vai pedalar várias vezes por semana, enfrentar ladeiras urbanas, trânsito ou estradões de terra.",
+    quandoEscolherB:
+      "Escolha freio mecânico (ex.: Caloi Vulcan) se o uso for estritamente passeios ocasionais em parques e ciclovias planas com orçamento enxuto.",
+    veredito:
+      "O freio a disco hidráulico é o upgrade com maior impacto real em segurança e prazer ao pedalar uma aro 29 — vale o salto sempre que o orçamento permitir e o pedal for frequente.",
+    faq: [
+      {
+        pergunta: "Freio hidráulico dá muita manutenção cara?",
+        resposta: "Não no uso urbano/trilha leve. As pastilhas duram bastante e a sangria de fluido costuma ser feita apenas em revisões anuais ou se entrar ar no sistema.",
+      },
+      {
+        pergunta: "Posso colocar freio hidráulico depois numa bicicleta que veio mecânica?",
+        resposta: "É possível, mas comprar o kit hidráulico separado + mão de obra frequentemente sai mais caro do que já escolher a bike equipada de fábrica.",
+      },
+    ],
+    rankingsRelacionados: ["melhores-bicicletas-aro-29", "melhores-tenis-de-corrida"],
+    guiasRelacionados: [],
+  },
+
+  {
+    slug: "purificador-eletronico-ou-compressor",
+    categoriaSlug: "eletrodomesticos",
+    titulo: "Purificador de Água Eletrônico ou Compressor: Qual Gela Melhor?",
+    tituloSeo: "Purificador Eletrônico (Peltier) vs. Compressor: Diferenças e Escolha",
+    metaDescription:
+      "Compare purificador de água eletrônico (bivolt compacto) vs. compressor (alta vazão gelada): consumo, ruído, tamanho e desempenho no verão.",
+    resumo:
+      "Evite arrependimento nos dias de 35 °C entendendo a capacidade real de refrigeração de cada sistema.",
+    status: "publicado",
+    publicadoEm: "2026-12-25",
+    atualizadoEm: "2026-12-25",
+    opcaoANome: "Purificador com Compressor",
+    opcaoBNome: "Purificador Eletrônico (Placa Peltier)",
+    introducao: [
+      "Dois purificadores podem prometer 'água gelada', mas entregar resultados totalmente opostos quando quatro pessoas enchem garrafas em um dia quente. A diferença está entre o mini motor compressor (como uma geladeira) e a placa eletrônica Peltier.",
+    ],
+    tabela: [
+      {
+        criterio: "Temperatura no calor intenso",
+        opcaoA: "Entrega água realmente gelada (~5 °C a 10 °C) continuamente",
+        opcaoB: "Água fresca a gelada moderada; demora mais para gelar novo lote",
+      },
+      {
+        criterio: "Reservatório gelado",
+        opcaoA: "Amplo (ex.: ~2 L ou mais no IBBL FR600)",
+        opcaoB: "Compacto (cerca de 0,6 L a 0,8 L)",
+      },
+      {
+        criterio: "Tamanho e peso na bancada",
+        opcaoA: "Maior e mais pesado devido ao motor",
+        opcaoB: "Muito compacto, leve e fácil de fixar na parede",
+      },
+      {
+        criterio: "Voltagem",
+        opcaoA: "Geralmente dedicado (127V ou 220V)",
+        opcaoB: "Quase sempre bivolt automático",
+      },
+    ],
+    prosOpcaoA: [
+      "Água gelada de verdade mesmo para famílias grandes, escritórios e verão rigoroso",
+      "Atende vários copos e garrafas seguidos sem esquentar",
+    ],
+    prosOpcaoB: [
+      "Compacto para cozinhas de apartamento, bivolt e investimento inicial menor",
+      "Modelos como Consul CPB34AS entregam excelente filtragem Classe A",
+    ],
+    quandoEscolherA:
+      "Escolha purificador com compressor (ex.: IBBL FR600 Speciale) se mora em região quente, tem família de 3+ pessoas ou faz questão de água bem gelada o dia inteiro.",
+    quandoEscolherB:
+      "Escolha purificador eletrônico (ex.: Consul CPB34AS ou Electrolux PE12B) se mora sozinho ou em casal, tem bancada pequena e prioriza filtragem compacta bivolt.",
+    veredito:
+      "Não existe escolha única: para água trincando em volume, compressor vence sem disputa; para apartamentos compactos de 1 a 2 pessoas buscando filtragem Classe A e praticidade bivolt, o eletrônico entrega ótimo equilíbrio.",
+    faq: [
+      {
+        pergunta: "Purificador com compressor gasta muita luz?",
+        resposta:
+          "Embora o motor tenha pico maior quando liga, ele desliga automaticamente ao atingir a temperatura (termostato), resultando em consumo mensal eficiente comparado a placas eletrônicas ligadas continuamente.",
+      },
+      {
+        pergunta: "O compressor faz barulho alto na cozinha?",
+        resposta:
+          "Faz um zumbido suave semelhante ao de uma geladeira moderna apenas nos ciclos em que está resfriando o reservatório.",
+      },
+    ],
+    rankingsRelacionados: ["melhores-purificadores-de-agua", "melhores-aspiradores-robo"],
+    guiasRelacionados: [],
+  },
 ]
