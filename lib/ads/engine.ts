@@ -1,5 +1,6 @@
 import {
   getAdSenseConfig,
+  getDefaultPublicAdEnv,
   getSlotConfig,
   type AdSlotKey,
 } from "@/lib/ads/config"
@@ -77,7 +78,7 @@ function isAllowedAdsterraScriptUrl(raw?: string): string | null {
 }
 
 export function getAdsterraConfig(
-  env: Record<string, string | undefined> = process.env
+  env: Record<string, string | undefined> = getDefaultPublicAdEnv()
 ): AdsterraConfig {
   const enabled = env.NEXT_PUBLIC_ADSTERRA_ENABLED === "true"
 
@@ -251,7 +252,7 @@ export const AD_SLOT_POLICY: Record<AdSlotKey, AdSlotPolicy> = {
 }
 
 export function getAdDensityMode(
-  env: Record<string, string | undefined> = process.env
+  env: Record<string, string | undefined> = getDefaultPublicAdEnv()
 ): AdDensityMode {
   return env.NEXT_PUBLIC_AD_DENSITY === "full" ? "full" : "launch"
 }
@@ -260,7 +261,7 @@ export function getAdDensityMode(
  * Exclusividade mútua estrita: nunca ativa AdSense e Adsterra ao mesmo tempo.
  */
 export function getActiveAdNetwork(
-  env: Record<string, string | undefined> = process.env
+  env: Record<string, string | undefined> = getDefaultPublicAdEnv()
 ): AdNetworkId {
   const override = env.NEXT_PUBLIC_AD_NETWORK?.trim().toLowerCase()
   const adsterra = getAdsterraConfig(env)
@@ -296,7 +297,7 @@ export type ResolvedAdSlot =
 
 export function resolveAdSlot(
   slotKey: AdSlotKey,
-  env: Record<string, string | undefined> = process.env
+  env: Record<string, string | undefined> = getDefaultPublicAdEnv()
 ): ResolvedAdSlot {
   const policy = AD_SLOT_POLICY[slotKey]
   const density = getAdDensityMode(env)

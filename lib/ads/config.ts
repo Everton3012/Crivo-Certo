@@ -34,8 +34,51 @@ function sanitizeSlotId(raw?: string): string | null {
   return SLOT_ID_REGEX.test(value) ? value : null
 }
 
+export function getDefaultPublicAdEnv(): Record<string, string | undefined> {
+  return {
+    NODE_ENV: process.env.NODE_ENV,
+    NEXT_PUBLIC_AD_NETWORK: process.env.NEXT_PUBLIC_AD_NETWORK,
+    NEXT_PUBLIC_AD_DENSITY: process.env.NEXT_PUBLIC_AD_DENSITY,
+    NEXT_PUBLIC_ADSTERRA_ENABLED: process.env.NEXT_PUBLIC_ADSTERRA_ENABLED,
+    NEXT_PUBLIC_ADSTERRA_DISPLAY_KEY: process.env.NEXT_PUBLIC_ADSTERRA_DISPLAY_KEY,
+    NEXT_PUBLIC_ADSTERRA_DISPLAY_SCRIPT_URL:
+      process.env.NEXT_PUBLIC_ADSTERRA_DISPLAY_SCRIPT_URL,
+    NEXT_PUBLIC_ADSTERRA_DISPLAY_WIDTH:
+      process.env.NEXT_PUBLIC_ADSTERRA_DISPLAY_WIDTH,
+    NEXT_PUBLIC_ADSTERRA_DISPLAY_HEIGHT:
+      process.env.NEXT_PUBLIC_ADSTERRA_DISPLAY_HEIGHT,
+    NEXT_PUBLIC_ADSTERRA_SIDEBAR_KEY: process.env.NEXT_PUBLIC_ADSTERRA_SIDEBAR_KEY,
+    NEXT_PUBLIC_ADSTERRA_SIDEBAR_SCRIPT_URL:
+      process.env.NEXT_PUBLIC_ADSTERRA_SIDEBAR_SCRIPT_URL,
+    NEXT_PUBLIC_ADSTERRA_SIDEBAR_WIDTH:
+      process.env.NEXT_PUBLIC_ADSTERRA_SIDEBAR_WIDTH,
+    NEXT_PUBLIC_ADSTERRA_SIDEBAR_HEIGHT:
+      process.env.NEXT_PUBLIC_ADSTERRA_SIDEBAR_HEIGHT,
+    NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID:
+      process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID,
+    NEXT_PUBLIC_ADSTERRA_NATIVE_SCRIPT_URL:
+      process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_SCRIPT_URL,
+    NEXT_PUBLIC_ADSENSE_ENABLED: process.env.NEXT_PUBLIC_ADSENSE_ENABLED,
+    NEXT_PUBLIC_ADSENSE_PUBLISHER_ID: process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID,
+    NEXT_PUBLIC_ADSENSE_DEV_PREVIEW: process.env.NEXT_PUBLIC_ADSENSE_DEV_PREVIEW,
+    NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID,
+    NEXT_PUBLIC_ADSENSE_SLOT_HOME_FEED: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_FEED,
+    NEXT_PUBLIC_ADSENSE_SLOT_CATEGORY_MID:
+      process.env.NEXT_PUBLIC_ADSENSE_SLOT_CATEGORY_MID,
+    NEXT_PUBLIC_ADSENSE_SLOT_RANKING_TOP:
+      process.env.NEXT_PUBLIC_ADSENSE_SLOT_RANKING_TOP,
+    NEXT_PUBLIC_ADSENSE_SLOT_RANKING_INFEED:
+      process.env.NEXT_PUBLIC_ADSENSE_SLOT_RANKING_INFEED,
+    NEXT_PUBLIC_ADSENSE_SLOT_RANKING_BOTTOM:
+      process.env.NEXT_PUBLIC_ADSENSE_SLOT_RANKING_BOTTOM,
+    NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE_INARTICLE:
+      process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE_INARTICLE,
+    NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR,
+  }
+}
+
 export function getAdSenseConfig(
-  env: Record<string, string | undefined> = process.env
+  env: Record<string, string | undefined> = getDefaultPublicAdEnv()
 ): AdSenseConfig {
   const enabled = env.NEXT_PUBLIC_ADSENSE_ENABLED === "true"
   const publisherId = sanitizePublisherId(env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID)
@@ -74,7 +117,7 @@ export function getAdSenseConfig(
 
 export function getSlotConfig(
   slotKey: AdSlotKey,
-  env: Record<string, string | undefined> = process.env
+  env: Record<string, string | undefined> = getDefaultPublicAdEnv()
 ): { publisherId: string; slotId: string } | null {
   const config = getAdSenseConfig(env)
   if (!config.isConfigured || !config.publisherId) return null
