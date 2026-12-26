@@ -26,6 +26,7 @@ export type AdsterraConfig = {
   enabled: boolean
   isConfigured: boolean
   display: AdsterraDisplayConfig | null
+  banner: AdsterraDisplayConfig | null
   sidebar: AdsterraDisplayConfig | null
   native: AdsterraNativeConfig | null
   blockedFormats: readonly string[]
@@ -36,7 +37,7 @@ export type AdSlotPolicy = {
   pageType: "home" | "categoria" | "ranking" | "editorial"
   launchEnabled: boolean
   requiresConsent: boolean
-  adsterraFormat: "display" | "sidebar" | "native"
+  adsterraFormat: "display" | "banner" | "sidebar" | "native"
   minHeightClass: string
   descricao: string
 }
@@ -111,6 +112,35 @@ export function getAdsterraConfig(
         }
       : null
 
+  const bannerKeyRaw = env.NEXT_PUBLIC_ADSTERRA_BANNER_KEY?.trim()
+  const bannerScriptUrl = isAllowedAdsterraScriptUrl(
+    env.NEXT_PUBLIC_ADSTERRA_BANNER_SCRIPT_URL
+  )
+  const bannerWidth = Number(env.NEXT_PUBLIC_ADSTERRA_BANNER_WIDTH || "468")
+  const bannerHeight = Number(env.NEXT_PUBLIC_ADSTERRA_BANNER_HEIGHT || "60")
+  const validBannerSize =
+    Number.isInteger(bannerWidth) &&
+    bannerWidth >= 120 &&
+    bannerWidth <= 970 &&
+    Number.isInteger(bannerHeight) &&
+    bannerHeight >= 50 &&
+    bannerHeight <= 600
+
+  const banner: AdsterraDisplayConfig | null =
+    enabled &&
+    bannerKeyRaw &&
+    HEX_32_REGEX.test(bannerKeyRaw) &&
+    bannerScriptUrl &&
+    validBannerSize
+      ? {
+          format: "display",
+          key: bannerKeyRaw,
+          scriptUrl: bannerScriptUrl,
+          width: bannerWidth,
+          height: bannerHeight,
+        }
+      : null
+
   const sidebarKeyRaw = env.NEXT_PUBLIC_ADSTERRA_SIDEBAR_KEY?.trim()
   const sidebarScriptUrl = isAllowedAdsterraScriptUrl(
     env.NEXT_PUBLIC_ADSTERRA_SIDEBAR_SCRIPT_URL
@@ -120,7 +150,7 @@ export function getAdsterraConfig(
   const validSidebarSize =
     Number.isInteger(sidebarWidth) &&
     sidebarWidth >= 120 &&
-    sidebarWidth <= 970 &&
+    sidebarWidth <= 200 &&
     Number.isInteger(sidebarHeight) &&
     sidebarHeight >= 50 &&
     sidebarHeight <= 700
@@ -159,8 +189,9 @@ export function getAdsterraConfig(
 
   return {
     enabled,
-    isConfigured: Boolean(display || sidebar || native),
+    isConfigured: Boolean(display || banner || sidebar || native),
     display,
+    banner,
     sidebar,
     native,
     blockedFormats: ADSTERRA_BLOCKED_FORMATS,
@@ -199,7 +230,7 @@ export const AD_SLOT_POLICY: Record<AdSlotKey, AdSlotPolicy> = {
     pageType: "categoria",
     launchEnabled: true,
     requiresConsent: true,
-    adsterraFormat: "display",
+    adsterraFormat: "banner",
     minHeightClass: "min-h-[100px] sm:min-h-[120px]",
     descricao: "Categoria — 1 posição intermediária.",
   },
@@ -208,7 +239,7 @@ export const AD_SLOT_POLICY: Record<AdSlotKey, AdSlotPolicy> = {
     pageType: "ranking",
     launchEnabled: false,
     requiresConsent: true,
-    adsterraFormat: "display",
+    adsterraFormat: "banner",
     minHeightClass: "min-h-[100px]",
     descricao: "Ranking topo — desativado no lançamento para priorizar escolha.",
   },
@@ -293,6 +324,7 @@ export type ResolvedAdSlot =
       network: "adsterra"
       policy: AdSlotPolicy
       unit: AdsterraDisplayConfig | AdsterraNativeConfig
+      mobileFallbackUnit?: AdsterraDisplayConfig
     }
 
 export function resolveAdSlot(
@@ -335,18 +367,29 @@ export function resolveAdSlot(
   const adsterra = getAdsterraConfig(env)
   const unit =
     policy.adsterraFormat === "native"
-      ? adsterra.native ?? adsterra.display
+      ? adsterra.native ?? adsterra.display ?? adsterra.banner
       : policy.adsterraFormat === "sidebar"
-        ? adsterra.sidebar ?? adsterra.display ?? adsterra.native
-        : adsterra.display ?? adsterra.native
+        ? adsterra.sidebar
+        : policy.adsterraFormat === "banner"
+          ? adsterra.banner ?? adsterra.display ?? adsterra.native
+          : adsterra.display ?? adsterra.banner ?? adsterra.native
 
   if (!unit) {
     return { network: "none", reason: "slot_not_configured", policy }
   }
 
+  const mobileFallbackUnit =
+    unit.format === "display" &&
+    unit.width > 340 &&
+    adsterra.display &&
+    adsterra.display.width <= 340
+      ? adsterra.display
+      : undefined
+
   return {
     network: "adsterra",
     policy,
     unit,
+    ...(mobileFallbackUnit ? { mobileFallbackUnit } : {}),
   }
 }

@@ -28,8 +28,10 @@ function enqueueDisplayScript(run: () => Promise<void>): Promise<void> {
 
 export function AdsterraUnit({
   unit,
+  mobileFallbackUnit,
 }: {
   unit: AdsterraDisplayConfig | AdsterraNativeConfig
+  mobileFallbackUnit?: AdsterraDisplayConfig
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null)
 
@@ -40,16 +42,32 @@ export function AdsterraUnit({
     let cancelled = false
     container.innerHTML = ""
 
-    if (unit.format === "native") {
+    const activeUnit =
+      unit.format === "display" &&
+      unit.width > 340 &&
+      mobileFallbackUnit &&
+      window.innerWidth < unit.width + 48
+        ? mobileFallbackUnit
+        : unit
+
+    if (activeUnit.format === "display") {
+      container.style.maxWidth = `${activeUnit.width}px`
+      container.style.minHeight = `${activeUnit.height}px`
+    } else {
+      container.style.maxWidth = ""
+      container.style.minHeight = ""
+    }
+
+    if (activeUnit.format === "native") {
       try {
         const div = document.createElement("div")
-        div.id = unit.containerId
+        div.id = activeUnit.containerId
         container.appendChild(div)
 
         const script = document.createElement("script")
         script.async = true
         script.setAttribute("data-cfasync", "false")
-        script.src = unit.scriptUrl
+        script.src = activeUnit.scriptUrl
         container.appendChild(script)
       } catch {
         // Falha silenciosa em caso de bloqueador de anúncios ou erro externo
@@ -75,10 +93,10 @@ export function AdsterraUnit({
 
             try {
               window.atOptions = {
-                key: unit.key,
+                key: activeUnit.key,
                 format: "iframe",
-                height: unit.height,
-                width: unit.width,
+                height: activeUnit.height,
+                width: activeUnit.width,
                 params: {},
               }
 
@@ -86,7 +104,7 @@ export function AdsterraUnit({
               script.type = "text/javascript"
               script.async = true
               script.setAttribute("data-cfasync", "false")
-              script.src = unit.scriptUrl
+              script.src = activeUnit.scriptUrl
               script.onload = () => {
                 window.clearTimeout(timer)
                 finish()
@@ -108,12 +126,12 @@ export function AdsterraUnit({
       cancelled = true
       container.innerHTML = ""
     }
-  }, [unit])
+  }, [unit, mobileFallbackUnit])
 
   return (
     <div
       ref={containerRef}
-      className="flex w-full items-center justify-center overflow-hidden"
+      className="flex w-full max-w-full items-center justify-center overflow-hidden"
       style={
         unit.format === "display"
           ? { maxWidth: `${unit.width}px`, minHeight: `${unit.height}px` }

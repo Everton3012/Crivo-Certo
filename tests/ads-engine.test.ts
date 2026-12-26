@@ -13,7 +13,9 @@ import {
 
 const VALID_HEX = "0123456789abcdef0123456789abcdef"
 const VALID_SIDEBAR_HEX = "abcdef0123456789abcdef0123456789"
+const VALID_BANNER_HEX = "ff1c02d3b8610bb716a7d58b7e0440fb"
 const VALID_DISPLAY_URL = "https://bauval.org/22/0123456789abcdef0123456789abcdef"
+const VALID_BANNER_URL = "https://bauval.org/22/ff1c02d3b8610bb716a7d58b7e0440fb"
 const VALID_SIDEBAR_URL = "https://bauval.org/22/abcdef0123456789abcdef0123456789"
 const VALID_NATIVE_URL =
   "https://bauval.org/21/0123456789abcdef0123456789abcdef"
@@ -118,4 +120,60 @@ test("ads.txt valida e deduplica linhas extras IAB sem publicar linhas inválida
     txt,
     "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\nexample.com, 12345, DIRECT\n"
   )
+})
+
+test("banner horizontal 468x60 usa fallback mobile 300x250 e sidebar ignora unidades largas", () => {
+  const env = {
+    NEXT_PUBLIC_AD_NETWORK: "adsterra",
+    NEXT_PUBLIC_AD_DENSITY: "full",
+    NEXT_PUBLIC_ADSTERRA_ENABLED: "true",
+    NEXT_PUBLIC_ADSTERRA_DISPLAY_KEY: VALID_HEX,
+    NEXT_PUBLIC_ADSTERRA_DISPLAY_SCRIPT_URL: VALID_DISPLAY_URL,
+    NEXT_PUBLIC_ADSTERRA_DISPLAY_WIDTH: "300",
+    NEXT_PUBLIC_ADSTERRA_DISPLAY_HEIGHT: "250",
+    NEXT_PUBLIC_ADSTERRA_BANNER_KEY: VALID_BANNER_HEX,
+    NEXT_PUBLIC_ADSTERRA_BANNER_SCRIPT_URL: VALID_BANNER_URL,
+    NEXT_PUBLIC_ADSTERRA_BANNER_WIDTH: "468",
+    NEXT_PUBLIC_ADSTERRA_BANNER_HEIGHT: "60",
+    NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER_ID: "container-abcdef1234",
+    NEXT_PUBLIC_ADSTERRA_NATIVE_SCRIPT_URL: VALID_NATIVE_URL,
+  }
+
+  const categorySlot = resolveAdSlot("category_mid", env)
+  assert.equal(categorySlot.network, "adsterra")
+  if (categorySlot.network === "adsterra") {
+    assert.equal(categorySlot.unit.format, "display")
+    if (categorySlot.unit.format === "display") {
+      assert.equal(categorySlot.unit.key, VALID_BANNER_HEX)
+      assert.equal(categorySlot.unit.width, 468)
+      assert.equal(categorySlot.unit.height, 60)
+    }
+    assert.equal(categorySlot.mobileFallbackUnit?.key, VALID_HEX)
+    assert.equal(categorySlot.mobileFallbackUnit?.width, 300)
+  }
+
+  const rankingTopSlot = resolveAdSlot("ranking_top", env)
+  assert.equal(rankingTopSlot.network, "adsterra")
+  if (rankingTopSlot.network === "adsterra" && rankingTopSlot.unit.format === "display") {
+    assert.equal(rankingTopSlot.unit.key, VALID_BANNER_HEX)
+    assert.equal(rankingTopSlot.mobileFallbackUnit?.key, VALID_HEX)
+  }
+
+  const sidebarMissing = resolveAdSlot("sidebar", env)
+  assert.equal(sidebarMissing.network, "none")
+  if (sidebarMissing.network === "none") {
+    assert.equal(sidebarMissing.reason, "slot_not_configured")
+  }
+
+  const sidebarTooWide = resolveAdSlot("sidebar", {
+    ...env,
+    NEXT_PUBLIC_ADSTERRA_SIDEBAR_KEY: VALID_BANNER_HEX,
+    NEXT_PUBLIC_ADSTERRA_SIDEBAR_SCRIPT_URL: VALID_BANNER_URL,
+    NEXT_PUBLIC_ADSTERRA_SIDEBAR_WIDTH: "468",
+    NEXT_PUBLIC_ADSTERRA_SIDEBAR_HEIGHT: "60",
+  })
+  assert.equal(sidebarTooWide.network, "none")
+  if (sidebarTooWide.network === "none") {
+    assert.equal(sidebarTooWide.reason, "slot_not_configured")
+  }
 })

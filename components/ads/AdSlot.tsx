@@ -81,7 +81,16 @@ export function AdSlot({
       <div className="mb-2 text-center font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
         Publicidade
       </div>
-      <div className={cn("flex w-full items-center justify-center", minHeightClass)}>
+      <div
+        className={cn(
+          "flex w-full items-center justify-center",
+          resolved.network === "adsterra" &&
+            resolved.unit.format === "display" &&
+            resolved.unit.height <= 90
+            ? "min-h-[60px]"
+            : minHeightClass
+        )}
+      >
         {resolved.network === "adsense" ? (
           <ins
             className="adsbygoogle block w-full"
@@ -93,7 +102,10 @@ export function AdSlot({
             {...(layout ? { "data-ad-layout": layout } : {})}
           />
         ) : (
-          <AdsterraUnit unit={resolved.unit} />
+          <AdsterraUnit
+            unit={resolved.unit}
+            mobileFallbackUnit={resolved.mobileFallbackUnit}
+          />
         )}
       </div>
     </aside>
