@@ -21,6 +21,7 @@ import {
   SearchOverlay,
   type SearchIndexItem,
 } from "@/components/search/SearchOverlay"
+import { FOCUS_SEARCH_RESULTS_EVENT } from "@/components/search/SearchResultsFocus"
 import { ThemeToggle } from "@/components/theme/ThemeToggle"
 import { cn } from "@/lib/utils"
 
@@ -124,6 +125,7 @@ function HeaderSearchInput({
 }) {
   const router = useRouter()
   const containerRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState("")
   const [open, setOpen] = useState(false)
 
@@ -161,9 +163,23 @@ function HeaderSearchInput({
 
   const submitSearch = (value: string) => {
     const trimmed = value.trim()
+    if (!trimmed) {
+      setOpen(true)
+      inputRef.current?.focus()
+      return
+    }
     setOpen(false)
+    inputRef.current?.blur()
     onNavigate?.()
-    router.push(trimmed ? `/buscar?q=${encodeURIComponent(trimmed)}` : "/buscar")
+    if (
+      typeof window !== "undefined" &&
+      window.location.pathname === "/buscar" &&
+      new URLSearchParams(window.location.search).get("q")?.trim() === trimmed
+    ) {
+      window.dispatchEvent(new CustomEvent(FOCUS_SEARCH_RESULTS_EVENT))
+      return
+    }
+    router.push(`/buscar?q=${encodeURIComponent(trimmed)}#resultados-busca`)
   }
 
   return (
@@ -181,6 +197,7 @@ function HeaderSearchInput({
       >
         <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <input
+          ref={inputRef}
           type="search"
           value={query}
           onFocus={() => setOpen(true)}

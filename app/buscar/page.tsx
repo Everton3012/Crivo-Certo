@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, Search, SlidersHorizontal } from "lucide-react"
 import { SearchForm } from "@/components/search/SearchForm"
+import { SearchResultsFocus } from "@/components/search/SearchResultsFocus"
 import { RankingCard } from "@/components/rankings/RankingCard"
 import { buscarNoPortal, getRankingsDestaqueHome } from "@/lib/catalogo"
 import { SITE_NAME } from "@/lib/seo/site"
@@ -62,7 +63,7 @@ export default async function BuscarPage({
           {POPULAR_QUERIES.map((term) => (
             <Link
               key={term}
-              href={`/buscar?q=${encodeURIComponent(term)}`}
+              href={`/buscar?q=${encodeURIComponent(term)}#resultados-busca`}
               className="inline-flex min-h-[32px] items-center rounded-full border border-border bg-surface-subtle px-3 text-xs font-semibold text-foreground/90 hover:border-primary hover:bg-accent hover:text-primary"
             >
               {term}
@@ -70,6 +71,8 @@ export default async function BuscarPage({
           ))}
         </div>
       </header>
+
+      {resultado.termo ? <SearchResultsFocus query={resultado.termo} /> : null}
 
       {!resultado.termo ? (
         <section className="mt-10">
@@ -83,7 +86,12 @@ export default async function BuscarPage({
           </div>
         </section>
       ) : resultado.total === 0 ? (
-        <div className="mt-8 space-y-8">
+        <div
+          id="resultados-busca"
+          tabIndex={-1}
+          aria-label={`Resultados da busca para ${resultado.termo}`}
+          className="mt-8 scroll-mt-28 space-y-8 outline-none md:scroll-mt-24"
+        >
           <div className="rounded-2xl border border-border bg-card p-8 text-center shadow-2xs">
             <h2 className="font-heading text-2xl font-bold text-foreground">
               Nenhum resultado para &ldquo;{resultado.termo}&rdquo;
@@ -122,7 +130,12 @@ export default async function BuscarPage({
           </section>
         </div>
       ) : (
-        <div className="mt-8 space-y-10">
+        <div
+          id="resultados-busca"
+          tabIndex={-1}
+          aria-label={`Resultados da busca para ${resultado.termo}`}
+          className="mt-8 scroll-mt-28 space-y-10 outline-none md:scroll-mt-24"
+        >
           <p className="text-sm font-semibold text-muted-foreground">
             Encontramos{" "}
             <strong className="text-foreground">

@@ -123,8 +123,12 @@ export function SearchOverlay({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const trimmed = query.trim()
+    if (!trimmed) {
+      inputRef.current?.focus()
+      return
+    }
     onClose()
-    router.push(trimmed ? `/buscar?q=${encodeURIComponent(trimmed)}` : "/buscar")
+    router.push(`/buscar?q=${encodeURIComponent(trimmed)}#resultados-busca`)
   }
 
   return (
@@ -193,7 +197,7 @@ export function SearchOverlay({
             <Link
               href={
                 query.trim()
-                  ? `/buscar?q=${encodeURIComponent(query.trim())}`
+                  ? `/buscar?q=${encodeURIComponent(query.trim())}#resultados-busca`
                   : "/buscar"
               }
               onClick={onClose}
@@ -213,7 +217,9 @@ export function SearchOverlay({
                 onClick={() => {
                   const trimmed = query.trim()
                   onClose()
-                  router.push(`/buscar?q=${encodeURIComponent(trimmed)}`)
+                  router.push(
+                    `/buscar?q=${encodeURIComponent(trimmed)}#resultados-busca`
+                  )
                 }}
                 className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
               >

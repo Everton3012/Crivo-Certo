@@ -1,4 +1,9 @@
+"use client"
+
+import { useRouter } from "next/navigation"
+import { useRef, useState } from "react"
 import { Search } from "lucide-react"
+import { FOCUS_SEARCH_RESULTS_EVENT } from "@/components/search/SearchResultsFocus"
 import { Button } from "@/components/ui/button"
 import { SITE_NAME } from "@/lib/seo/site"
 import { cn } from "@/lib/utils"
@@ -12,7 +17,11 @@ type SearchFormProps = {
   autoFocus?: boolean
 }
 
-export function SearchForm({
+export function SearchForm(props: SearchFormProps) {
+  return <SearchFormInner key={props.defaultValue ?? ""} {...props} />
+}
+
+function SearchFormInner({
   defaultValue = "",
   placeholder = "O que você está procurando? Ex: air fryer, notebook para estudar...",
   buttonLabel = "Buscar",
@@ -20,12 +29,36 @@ export function SearchForm({
   className,
   autoFocus = false,
 }: SearchFormProps) {
+  const router = useRouter()
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [value, setValue] = useState(defaultValue)
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const trimmed = value.trim()
+    if (!trimmed) {
+      inputRef.current?.focus()
+      return
+    }
+    inputRef.current?.blur()
+    if (
+      typeof window !== "undefined" &&
+      window.location.pathname === "/buscar" &&
+      new URLSearchParams(window.location.search).get("q")?.trim() === trimmed
+    ) {
+      window.dispatchEvent(new CustomEvent(FOCUS_SEARCH_RESULTS_EVENT))
+      return
+    }
+    router.push(`/buscar?q=${encodeURIComponent(trimmed)}#resultados-busca`)
+  }
+
   return (
     <form
       action="/buscar"
       method="GET"
       role="search"
       aria-label={`Buscar no ${SITE_NAME}`}
+      onSubmit={handleSubmit}
       className={cn(
         "flex w-full gap-2",
         size === "lg" ? "flex-col sm:flex-row sm:items-center" : "items-center",
@@ -41,9 +74,11 @@ export function SearchForm({
           aria-hidden="true"
         />
         <input
+          ref={inputRef}
           type="search"
           name="q"
-          defaultValue={defaultValue}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
           autoFocus={autoFocus}
           placeholder={placeholder}
           aria-label="Termo de busca"
