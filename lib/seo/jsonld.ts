@@ -102,17 +102,9 @@ export function buildRankingItemListJsonLd(
     itemListElement: itens.map((entry) => ({
       "@type": "ListItem",
       position: entry.posicao,
+      name: entry.produto.nome,
+      description: entry.produto.resumo,
       url: `${pageUrl}#produto-${entry.produto.id}`,
-      item: {
-        "@type": "Product",
-        name: entry.produto.nome,
-        brand: {
-          "@type": "Brand",
-          name: entry.produto.marca,
-        },
-        model: entry.produto.modelo,
-        description: entry.produto.resumo,
-      },
     })),
   }
 }
@@ -152,24 +144,18 @@ export function buildProductsItemListJsonLd(
     itemListElement: params.produtos.map((produto, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
+      name: produto.nome,
+      description: produto.resumo,
       url: `${pageUrl}#produto-${produto.id}`,
-      item: {
-        "@type": "Product",
-        name: produto.nome,
-        brand: {
-          "@type": "Brand",
-          name: produto.marca,
-        },
-        model: produto.modelo,
-        description: produto.resumo,
-      },
     })),
   }
 }
 
 /**
- * Product JSON-LD estritamente técnico para Análises Individuais:
- * inclui marca, modelo e descrição verificável, sem offers.price, review ou aggregateRating inventados.
+ * WebPage JSON-LD para Análises Individuais:
+ * evita emitir `@type: "Product"` sem `offers`, `review` ou `aggregateRating`
+ * (o que gera erro crítico de Snippets de produto no Google Search Console)
+ * e evita duplicar o `Article` já emitido na página.
  */
 export function buildProductAnalysisJsonLd(
   produto: ProdutoCatalogo,
@@ -178,14 +164,15 @@ export function buildProductAnalysisJsonLd(
 ) {
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "WebPage",
     name: produto.nome,
-    brand: {
-      "@type": "Brand",
-      name: produto.marca,
-    },
-    model: produto.modelo,
     description: produto.resumo,
     url: absoluteUrl(path, env),
+    inLanguage: "pt-BR",
+    about: {
+      "@type": "Thing",
+      name: produto.nome,
+      description: produto.resumo,
+    },
   }
 }

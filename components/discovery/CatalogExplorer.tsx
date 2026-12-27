@@ -19,6 +19,7 @@ import {
   POSICIONAMENTO_LABELS,
 } from "@/data/taxonomia"
 import { resolverLinkOferta } from "@/lib/affiliates"
+import { formatBrlRange } from "@/lib/products/price-reference"
 import {
   compararProdutosContextualmente,
   filtrarCatalogo,
@@ -773,6 +774,12 @@ export function CatalogExplorer({
                         </dt>
                         <dd className="mt-0.5 font-bold text-foreground">
                           {FAIXA_MERCADO_LABELS[classificacao.faixaMercado]}
+                          {produto.faixaPrecoReferencia && (
+                            <span className="block font-mono text-[11px] font-medium text-muted-foreground tabular-nums">
+                              {formatBrlRange(produto.faixaPrecoReferencia)}{" "}
+                              (ref.)
+                            </span>
+                          )}
                         </dd>
                       </div>
                       <div>

@@ -12,6 +12,7 @@ import { AdInArticle } from "@/components/ads/AdInArticle"
 import { AdSidebar } from "@/components/ads/AdSidebar"
 import { AffiliateButton } from "@/components/affiliates/AffiliateButton"
 import { AffiliateDisclosureBanner } from "@/components/affiliates/AffiliateDisclosureBanner"
+import { PriceReferenceBadge } from "@/components/products/PriceReferenceBadge"
 import { ProductVisual } from "@/components/products/ProductVisual"
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs"
 import { FaqAccordion } from "@/components/seo/FaqAccordion"
@@ -409,6 +410,9 @@ export default async function AnaliseIndividualDetailPage({
               <span className="text-xs font-bold text-foreground">
                 Conferir preço e estoque
               </span>
+              <div className="mt-2.5">
+                <PriceReferenceBadge produto={produto} variant="card" />
+              </div>
               <div className="mt-3 flex flex-col gap-2">
                 {ofertas.map((oferta, oIdx) => (
                   <AffiliateButton

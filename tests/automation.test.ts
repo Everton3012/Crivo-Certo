@@ -6,6 +6,7 @@ import {
 } from "../lib/affiliates/csv-importer"
 import { auditarLinksAfiliados } from "../lib/affiliates/link-manager"
 import { gerarRascunhoRanking } from "../lib/rankings/draft-builder"
+import { FaixaPrecoReferenciaSchema } from "../lib/validators/catalogo"
 
 test("auditarLinksAfiliados contabiliza corretamente cobertura e zero links inválidos", () => {
   const audit = auditarLinksAfiliados()
@@ -71,4 +72,46 @@ test("gerarRascunhoRanking produz ranking Zod válido em status rascunho e detec
     ],
   })
   assert.equal(duplicado.valido, false)
+})
+
+test("FaixaPrecoReferenciaSchema e CSV validam intervalo médio de referência opcional", () => {
+  const ok = FaixaPrecoReferenciaSchema.safeParse({
+    minBrl: 320,
+    maxBrl: 450,
+    verificadoEm: "2026-12-27",
+    fonte: "Pesquisa manual nas lojas parceiras",
+  })
+  assert.equal(ok.success, true)
+
+  const invertido = FaixaPrecoReferenciaSchema.safeParse({
+    minBrl: 500,
+    maxBrl: 300,
+    verificadoEm: "2026-12-27",
+    fonte: "Pesquisa manual",
+  })
+  assert.equal(invertido.success, false)
+
+  const negativo = FaixaPrecoReferenciaSchema.safeParse({
+    minBrl: -10,
+    maxBrl: 200,
+    verificadoEm: "2026-12-27",
+    fonte: "Pesquisa manual",
+  })
+  assert.equal(negativo.success, false)
+
+  const csv = [
+    "produtoId;lojaId;urlAfiliado;precoRefMin;precoRefMax;precoRefFonte",
+    "mondial-afn-40-bi;amazon;https://www.amazon.com.br/dp/B0ABCDEF12;R$ 320,00;450;Pesquisa ML e Amazon",
+    "mondial-afn-50-bi;amazon;https://www.amazon.com.br/dp/B0ABCDEF34;600;400;Pesquisa inválida",
+  ].join("\n")
+
+  const res = importarCsvAfiliados(csv)
+  assert.equal(res.validas, 1)
+  assert.equal(res.invalidas, 1)
+  assert.equal(res.itens[0]?.payload?.faixaPrecoReferencia?.minBrl, 320)
+  assert.equal(res.itens[0]?.payload?.faixaPrecoReferencia?.maxBrl, 450)
+  assert.equal(
+    res.itens[0]?.payload?.faixaPrecoReferencia?.fonte,
+    "Pesquisa ML e Amazon"
+  )
 })

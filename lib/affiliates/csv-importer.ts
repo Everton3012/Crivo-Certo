@@ -5,7 +5,7 @@ import {
   getDepartamentoBySlug,
   getTipoProdutoBySlug,
 } from "@/lib/discovery"
-import { LojaIdSchema } from "@/lib/validators/catalogo"
+import { LojaIdSchema, type FaixaPrecoReferencia } from "@/lib/validators/catalogo"
 
 export const CSV_SAMPLE_TEMPLATE = [
   "produtoId;lojaId;urlAfiliado;termoBusca;nome;marca;modelo;categoriaSlug;fonteEspecificacoes",
@@ -26,7 +26,21 @@ const CsvRowSchema = z.object({
   tipoProdutoSlug: z.string().regex(/^[a-z0-9-]+$/).optional(),
   nivelContextualSlug: z.string().regex(/^[a-z0-9_-]+$/).optional(),
   fonteEspecificacoes: z.string().min(3).optional(),
+  precoRefMin: z.string().optional(),
+  precoRefMax: z.string().optional(),
+  precoRefFonte: z.string().min(3).optional(),
 })
+
+function parseBrlInput(raw?: string): number | null {
+  if (!raw?.trim()) return null
+  const normalized = raw
+    .replace(/R\$/gi, "")
+    .replace(/\s+/g, "")
+    .replace(/\.(?=\d{3}(?:[,.]|$))/g, "")
+    .replace(",", ".")
+  const value = Number(normalized)
+  return Number.isFinite(value) && value > 0 ? value : null
+}
 
 export type CsvImportItem = {
   linha: number
@@ -54,6 +68,7 @@ export type CsvImportItem = {
     tipoProdutoSlug?: string
     nivelContextualSlug?: string
     fonteEspecificacoes?: string
+    faixaPrecoReferencia?: FaixaPrecoReferencia
   }
 }
 
@@ -232,6 +247,26 @@ export function importarCsvAfiliados(csvBruto: string): CsvImportResult {
       }
     }
 
+    let faixaPrecoReferencia: FaixaPrecoReferencia | undefined
+    if (row.precoRefMin || row.precoRefMax) {
+      const minBrl = parseBrlInput(row.precoRefMin)
+      const maxBrl = parseBrlInput(row.precoRefMax)
+      if (minBrl === null || maxBrl === null) {
+        erros.push(
+          "precoRefMin e precoRefMax devem ser números positivos válidos quando informados."
+        )
+      } else if (maxBrl < minBrl) {
+        erros.push("precoRefMax deve ser maior ou igual a precoRefMin.")
+      } else {
+        faixaPrecoReferencia = {
+          minBrl,
+          maxBrl,
+          verificadoEm: hoje,
+          fonte: row.precoRefFonte ?? "Pesquisa manual nas lojas parceiras",
+        }
+      }
+    }
+
     const valido = erros.length === 0
     itens.push({
       linha: i + 1,
@@ -262,6 +297,7 @@ export function importarCsvAfiliados(csvBruto: string): CsvImportResult {
             tipoProdutoSlug: row.tipoProdutoSlug,
             nivelContextualSlug: row.nivelContextualSlug,
             fonteEspecificacoes: row.fonteEspecificacoes,
+            ...(faixaPrecoReferencia ? { faixaPrecoReferencia } : {}),
           }
         : undefined,
     })

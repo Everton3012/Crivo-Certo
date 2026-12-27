@@ -6,6 +6,7 @@ import {
   ThumbsUp,
 } from "lucide-react"
 import { AffiliateButton } from "@/components/affiliates/AffiliateButton"
+import { PriceReferenceBadge } from "@/components/products/PriceReferenceBadge"
 import { ProductVisual } from "@/components/products/ProductVisual"
 import { getLoja } from "@/data/lojas"
 import { resolverLinkOferta } from "@/lib/affiliates"
@@ -241,6 +242,7 @@ export function ProductRankingCard({
                 Valores atualizados diretamente na loja
               </span>
             </div>
+            <PriceReferenceBadge produto={produto} variant="card" />
             <div className="flex flex-wrap gap-2.5">
               {linksResolvidos.map((oferta, idx) => (
                 <AffiliateButton

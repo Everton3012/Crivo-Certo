@@ -51,6 +51,22 @@ export const EspecificacaoSchema = z.object({
 })
 export type Especificacao = z.infer<typeof EspecificacaoSchema>
 
+/**
+ * Intervalo de preço médio editorial OPCIONAL (preenchido apenas com pesquisa
+ * real e verificada — NUNCA inventado e NUNCA emitido como `offers` no JSON-LD).
+ */
+export const FaixaPrecoReferenciaSchema = z
+  .object({
+    minBrl: z.number().positive(),
+    maxBrl: z.number().positive(),
+    verificadoEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    fonte: z.string().min(3),
+  })
+  .refine((v) => v.maxBrl >= v.minBrl, {
+    message: "maxBrl deve ser maior ou igual a minBrl",
+  })
+export type FaixaPrecoReferencia = z.infer<typeof FaixaPrecoReferenciaSchema>
+
 export const ProdutoCatalogoSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   nome: z.string().min(2),
@@ -64,6 +80,7 @@ export const ProdutoCatalogoSchema = z.object({
   pros: z.array(z.string().min(3)).min(2),
   contras: z.array(z.string().min(3)).min(1),
   ofertas: z.array(OfertaAfiliadoSchema).min(1),
+  faixaPrecoReferencia: FaixaPrecoReferenciaSchema.optional(),
   imagem: z.string().url().optional(),
   imagemAlt: z.string().optional(),
   fonteEspecificacoes: z.string().min(3),

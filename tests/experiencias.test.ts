@@ -55,7 +55,8 @@ test("JSON-LD de novos formatos nunca inclui preços, reviews ou aggregateRating
   assert.equal(prodRaw.includes("aggregateRating"), false)
   assert.equal(prodRaw.includes("ratingValue"), false)
   assert.equal(prodRaw.includes('"offers"'), false)
-  assert.equal(prodLd["@type"], "Product")
+  assert.equal(prodRaw.includes('"@type":"Product"'), false)
+  assert.equal(prodLd["@type"], "WebPage")
 
   const compMult = getComparacoesMultiplasPublicadas()[0]
   const prodsComp = compMult.produtoIds
@@ -72,6 +73,7 @@ test("JSON-LD de novos formatos nunca inclui preços, reviews ou aggregateRating
   const listRaw = JSON.stringify(listLd)
   assert.equal(listRaw.includes("aggregateRating"), false)
   assert.equal(listRaw.includes('"offers"'), false)
+  assert.equal(listRaw.includes('"@type":"Product"'), false)
   assert.equal(listLd.numberOfItems, prodsComp.length)
 })
 
